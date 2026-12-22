@@ -1,0 +1,623 @@
+
+===== jepa_v2.py start 2026-12-22 22:21:15 part=perceiver smoke=False torch=2.9.1+cu128 dev=cuda =====
+[selftest] PASS hop2_data_equal 
+[selftest] PASS hop3_data_differs hop3_acc_vs_hop2=0.293
+[selftest] PASS hop3_not_trivial agree_with_hop2=0.293 majority=0.148
+[selftest] PASS hop3_semantics 
+[selftest] PASS equiv_none_c1 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_perceiver_c6 maxdiff=5.96e-07
+[selftest] PASS equiv_perceiver_c9 maxdiff=7.15e-07
+[selftest] PASS perceiver2_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver2_c6_compressor_subset front_params=401792 total=932488
+[selftest] PASS perceiver2_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver2_c9_compressor_subset front_params=401664 total=932232
+[selftest] PASS perceiver3_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver3_c6_compressor_subset front_params=600576 total=1131272
+[selftest] PASS perceiver3_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver3_c9_compressor_subset front_params=600448 total=1131016
+[selftest] PASS mask_span_table_only 
+[selftest] PASS mask_span_count K=512 counts 4-8 mean 5.91
+[selftest] PASS mask_values4_table_only 
+[selftest] PASS mask_values4_count K=70 counts [4]
+[selftest] PASS mask_values4_value_slots 
+[selftest] PASS mask_q_sep_untouched 
+[selftest] PASS mask_values_replaced 
+[selftest] PASS predictor_shape 
+[selftest] overall PASS
+  [sup perceiver2 c6 sup_long s0] step 1/3600 loss 2.3200 elapsed 0.4s
+  [sup perceiver2 c6 sup_long s0] step 600/3600 loss 0.2196 elapsed 9.1s
+  [sup perceiver2 c6 sup_long s0] step 1200/3600 loss 0.0004 elapsed 17.1s
+  [sup perceiver2 c6 sup_long s0] step 1800/3600 loss 0.0001 elapsed 25.0s
+  [sup perceiver2 c6 sup_long s0] step 2400/3600 loss 0.0001 elapsed 33.3s
+  [sup perceiver2 c6 sup_long s0] step 3000/3600 loss 0.0001 elapsed 41.9s
+  [sup perceiver2 c6 sup_long s0] step 3600/3600 loss 0.0001 elapsed 50.9s
+[perceiver hop2 perceiver2 c6 sup_long s0] acc 1.0000 loss 0.0001 params 932488 secs 50.9
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (1 groups, 1 runs)
+perceiver|hop2|perceiver2|c6|sup_long: n=1 acc 1.0000±0.0000 loss 0.0001 params 932488
+  [sup perceiver2 c6 sup_long s1] step 1/3600 loss 2.2915 elapsed 0.0s
+  [sup perceiver2 c6 sup_long s1] step 600/3600 loss 0.2761 elapsed 8.7s
+  [sup perceiver2 c6 sup_long s1] step 1200/3600 loss 0.0627 elapsed 17.4s
+  [sup perceiver2 c6 sup_long s1] step 1800/3600 loss 0.0012 elapsed 25.5s
+  [sup perceiver2 c6 sup_long s1] step 2400/3600 loss 0.0002 elapsed 33.8s
+  [sup perceiver2 c6 sup_long s1] step 3000/3600 loss 0.0001 elapsed 42.0s
+  [sup perceiver2 c6 sup_long s1] step 3600/3600 loss 0.0001 elapsed 50.4s
+[perceiver hop2 perceiver2 c6 sup_long s1] acc 1.0000 loss 0.0002 params 932488 secs 50.4
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (1 groups, 2 runs)
+perceiver|hop2|perceiver2|c6|sup_long: n=2 acc 1.0000±0.0000 loss 0.0001 params 932488
+  [sup perceiver2 c6 sup_long s2] step 1/3600 loss 2.2019 elapsed 0.0s
+  [sup perceiver2 c6 sup_long s2] step 600/3600 loss 0.2464 elapsed 8.2s
+  [sup perceiver2 c6 sup_long s2] step 1200/3600 loss 0.0475 elapsed 19.0s
+  [sup perceiver2 c6 sup_long s2] step 1800/3600 loss 0.0007 elapsed 30.3s
+  [sup perceiver2 c6 sup_long s2] step 2400/3600 loss 0.0002 elapsed 41.6s
+  [sup perceiver2 c6 sup_long s2] step 3000/3600 loss 0.0001 elapsed 52.9s
+  [sup perceiver2 c6 sup_long s2] step 3600/3600 loss 0.0001 elapsed 64.1s
+[perceiver hop2 perceiver2 c6 sup_long s2] acc 1.0000 loss 0.0002 params 932488 secs 64.1
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (1 groups, 3 runs)
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+  [sup perceiver2 c9 sup_long s0] step 1/3600 loss 2.4752 elapsed 0.0s
+  [sup perceiver2 c9 sup_long s0] step 600/3600 loss 0.4634 elapsed 11.7s
+  [sup perceiver2 c9 sup_long s0] step 1200/3600 loss 0.0968 elapsed 23.4s
+  [sup perceiver2 c9 sup_long s0] step 1800/3600 loss 0.0052 elapsed 35.1s
+  [sup perceiver2 c9 sup_long s0] step 2400/3600 loss 0.0002 elapsed 46.1s
+  [sup perceiver2 c9 sup_long s0] step 3000/3600 loss 0.0001 elapsed 57.7s
+  [sup perceiver2 c9 sup_long s0] step 3600/3600 loss 0.0001 elapsed 69.5s
+[perceiver hop2 perceiver2 c9 sup_long s0] acc 1.0000 loss 0.0001 params 932232 secs 69.5
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (2 groups, 4 runs)
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=1 acc 1.0000±0.0000 loss 0.0001 params 932232
+  [sup perceiver2 c9 sup_long s1] step 1/3600 loss 2.1312 elapsed 0.0s
+  [sup perceiver2 c9 sup_long s1] step 600/3600 loss 0.3493 elapsed 11.8s
+  [sup perceiver2 c9 sup_long s1] step 1200/3600 loss 0.1013 elapsed 23.4s
+  [sup perceiver2 c9 sup_long s1] step 1800/3600 loss 0.0141 elapsed 35.3s
+  [sup perceiver2 c9 sup_long s1] step 2400/3600 loss 0.0010 elapsed 47.0s
+  [sup perceiver2 c9 sup_long s1] step 3000/3600 loss 0.0003 elapsed 58.2s
+  [sup perceiver2 c9 sup_long s1] step 3600/3600 loss 0.0002 elapsed 70.8s
+[perceiver hop2 perceiver2 c9 sup_long s1] acc 0.9983 loss 0.0037 params 932232 secs 70.8
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (2 groups, 5 runs)
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=2 acc 0.9992±0.0012 loss 0.0019 params 932232
+  [sup perceiver2 c9 sup_long s2] step 1/3600 loss 2.2651 elapsed 0.0s
+  [sup perceiver2 c9 sup_long s2] step 600/3600 loss 0.5412 elapsed 16.8s
+  [sup perceiver2 c9 sup_long s2] step 1200/3600 loss 0.1586 elapsed 38.3s
+  [sup perceiver2 c9 sup_long s2] step 1800/3600 loss 0.0114 elapsed 61.2s
+  [sup perceiver2 c9 sup_long s2] step 2400/3600 loss 0.0005 elapsed 83.8s
+  [sup perceiver2 c9 sup_long s2] step 3000/3600 loss 0.0001 elapsed 106.6s
+  [sup perceiver2 c9 sup_long s2] step 3600/3600 loss 0.0001 elapsed 129.7s
+[perceiver hop2 perceiver2 c9 sup_long s2] acc 1.0000 loss 0.0006 params 932232 secs 129.7
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (2 groups, 6 runs)
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c6 sup_long s0] step 1/3600 loss 2.2489 elapsed 0.0s
+  [sup learned c6 sup_long s0] step 600/3600 loss 1.0344 elapsed 12.9s
+  [sup learned c6 sup_long s0] step 1200/3600 loss 0.0336 elapsed 25.9s
+  [sup learned c6 sup_long s0] step 1800/3600 loss 0.0025 elapsed 39.0s
+  [sup learned c6 sup_long s0] step 2400/3600 loss 0.0002 elapsed 52.6s
+  [sup learned c6 sup_long s0] step 3000/3600 loss 0.0002 elapsed 66.4s
+  [sup learned c6 sup_long s0] step 3600/3600 loss 0.0001 elapsed 80.0s
+[perceiver hop2 learned c6 sup_long s0] acc 0.9997 loss 0.0004 params 632712 secs 80.0
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (3 groups, 7 runs)
+perceiver|hop2|learned|c6|sup_long: n=1 acc 0.9997±0.0000 loss 0.0004 params 632712
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c6 sup_long s1] step 1/3600 loss 2.2935 elapsed 0.0s
+  [sup learned c6 sup_long s1] step 600/3600 loss 0.7045 elapsed 13.7s
+  [sup learned c6 sup_long s1] step 1200/3600 loss 0.0177 elapsed 27.4s
+  [sup learned c6 sup_long s1] step 1800/3600 loss 0.0022 elapsed 41.0s
+  [sup learned c6 sup_long s1] step 2400/3600 loss 0.0002 elapsed 52.6s
+  [sup learned c6 sup_long s1] step 3000/3600 loss 0.0001 elapsed 62.8s
+  [sup learned c6 sup_long s1] step 3600/3600 loss 0.0001 elapsed 72.7s
+[perceiver hop2 learned c6 sup_long s1] acc 1.0000 loss 0.0001 params 632712 secs 72.7
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (3 groups, 8 runs)
+perceiver|hop2|learned|c6|sup_long: n=2 acc 0.9998±0.0002 loss 0.0002 params 632712
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c6 sup_long s2] step 1/3600 loss 2.1347 elapsed 0.0s
+  [sup learned c6 sup_long s2] step 600/3600 loss 1.1700 elapsed 9.3s
+  [sup learned c6 sup_long s2] step 1200/3600 loss 0.1193 elapsed 18.5s
+  [sup learned c6 sup_long s2] step 1800/3600 loss 0.0030 elapsed 28.4s
+  [sup learned c6 sup_long s2] step 2400/3600 loss 0.0007 elapsed 38.3s
+  [sup learned c6 sup_long s2] step 3000/3600 loss 0.0002 elapsed 48.2s
+  [sup learned c6 sup_long s2] step 3600/3600 loss 0.0002 elapsed 58.0s
+[perceiver hop2 learned c6 sup_long s2] acc 1.0000 loss 0.0004 params 632712 secs 58.0
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (3 groups, 9 runs)
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c9 sup_long s0] step 1/3600 loss 2.1236 elapsed 0.0s
+  [sup learned c9 sup_long s0] step 600/3600 loss 1.3812 elapsed 9.9s
+  [sup learned c9 sup_long s0] step 1200/3600 loss 1.0662 elapsed 19.8s
+  [sup learned c9 sup_long s0] step 1800/3600 loss 0.7681 elapsed 29.7s
+  [sup learned c9 sup_long s0] step 2400/3600 loss 0.4417 elapsed 39.5s
+  [sup learned c9 sup_long s0] step 3000/3600 loss 0.2546 elapsed 49.1s
+  [sup learned c9 sup_long s0] step 3600/3600 loss 0.1592 elapsed 59.1s
+[perceiver hop2 learned c9 sup_long s0] acc 0.8147 loss 0.5034 params 681736 secs 59.1
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (4 groups, 10 runs)
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=1 acc 0.8147±0.0000 loss 0.5034 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c9 sup_long s1] step 1/3600 loss 2.2833 elapsed 0.0s
+  [sup learned c9 sup_long s1] step 600/3600 loss 1.4286 elapsed 9.9s
+  [sup learned c9 sup_long s1] step 1200/3600 loss 1.0458 elapsed 19.7s
+  [sup learned c9 sup_long s1] step 1800/3600 loss 0.6190 elapsed 29.6s
+  [sup learned c9 sup_long s1] step 2400/3600 loss 0.2952 elapsed 39.5s
+  [sup learned c9 sup_long s1] step 3000/3600 loss 0.0893 elapsed 49.4s
+  [sup learned c9 sup_long s1] step 3600/3600 loss 0.0301 elapsed 59.2s
+[perceiver hop2 learned c9 sup_long s1] acc 0.9467 loss 0.1801 params 681736 secs 59.2
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (4 groups, 11 runs)
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=2 acc 0.8807±0.0933 loss 0.3418 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c9 sup_long s2] step 1/3600 loss 2.3275 elapsed 0.0s
+  [sup learned c9 sup_long s2] step 600/3600 loss 1.4486 elapsed 9.9s
+  [sup learned c9 sup_long s2] step 1200/3600 loss 1.1033 elapsed 19.8s
+  [sup learned c9 sup_long s2] step 1800/3600 loss 0.7360 elapsed 29.6s
+  [sup learned c9 sup_long s2] step 2400/3600 loss 0.3749 elapsed 39.5s
+  [sup learned c9 sup_long s2] step 3000/3600 loss 0.1817 elapsed 49.4s
+  [sup learned c9 sup_long s2] step 3600/3600 loss 0.0808 elapsed 59.3s
+[perceiver hop2 learned c9 sup_long s2] acc 0.8797 loss 0.3428 params 681736 secs 59.3
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (4 groups, 12 runs)
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (4 groups, 12 runs)
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+===== jepa_v2.py done 2026-12-22 22:35:01 =====
+
+===== jepa_v2.py start 2026-12-22 22:35:21 part=jepa smoke=False torch=2.9.1+cu128 dev=cuda =====
+[selftest] PASS hop2_data_equal 
+[selftest] PASS hop3_data_differs hop3_acc_vs_hop2=0.293
+[selftest] PASS hop3_not_trivial agree_with_hop2=0.293 majority=0.148
+[selftest] PASS hop3_semantics 
+[selftest] PASS equiv_none_c1 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_perceiver_c6 maxdiff=5.96e-07
+[selftest] PASS equiv_perceiver_c9 maxdiff=7.15e-07
+[selftest] PASS perceiver2_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver2_c6_compressor_subset front_params=401792 total=932488
+[selftest] PASS perceiver2_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver2_c9_compressor_subset front_params=401664 total=932232
+[selftest] PASS perceiver3_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver3_c6_compressor_subset front_params=600576 total=1131272
+[selftest] PASS perceiver3_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver3_c9_compressor_subset front_params=600448 total=1131016
+[selftest] PASS mask_span_table_only 
+[selftest] PASS mask_span_count K=512 counts 4-8 mean 5.91
+[selftest] PASS mask_values4_table_only 
+[selftest] PASS mask_values4_count K=70 counts [4]
+[selftest] PASS mask_values4_value_slots 
+[selftest] PASS mask_q_sep_untouched 
+[selftest] PASS mask_values_replaced 
+[selftest] PASS predictor_shape 
+[selftest] overall PASS
+  [sup perceiver2 c6 sup_short s0] step 1/1800 loss 2.3200 elapsed 0.4s
+  [sup perceiver2 c6 sup_short s0] step 600/1800 loss 0.3466 elapsed 16.6s
+  [sup perceiver2 c6 sup_short s0] step 1200/1800 loss 0.0757 elapsed 33.1s
+  [sup perceiver2 c6 sup_short s0] step 1800/1800 loss 0.0028 elapsed 50.3s
+[jepa hop2 perceiver2 c6 sup_short s0] acc 0.9990 loss 0.0043 params 932488 secs 50.3
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (5 groups, 13 runs)
+jepa|hop2|perceiver2|c6|sup_short: n=1 acc 0.9990±0.0000 loss 0.0043 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_short s1] step 1/1800 loss 2.2915 elapsed 0.0s
+  [sup perceiver2 c6 sup_short s1] step 600/1800 loss 0.1763 elapsed 17.3s
+  [sup perceiver2 c6 sup_short s1] step 1200/1800 loss 0.0213 elapsed 34.4s
+  [sup perceiver2 c6 sup_short s1] step 1800/1800 loss 0.0007 elapsed 51.7s
+[jepa hop2 perceiver2 c6 sup_short s1] acc 0.9997 loss 0.0020 params 932488 secs 51.7
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (5 groups, 14 runs)
+jepa|hop2|perceiver2|c6|sup_short: n=2 acc 0.9993±0.0005 loss 0.0031 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_short s2] step 1/1800 loss 2.2019 elapsed 0.0s
+  [sup perceiver2 c6 sup_short s2] step 600/1800 loss 0.0931 elapsed 17.3s
+  [sup perceiver2 c6 sup_short s2] step 1200/1800 loss 0.0169 elapsed 34.4s
+  [sup perceiver2 c6 sup_short s2] step 1800/1800 loss 0.0015 elapsed 50.8s
+[jepa hop2 perceiver2 c6 sup_short s2] acc 0.9970 loss 0.0089 params 932488 secs 50.8
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (5 groups, 15 runs)
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_matched s0] step 1/4887 loss 2.3200 elapsed 0.0s
+  [sup perceiver2 c6 sup_matched s0] step 600/4887 loss 0.3331 elapsed 18.1s
+  [sup perceiver2 c6 sup_matched s0] step 1200/4887 loss 0.0155 elapsed 36.9s
+  [sup perceiver2 c6 sup_matched s0] step 1800/4887 loss 0.0002 elapsed 55.9s
+  [sup perceiver2 c6 sup_matched s0] step 2400/4887 loss 0.0001 elapsed 74.9s
+  [sup perceiver2 c6 sup_matched s0] step 3000/4887 loss 0.0001 elapsed 93.9s
+  [sup perceiver2 c6 sup_matched s0] step 3600/4887 loss 0.0000 elapsed 112.9s
+  [sup perceiver2 c6 sup_matched s0] step 4200/4887 loss 0.0000 elapsed 132.0s
+  [sup perceiver2 c6 sup_matched s0] step 4800/4887 loss 0.0000 elapsed 154.9s
+  [sup perceiver2 c6 sup_matched s0] step 4887/4887 loss 0.0000 elapsed 158.2s
+[jepa hop2 perceiver2 c6 sup_matched s0] acc 1.0000 loss 0.0000 params 932488 secs 158.2
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (6 groups, 16 runs)
+jepa|hop2|perceiver2|c6|sup_matched: n=1 acc 1.0000±0.0000 loss 0.0000 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_matched s1] step 1/4887 loss 2.2915 elapsed 0.0s
+  [sup perceiver2 c6 sup_matched s1] step 600/4887 loss 0.2839 elapsed 23.0s
+  [sup perceiver2 c6 sup_matched s1] step 1200/4887 loss 0.0145 elapsed 46.0s
+  [sup perceiver2 c6 sup_matched s1] step 1800/4887 loss 0.0047 elapsed 69.0s
+  [sup perceiver2 c6 sup_matched s1] step 2400/4887 loss 0.0001 elapsed 91.7s
+  [sup perceiver2 c6 sup_matched s1] step 3000/4887 loss 0.0001 elapsed 114.7s
+  [sup perceiver2 c6 sup_matched s1] step 3600/4887 loss 0.0000 elapsed 137.7s
+  [sup perceiver2 c6 sup_matched s1] step 4200/4887 loss 0.0000 elapsed 160.3s
+  [sup perceiver2 c6 sup_matched s1] step 4800/4887 loss 0.0000 elapsed 183.0s
+  [sup perceiver2 c6 sup_matched s1] step 4887/4887 loss 0.0000 elapsed 186.3s
+[jepa hop2 perceiver2 c6 sup_matched s1] acc 1.0000 loss 0.0000 params 932488 secs 186.3
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (6 groups, 17 runs)
+jepa|hop2|perceiver2|c6|sup_matched: n=2 acc 1.0000±0.0000 loss 0.0000 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_matched s2] step 1/4887 loss 2.2019 elapsed 0.0s
+  [sup perceiver2 c6 sup_matched s2] step 600/4887 loss 0.1941 elapsed 20.8s
+  [sup perceiver2 c6 sup_matched s2] step 1200/4887 loss 0.1036 elapsed 43.6s
+  [sup perceiver2 c6 sup_matched s2] step 1800/4887 loss 0.0313 elapsed 66.2s
+  [sup perceiver2 c6 sup_matched s2] step 2400/4887 loss 0.0246 elapsed 89.0s
+  [sup perceiver2 c6 sup_matched s2] step 3000/4887 loss 0.0234 elapsed 111.7s
+  [sup perceiver2 c6 sup_matched s2] step 3600/4887 loss 0.0218 elapsed 134.4s
+  [sup perceiver2 c6 sup_matched s2] step 4200/4887 loss 0.0205 elapsed 153.9s
+  [sup perceiver2 c6 sup_matched s2] step 4800/4887 loss 0.0122 elapsed 176.4s
+  [sup perceiver2 c6 sup_matched s2] step 4887/4887 loss 0.0121 elapsed 179.6s
+[jepa hop2 perceiver2 c6 sup_matched s2] acc 0.9920 loss 0.0265 params 932488 secs 179.6
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (6 groups, 18 runs)
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [pre perceiver2 c6 jepa_ft s0] step 1/3000 mse 1.3545 masked_tok 5.89/16 elapsed 0.0s
+  [pre perceiver2 c6 jepa_ft s0] step 600/3000 mse 0.2944 masked_tok 5.92/16 elapsed 20.2s
+  [pre perceiver2 c6 jepa_ft s0] step 1200/3000 mse 0.2931 masked_tok 5.91/16 elapsed 40.4s
+  [pre perceiver2 c6 jepa_ft s0] step 1800/3000 mse 0.3121 masked_tok 5.90/16 elapsed 60.8s
+  [pre perceiver2 c6 jepa_ft s0] step 2400/3000 mse 0.3136 masked_tok 5.92/16 elapsed 81.0s
+  [pre perceiver2 c6 jepa_ft s0] step 3000/3000 mse 0.3101 masked_tok 5.90/16 elapsed 132.2s
+  [sup perceiver2 c6 jepa_ft s0] step 1/1800 loss 2.2767 elapsed 0.2s
+  [sup perceiver2 c6 jepa_ft s0] step 600/1800 loss 0.0699 elapsed 99.3s
+  [sup perceiver2 c6 jepa_ft s0] step 1200/1800 loss 0.0004 elapsed 166.4s
+  [sup perceiver2 c6 jepa_ft s0] step 1800/1800 loss 0.0003 elapsed 183.6s
+[jepa perceiver2 c6 jepa_ft s0] acc 1.0000 loss 0.0003 pre_mse 0.3101 params 932488+282880 secs 315.8
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (7 groups, 19 runs)
+jepa|hop2|perceiver2|c6|jepa_ft: n=1 acc 1.0000±0.0000 loss 0.0003 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [pre perceiver2 c6 jepa_ft s1] step 1/3000 mse 1.3660 masked_tok 5.74/16 elapsed 0.0s
+  [pre perceiver2 c6 jepa_ft s1] step 600/3000 mse 0.3451 masked_tok 5.89/16 elapsed 10.5s
+  [pre perceiver2 c6 jepa_ft s1] step 1200/3000 mse 0.3487 masked_tok 5.89/16 elapsed 20.3s
+  [pre perceiver2 c6 jepa_ft s1] step 1800/3000 mse 0.3333 masked_tok 5.91/16 elapsed 28.7s
+  [pre perceiver2 c6 jepa_ft s1] step 2400/3000 mse 0.3304 masked_tok 5.91/16 elapsed 41.6s
+  [pre perceiver2 c6 jepa_ft s1] step 3000/3000 mse 0.3232 masked_tok 5.90/16 elapsed 54.5s
+  [sup perceiver2 c6 jepa_ft s1] step 1/1800 loss 2.2905 elapsed 0.0s
+  [sup perceiver2 c6 jepa_ft s1] step 600/1800 loss 0.1202 elapsed 11.9s
+  [sup perceiver2 c6 jepa_ft s1] step 1200/1800 loss 0.0099 elapsed 20.1s
+  [sup perceiver2 c6 jepa_ft s1] step 1800/1800 loss 0.0032 elapsed 28.3s
+[jepa perceiver2 c6 jepa_ft s1] acc 0.9967 loss 0.0140 pre_mse 0.3232 params 932488+282880 secs 82.8
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (7 groups, 20 runs)
+jepa|hop2|perceiver2|c6|jepa_ft: n=2 acc 0.9983±0.0024 loss 0.0071 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [pre perceiver2 c6 jepa_ft s2] step 1/3000 mse 1.4910 masked_tok 5.92/16 elapsed 0.0s
+  [pre perceiver2 c6 jepa_ft s2] step 600/3000 mse 0.3171 masked_tok 5.90/16 elapsed 8.1s
+  [pre perceiver2 c6 jepa_ft s2] step 1200/3000 mse 0.3073 masked_tok 5.93/16 elapsed 21.4s
+  [pre perceiver2 c6 jepa_ft s2] step 1800/3000 mse 0.3178 masked_tok 5.91/16 elapsed 35.9s
+  [pre perceiver2 c6 jepa_ft s2] step 2400/3000 mse 0.3207 masked_tok 5.92/16 elapsed 50.2s
+  [pre perceiver2 c6 jepa_ft s2] step 3000/3000 mse 0.3081 masked_tok 5.89/16 elapsed 64.6s
+  [sup perceiver2 c6 jepa_ft s2] step 1/1800 loss 2.1224 elapsed 0.0s
+  [sup perceiver2 c6 jepa_ft s2] step 600/1800 loss 0.0202 elapsed 15.6s
+  [sup perceiver2 c6 jepa_ft s2] step 1200/1800 loss 0.0004 elapsed 31.2s
+  [sup perceiver2 c6 jepa_ft s2] step 1800/1800 loss 0.0003 elapsed 46.9s
+[jepa perceiver2 c6 jepa_ft s2] acc 1.0000 loss 0.0003 pre_mse 0.3081 params 932488+282880 secs 111.5
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (7 groups, 21 runs)
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [pre perceiver2 c6 jepa_frozen s0] step 1/3000 mse 1.3545 masked_tok 5.89/16 elapsed 0.0s
+  [pre perceiver2 c6 jepa_frozen s0] step 600/3000 mse 0.2944 masked_tok 5.92/16 elapsed 14.5s
+  [pre perceiver2 c6 jepa_frozen s0] step 1200/3000 mse 0.2931 masked_tok 5.91/16 elapsed 28.9s
+  [pre perceiver2 c6 jepa_frozen s0] step 1800/3000 mse 0.3121 masked_tok 5.90/16 elapsed 43.4s
+  [pre perceiver2 c6 jepa_frozen s0] step 2400/3000 mse 0.3136 masked_tok 5.92/16 elapsed 57.7s
+  [pre perceiver2 c6 jepa_frozen s0] step 3000/3000 mse 0.3101 masked_tok 5.90/16 elapsed 72.0s
+  [sup perceiver2 c6 jepa_frozen s0] step 1/1800 loss 2.2767 elapsed 0.0s
+  [sup perceiver2 c6 jepa_frozen s0] step 600/1800 loss 1.3476 elapsed 10.4s
+  [sup perceiver2 c6 jepa_frozen s0] step 1200/1800 loss 0.3300 elapsed 20.9s
+  [sup perceiver2 c6 jepa_frozen s0] step 1800/1800 loss 0.0716 elapsed 31.4s
+[jepa perceiver2 c6 jepa_frozen s0] acc 0.9223 loss 0.2330 pre_mse 0.3101 params 932488+282880 secs 103.4
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (8 groups, 22 runs)
+jepa|hop2|perceiver2|c6|jepa_frozen: n=1 acc 0.9223±0.0000 loss 0.2330 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [pre perceiver2 c6 jepa_frozen s1] step 1/3000 mse 1.3660 masked_tok 5.74/16 elapsed 0.0s
+  [pre perceiver2 c6 jepa_frozen s1] step 600/3000 mse 0.3451 masked_tok 5.89/16 elapsed 14.2s
+  [pre perceiver2 c6 jepa_frozen s1] step 1200/3000 mse 0.3487 masked_tok 5.89/16 elapsed 28.3s
+  [pre perceiver2 c6 jepa_frozen s1] step 1800/3000 mse 0.3333 masked_tok 5.91/16 elapsed 42.7s
+  [pre perceiver2 c6 jepa_frozen s1] step 2400/3000 mse 0.3304 masked_tok 5.91/16 elapsed 58.2s
+  [pre perceiver2 c6 jepa_frozen s1] step 3000/3000 mse 0.3232 masked_tok 5.90/16 elapsed 75.0s
+  [sup perceiver2 c6 jepa_frozen s1] step 1/1800 loss 2.2905 elapsed 0.0s
+  [sup perceiver2 c6 jepa_frozen s1] step 600/1800 loss 1.3841 elapsed 12.7s
+  [sup perceiver2 c6 jepa_frozen s1] step 1200/1800 loss 0.8039 elapsed 25.3s
+  [sup perceiver2 c6 jepa_frozen s1] step 1800/1800 loss 0.3981 elapsed 37.9s
+[jepa perceiver2 c6 jepa_frozen s1] acc 0.7590 loss 0.6838 pre_mse 0.3232 params 932488+282880 secs 112.9
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (8 groups, 23 runs)
+jepa|hop2|perceiver2|c6|jepa_frozen: n=2 acc 0.8407±0.1155 loss 0.4584 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [pre perceiver2 c6 jepa_frozen s2] step 1/3000 mse 1.4910 masked_tok 5.92/16 elapsed 0.0s
+  [pre perceiver2 c6 jepa_frozen s2] step 600/3000 mse 0.3171 masked_tok 5.90/16 elapsed 17.2s
+  [pre perceiver2 c6 jepa_frozen s2] step 1200/3000 mse 0.3073 masked_tok 5.93/16 elapsed 35.0s
+  [pre perceiver2 c6 jepa_frozen s2] step 1800/3000 mse 0.3178 masked_tok 5.91/16 elapsed 52.1s
+  [pre perceiver2 c6 jepa_frozen s2] step 2400/3000 mse 0.3207 masked_tok 5.92/16 elapsed 69.2s
+  [pre perceiver2 c6 jepa_frozen s2] step 3000/3000 mse 0.3081 masked_tok 5.89/16 elapsed 86.3s
+  [sup perceiver2 c6 jepa_frozen s2] step 1/1800 loss 2.1224 elapsed 0.0s
+  [sup perceiver2 c6 jepa_frozen s2] step 600/1800 loss 1.4222 elapsed 12.1s
+  [sup perceiver2 c6 jepa_frozen s2] step 1200/1800 loss 0.7108 elapsed 24.6s
+  [sup perceiver2 c6 jepa_frozen s2] step 1800/1800 loss 0.3437 elapsed 35.9s
+[jepa perceiver2 c6 jepa_frozen s2] acc 0.7880 loss 0.6258 pre_mse 0.3081 params 932488+282880 secs 122.2
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (8 groups, 24 runs)
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (8 groups, 24 runs)
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+===== jepa_v2.py done 2026-12-22 23:00:50 =====
+
+===== jepa_v2.py start 2026-12-22 23:01:03 part=hard smoke=False torch=2.9.1+cu128 dev=cuda =====
+[selftest] PASS hop2_data_equal 
+[selftest] PASS hop3_data_differs hop3_acc_vs_hop2=0.293
+[selftest] PASS hop3_not_trivial agree_with_hop2=0.293 majority=0.148
+[selftest] PASS hop3_semantics 
+[selftest] PASS equiv_none_c1 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_perceiver_c6 maxdiff=5.96e-07
+[selftest] PASS equiv_perceiver_c9 maxdiff=7.15e-07
+[selftest] PASS perceiver2_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver2_c6_compressor_subset front_params=401792 total=932488
+[selftest] PASS perceiver2_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver2_c9_compressor_subset front_params=401664 total=932232
+[selftest] PASS perceiver3_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver3_c6_compressor_subset front_params=600576 total=1131272
+[selftest] PASS perceiver3_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver3_c9_compressor_subset front_params=600448 total=1131016
+[selftest] PASS mask_span_table_only 
+[selftest] PASS mask_span_count K=512 counts 4-8 mean 5.91
+[selftest] PASS mask_values4_table_only 
+[selftest] PASS mask_values4_count K=70 counts [4]
+[selftest] PASS mask_values4_value_slots 
+[selftest] PASS mask_q_sep_untouched 
+[selftest] PASS mask_values_replaced 
+[selftest] PASS predictor_shape 
+[selftest] overall PASS
+  [sup none c1 sup_long s0] step 1/3000 loss 2.1810 elapsed 0.3s
+  [sup none c1 sup_long s0] step 600/3000 loss 0.0100 elapsed 10.3s
+  [sup none c1 sup_long s0] step 1200/3000 loss 0.0002 elapsed 20.1s
+  [sup none c1 sup_long s0] step 1800/3000 loss 0.0001 elapsed 28.3s
+  [sup none c1 sup_long s0] step 2400/3000 loss 0.0001 elapsed 36.3s
+  [sup none c1 sup_long s0] step 3000/3000 loss 0.0001 elapsed 42.6s
+[hard hop3 none c1 sup_long s0] acc 1.0000 loss 0.0001 params 536200 secs 42.6
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (9 groups, 25 runs)
+hard|hop3|none|c1|sup_long: n=1 acc 1.0000±0.0000 loss 0.0001 params 536200
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup none c1 sup_long s1] step 1/3000 loss 2.2478 elapsed 0.0s
+  [sup none c1 sup_long s1] step 600/3000 loss 0.0037 elapsed 6.0s
+  [sup none c1 sup_long s1] step 1200/3000 loss 0.0003 elapsed 12.1s
+  [sup none c1 sup_long s1] step 1800/3000 loss 0.0001 elapsed 21.8s
+  [sup none c1 sup_long s1] step 2400/3000 loss 0.0001 elapsed 31.8s
+  [sup none c1 sup_long s1] step 3000/3000 loss 0.0001 elapsed 43.0s
+[hard hop3 none c1 sup_long s1] acc 1.0000 loss 0.0001 params 536200 secs 43.0
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (9 groups, 26 runs)
+hard|hop3|none|c1|sup_long: n=2 acc 1.0000±0.0000 loss 0.0001 params 536200
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup none c1 sup_long s2] step 1/3000 loss 2.2183 elapsed 0.0s
+  [sup none c1 sup_long s2] step 600/3000 loss 0.0010 elapsed 10.0s
+  [sup none c1 sup_long s2] step 1200/3000 loss 0.0002 elapsed 19.9s
+  [sup none c1 sup_long s2] step 1800/3000 loss 0.0001 elapsed 29.9s
+  [sup none c1 sup_long s2] step 2400/3000 loss 0.0001 elapsed 38.7s
+  [sup none c1 sup_long s2] step 3000/3000 loss 0.0001 elapsed 48.3s
+[hard hop3 none c1 sup_long s2] acc 1.0000 loss 0.0001 params 536200 secs 48.3
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (9 groups, 27 runs)
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c6 sup_long s0] step 1/3000 loss 2.2493 elapsed 0.0s
+  [sup learned c6 sup_long s0] step 600/3000 loss 1.3176 elapsed 9.7s
+  [sup learned c6 sup_long s0] step 1200/3000 loss 0.9017 elapsed 19.4s
+  [sup learned c6 sup_long s0] step 1800/3000 loss 0.0027 elapsed 29.1s
+  [sup learned c6 sup_long s0] step 2400/3000 loss 0.0005 elapsed 38.7s
+  [sup learned c6 sup_long s0] step 3000/3000 loss 0.0004 elapsed 48.4s
+[hard hop3 learned c6 sup_long s0] acc 1.0000 loss 0.0005 params 632712 secs 48.4
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (10 groups, 28 runs)
+hard|hop3|learned|c6|sup_long: n=1 acc 1.0000±0.0000 loss 0.0005 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c6 sup_long s1] step 1/3000 loss 2.3034 elapsed 0.0s
+  [sup learned c6 sup_long s1] step 600/3000 loss 1.3052 elapsed 9.7s
+  [sup learned c6 sup_long s1] step 1200/3000 loss 0.5513 elapsed 19.3s
+  [sup learned c6 sup_long s1] step 1800/3000 loss 0.0081 elapsed 29.0s
+  [sup learned c6 sup_long s1] step 2400/3000 loss 0.0005 elapsed 39.9s
+  [sup learned c6 sup_long s1] step 3000/3000 loss 0.0004 elapsed 49.5s
+[hard hop3 learned c6 sup_long s1] acc 1.0000 loss 0.0004 params 632712 secs 49.5
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (10 groups, 29 runs)
+hard|hop3|learned|c6|sup_long: n=2 acc 1.0000±0.0000 loss 0.0004 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup learned c6 sup_long s2] step 1/3000 loss 2.2726 elapsed 0.0s
+  [sup learned c6 sup_long s2] step 600/3000 loss 1.3611 elapsed 9.6s
+  [sup learned c6 sup_long s2] step 1200/3000 loss 1.0794 elapsed 19.2s
+  [sup learned c6 sup_long s2] step 1800/3000 loss 0.0130 elapsed 28.8s
+  [sup learned c6 sup_long s2] step 2400/3000 loss 0.0026 elapsed 38.4s
+  [sup learned c6 sup_long s2] step 3000/3000 loss 0.0005 elapsed 48.1s
+[hard hop3 learned c6 sup_long s2] acc 1.0000 loss 0.0008 params 632712 secs 48.1
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (10 groups, 30 runs)
+hard|hop3|learned|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0005 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_long s0] step 1/3000 loss 2.2284 elapsed 0.0s
+  [sup perceiver2 c6 sup_long s0] step 600/3000 loss 0.8583 elapsed 16.3s
+  [sup perceiver2 c6 sup_long s0] step 1200/3000 loss 0.4626 elapsed 32.6s
+  [sup perceiver2 c6 sup_long s0] step 1800/3000 loss 0.2300 elapsed 48.1s
+  [sup perceiver2 c6 sup_long s0] step 2400/3000 loss 0.1098 elapsed 61.5s
+  [sup perceiver2 c6 sup_long s0] step 3000/3000 loss 0.0520 elapsed 75.0s
+[hard hop3 perceiver2 c6 sup_long s0] acc 0.9480 loss 0.1705 params 932488 secs 75.0
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (11 groups, 31 runs)
+hard|hop3|learned|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0005 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+hard|hop3|perceiver2|c6|sup_long: n=1 acc 0.9480±0.0000 loss 0.1705 params 932488
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_long s1] step 1/3000 loss 2.2546 elapsed 0.0s
+  [sup perceiver2 c6 sup_long s1] step 600/3000 loss 1.1137 elapsed 13.5s
+  [sup perceiver2 c6 sup_long s1] step 1200/3000 loss 0.8145 elapsed 26.9s
+  [sup perceiver2 c6 sup_long s1] step 1800/3000 loss 0.5917 elapsed 40.4s
+  [sup perceiver2 c6 sup_long s1] step 2400/3000 loss 0.3624 elapsed 53.9s
+  [sup perceiver2 c6 sup_long s1] step 3000/3000 loss 0.2184 elapsed 67.4s
+[hard hop3 perceiver2 c6 sup_long s1] acc 0.8277 loss 0.5377 params 932488 secs 67.4
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (11 groups, 32 runs)
+hard|hop3|learned|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0005 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+hard|hop3|perceiver2|c6|sup_long: n=2 acc 0.8878±0.0851 loss 0.3541 params 932488
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+  [sup perceiver2 c6 sup_long s2] step 1/3000 loss 2.1716 elapsed 0.0s
+  [sup perceiver2 c6 sup_long s2] step 600/3000 loss 0.8374 elapsed 13.4s
+  [sup perceiver2 c6 sup_long s2] step 1200/3000 loss 0.4084 elapsed 26.9s
+  [sup perceiver2 c6 sup_long s2] step 1800/3000 loss 0.1976 elapsed 40.4s
+  [sup perceiver2 c6 sup_long s2] step 2400/3000 loss 0.0305 elapsed 53.9s
+  [sup perceiver2 c6 sup_long s2] step 3000/3000 loss 0.0040 elapsed 67.4s
+[hard hop3 perceiver2 c6 sup_long s2] acc 0.9853 loss 0.0470 params 932488 secs 67.4
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (11 groups, 33 runs)
+hard|hop3|learned|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0005 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+hard|hop3|perceiver2|c6|sup_long: n=3 acc 0.9203±0.0824 loss 0.2517 params 932488
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+saved E:\file\ai\survive\arch_test\jepa_v2_summary.json (11 groups, 33 runs)
+hard|hop3|learned|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0005 params 632712
+hard|hop3|none|c1|sup_long: n=3 acc 1.0000±0.0000 loss 0.0001 params 536200
+hard|hop3|perceiver2|c6|sup_long: n=3 acc 0.9203±0.0824 loss 0.2517 params 932488
+jepa|hop2|perceiver2|c6|jepa_frozen: n=3 acc 0.8231±0.0871 loss 0.5142 params 932488
+jepa|hop2|perceiver2|c6|jepa_ft: n=3 acc 0.9989±0.0019 loss 0.0049 params 932488
+jepa|hop2|perceiver2|c6|sup_matched: n=3 acc 0.9973±0.0046 loss 0.0088 params 932488
+jepa|hop2|perceiver2|c6|sup_short: n=3 acc 0.9986±0.0014 loss 0.0051 params 932488
+perceiver|hop2|learned|c6|sup_long: n=3 acc 0.9999±0.0002 loss 0.0003 params 632712
+perceiver|hop2|learned|c9|sup_long: n=3 acc 0.8803±0.0660 loss 0.3421 params 681736
+perceiver|hop2|perceiver2|c6|sup_long: n=3 acc 1.0000±0.0000 loss 0.0002 params 932488
+perceiver|hop2|perceiver2|c9|sup_long: n=3 acc 0.9994±0.0010 loss 0.0015 params 932232
+===== jepa_v2.py done 2026-12-22 23:09:15 =====

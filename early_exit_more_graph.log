@@ -1,0 +1,62 @@
+
+===== model seed 0: E:\file\ai\survive\arch_test\exit_scaled_s0.pt =====
+[s0] full {'acc': 1.0, 'easy': 1.0, 'hard': 1.0} | active_v2@0.5 {'acc': 0.9996363520622253, 'easy': 1.0, 'hard': 0.9992592334747314, 'avg_layers_eval': 1.4615999460220337, 'avg_layers_all': 2.418809413909912, 'frac_exit_before_last': 0.8888888955116272} | qcheck {'quality_v2_acc': 0.9996363520622253, 'ref_active_acc': 0.9996363520622253, 'abs_acc_diff': 0.0, 'quality_v2_avg_layers_eval': 1.4615999460220337, 'ref_avg_layers_eval': 1.4615999460220337}
+[s0] default compile: full ok=True 6.925s active ok=True 1.088s
+[s0] compile compiled_full_reduce_overhead: ok=False 2.287s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s0] compile compiled_active_reduce_overhead: ok=False 0.34s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s0] compile cuda_graph_full_B64: ok=True 0.025s used_graph=True skipped=False err= hints=[]
+[s0] B64 (7.8s) eager_full=0.070 eager_active=0.218 eager_active_v2=0.217 compiled_full=0.057 compiled_active=0.233 cuda_graph_full=0.063 | best full compiled_full=0.057 best active eager_active_v2=0.217 speedup 0.26x | graph_active=None graph_speedup=None
+[s0] compile compiled_full_reduce_overhead: ok=False 0.926s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s0] compile compiled_active_reduce_overhead: ok=False 0.336s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s0] compile cuda_graph_full_B128: ok=True 0.03s used_graph=True skipped=False err= hints=[]
+[s0] B128 (5.6s) eager_full=0.048 eager_active=0.173 eager_active_v2=0.209 compiled_full=0.041 compiled_active=0.230 cuda_graph_full=0.045 | best full compiled_full=0.041 best active eager_active=0.173 speedup 0.24x | graph_active=None graph_speedup=None
+[s0] cudagraph reason diag (active): {"attempted": true, "raised": true, "perf_hints": [], "error": "OverflowError('Python int too large to convert to C long')", "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File 
+[s0] done
+
+===== model seed 1: E:\file\ai\survive\arch_test\exit_scaled_s1.pt =====
+[s1] full {'acc': 1.0, 'easy': 1.0, 'hard': 1.0} | active_v2@0.5 {'acc': 0.9998363852500916, 'easy': 0.9999821186065674, 'hard': 0.9996851682662964, 'avg_layers_eval': 1.0000636577606201, 'avg_layers_all': 2.000206232070923, 'frac_exit_before_last': 0.8888888955116272} | qcheck {'quality_v2_acc': 0.9998363852500916, 'ref_active_acc': 0.9998363852500916, 'abs_acc_diff': 0.0, 'quality_v2_avg_layers_eval': 1.0000636577606201, 'ref_avg_layers_eval': 1.0000636577606201}
+[s1] default compile: full ok=True 0.012s active ok=True 0.041s
+[s1] compile compiled_full_reduce_overhead: ok=False 0.028s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s1] compile compiled_active_reduce_overhead: ok=False 0.005s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s1] compile cuda_graph_full_B64: ok=True 0.022s used_graph=True skipped=False err= hints=[]
+[s1] B64 (5.4s) eager_full=0.070 eager_active=0.202 eager_active_v2=0.200 compiled_full=0.057 compiled_active=0.218 cuda_graph_full=0.063 | best full compiled_full=0.057 best active eager_active_v2=0.200 speedup 0.28x | graph_active=None graph_speedup=None
+[s1] compile compiled_full_reduce_overhead: ok=False 0.008s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s1] compile compiled_active_reduce_overhead: ok=False 0.005s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s1] compile cuda_graph_full_B128: ok=True 0.03s used_graph=True skipped=False err= hints=[]
+[s1] B128 (3.4s) eager_full=0.048 eager_active=0.139 eager_active_v2=0.142 compiled_full=0.041 compiled_active=0.142 cuda_graph_full=0.045 | best full compiled_full=0.041 best active eager_active=0.139 speedup 0.30x | graph_active=None graph_speedup=None
+[s1] done
+
+===== model seed 2: E:\file\ai\survive\arch_test\exit_scaled_s2.pt =====
+[s2] full {'acc': 1.0, 'easy': 1.0, 'hard': 1.0} | active_v2@0.5 {'acc': 1.0, 'easy': 1.0, 'hard': 1.0, 'avg_layers_eval': 1.0, 'avg_layers_all': 2.0, 'frac_exit_before_last': 0.8888888955116272} | qcheck {'quality_v2_acc': 1.0, 'ref_active_acc': 1.0, 'abs_acc_diff': 0.0, 'quality_v2_avg_layers_eval': 1.0, 'ref_avg_layers_eval': 1.0}
+[s2] default compile: full ok=True 0.013s active ok=True 0.038s
+[s2] compile compiled_full_reduce_overhead: ok=False 0.028s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s2] compile compiled_active_reduce_overhead: ok=False 0.005s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s2] compile cuda_graph_full_B64: ok=True 0.022s used_graph=True skipped=False err= hints=[]
+[s2] B64 (6.1s) eager_full=0.071 eager_active=0.246 eager_active_v2=0.252 compiled_full=0.056 compiled_active=0.272 cuda_graph_full=0.063 | best full compiled_full=0.056 best active eager_active=0.246 speedup 0.23x | graph_active=None graph_speedup=None
+[s2] compile compiled_full_reduce_overhead: ok=False 0.008s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s2] compile compiled_active_reduce_overhead: ok=False 0.004s used_graph=False skipped=False err=OverflowError('Python int too large to convert to C long') hints=[]
+[s2] compile cuda_graph_full_B128: ok=True 0.03s used_graph=True skipped=False err= hints=[]
+[s2] B128 (3.5s) eager_full=0.048 eager_active=0.152 eager_active_v2=0.140 compiled_full=0.041 compiled_active=0.148 cuda_graph_full=0.045 | best full compiled_full=0.041 best active eager_active_v2=0.140 speedup 0.29x | graph_active=None graph_speedup=None
+[s2] done
+
+saved E:\file\ai\survive\arch_test\early_exit_more_graph.json
+SUMMARY B64: n_seeds=3 best_speedup mean=0.25717220731906504 min=0.22808366625908075 max=0.2828746715274236 any_active_faster=False
+  B64 seed 0: best_speedup 0.261x (eager_active_v2 0.2169 vs compiled_full 0.0565)
+  B64 seed 1: best_speedup 0.283x (eager_active_v2 0.1999 vs compiled_full 0.0565)
+  B64 seed 2: best_speedup 0.228x (eager_active 0.2464 vs compiled_full 0.0562)
+  B64 compiled_active: mean 0.2409 ms/seq (n=3)
+  B64 compiled_full: mean 0.0564 ms/seq (n=3)
+  B64 cuda_graph_full: mean 0.0631 ms/seq (n=3)
+  B64 eager_active: mean 0.2221 ms/seq (n=3)
+  B64 eager_active_v2: mean 0.2227 ms/seq (n=3)
+  B64 eager_full: mean 0.0704 ms/seq (n=3)
+SUMMARY B128: n_seeds=3 best_speedup mean=0.27633313503901796 min=0.23795194987657892 max=0.2966790170676716 any_active_faster=False
+  B128 seed 0: best_speedup 0.238x (eager_active 0.1732 vs compiled_full 0.0412)
+  B128 seed 1: best_speedup 0.297x (eager_active 0.1390 vs compiled_full 0.0412)
+  B128 seed 2: best_speedup 0.294x (eager_active_v2 0.1400 vs compiled_full 0.0412)
+  B128 compiled_active: mean 0.1731 ms/seq (n=3)
+  B128 compiled_full: mean 0.0412 ms/seq (n=3)
+  B128 cuda_graph_full: mean 0.0452 ms/seq (n=3)
+  B128 eager_active: mean 0.1548 ms/seq (n=3)
+  B128 eager_active_v2: mean 0.1638 ms/seq (n=3)
+  B128 eager_full: mean 0.0484 ms/seq (n=3)

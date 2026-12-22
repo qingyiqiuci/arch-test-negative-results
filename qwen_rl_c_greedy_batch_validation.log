@@ -1,0 +1,21 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 10357.89it/s]
+{
+ "reference": "arch_test/qwen_rl_eval_base.json",
+ "adapter": "ckpt_QM8_MAWPS_full_s0/adapter.pt",
+ "n": 120,
+ "batch": 8,
+ "max_new": 56,
+ "device": "cuda",
+ "exact_text_matches": 118,
+ "correct_batched": 85,
+ "correct_reference": 85,
+ "oks_match": true,
+ "seconds": 36.96699786186218,
+ "per_row_seconds": 0.3080583155155182,
+ "note": "greedy is deterministic; exact text match on all rows => batched loop equivalent to sequential custom loop"
+}
+MISMATCHES (first 3): [{"i": 27, "index": 128, "gold": "47/4", "batched": " 329 / 28 = 10\n#### 10", "sequential": " 329 / 28 = 101/14 = around 7.357923\n#### 101/14"}, {"i": 114, "index": 505, "gold": "83/11", "batched": " 83 / 11 = 83/11 = around 7.818182\n#### 83/11", "sequential": " 83 / 11 = 83/11 = around 7.727273\n#### 83/11"}]
+saved E:\file\ai\survive\arch_test\qwen_rl_c_greedy_batch_validation.json

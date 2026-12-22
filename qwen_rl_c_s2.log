@@ -1,0 +1,36 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 72526.87it/s]
+LoRA tensors 336, params 17596416; device=cuda
+loaded mined pool from arch_test/qwen_rl_c_mine.json: mixed 8
+train_pool=8 mixed prompts; bs_eff=4; steps=20; kl_beta=0.05; clip_eps=0.2; ppo_epochs=2; ppo_minibatch=24; lr=1e-05
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   7%|��         | 19/290 [00:00<00:02, 132.87it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1479.57it/s]
+frozen SFT reference model loaded for KL
+[rl] step 1/20 trainR 0.667 mixed 1.00 loss -0.0035 kl1 -0.00437 kl3 0.00653 clip 0.0060/0.0060 grad 0.642 17.3s
+[rl] step 2/20 trainR 0.750 mixed 0.50 loss -0.0026 kl1 -0.00011 kl3 0.00087 clip 0.0099/0.0099 grad 0.578 15.1s
+[rl] step 3/20 trainR 1.000 mixed 0.00 loss 0.0003 kl1 0.00523 kl3 0.00055 clip 0.0000/0.0000 grad 0.000 12.2s
+[rl] step 4/20 trainR 1.000 mixed 0.00 loss 0.0005 kl1 0.00965 kl3 0.00142 clip 0.0000/0.0000 grad 0.000 14.2s
+[rl] step 5/20 trainR 1.000 mixed 0.00 loss 0.0004 kl1 0.00772 kl3 0.00129 clip 0.0000/0.0000 grad 0.000 13.4s
+[rl] step 6/20 trainR 0.917 mixed 0.25 loss -0.0001 kl1 0.00374 kl3 0.00619 clip 0.0000/0.0000 grad 0.219 11.8s
+[rl] step 7/20 trainR 0.958 mixed 0.25 loss -0.0000 kl1 0.00486 kl3 0.00125 clip 0.0000/0.0000 grad 0.522 13.6s
+[rl] step 8/20 trainR 1.000 mixed 0.00 loss 0.0005 kl1 0.01009 kl3 0.00201 clip 0.0008/0.0000 grad 0.000 13.3s
+[rl] step 9/20 trainR 1.000 mixed 0.00 loss 0.0004 kl1 0.00859 kl3 0.00179 clip 0.0000/0.0000 grad 0.000 13.6s
+[rl] step 10/20 trainR 1.000 mixed 0.00 loss 0.0005 kl1 0.00956 kl3 0.00118 clip 0.0000/0.0000 grad 0.000 13.3s
+[rl] step 11/20 trainR 1.000 mixed 0.00 loss 0.0004 kl1 0.00755 kl3 0.00192 clip 0.0000/0.0000 grad 0.000 12.9s
+[rl] step 12/20 trainR 1.000 mixed 0.00 loss 0.0003 kl1 0.00608 kl3 0.00050 clip 0.0000/0.0000 grad 0.000 8.4s
+[rl] step 13/20 trainR 0.958 mixed 0.25 loss -0.0001 kl1 0.00689 kl3 0.00183 clip 0.0015/0.0015 grad 0.307 10.1s
+[rl] step 14/20 trainR 1.000 mixed 0.00 loss 0.0005 kl1 0.01025 kl3 0.00286 clip 0.0000/0.0000 grad 0.000 9.5s
+[rl] step 15/20 trainR 1.000 mixed 0.00 loss 0.0007 kl1 0.01423 kl3 0.00298 clip 0.0000/0.0000 grad 0.000 12.7s
+[rl] step 16/20 trainR 1.000 mixed 0.00 loss 0.0007 kl1 0.01464 kl3 0.00354 clip 0.0000/0.0000 grad 0.000 14.7s
+[rl] step 17/20 trainR 1.000 mixed 0.00 loss 0.0005 kl1 0.01045 kl3 0.00202 clip 0.0000/0.0000 grad 0.000 14.7s
+[rl] step 18/20 trainR 1.000 mixed 0.00 loss 0.0004 kl1 0.00761 kl3 0.00066 clip 0.0000/0.0000 grad 0.000 13.6s
+[rl] step 19/20 trainR 1.000 mixed 0.00 loss 0.0004 kl1 0.00869 kl3 0.00108 clip 0.0000/0.0000 grad 0.000 13.9s
+[rl] step 20/20 trainR 1.000 mixed 0.00 loss 0.0005 kl1 0.01022 kl3 0.00263 clip 0.0000/0.0000 grad 0.000 15.0s
+  saved adapter step 20: E:\file\ai\survive\arch_test\qwen_rl_c_s2.pt
+saved E:\file\ai\survive\arch_test\qwen_rl_c_s2.json; train 263.6s; total 265.6s

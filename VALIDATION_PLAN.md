@@ -5,6 +5,8 @@
 **活文档规则**：每轮开始前读本文件；每轮结束后更新状态表、Round Log、对应实验报告与原始 JSON。数字必须能追到脚本/JSON；失败与负结果必须保留；未满足判据就写未满足。  
 **最终验收**：见 [`FINAL_VERDICT.md`](FINAL_VERDICT.md)（7 项验收表、外评修正、#8 等 FLOPs 对照、阻塞与下一步；Round 20 收束）。
 
+> **Round 24 更新（2026-12-22 晚）**：用户要求“把没做的都做完”后，按 [`GAP_AUDIT.md`](GAP_AUDIT.md) 完成收口补测；**最新结论以 [`FINAL_VERDICT.md`](FINAL_VERDICT.md) §7 与 [`NEGATIVE_RESULT_RECORD.md`](NEGATIVE_RESULT_RECORD.md) §0.1 为准**（本文件 §1 状态表与 Round 1–23 日志保留历史快照；Round 24 日志见文末）。新增报告：`fork_async.md`、`loop_vs_depth_more.md`、`loop_more.md`、`jepa_v2.md`、`qwen_rl_c.md`、`qwen_latent_v2.md`、`early_exit_more.md`；台账 `GAP_CLOSURE_PLAN.md`。
+
 **当前 Goal**：`goal-7551b97e-683e-40cf-923c-2e269d5bda24`（连续任务，100 rounds 上限；可编辑）。  
 **目录**：`E:\file\ai\survive\arch_test\`（所有新脚本、JSON、报告）。旧资产只读引用（`reports/QM8_*`, `ckpt_QM8_*`, `lm_qwen_loop.py` 等）。
 
@@ -282,3 +284,18 @@
 3. 小规模 smoke → 正式（多种子）；记录墙钟/显存/FLOPs；不跑无意义长训。
 4. 更新：实验报告 md + JSON + 本文件状态/round log；把失败/缺陷写成下一轮的 TODO。
 5. 如果结果要求改计划（例如 #1 未复现振荡、#2 无路由效应），**更新计划**而不是硬拗通过。
+
+---
+
+## 6. Round 24 日志（2026-12-22 晚，收口补测；历史状态表/旧文件地图见上文）
+
+> 预注册/判据在各自新报告与 `GAP_AUDIT.md`；所有正式数字来自新 JSON/log；共享 GPU 下训练耗时（OOM 前）不作墙钟结论；显存 OOM 事件与串行整改见 `GAP_CLOSURE_PLAN.md`。
+
+- **#4d/#4c（`fork_async.md`、`fork_action_cost.py`、`fork_gate_ft.py`）**：重训 LoRA/full R6/R8×3 seeds；CUDA streams 无加速/无早输出（总 0.96–1.12×、TFO 0.96–1.14×、TTA 0.93–1.05×）；同步 batch-3 向量化 LoRA 相对串行 LoRA 0.46–0.50×（B≤128）、相对串行 full 0.77–0.905×（B=1/32/128）、B512 反转 1.39–1.40×；质量同档。ECE：full act .0070→.0041、LoRA .0010→.0003；5:1 期望代价 full 阈值/校准/门控 .0657/.0637/.0794，端到端 gate FT .0772 vs .0616 → 未超阈值。
+- **#8（`loop_vs_depth_more.md`、`loop_vs_depth_ext_bench.py`、`lvd_memory.py`、`loop_vs_depth_vardepth.py`）**：compile 对所有 variant 1.44–2.30×、loop 无一致优势；隔离推理显存 B128：D6 deep 32.13→29.34/26.70MB；D8 34.77→29.34/26.70MB；variable-depth bug 修复（K 条件 + 标签匹配）后 3 seeds：deep .9957、loop_mid .9633、loop_all .8582；step600 .709 vs .429/.400；D10/p8 1-seed pilot deep/loop_mid 均 1.000（非饱和；无 deep 早期优势；loop_all 中止）。旧 `loop_vs_depth_k_*` 保留为 bug 失败记录。
+- **#6c（`jepa_v2.md`、`jepa_cost.py`）**：perceiver2 2-hop c6 1.0000、c9 .9994±.0010（learned c9 .8803）；c6 JEPA-v2 与 sup_long/sup_matched 持平（.9989/.9973/1.0000；frozen .8231；同 FLOPs 无净收益）；3-hop perceiver2 c6 .9203 vs none/learned 1.000。FLOPs learned c6 .233× none；wall-clock 仅 B1 .95×、B32/128 1.02–1.04×；perceiver2 1.5–1.8× 慢；前端 B1 .0406/.0572/.1907/.6560ms。
+- **#7c（`qwen_rl_c.md`、`qwen_rl_c_summary.json`）**：T2 全 520 batched 421→436/437/446（+3.59pp 3-seed均值；Holm 显著）；120 顺序主结果 85→91/94/95；120 pass@8 .792→.858/.875/.883（+6.7~+9.2pp）。T9 strict CoT support 不升；first-eq 提升；无 hack/泄漏。**T3 压缩版**（mine300→mixed 仅 8；20 步；KL .05/clip .2；3 seeds；仅 30/120）：30 26/26/25、120 93/91/89（mean 91.0，+5.0pp）、pass@8 mean .8694；相对 #7b/T2 未进一步提升；严格预注册仅 1/3 raw p<.05 → 弱/未确认；KL≈0、clip 命中率 ~.09%、reward 3–5 步饱和。迁移/全520 T3 未做。
+- **#1c/#2（`loop_more.md`）**：fixed-K=3/6/9 峰值 .633/.590/.892（均 3/3 seeds 在训练 K）；learned step-emb 短 K Δmean −.0439（负）；路由干预：natural 1.0000、forced .9477、freeze2_only .9989、freeze2_k2_readout 1.0000、random_from2 .9177、random_all .6966、fixed_01 .4891、fixed_loop1_group .5654（train A5–10）。复现严格 1e-9 容差未过（max|Δacc| 3.5e-8），但整数正确数 60/60、loss 3/3 逐位相同 → 数值等价（未改预注册标志）。
+- **#3d（`qwen_latent_v2.md`）**：GPU parity 90/90 一致；P 集成 16/30、EMA β=.25 seed0 12/30（提前停）、P_rev 10/10/11（mean 10.33）→ 均未过 T30，按预注册不跑 T120；纯 latent 仍停在 17/30(s0)/15.33(3-seed)/67/120。
+- **#5e（`early_exit_more.md`）**：E1 reduce-overhead 编译失败（OverflowError；未生成 graph）；手写 full CUDA graph .0631/.0452ms（B64/B128）慢于 compiled_full .0564/.0412；active 最优 .142–.159ms，speedup .257×（B64）/.276×（B128），any_active_faster=False → 止损维持。E4 val τ*=.4/.1/.1、pooled .3；ECE raw .004–.006→val-T ≤.001；无时间收益。E2 31.6M full .7282 未收敛（n=1，未 bench）；E3 Triton shared-memory OutOfResources 失败（未验证）。
+- **资产与 OOM**：新增脚本/JSON/log/报告；新增 `.pt` 本地保存、不入库；OOM 事件（并发任务把显存顶到 15.7GB）后已停掉 exit 校准/latent EMA/RL 校验并串行重跑；RL T2 base/g0 首次结果丢失、后以 batch greedy 重评（118/120 文本、120/120 正确性校验；g1/g2 各 1 题差异已披露）。最终文件计数与同步见 `README.md`/`GAP_CLOSURE_PLAN.md`。

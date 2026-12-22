@@ -1,0 +1,26 @@
+PASS  natural acc == loop_routing.evaluate acc  | maxdiff=2.98e-09
+PASS  natural nll == loop_routing.evaluate nll
+PASS  natural SEP adjacent Jaccard == evaluate
+PASS  natural from-loop1 SEP Jaccard == evaluate
+PASS  natural all-token adjacent Jaccard == evaluate
+PASS  forced_loop1 acc == loop_routing.evaluate acc  | maxdiff=2.98e-09
+PASS  forced_loop1 nll == loop_routing.evaluate nll
+PASS  forced_loop1 SEP adjacent Jaccard == evaluate
+PASS  C0: forced_loop1 == freeze2_only at K=2 (logits)
+PASS  C0: freeze2_only == natural at K=1 (logits)
+PASS  C0: readout variant == natural for K>=3
+PASS  C0: readout variant K=2 == freeze2_only K=2
+PASS  C0: readout variant K=1 == natural K=1
+PASS  random_all deterministic under same RNG seed
+PASS  random_all differs across RNG seeds
+PASS  random_all routes shape [10,B,5,2]  | (10, 20, 5, 2)
+PASS  random_all pairs are distinct
+PASS  random_all expert ids in [0,4)
+PASS  random_from2 keeps loop-1 routes identical to natural
+PASS  random_from2 loop-2..10 all distinct pairs
+PASS  fixed_01 uses experts [0,1] on every loop/token
+PASS  fixed_loop1_group uses the requested pair [2,3] everywhere
+PASS  ChaseModel learned adds 11*160=1760 params  | n0=440876 n1=442636 diff=1760
+PASS  state_dict round-trip reproduces logits
+
+SELFTEST OK: 24/24 checks passed (CPU only).

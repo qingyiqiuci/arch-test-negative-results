@@ -1,0 +1,712 @@
+{
+ "created": "2026-12-22 22:16:07",
+ "prereg": "loop_more.md section 2 (written 2026-12-22 22:12, before runs)",
+ "inputs": {
+  "baseline": "../loop_chase_summary.json",
+  "baseline_runs": "../loop_chase_runs.json",
+  "fixed3": "loop_chase_fixed3_smoke_summary.json",
+  "fixed3_runs": "loop_chase_fixed3_smoke_runs.json",
+  "fixed9": "loop_chase_fixed9_smoke_summary.json",
+  "fixed9_runs": "loop_chase_fixed9_smoke_runs.json",
+  "learned": "loop_chase_learned_smoke_summary.json",
+  "learned_runs": "loop_chase_learned_smoke_runs.json"
+ },
+ "config_checks": {
+  "fixed3_vs_baseline": [
+   "steps: baseline=3000 new=2",
+   "bs: baseline=128 new=32",
+   "warmup: baseline=100 new=1",
+   "n_rows: baseline=40000 new=300",
+   "n_test: baseline=2000 new=40",
+   "d: baseline=160 new=24"
+  ],
+  "fixed9_vs_baseline": [
+   "steps: baseline=3000 new=2",
+   "bs: baseline=128 new=32",
+   "warmup: baseline=100 new=1",
+   "n_rows: baseline=40000 new=300",
+   "n_test: baseline=2000 new=40",
+   "d: baseline=160 new=24"
+  ],
+  "learned_vs_baseline": [
+   "steps: baseline=3000 new=2",
+   "bs: baseline=128 new=32",
+   "warmup: baseline=100 new=1",
+   "n_rows: baseline=40000 new=300",
+   "n_test: baseline=2000 new=40",
+   "d: baseline=160 new=24"
+  ],
+  "baseline_fixed6_step_mode": "none",
+  "seeds": {
+   "baseline_rand": [
+    0,
+    1,
+    2
+   ],
+   "baseline_fixed": [
+    0,
+    1,
+    2
+   ],
+   "fixed3": [
+    0
+   ],
+   "fixed9": [
+    0
+   ],
+   "learned": [
+    0
+   ]
+  },
+  "seed_sets_ok": false,
+  "n_seeds": {
+   "fixed3": 1,
+   "fixed9": 1,
+   "learned": 1,
+   "baseline_rand": 3,
+   "baseline_fixed": 3
+  },
+  "ok": false
+ },
+ "fixed_sweep": {
+  "rows": [
+   {
+    "train_k": 3,
+    "label": "fixed3",
+    "source_summary": "loop_chase_fixed3_smoke_summary.json",
+    "source_runs": "loop_chase_fixed3_smoke_runs.json",
+    "seeds": [
+     0
+    ],
+    "n_seeds": 1,
+    "acc_mean": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1666666716337204,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_sd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_per_seed": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1666666716337204,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "best_k_per_seed": [
+     5
+    ],
+    "peak_k_mean": 5,
+    "peak_acc_mean": 0.1666666716337204,
+    "train_k_acc_mean": 0.0,
+    "train_k_acc_sd": 0.0,
+    "gap_train_k_minus_other_mean": -0.018518519070413377,
+    "gap_to_adjacent": {
+     "minus1": 0.0,
+     "plus1": 0.0
+    },
+    "nll_mean": [
+     2.0792980194091797,
+     2.1696338653564453,
+     1.7747278213500977,
+     2.604757785797119,
+     2.4178121089935303,
+     2.749572992324829,
+     2.634822368621826,
+     2.363680601119995,
+     2.461005687713623,
+     2.882737159729004
+    ],
+    "n_params": [
+     53956
+    ],
+    "n_train_per_seed": [
+     22
+    ]
+   },
+   {
+    "train_k": 6,
+    "label": "fixed6",
+    "source_summary": "../loop_chase_summary.json",
+    "source_runs": "../loop_chase_runs.json",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_seeds": 3,
+    "acc_mean": [
+     0.12440191209316254,
+     0.1683168262243271,
+     0.5149911741415659,
+     0.45375218987464905,
+     0.171220396955808,
+     0.5904334982236227,
+     0.13036303222179413,
+     0.3807017703851064,
+     0.38383837540944415,
+     0.34272301197052
+    ],
+    "acc_sd": [
+     0.004784688353538513,
+     0.004950493574142456,
+     0.01616430129286321,
+     0.007997513774081816,
+     0.01756584340740011,
+     0.04166625416614023,
+     0.002858177400842086,
+     0.062348614851192696,
+     0.015151515603067933,
+     0.03842888993658956
+    ],
+    "acc_per_seed": [
+     [
+      0.11961722373962402,
+      0.16336633265018463,
+      0.5185185074806213,
+      0.4450261890888214,
+      0.1912568211555481,
+      0.6367713212966919,
+      0.12871286273002625,
+      0.34210526943206787,
+      0.39898988604545593,
+      0.3849765360355377
+     ],
+     [
+      0.12440191209316254,
+      0.17326731979846954,
+      0.4973544776439667,
+      0.4554973840713501,
+      0.15846994519233704,
+      0.5560538172721863,
+      0.1336633712053299,
+      0.4526315927505493,
+      0.36868685483932495,
+      0.3333333432674408
+     ],
+     [
+      0.12918660044670105,
+      0.1683168262243271,
+      0.5291005373001099,
+      0.46073299646377563,
+      0.16393442451953888,
+      0.5784753561019897,
+      0.12871286273002625,
+      0.347368448972702,
+      0.38383838534355164,
+      0.30985915660858154
+     ]
+    ],
+    "best_k_per_seed": [
+     6,
+     6,
+     6
+    ],
+    "peak_k_mean": 6,
+    "peak_acc_mean": 0.5904334982236227,
+    "train_k_acc_mean": 0.5904334982236227,
+    "train_k_acc_sd": 0.04166625416614023,
+    "gap_train_k_minus_other_mean": 0.29373253274846967,
+    "gap_to_adjacent": {
+     "minus1": -0.41921310126781464,
+     "plus1": -0.46007046600182855
+    },
+    "nll_mean": [
+     11.160827000935873,
+     10.701086362202963,
+     6.9120659828186035,
+     8.134080568949381,
+     13.255692481994629,
+     3.411080837249756,
+     14.756159782409668,
+     6.573364734649658,
+     9.438973744710287,
+     8.362193743387857
+    ],
+    "n_params": [
+     440876,
+     440876,
+     440876
+    ],
+    "n_train_per_seed": [
+     3894,
+     3894,
+     3894
+    ]
+   },
+   {
+    "train_k": 9,
+    "label": "fixed9",
+    "source_summary": "loop_chase_fixed9_smoke_summary.json",
+    "source_runs": "loop_chase_fixed9_smoke_runs.json",
+    "seeds": [
+     0
+    ],
+    "n_seeds": 1,
+    "acc_mean": [
+     0.20000000298023224,
+     0.0,
+     0.0,
+     0.0,
+     0.1666666716337204,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_sd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_per_seed": [
+     [
+      0.20000000298023224,
+      0.0,
+      0.0,
+      0.0,
+      0.1666666716337204,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "best_k_per_seed": [
+     1
+    ],
+    "peak_k_mean": 1,
+    "peak_acc_mean": 0.20000000298023224,
+    "train_k_acc_mean": 0.0,
+    "train_k_acc_sd": 0.0,
+    "gap_train_k_minus_other_mean": -0.04074074162377252,
+    "gap_to_adjacent": {
+     "minus1": 0.0,
+     "plus1": 0.0
+    },
+    "nll_mean": [
+     2.048224687576294,
+     2.1634292602539062,
+     1.8019824028015137,
+     2.4907455444335938,
+     2.3189220428466797,
+     2.5846168994903564,
+     2.493629217147827,
+     2.3215150833129883,
+     2.5298471450805664,
+     2.6806821823120117
+    ],
+    "n_params": [
+     53956
+    ],
+    "n_train_per_seed": [
+     27
+    ]
+   }
+  ],
+  "P1": {
+   "fixed3": {
+    "train_k": 3,
+    "mean_peak_k": 5,
+    "per_seed_peak_k": [
+     5
+    ],
+    "n_seeds_peak_at_train_k": 0,
+    "n_seeds": 1,
+    "mean_peak_is_train_k": false,
+    "pass": false
+   },
+   "fixed9": {
+    "train_k": 9,
+    "mean_peak_k": 1,
+    "per_seed_peak_k": [
+     1
+    ],
+    "n_seeds_peak_at_train_k": 0,
+    "n_seeds": 1,
+    "mean_peak_is_train_k": false,
+    "pass": false
+   },
+   "all_pass": false
+  },
+  "P2": {
+   "columns": {
+    "3": {
+     "values": {
+      "fixed3": 0.0,
+      "fixed6": 0.5149911741415659,
+      "fixed9": 0.0
+     },
+     "diag_model": "fixed3",
+     "diag_value": 0.0,
+     "diag_margin_vs_best_other": -0.5149911741415659,
+     "diag_highest": false
+    },
+    "6": {
+     "values": {
+      "fixed3": 0.0,
+      "fixed6": 0.5904334982236227,
+      "fixed9": 0.0
+     },
+     "diag_model": "fixed6",
+     "diag_value": 0.5904334982236227,
+     "diag_margin_vs_best_other": 0.5904334982236227,
+     "diag_highest": true
+    },
+    "9": {
+     "values": {
+      "fixed3": 0.0,
+      "fixed6": 0.38383837540944415,
+      "fixed9": 0.0
+     },
+     "diag_model": "fixed9",
+     "diag_value": 0.0,
+     "diag_margin_vs_best_other": -0.38383837540944415,
+     "diag_highest": false
+    }
+   },
+   "all_pass": false
+  },
+  "note": "P2 is secondary/supporting; P1 is the primary criterion."
+ },
+ "learned": {
+  "none": {
+   "source_summary": "../loop_chase_summary.json",
+   "source_runs": "../loop_chase_runs.json",
+   "tag": "chase_main",
+   "mode": "rand",
+   "mode_key": "rand",
+   "config": {
+    "modes": "rand,fixed",
+    "seeds": "0,1,2",
+    "steps": 3000,
+    "bs": 128,
+    "lr": 0.0015,
+    "lr_min": 0.0001,
+    "warmup": 100,
+    "p": 8,
+    "kmax": 10,
+    "fixed_k": 6,
+    "n_rows": 40000,
+    "n_test": 2000,
+    "data_seed": 0,
+    "d": 160,
+    "n_heads": 4,
+    "d_ff": 256,
+    "experts": 4,
+    "aux_w": 0.02,
+    "step_mode": "none",
+    "out": "arch_test\\loop_chase_runs.json",
+    "tag": "chase_main"
+   },
+   "n_seeds": 1,
+   "acc_mean": [
+    0.339712917804718,
+    0.5445544719696045,
+    0.9999999403953552,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "acc_sd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "acc_per_seed": [
+    [
+     0.339712917804718,
+     0.5445544719696045,
+     0.9999999403953552,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "best_k_per_seed": [
+    4
+   ],
+   "peak_k_mean": 6,
+   "peak_acc_mean": 1.0,
+   "n_params": [
+    440876,
+    440876,
+    440876
+   ],
+   "n_train_per_seed": [
+    38000,
+    38000,
+    38000
+   ],
+   "nll_mean": [
+    1.528475244839986,
+    1.3144603570302327,
+    0.3660220503807068,
+    0.2198692082117001,
+    0.03285277572770914,
+    0.009926380744824806,
+    0.0017932090365017455,
+    0.03819608253737291,
+    0.09801298876603444,
+    0.011525342396150032
+   ],
+   "nll_sd": [
+    0.08422783973596315,
+    0.24378722400616004,
+    0.36143748600225306,
+    0.18682379473176516,
+    0.050152588471992436,
+    0.009273398592307207,
+    0.0003098187708858579,
+    0.04533904069593614,
+    0.14609273808123716,
+    0.00784901719986332
+   ],
+   "seeds": [
+    0
+   ],
+   "runs_vs_summary_max_abs_diff": 0.0
+  },
+  "learned": {
+   "source_summary": "loop_chase_learned_smoke_summary.json",
+   "source_runs": "loop_chase_learned_smoke_runs.json",
+   "tag": "chase_learned_smoke",
+   "mode": "rand",
+   "mode_key": "rand",
+   "config": {
+    "modes": "rand",
+    "seeds": "0",
+    "steps": 2,
+    "bs": 32,
+    "lr": 0.0015,
+    "lr_min": 0.0001,
+    "warmup": 1,
+    "p": 8,
+    "kmax": 10,
+    "fixed_k": 6,
+    "n_rows": 300,
+    "n_test": 40,
+    "data_seed": 0,
+    "d": 24,
+    "n_heads": 4,
+    "d_ff": 256,
+    "experts": 4,
+    "aux_w": 0.02,
+    "step_mode": "learned",
+    "out": "E:\\file\\ai\\survive\\arch_test\\loop_more_smoke\\loop_chase_learned_smoke_runs.json",
+    "tag": "chase_learned_smoke"
+   },
+   "n_seeds": 1,
+   "acc_mean": [
+    0.20000000298023224,
+    0.0,
+    0.0,
+    0.0,
+    0.1666666716337204,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "acc_sd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "acc_per_seed": [
+    [
+     0.20000000298023224,
+     0.0,
+     0.0,
+     0.0,
+     0.1666666716337204,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "best_k_per_seed": [
+    1
+   ],
+   "peak_k_mean": 1,
+   "peak_acc_mean": 0.20000000298023224,
+   "n_params": [
+    54220
+   ],
+   "n_train_per_seed": [
+    260
+   ],
+   "nll_mean": [
+    2.05025053024292,
+    2.2145559787750244,
+    1.8165613412857056,
+    2.480262279510498,
+    2.33215069770813,
+    2.490793466567993,
+    2.295156478881836,
+    2.2708311080932617,
+    2.530790328979492,
+    2.4140090942382812
+   ],
+   "nll_sd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0
+   ],
+   "runs_vs_summary_max_abs_diff": 0.0
+  },
+  "aligned_seeds": [
+   0
+  ],
+  "seed_sets_equal": false,
+  "delta_mean": [
+   -0.13971291482448578,
+   -0.5445544719696045,
+   -0.9999999403953552,
+   -1.0,
+   -0.8333333283662796,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "delta_per_seed": [
+   [
+    -0.13971291482448578,
+    -0.5445544719696045,
+    -0.9999999403953552,
+    -1.0,
+    -0.8333333283662796,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ]
+  ],
+  "delta_mean_k1_3": -0.5614224423964819,
+  "delta_mean_k1": -0.13971291482448578,
+  "delta_mean_k2": -0.5445544719696045,
+  "delta_mean_k3": -0.9999999403953552,
+  "L1": {
+   "delta_mean_k1_3": -0.5614224423964819,
+   "delta_mean_k1": -0.13971291482448578,
+   "threshold_k1_3": 0.08,
+   "threshold_k1": 0.05,
+   "pass": false
+  },
+  "L2": {
+   "k_ge_6_learned_mean": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "k_ge_6_delta": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "all_learned_k_ge_6_ge_0.95": false,
+   "no_k_ge_6_drop_gt_0.03": false,
+   "pass": false
+  },
+  "k1_3_learned_mean": [
+   0.20000000298023224,
+   0.0,
+   0.0
+  ],
+  "k1_3_none_mean": [
+   0.339712917804718,
+   0.5445544719696045,
+   0.9999999403953552
+  ],
+  "n_params_none": [
+   440876,
+   440876,
+   440876
+  ],
+  "n_params_learned": [
+   54220
+  ],
+  "note": "L1 is the primary criterion; L2 is a guardrail (high-K saturation must hold)."
+ },
+ "criteria": {
+  "P1_phase_lock_moves": false,
+  "P2_diagonal_dominance": false,
+  "L1_shortK_improves": false,
+  "L2_highK_guardrail": false
+ }
+}

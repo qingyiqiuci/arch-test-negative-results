@@ -1,0 +1,49 @@
+=== smoke (CPU only) ===
+[smoke] S1.real_proj_s0_load_strict                          PASS  qwen_latent_proj_s0.pt
+[smoke] S1.real_proj_s0_forward                              PASS  shape=(6, 896) mean_norm=2.7601
+[smoke] S1.real_proj_s0_ckpt_finite                          PASS  
+[smoke] S1.real_proj_s1_load_strict                          PASS  qwen_latent_proj_s1.pt
+[smoke] S1.real_proj_s1_forward                              PASS  shape=(6, 896) mean_norm=2.7144
+[smoke] S1.real_proj_s1_ckpt_finite                          PASS  
+[smoke] S1.real_proj_s2_load_strict                          PASS  qwen_latent_proj_s2.pt
+[smoke] S1.real_proj_s2_forward                              PASS  shape=(6, 896) mean_norm=2.7844
+[smoke] S1.real_proj_s2_ckpt_finite                          PASS  
+[smoke] S1.three_projector_shas_distinct                     PASS  {0: 'cf9ea610bc3a97e6', 1: 'f65ae6c83a7ec4bb', 2: 'b8e70e1468c8f880'}
+[smoke] S1.ensemble_is_mean                                  PASS  max_abs_diff_vs_stack_mean=0
+[smoke] S1.ensemble_differs_from_single                      PASS  max_abs_diff_vs_s0=0.3159
+[smoke] S2.selection_T30_matches_saved                       PASS  [41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+[smoke] S2.selection_T120_matches_saved                      PASS  [0, 7, 16, 31, 32, 37, 41, 46, 47, 48, 50, 51, 55, 63, 71, 72, 75, 94, 95, 96, 97, 104, 111, 113, 122, 123, 124, 128, 133, 144, 147, 148, 149, 154, 158, 161, 162, 163, 166, 169, 170, 181, 197, 204, 222, 226, 227, 229, 241, 244, 250, 252, 258, 260, 265, 266, 272, 276, 278, 280, 282, 286, 290, 294, 298, 300, 305, 308, 310, 312, 313, 316, 320, 327, 342, 350, 360, 361, 363, 366, 368, 373, 386, 394, 401, 408, 409, 411, 412, 414, 417, 422, 423, 430, 433, 435, 438, 443, 444, 448, 456, 457, 460, 461, 464, 465, 467, 472, 473, 488, 493, 495, 497, 499, 505, 508, 512, 514, 517, 518]
+[smoke] S2.build_prev_shape                                  PASS  train_rows=1074 pairs=19430 shape=(19430, 4)
+[smoke] S2.train_pairs_count_19430                           PASS  pairs=19430 (note: qwen_latent_proj.md prose says 19340, but seeds log/actual extract H is 19430)
+[smoke] S2.build_prev_alignment_spotcheck                    PASS  rows_checked=12 prev_0=Wf[p_ids[-1]], prev_j=Wf[t_ids[j-1]] (j>=1)
+[smoke] S3.concat_train_finite                               PASS  val_mse=0.0179 val_cos=0.9334 final_mse=0.0187
+[smoke] S3.concat_learns                                     PASS  target_var~0.133 val_mse=0.0179 val_cos=0.9334
+[smoke] S3.init_reproducible_by_seed                         PASS  
+[smoke] S3.concat_state_roundtrip                            PASS  max_abs_diff=0
+[smoke] S3.residp_step0_equals_base                          PASS  max_abs_diff=0
+[smoke] S3.residp_frozen_base_and_delta_moved                PASS  base_frozen=True delta_max=1.0052 val_mse=0.0374
+[smoke] S4.single_gen_ids_eos                                PASS  [[10, 11, 151645], [10, 11, 151645]]
+[smoke] S4.single_n_fed_and_input_norm_logged                PASS  N_fed=4 row0 input_norms=[1.011149287223816, 1.0818099975585938, None]
+[smoke] S4.single_feedback_vectors                           PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.ensemble_feedback_vectors                         PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.ema_beta0_equals_single                           PASS  N=4 vs 4
+[smoke] S4.ema_b0.25_z_feedback_vectors                      PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.ema_b0.50_z_feedback_vectors                      PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.ema_b0.25_m_feedback_vectors                      PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.ema_b0.50_m_feedback_vectors                      PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.prev_gen_ids_eos                                  PASS  [[10, 11, 151645], [10, 11, 151645]]
+[smoke] S4.prev_feedback_vectors                             PASS  n_fed=4 n_exp=4 max_abs_diff=0
+[smoke] S4.max_new_truncation                                PASS  gen_ids=[[10, 11], [10, 11]] N_fed=2
+[smoke] S4.immediate_eos_no_feedback                         PASS  gen_ids=[[151645], [151645]] N_fed=0
+[smoke] S5.t30_17_not_exceed                                 PASS  
+[smoke] S5.t30_18_exceeds_not_token                          PASS  
+[smoke] S5.t30_25_matches_token                              PASS  
+[smoke] S5.t30_24_not_token                                  PASS  
+[smoke] S5.t120_67_not_exceed                                PASS  
+[smoke] S5.t120_68_exceed_not_clear                          PASS  
+[smoke] S5.t120_76_not_clear                                 PASS  
+[smoke] S5.t120_77_clear_not_token                           PASS  
+[smoke] S5.t120_85_token                                     PASS  
+[smoke] S5.gate_zero                                         PASS  
+[smoke] S5.gate_prev                                         PASS  
+[smoke] all_passed=True checks=47 failed=[] -> E:\file\ai\survive\arch_test\qwen_latent_v2_smoke_cpu.json

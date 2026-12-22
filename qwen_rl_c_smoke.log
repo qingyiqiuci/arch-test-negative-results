@@ -1,0 +1,20 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 52726.52it/s]
+LoRA tensors 336, params 17596416; device=cpu
+[mine:initial] 24/1074 rows, mixed=2, elapsed 38.9s
+mine done: {'mixed': 2, 'all_wrong': 14, 'all_right': 8, 'mined': 24, 'candidates_initial': 24, 'extended': 0}; in_train=True, mixed��test=0, 38.9s
+saved mined pool -> E:\file\ai\survive\arch_test\qwen_rl_c_smoke_mine.json
+train_pool=2 mixed prompts; bs_eff=2; steps=1; kl_beta=0.05; clip_eps=0.2; ppo_epochs=2; ppo_minibatch=2; lr=1e-05
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   2%|��         | 7/290 [00:00<00:04, 64.52it/s]
+Loading weights:   5%|��         | 15/290 [00:00<00:04, 66.00it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1231.37it/s]
+frozen SFT reference model loaded for KL
+[rl] step 1/1 trainR 0.250 mixed 0.50 loss -0.0095 kl1 -0.03856 kl3 0.10879 clip 0.0469/0.0312 grad 1.060 6.0s
+  saved adapter step 1: E:\file\ai\survive\arch_test\qwen_rl_c_smoke.pt
+saved E:\file\ai\survive\arch_test\qwen_rl_c_smoke.json; train 6.1s; total 47.1s

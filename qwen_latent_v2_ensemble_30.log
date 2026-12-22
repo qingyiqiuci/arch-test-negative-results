@@ -1,0 +1,9 @@
+=== qwen_latent_v2 | method=ensemble | n=30 | device=cuda | 2026-12-22 22:43:56 ===
+[gpu] NVIDIA GeForce RTX 5080 | mem_allocated=0.00GB mem_reserved=0.00GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 72531.20it/s]
+[load] model+adapter+tokenizer loaded in 1.8s on cuda
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+[prereg] T30: >17.0 = exceeds prev best, >=25.0 = token parity; T120: >67.0 = exceeds old P, >=77.0 = clearly, >=85.0 = token parity
+[prereg] T120 gates: ensemble/EMA/ema_ens require T30 mean > 17.0; P_rev requires T30 mean >= 15.0
+[ensemble] T30: 16/30 = 0.533 in 118.2s; verdict={'t30': {'exceeds_prev_best': False, 'matches_token': False, 'near_token_descriptive': False}, 'mean_correct': 16.0, 't120_gate': False}
+[done] method=ensemble n=30 total=120.0s -> E:\file\ai\survive\arch_test\qwen_latent_v2_ensemble_30.json (log E:\file\ai\survive\arch_test\qwen_latent_v2_ensemble_30.log)

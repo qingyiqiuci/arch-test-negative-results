@@ -1,0 +1,62 @@
+[lora s0] gate cost 0.0000 cov 1.000 err 0.0000 | raw Bayes cost 0.0000 | test_acc {'speak': 1.0, 'think': 1.0, 'act': 1.0} | best val 0.0004@300
+[lora s1] gate cost 0.0000 cov 1.000 err 0.0000 | raw Bayes cost 0.0003 | test_acc {'speak': 1.0, 'think': 0.9983333349227905, 'act': 1.0} | best val 0.0044@300
+[lora s2] gate cost 0.0033 cov 1.000 err 0.0007 | raw Bayes cost 0.0020 | test_acc {'speak': 1.0, 'think': 0.9993333220481873, 'act': 0.9993333220481873} | best val 0.0022@300
+[full s0] gate cost 0.0533 cov 1.000 err 0.0107 | raw Bayes cost 0.0443 | test_acc {'speak': 1.0, 'think': 0.9893333315849304, 'act': 0.9893333315849304} | best val 0.0754@250
+[full s1] gate cost 0.0183 cov 1.000 err 0.0037 | raw Bayes cost 0.0107 | test_acc {'speak': 1.0, 'think': 0.9990000128746033, 'act': 0.9963333606719971} | best val 0.0282@300
+[full s2] gate cost 0.1600 cov 1.000 err 0.0320 | raw Bayes cost 0.1297 | test_acc {'speak': 1.0, 'think': 0.9886666536331177, 'act': 0.9679999947547913} | best val 0.1917@250
+AGG {
+ "lora": {
+  "n_seeds": 3,
+  "raw_bayes_cost": {
+   "mean": 0.000777777808252722,
+   "sd": 0.0010715168061396563
+  },
+  "gate_cost": {
+   "mean": 0.0011111111380159855,
+   "sd": 0.0019245009438993619
+  },
+  "gate_coverage": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "gate_err": {
+   "mean": 0.0002222259839375814,
+   "sd": 0.00038490669494187614
+  },
+  "test_macro": {
+   "mean": 0.9996666643354629,
+   "sd": 0.0002939735894699957
+  },
+  "test_act": {
+   "mean": 0.9997777740160624,
+   "sd": 0.00038490669494187614
+  }
+ },
+ "full": {
+  "n_seeds": 3,
+  "raw_bayes_cost": {
+   "mean": 0.06155555757383505,
+   "sd": 0.06134088348269234
+  },
+  "gate_cost": {
+   "mean": 0.07722222122053306,
+   "sd": 0.0737927509034334
+  },
+  "gate_coverage": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "gate_err": {
+   "mean": 0.015444457530975342,
+   "sd": 0.014758540350502261
+  },
+  "test_macro": {
+   "mean": 0.99229629834493,
+   "sd": 0.006464855874315113
+  },
+  "test_act": {
+   "mean": 0.9845555623372396,
+   "sd": 0.014758564133671851
+  }
+ }
+}

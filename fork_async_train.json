@@ -1,0 +1,182 @@
+[
+ {
+  "variant": "lora",
+  "R": 6,
+  "seed": 0,
+  "n_params": 1771412,
+  "train_seconds": 47.70948123931885,
+  "final_train_loss": 0.0005672437016619369,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.999666690826416,
+   "act": 1.0,
+   "macro": 0.9998888969421387
+  },
+  "ckpt": "fork_async_ckpt_lora_R6_s0.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "seed": 1,
+  "n_params": 1771412,
+  "train_seconds": 46.58134341239929,
+  "final_train_loss": 0.0006716426182538271,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9980000257492065,
+   "act": 0.999666690826416,
+   "macro": 0.9992222388585409
+  },
+  "ckpt": "fork_async_ckpt_lora_R6_s1.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "seed": 2,
+  "n_params": 1771412,
+  "train_seconds": 47.53656601905823,
+  "final_train_loss": 0.0006921987322857603,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9990000128746033,
+   "act": 0.9993333220481873,
+   "macro": 0.9994444449742635
+  },
+  "ckpt": "fork_async_ckpt_lora_R6_s2.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 8,
+  "seed": 0,
+  "n_params": 2183316,
+  "train_seconds": 59.05530047416687,
+  "final_train_loss": 0.00014615718959248625,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9993333220481873,
+   "act": 0.999666690826416,
+   "macro": 0.999666670958201
+  },
+  "ckpt": "fork_async_ckpt_lora_R8_s0.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 8,
+  "seed": 1,
+  "n_params": 2183316,
+  "train_seconds": 60.26998472213745,
+  "final_train_loss": 0.0004640552354976535,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9993333220481873,
+   "act": 0.999666690826416,
+   "macro": 0.999666670958201
+  },
+  "ckpt": "fork_async_ckpt_lora_R8_s1.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 8,
+  "seed": 2,
+  "n_params": 2183316,
+  "train_seconds": 60.60589385032654,
+  "final_train_loss": 0.0037706980924122036,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9903333187103271,
+   "act": 0.996666669845581,
+   "macro": 0.9956666628519694
+  },
+  "ckpt": "fork_async_ckpt_lora_R8_s2.pt"
+ },
+ {
+  "variant": "full",
+  "R": 6,
+  "seed": 0,
+  "n_params": 2915732,
+  "train_seconds": 31.074246406555176,
+  "final_train_loss": 0.003608502072747797,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.987333357334137,
+   "act": 0.9869999885559082,
+   "macro": 0.991444448630015
+  },
+  "ckpt": "fork_async_ckpt_full_R6_s0.pt"
+ },
+ {
+  "variant": "full",
+  "R": 6,
+  "seed": 1,
+  "n_params": 2915732,
+  "train_seconds": 31.61755061149597,
+  "final_train_loss": 0.0007690330792684108,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9980000257492065,
+   "act": 0.9973333477973938,
+   "macro": 0.9984444578488668
+  },
+  "ckpt": "fork_async_ckpt_full_R6_s1.pt"
+ },
+ {
+  "variant": "full",
+  "R": 6,
+  "seed": 2,
+  "n_params": 2915732,
+  "train_seconds": 31.706204891204834,
+  "final_train_loss": 0.006911446214653552,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9863333106040955,
+   "act": 0.9679999947547913,
+   "macro": 0.9847777684529623
+  },
+  "ckpt": "fork_async_ckpt_full_R6_s2.pt"
+ },
+ {
+  "variant": "full",
+  "R": 8,
+  "seed": 0,
+  "n_params": 3709076,
+  "train_seconds": 38.90612196922302,
+  "final_train_loss": 0.0011551746836630627,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9983333349227905,
+   "act": 0.9906666874885559,
+   "macro": 0.9963333408037821
+  },
+  "ckpt": "fork_async_ckpt_full_R8_s0.pt"
+ },
+ {
+  "variant": "full",
+  "R": 8,
+  "seed": 1,
+  "n_params": 3709076,
+  "train_seconds": 37.70344686508179,
+  "final_train_loss": 0.0010259318188764156,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9956666827201843,
+   "act": 0.9933333396911621,
+   "macro": 0.9963333408037821
+  },
+  "ckpt": "fork_async_ckpt_full_R8_s1.pt"
+ },
+ {
+  "variant": "full",
+  "R": 8,
+  "seed": 2,
+  "n_params": 3709076,
+  "train_seconds": 40.8148992061615,
+  "final_train_loss": 0.00047387702332343904,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.999666690826416,
+   "act": 0.9923333525657654,
+   "macro": 0.9973333477973938
+  },
+  "ckpt": "fork_async_ckpt_full_R8_s2.pt"
+ }
+]

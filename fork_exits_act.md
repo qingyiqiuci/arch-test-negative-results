@@ -77,3 +77,15 @@
 - smoke：`fork_lora_smoke_runs.json` / `_summary.json` / `.log`
 - 前序：`fork_exits.md`（#4 主）、`fork_exits_runs.json`、`fork_exits_summary.json`
 - 计划：`arch_test/VALIDATION_PLAN.md`
+
+---
+
+## 7. Round 24 补测（#4d/#4c，2026-12-22）——此前两个“未测”已有数据
+
+> 详细见 [`fork_async.md`](fork_async.md)、`fork_async_bench*.json/log`、`fork_action_cost.json/log`。以下只摘要并修正旧结论边界。
+
+- **异步/并行 wall-clock 已测（#4d）**：重训 LoRA r16/full（R=6/8×3 seeds，同 #4b 配方；full R6 macro .9916、LoRA R6 .9995；full R8 .9967、LoRA R8 .9983）。单卡 RTX 5080、B=1/32/128/512，interleaved 5 轮。
+  - **CUDA streams 异步/并行分支无加速、无更早首输出**：相对串行 LoRA，总延迟 0.96–1.12×、TFO 0.96–1.14×、TTA 0.93–1.05×；预注册 ≤0.90×/≤0.70× 均未达到。
+  - **同步 batch-3 向量化 LoRA 分支（`lora_batched`）更快**：相对串行 LoRA 0.46–0.50×（B≤128，约 2×）与 0.84–0.86×（B=512）；相对**当前串行 full 基线**，B=1/32/128 为 0.77–0.905×（快 10–23%），**B=512 反过来慢 ~1.39–1.40×**。输出与串行 LoRA max diff ≤1.2×10⁻⁵，质量同档。
+  - **修正**：不能再写“LoRA 只省参数、不省时间”。准确说法：**本实现/本 toy/单卡/B≤128 下，批量向量化三分支可带来真实 wall-clock 改善；但不是 FLOPs 变少、不是异步 streams 的功劳；full 只跑了原串行实现（未做 grouped/batched 优化），大 batch 下 full 更快；不能外推到真实 LLM。**
+- **行动校准/ECE/期望代价（#4c）**：温度缩放把 act ECE 从 full .0070→.0041、LoRA .0010→.0003。在正确=0、错行动=5、弃权=1 下，full 的 Bayes 阈值/校准阈值/学习弃权门控期望代价为 .0657/.0637/.0794（门控覆盖 100%，未超简单阈值；LoRA 错误率极低、期望代价均近 0）。门控仅在冻结 backbone 上训练；**未做 backbone 全参/LoRA 的非对称 action loss 微调**，真实动作/非对称代价未测。旧“仅 post-hoc 阈值”的限定仍部分成立（已补温度/ECE/期望代价与轻量弃权头）。

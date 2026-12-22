@@ -1,0 +1,85 @@
+inductor cache dir env: C:\triton_cache\inductor
+D:\python1123\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+default compiled active OK 2.85 s <class 'tuple'>
+D:\python1123\Lib\site-packages\torch\_inductor\compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+RO full FAIL OverflowError('Python int too large to convert to C long')
+Traceback (most recent call last):
+  File "<stdin>", line 22, in <module>
+  File "D:\python1123\Lib\site-packages\torch\_dynamo\eval_frame.py", line 832, in compile_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<stdin>", line 21, in <lambda>
+  File "D:\python1123\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1044, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_functorch\aot_autograd.py", line 1130, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_functorch\_aot_autograd\runtime_wrappers.py", line 353, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_functorch\_aot_autograd\utils.py", line 129, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_functorch\_aot_autograd\runtime_wrappers.py", line 724, in inner_fn
+    outs = compiled_fn(args)
+           ^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_functorch\_aot_autograd\runtime_wrappers.py", line 526, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\output_code.py", line 613, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\triton_cache\inductor\lv\clvviumo5tt2ahentjsva2sutzts7jlg4doovjh3eghxlq22zzcl.py", line 1317, in call
+    (buf172,) = self.partitions[0](partition0_args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\compile_fx.py", line 1772, in run
+    return compiled_fn(new_inputs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 404, in deferred_cudagraphify
+    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 463, in cudagraphify
+    return manager.add_function(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 2316, in add_function
+    return fn, fn(inputs)
+               ^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 2012, in run
+    out = self._run(new_inputs, function_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 2116, in _run
+    return self.run_eager(new_inputs, function_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 2277, in run_eager
+    return node.run(new_inputs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\cudagraph_trees.py", line 686, in run
+    out = self.wrapped_function.model(new_inputs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\triton_cache\inductor\lv\clvviumo5tt2ahentjsva2sutzts7jlg4doovjh3eghxlq22zzcl.py", line 706, in partition_0
+    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 8064, 256, stream=stream0)
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\triton_heuristics.py", line 1272, in run
+    self.autotune_to_one_config(*args, **kwargs)
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\triton_heuristics.py", line 1048, in autotune_to_one_config
+    timings = self.benchmark_all_configs(*args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\triton_heuristics.py", line 1023, in benchmark_all_configs
+    launcher: self.bench(launcher, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\triton_heuristics.py", line 891, in bench
+    return benchmarker.benchmark_gpu(kernel_call, rep=40)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\benchmarking.py", line 39, in wrapper
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\benchmarking.py", line 250, in benchmark_gpu
+    _callable()
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\triton_heuristics.py", line 875, in kernel_call
+    launcher(
+  File "<string>", line 5, in launcher
+  File "D:\python1123\Lib\site-packages\torch\_inductor\runtime\static_cuda_launcher.py", line 244, in run
+    _StaticCudaLauncher._launch_kernel(
+OverflowError: Python int too large to convert to C long

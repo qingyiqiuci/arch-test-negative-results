@@ -1,0 +1,61 @@
+[train lora R6 s0] step 1/1000 loss 2.0708 elapsed 1.0s
+[train lora R6 s0] step 300/1000 loss 0.3487 elapsed 15.7s
+[train lora R6 s0] step 600/1000 loss 0.0244 elapsed 29.2s
+[train lora R6 s0] step 900/1000 loss 0.0007 elapsed 43.2s
+[train lora R6 s0] acc {'speak': 1.0, 'think': 0.999666690826416, 'act': 1.0, 'macro': 0.9998888969421387} params 1771412 saved fork_async_ckpt_lora_R6_s0.pt
+[train lora R6 s1] step 1/1000 loss 2.0673 elapsed 0.1s
+[train lora R6 s1] step 300/1000 loss 0.3430 elapsed 14.8s
+[train lora R6 s1] step 600/1000 loss 0.0291 elapsed 28.2s
+[train lora R6 s1] step 900/1000 loss 0.0008 elapsed 42.2s
+[train lora R6 s1] acc {'speak': 1.0, 'think': 0.9980000257492065, 'act': 0.999666690826416, 'macro': 0.9992222388585409} params 1771412 saved fork_async_ckpt_lora_R6_s1.pt
+[train lora R6 s2] step 1/1000 loss 2.1110 elapsed 0.1s
+[train lora R6 s2] step 300/1000 loss 0.3385 elapsed 14.2s
+[train lora R6 s2] step 600/1000 loss 0.0169 elapsed 28.2s
+[train lora R6 s2] step 900/1000 loss 0.0009 elapsed 42.3s
+[train lora R6 s2] acc {'speak': 1.0, 'think': 0.9990000128746033, 'act': 0.9993333220481873, 'macro': 0.9994444449742635} params 1771412 saved fork_async_ckpt_lora_R6_s2.pt
+[train lora R8 s0] step 1/1000 loss 2.0548 elapsed 0.1s
+[train lora R8 s0] step 300/1000 loss 0.3045 elapsed 17.0s
+[train lora R8 s0] step 600/1000 loss 0.0045 elapsed 34.4s
+[train lora R8 s0] step 900/1000 loss 0.0002 elapsed 52.9s
+[train lora R8 s0] acc {'speak': 1.0, 'think': 0.9993333220481873, 'act': 0.999666690826416, 'macro': 0.999666670958201} params 2183316 saved fork_async_ckpt_lora_R8_s0.pt
+[train lora R8 s1] step 1/1000 loss 2.0734 elapsed 0.1s
+[train lora R8 s1] step 300/1000 loss 0.3361 elapsed 17.9s
+[train lora R8 s1] step 600/1000 loss 0.0083 elapsed 36.0s
+[train lora R8 s1] step 900/1000 loss 0.0006 elapsed 54.2s
+[train lora R8 s1] acc {'speak': 1.0, 'think': 0.9993333220481873, 'act': 0.999666690826416, 'macro': 0.999666670958201} params 2183316 saved fork_async_ckpt_lora_R8_s1.pt
+[train lora R8 s2] step 1/1000 loss 2.2748 elapsed 0.1s
+[train lora R8 s2] step 300/1000 loss 0.3243 elapsed 17.8s
+[train lora R8 s2] step 600/1000 loss 0.0603 elapsed 36.5s
+[train lora R8 s2] step 900/1000 loss 0.0054 elapsed 54.0s
+[train lora R8 s2] acc {'speak': 1.0, 'think': 0.9903333187103271, 'act': 0.996666669845581, 'macro': 0.9956666628519694} params 2183316 saved fork_async_ckpt_lora_R8_s2.pt
+[train full R6 s0] step 1/1000 loss 2.0519 elapsed 0.0s
+[train full R6 s0] step 300/1000 loss 0.3325 elapsed 9.0s
+[train full R6 s0] step 600/1000 loss 0.0640 elapsed 18.1s
+[train full R6 s0] step 900/1000 loss 0.0051 elapsed 27.9s
+[train full R6 s0] acc {'speak': 1.0, 'think': 0.987333357334137, 'act': 0.9869999885559082, 'macro': 0.991444448630015} params 2915732 saved fork_async_ckpt_full_R6_s0.pt
+[train full R6 s1] step 1/1000 loss 2.1753 elapsed 0.0s
+[train full R6 s1] step 300/1000 loss 0.3011 elapsed 9.1s
+[train full R6 s1] step 600/1000 loss 0.0186 elapsed 19.3s
+[train full R6 s1] step 900/1000 loss 0.0010 elapsed 28.4s
+[train full R6 s1] acc {'speak': 1.0, 'think': 0.9980000257492065, 'act': 0.9973333477973938, 'macro': 0.9984444578488668} params 2915732 saved fork_async_ckpt_full_R6_s1.pt
+[train full R6 s2] step 1/1000 loss 2.2542 elapsed 0.0s
+[train full R6 s2] step 300/1000 loss 0.3318 elapsed 9.4s
+[train full R6 s2] step 600/1000 loss 0.0936 elapsed 18.8s
+[train full R6 s2] step 900/1000 loss 0.0102 elapsed 28.7s
+[train full R6 s2] acc {'speak': 1.0, 'think': 0.9863333106040955, 'act': 0.9679999947547913, 'macro': 0.9847777684529623} params 2915732 saved fork_async_ckpt_full_R6_s2.pt
+[train full R8 s0] step 1/1000 loss 2.3607 elapsed 0.0s
+[train full R8 s0] step 300/1000 loss 0.3166 elapsed 12.0s
+[train full R8 s0] step 600/1000 loss 0.0266 elapsed 23.2s
+[train full R8 s0] step 900/1000 loss 0.0013 elapsed 34.9s
+[train full R8 s0] acc {'speak': 1.0, 'think': 0.9983333349227905, 'act': 0.9906666874885559, 'macro': 0.9963333408037821} params 3709076 saved fork_async_ckpt_full_R8_s0.pt
+[train full R8 s1] step 1/1000 loss 2.0310 elapsed 0.0s
+[train full R8 s1] step 300/1000 loss 0.3270 elapsed 11.3s
+[train full R8 s1] step 600/1000 loss 0.0448 elapsed 23.0s
+[train full R8 s1] step 900/1000 loss 0.0015 elapsed 34.0s
+[train full R8 s1] acc {'speak': 1.0, 'think': 0.9956666827201843, 'act': 0.9933333396911621, 'macro': 0.9963333408037821} params 3709076 saved fork_async_ckpt_full_R8_s1.pt
+[train full R8 s2] step 1/1000 loss 2.0289 elapsed 0.0s
+[train full R8 s2] step 300/1000 loss 0.3237 elapsed 12.5s
+[train full R8 s2] step 600/1000 loss 0.0206 elapsed 23.8s
+[train full R8 s2] step 900/1000 loss 0.0006 elapsed 36.6s
+[train full R8 s2] acc {'speak': 1.0, 'think': 0.999666690826416, 'act': 0.9923333525657654, 'macro': 0.9973333477973938} params 3709076 saved fork_async_ckpt_full_R8_s2.pt
+saved E:\file\ai\survive\arch_test\fork_async_train.json

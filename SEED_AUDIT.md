@@ -51,3 +51,26 @@
 
 - 审计依据：`arch_test/*.json` 的 `config.seed` / `seed` 字段；本文件人工核对时间 2026-12-22。
 - 相关：`FINAL_VERDICT.md`、`VALIDATION_PLAN.md`、`qwen_latent_proj_seeds.py/.json`。
+
+---
+
+## 5. Round 24 新增/变更（2026-12-22 晚）
+
+| 实验 | 文件 | seeds / 权重 | 说明 |
+|---|---|---|---|
+| #4d LoRA/full 重训 + 异步/batch-3 基准 | `fork_async_train.json`、`fork_async_bench.json`、`fork_async_ckpt_*` | 3 seeds × R6/R8 × {lora,full} | 全 3 seeds；`lora_batched` 计时每 seed 5 轮中位数、各 B 交错；B=1 每轮 32 seqs（方差较大），其余 1024/2048 |
+| #4c ECE/期望代价/门控 | `fork_action_cost.json` | 3 seeds（lora/full R6） | 温度/阈值在 val 选；gate val 早停、test 一评 |
+| #4c 端到端 gate 微调 | `fork_gate_ft.json` | 3 seeds（lora/full R6） | 全参+gate 300 步；val 选 checkpoint；test 一评 |
+| #8 compile | `lvd_compile_mem.json` | **1 个随机初始化模型/variant（D6/D8）** | 计时/显存与权重无关；非 3-seed 精度实验；准确率用旧 3-seed 结果 |
+| #8 推理显存 | `lvd_infer_memory.json` | 1 个隔离随机模型/variant/B | 形状级；非训练 seed 结论 |
+| #8 variable-depth（修复） | `loop_vs_depth_vardepth_*` | **3 seeds** × {deep,loop_mid,loop_all} | 修复 K 条件/标签匹配；toy 3 seeds |
+| #8 D10 pilot | `loop_vs_depth_d10_runs.json` | **1 seed（s0）**，loop_all 未完成（OOM 中止） | **pilot only**，不可作 3-seed 定论；旧 p12 未收敛 1 seed |
+| #6c perceiver2/JEPA/3-hop | `jepa_v2_runs.json`、`jepa_v2_summary.json` | 3 seeds × 全部 Part A/B/D 配置 | Part C cost 用 seed0 权重；3-hop perceiver2 未收敛已注明 |
+| #7c T2 全 520/pass@k | `qwen_rl_c_t2_*.json` | base + 3 个既有 RL adapter | batched greedy 口径；120 顺序主结果旧 JSON 3 seeds；120 pass@8 为每组 8 样本（采样随机波动） |
+| #7c T3 大池/ KL-clip | `qwen_rl_c_*.json`（见 `qwen_rl_c.md`） | 3 seeds（若未跑完见报告） | 若只完成部分 seeds，报告须如实注明；不并入主结论 |
+| #3d 纯 latent 新接口 | `qwen_latent_v2_*` | P 集成=3 个既有 P（确定）；EMA=仅 β.25 seed0；P_rev=3 seeds | **EMA 仅 1/6 配置、无 3-seed mean**；已提前停止；T120 未跑（未过门槛）；旧 P 3 seeds 仍为 17/16/13 |
+| #1c fixed-K / learned | `loop_chase_fixed{3,9}_*`、`loop_chase_learned_*` | 3 seeds × 3000 步 | fixed-K=6 / random none 基线为既有 3 seeds |
+| #2 routing 干预 | `loop_routing_more_*` | 3 seeds 重训 + 8 条件；random 每 seed R=10 draws | 复现 max|Δacc| 3.5e-8、整数正确数 60/60 全同；严格 1e-9 标志 False（数值等价，不称 bitwise） |
+| #5e E1/E4 | `early_exit_more_graph.json`、`_calib.json` | 3 seeds（现有 `exit_scaled_s0/1/2`） | E1 B64/B128；E4 val/test 2000；E2 仅 s0 未收敛；E3 失败无数据 |
+
+- **不能再说**“每项子实验都 3 seeds”：Round 24 新增多项为 1-seed pilot/单配置/提前停止（D10 pilot、EMA 单配置、compile/memory 单随机模型、E2 单 seed），各报告均已标明。

@@ -1,0 +1,31 @@
+PASS  P1 fixed-3: recomputed pass == summary | mean_peak=3 n_seed_peak_at_train=3
+PASS  P1 fixed-3: matches summary
+PASS  P1 fixed-6: recomputed pass == summary | mean_peak=6 n_seed_peak_at_train=3
+PASS  P1 fixed-9: recomputed pass == summary | mean_peak=9 n_seed_peak_at_train=3
+PASS  P1 fixed-9: matches summary
+PASS  P1 all_pass == true
+PASS  fixed-6 baseline row == original loop_chase_summary.json
+PASS  P2 K=3: fixed-3 is column max | 0.6332 vs max other 0.5150, margin +0.1182
+PASS  P2 K=6: fixed-6 is column max | 0.5904 vs max other 0.4275, margin +0.1629
+PASS  P2 K=9: fixed-9 is column max | 0.8923 vs max other 0.3838, margin +0.5084
+PASS  P2 all_pass == true
+PASS  L1 recomputed == summary (false: no improvement) | delta_mean(K1..3)=-0.0439, delta(K1)=-0.0447, thresholds +0.08/+0.05
+PASS  L2 recomputed == summary (guardrail holds) | min learned K>=6 = 0.9983; min delta K>=6 = -0.0015
+PASS  #1c all criteria flags == summary
+PASS  learned params diff 1760 | [440876, 440876, 440876] -> [442636, 442636, 442636]
+FAIL  G0 strict float tolerance (1e-9) -- preregistered literal | max abs acc diff = 3.495e-08 (expected to fail only by mean rounding)
+PASS  G0 count-level exact reproduction (3 seeds x 2 conds x 10 K) | count mismatches = 0/60; n_train=590
+PASS  G0 final training loss bit-identical (all 3 seeds)
+PASS  G0 n_params identical (all 3 seeds)
+PASS  C0 sanity pass
+PASS  C1 recomputed decision == summary | d=+0.0511 -> loops_ge3_natural_rerouting_recovers_ge_2pp
+PASS  C1 per-seed direction 3/3 positive | [0.0585, 0.0548, 0.0401]
+PASS  C2 recomputed decision == summary | r2-n=-0.0823, r2-f=-0.0300 -> random_worse_than_frozen
+PASS  C3 recomputed decision == summary | g=0.5654, z=0.4891, f=0.9477 -> static_pairs_far_below_frozen
+PASS  random_all: acc_mean == mean over seeds of per-seed draw-means
+PASS  random_from2: acc_mean == mean over seeds of per-seed draw-means
+PASS  random draws per seed == 10
+
+VERIFY: 26/27 checks passed; all_checks_pass=False; expected precision artifacts: ['G0 strict float tolerance (1e-9) -- preregistered literal']; all_except_expected_precision_artifact_pass=True
+saved loop_more_verify.json; appended reproduction_count_level to loop_routing_more_summary.json
+headline: {"fixed_sweep_acc_mean": {"fixed3": [0.137161, 0.244224, 0.633157, 0.293194, 0.258652, 0.197309, 0.282178, 0.266667, 0.20202, 0.134585], "fixed6": [0.124402, 0.168317, 0.514991, 0.453752, 0.17122, 0.590433, 0.130363, 0.380702, 0.383838, 0.342723], "fixed9": [0.138756, 0.153465, 0.451499, 0.354276, 0.591985, 0.427504, 0.184818, 0.203509, 0.892256, 0.186228]}, "fixed_sweep_best_k_per_seed": {"fixed3": [3, 3, 3], "fixed6": [6, 6, 6], "fixed9": [9, 9, 9]}, "learned_acc_mean": [0.298246, 0.544554, 0.744268, 0.91274, 1.0, 0.998505, 1.0, 1.0, 0.998317, 1.0], "learned_delta_mean": [-0.044657, -0.041254, -0.045855, -0.005236, 0.007286, -0.001495, 0.0, 0.003509, 0.037037, 0.001565], "routing_a_5_10": {"natural": 1.0, "forced_loop1": 0.94774, "freeze2_only": 0.99887, "freeze2_k2_readout": 1.0, "fixed_01": 0.489077, "fixed_loop1_group": 0.565443, "random_all": 0.696638, "random_from2": 0.917702}, "routing_decisions": {"C1": "loops_ge3_natural_rerouting_recovers_ge_2pp", "C2": "random_worse_than_frozen", "C3": "static_pairs_far_below_frozen"}}

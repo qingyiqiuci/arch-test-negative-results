@@ -1,0 +1,187 @@
+{
+ "config": {
+  "model_dir": "models/Qwen2.5-0.5B-Instruct",
+  "adapter_path": "ckpt_QM8_MAWPS_full_s0/adapter.pt",
+  "data": "data/real/calc_mawps.json",
+  "report": "reports/QM8_MAWPS_full_s0.json",
+  "seed": 0,
+  "mine_seed": 0,
+  "steps": 1,
+  "bs_prompts": 2,
+  "group": 2,
+  "temp": 1.0,
+  "top_p": 0.95,
+  "max_new": 24,
+  "lr": 1e-05,
+  "wd": 0.0,
+  "grad_clip": 1.0,
+  "kl_beta": 0.05,
+  "clip_eps": 0.2,
+  "ppo_epochs": 2,
+  "ppo_minibatch": 2,
+  "length_norm": true,
+  "adv_mode": "group",
+  "mine_n": 24,
+  "mine_group": 2,
+  "min_mixed": 0,
+  "mine_only": false,
+  "mine_from_json": "",
+  "mine_json": "arch_test/qwen_rl_c_smoke_mine.json",
+  "out_json": "arch_test/qwen_rl_c_smoke.json",
+  "out_pt": "arch_test/qwen_rl_c_smoke.pt",
+  "save_steps": "1",
+  "device": "cpu",
+  "smoke": true
+ },
+ "device": "cpu",
+ "train_rows": 1074,
+ "train_raw": 1089,
+ "test_raw": 520,
+ "leakage": {
+  "train_q_intersect_test": 0,
+  "raw_train_intersect_test": 0,
+  "mixed_in_train": true,
+  "mixed_intersect_test": 0
+ },
+ "mine": {
+  "mine_json": "E:\\file\\ai\\survive\\arch_test\\qwen_rl_c_smoke_mine.json",
+  "mine_n": 24,
+  "mine_group": 2,
+  "mine_seed": 0,
+  "mined_rows": 24,
+  "extended_rows": 0,
+  "counts": {
+   "mixed": 2,
+   "all_wrong": 14,
+   "all_right": 8,
+   "mined": 24,
+   "candidates_initial": 24,
+   "extended": 0
+  },
+  "mixed_pool_size": 2,
+  "mixed_pool": [
+   {
+    "train_index": 208,
+    "gold": "65/17",
+    "question": "Susan had some toy. He cube each toy into 17 slices. If total 65 toy slices Susan make, then how many toy Susan had?",
+    "raw_index": 211,
+    "n_correct": 1,
+    "p_len": 36,
+    "t_len": 34
+   },
+   {
+    "train_index": 414,
+    "gold": "57/17",
+    "question": "Christine had some pear. He cube each pear into 17 slices. If total 57 pear slices Christine make, then how many pear Christine had?",
+    "raw_index": 420,
+    "n_correct": 1,
+    "p_len": 36,
+    "t_len": 34
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "mean_train_reward": 0.25,
+   "frac_mixed_groups": 0.5,
+   "frac_zero_adv_groups": 0.5,
+   "mean_adv_abs": 0.499999000002,
+   "mean_comp_tokens": 24.0,
+   "n_seq": 4,
+   "updates": 4,
+   "loss": -0.009548425674438477,
+   "policy_loss": -0.007620267570018768,
+   "kl_k1": -0.038563207956030965,
+   "kl_k3": 0.1087937319825869,
+   "ppo_kl": 0.022660468035610393,
+   "clip_frac": 0.046875,
+   "clip_active_frac": 0.03125,
+   "mean_ratio": 0.9840972522894543,
+   "grad_norm": 1.060183472931385,
+   "epochs": [
+    {
+     "epoch": 0,
+     "mb": 0,
+     "n_seq": 2,
+     "loss": 0.4999990165233612,
+     "policy_loss": 0.4999990165233612,
+     "kl_k1": 0.0,
+     "kl_k3": 0.0,
+     "ppo_kl": 0.0,
+     "clip_frac": 0.0,
+     "clip_active_frac": 0.0,
+     "mean_ratio": 1.0,
+     "grad_norm": 3.2776076793670654
+    },
+    {
+     "epoch": 0,
+     "mb": 1,
+     "n_seq": 2,
+     "loss": -0.5045002102851868,
+     "policy_loss": -0.5046222805976868,
+     "kl_k1": 0.0024413056671619415,
+     "kl_k3": 0.0016882605850696564,
+     "ppo_kl": 0.0017248642398044467,
+     "clip_frac": 0.041666666666666664,
+     "clip_active_frac": 0.020833333333333332,
+     "mean_ratio": 1.0041661659876506,
+     "grad_norm": 0.3537515103816986
+    },
+    {
+     "epoch": 1,
+     "mb": 0,
+     "n_seq": 2,
+     "loss": -0.5066312551498413,
+     "policy_loss": -0.507055401802063,
+     "kl_k1": 0.008482790552079678,
+     "kl_k3": 0.0011722416384145617,
+     "ppo_kl": 0.0014242513570934534,
+     "clip_frac": 0.020833333333333332,
+     "clip_active_frac": 0.020833333333333332,
+     "mean_ratio": 1.0099070469538372,
+     "grad_norm": 0.23122811317443848
+    },
+    {
+     "epoch": 1,
+     "mb": 1,
+     "n_seq": 2,
+     "loss": 0.47293874621391296,
+     "policy_loss": 0.4811975955963135,
+     "kl_k1": -0.16517692804336548,
+     "kl_k3": 0.4323144257068634,
+     "ppo_kl": 0.08749275654554367,
+     "clip_frac": 0.125,
+     "clip_active_frac": 0.08333333333333333,
+     "mean_ratio": 0.922315796216329,
+     "grad_norm": 0.37814658880233765
+    }
+   ],
+   "sample_texts": [
+    " 57 / 17 = 57/17 = around 3.23529",
+    " 57 / 17 = 57/17 = around 3.17369",
+    " 65 / 17 = 35/17 = around 19.5263",
+    " 65 / 17 = 65/17 = around 3.82352"
+   ],
+   "step_seconds": 6.043989419937134,
+   "elapsed": 6.043989419937134
+  }
+ ],
+ "saved_adapters": [
+  {
+   "step": 1,
+   "path": "E:\\file\\ai\\survive\\arch_test\\qwen_rl_c_smoke.pt"
+  }
+ ],
+ "train_seconds": 6.104000091552734,
+ "total_seconds": 47.09694147109985,
+ "final": {
+  "last_step": 1,
+  "mean_train_reward_last": 0.25,
+  "mean_train_reward_first": 0.25,
+  "kl_k1_last": -0.038563207956030965,
+  "kl_k3_last": 0.1087937319825869,
+  "clip_frac_last": 0.046875,
+  "clip_active_frac_last": 0.03125
+ }
+}

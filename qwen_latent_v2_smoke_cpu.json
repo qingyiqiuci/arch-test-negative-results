@@ -1,0 +1,482 @@
+{
+ "config": {
+  "method": "smoke",
+  "n": 30,
+  "length_min": -1,
+  "length_max": -1,
+  "eval_seed": 0,
+  "seeds": "0,1,2",
+  "betas": "0.25,0.5",
+  "inits": "zero",
+  "archs": "concat",
+  "max_new": 56,
+  "model_dir": "E:\\file\\ai\\survive\\models\\Qwen2.5-0.5B-Instruct",
+  "adapter_path": "E:\\file\\ai\\survive\\ckpt_QM8_MAWPS_full_s0\\adapter.pt",
+  "data": "E:\\file\\ai\\survive\\data\\real\\calc_mawps.json",
+  "report": "E:\\file\\ai\\survive\\reports\\QM8_MAWPS_full_s0.json",
+  "proj_prefix": "arch_test/qwen_latent_proj_s",
+  "out": "",
+  "hidden": 512,
+  "steps": 2500,
+  "bs": 1024,
+  "lr": 0.001,
+  "max_len": 64,
+  "parity_rows": 8,
+  "skip_train": false,
+  "device": "cpu"
+ },
+ "smoke_device": "cpu",
+ "note": "CPU-only: no Qwen model loaded, no CUDA kernels launched; fake LM exercises run_v2 loops; real P checkpoints loaded on CPU.",
+ "checks": [
+  {
+   "name": "S1.real_proj_s0_load_strict",
+   "ok": true,
+   "detail": "qwen_latent_proj_s0.pt"
+  },
+  {
+   "name": "S1.real_proj_s0_forward",
+   "ok": true,
+   "detail": "shape=(6, 896) mean_norm=2.7601"
+  },
+  {
+   "name": "S1.real_proj_s0_ckpt_finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S1.real_proj_s1_load_strict",
+   "ok": true,
+   "detail": "qwen_latent_proj_s1.pt"
+  },
+  {
+   "name": "S1.real_proj_s1_forward",
+   "ok": true,
+   "detail": "shape=(6, 896) mean_norm=2.7144"
+  },
+  {
+   "name": "S1.real_proj_s1_ckpt_finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S1.real_proj_s2_load_strict",
+   "ok": true,
+   "detail": "qwen_latent_proj_s2.pt"
+  },
+  {
+   "name": "S1.real_proj_s2_forward",
+   "ok": true,
+   "detail": "shape=(6, 896) mean_norm=2.7844"
+  },
+  {
+   "name": "S1.real_proj_s2_ckpt_finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S1.three_projector_shas_distinct",
+   "ok": true,
+   "detail": "{0: 'cf9ea610bc3a97e6', 1: 'f65ae6c83a7ec4bb', 2: 'b8e70e1468c8f880'}"
+  },
+  {
+   "name": "S1.ensemble_is_mean",
+   "ok": true,
+   "detail": "max_abs_diff_vs_stack_mean=0"
+  },
+  {
+   "name": "S1.ensemble_differs_from_single",
+   "ok": true,
+   "detail": "max_abs_diff_vs_s0=0.3159"
+  },
+  {
+   "name": "S2.selection_T30_matches_saved",
+   "ok": true,
+   "detail": "[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]"
+  },
+  {
+   "name": "S2.selection_T120_matches_saved",
+   "ok": true,
+   "detail": "[0, 7, 16, 31, 32, 37, 41, 46, 47, 48, 50, 51, 55, 63, 71, 72, 75, 94, 95, 96, 97, 104, 111, 113, 122, 123, 124, 128, 133, 144, 147, 148, 149, 154, 158, 161, 162, 163, 166, 169, 170, 181, 197, 204, 222, 226, 227, 229, 241, 244, 250, 252, 258, 260, 265, 266, 272, 276, 278, 280, 282, 286, 290, 294, 298, 300, 305, 308, 310, 312, 313, 316, 320, 327, 342, 350, 360, 361, 363, 366, 368, 373, 386, 394, 401, 408, 409, 411, 412, 414, 417, 422, 423, 430, 433, 435, 438, 443, 444, 448, 456, 457, 460, 461, 464, 465, 467, 472, 473, 488, 493, 495, 497, 499, 505, 508, 512, 514, 517, 518]"
+  },
+  {
+   "name": "S2.build_prev_shape",
+   "ok": true,
+   "detail": "train_rows=1074 pairs=19430 shape=(19430, 4)"
+  },
+  {
+   "name": "S2.train_pairs_count_19430",
+   "ok": true,
+   "detail": "pairs=19430 (note: qwen_latent_proj.md prose says 19340, but seeds log/actual extract H is 19430)"
+  },
+  {
+   "name": "S2.build_prev_alignment_spotcheck",
+   "ok": true,
+   "detail": "rows_checked=12 prev_0=Wf[p_ids[-1]], prev_j=Wf[t_ids[j-1]] (j>=1)"
+  },
+  {
+   "name": "S3.concat_train_finite",
+   "ok": true,
+   "detail": "val_mse=0.0179 val_cos=0.9334 final_mse=0.0187"
+  },
+  {
+   "name": "S3.concat_learns",
+   "ok": true,
+   "detail": "target_var~0.133 val_mse=0.0179 val_cos=0.9334"
+  },
+  {
+   "name": "S3.init_reproducible_by_seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S3.concat_state_roundtrip",
+   "ok": true,
+   "detail": "max_abs_diff=0"
+  },
+  {
+   "name": "S3.residp_step0_equals_base",
+   "ok": true,
+   "detail": "max_abs_diff=0"
+  },
+  {
+   "name": "S3.residp_frozen_base_and_delta_moved",
+   "ok": true,
+   "detail": "base_frozen=True delta_max=1.0052 val_mse=0.0374"
+  },
+  {
+   "name": "S4.single_gen_ids_eos",
+   "ok": true,
+   "detail": "[[10, 11, 151645], [10, 11, 151645]]"
+  },
+  {
+   "name": "S4.single_n_fed_and_input_norm_logged",
+   "ok": true,
+   "detail": "N_fed=4 row0 input_norms=[1.011149287223816, 1.0818099975585938, None]"
+  },
+  {
+   "name": "S4.single_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.ensemble_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.ema_beta0_equals_single",
+   "ok": true,
+   "detail": "N=4 vs 4"
+  },
+  {
+   "name": "S4.ema_b0.25_z_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.ema_b0.50_z_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.ema_b0.25_m_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.ema_b0.50_m_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.prev_gen_ids_eos",
+   "ok": true,
+   "detail": "[[10, 11, 151645], [10, 11, 151645]]"
+  },
+  {
+   "name": "S4.prev_feedback_vectors",
+   "ok": true,
+   "detail": "n_fed=4 n_exp=4 max_abs_diff=0"
+  },
+  {
+   "name": "S4.max_new_truncation",
+   "ok": true,
+   "detail": "gen_ids=[[10, 11], [10, 11]] N_fed=2"
+  },
+  {
+   "name": "S4.immediate_eos_no_feedback",
+   "ok": true,
+   "detail": "gen_ids=[[151645], [151645]] N_fed=0"
+  },
+  {
+   "name": "S5.t30_17_not_exceed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t30_18_exceeds_not_token",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t30_25_matches_token",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t30_24_not_token",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t120_67_not_exceed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t120_68_exceed_not_clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t120_76_not_clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t120_77_clear_not_token",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.t120_85_token",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.gate_zero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S5.gate_prev",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "all_passed": true,
+ "checkpoint_info": [
+  {
+   "seed": 0,
+   "path": "E:\\file\\ai\\survive\\arch_test\\qwen_latent_proj_s0.pt",
+   "bytes": 3686053,
+   "sha256": "cf9ea610bc3a97e6defbab5272d87ad8fad4674938ef0881231f484f9beefc10",
+   "keys": [
+    "ln.weight",
+    "ln.bias",
+    "fc1.weight",
+    "fc1.bias",
+    "fc2.weight",
+    "fc2.bias"
+   ],
+   "finite": true
+  },
+  {
+   "seed": 1,
+   "path": "E:\\file\\ai\\survive\\arch_test\\qwen_latent_proj_s1.pt",
+   "bytes": 3686053,
+   "sha256": "f65ae6c83a7ec4bbb47cee79edd5f5f2bfa4b12c8553bedd2522cd31fb5a9589",
+   "keys": [
+    "ln.weight",
+    "ln.bias",
+    "fc1.weight",
+    "fc1.bias",
+    "fc2.weight",
+    "fc2.bias"
+   ],
+   "finite": true
+  },
+  {
+   "seed": 2,
+   "path": "E:\\file\\ai\\survive\\arch_test\\qwen_latent_proj_s2.pt",
+   "bytes": 3686053,
+   "sha256": "b8e70e1468c8f880bc0e91bc00b30b3ac85453b7e6f313049c7d35702804b824",
+   "keys": [
+    "ln.weight",
+    "ln.bias",
+    "fc1.weight",
+    "fc1.bias",
+    "fc2.weight",
+    "fc2.bias"
+   ],
+   "finite": true
+  }
+ ],
+ "selection_info": {
+  "30": {
+   "ref": "qwen_latent_proj_seeds.json",
+   "match": true,
+   "indices": [
+    41,
+    63,
+    75,
+    97,
+    101,
+    103,
+    142,
+    143,
+    150,
+    209,
+    223,
+    256,
+    265,
+    266,
+    288,
+    310,
+    317,
+    323,
+    338,
+    362,
+    366,
+    394,
+    414,
+    430,
+    444,
+    453,
+    483,
+    488,
+    497,
+    516
+   ]
+  },
+  "120": {
+   "ref": "qwen_latent_proj_seeds_120.json",
+   "match": true,
+   "indices": [
+    0,
+    7,
+    16,
+    31,
+    32,
+    37,
+    41,
+    46,
+    47,
+    48,
+    50,
+    51,
+    55,
+    63,
+    71,
+    72,
+    75,
+    94,
+    95,
+    96,
+    97,
+    104,
+    111,
+    113,
+    122,
+    123,
+    124,
+    128,
+    133,
+    144,
+    147,
+    148,
+    149,
+    154,
+    158,
+    161,
+    162,
+    163,
+    166,
+    169,
+    170,
+    181,
+    197,
+    204,
+    222,
+    226,
+    227,
+    229,
+    241,
+    244,
+    250,
+    252,
+    258,
+    260,
+    265,
+    266,
+    272,
+    276,
+    278,
+    280,
+    282,
+    286,
+    290,
+    294,
+    298,
+    300,
+    305,
+    308,
+    310,
+    312,
+    313,
+    316,
+    320,
+    327,
+    342,
+    350,
+    360,
+    361,
+    363,
+    366,
+    368,
+    373,
+    386,
+    394,
+    401,
+    408,
+    409,
+    411,
+    412,
+    414,
+    417,
+    422,
+    423,
+    430,
+    433,
+    435,
+    438,
+    443,
+    444,
+    448,
+    456,
+    457,
+    460,
+    461,
+    464,
+    465,
+    467,
+    472,
+    473,
+    488,
+    493,
+    495,
+    497,
+    499,
+    505,
+    508,
+    512,
+    514,
+    517,
+    518
+   ]
+  }
+ },
+ "train_rows": 1074,
+ "train_pairs_expected": 19430,
+ "total_seconds": 1.1065587997436523
+}

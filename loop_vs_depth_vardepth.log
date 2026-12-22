@@ -1,0 +1,103 @@
+[lvdK2 deep s0] step 1/3000 K10 loss 2.1637 elapsed 1.2s
+[lvdK2 deep s0] step 600/3000 K8 loss 0.7426 elapsed 21.0s
+  [eval step 600] mean 0.732 byK 0.54 0.58 0.64 0.87 0.94 0.73 0.80 0.75
+[lvdK2 deep s0] step 1200/3000 K7 loss 0.1640 elapsed 40.6s
+  [eval step 1200] mean 0.939 byK 0.68 0.88 0.96 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s0] step 1800/3000 K4 loss 0.0321 elapsed 59.8s
+  [eval step 1800] mean 0.995 byK 0.96 0.99 1.00 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s0] step 2400/3000 K5 loss 0.0209 elapsed 78.7s
+  [eval step 2400] mean 1.000 byK 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s0] step 3000/3000 K10 loss 0.0201 elapsed 97.9s
+[deep s0] mean 1.000 byK 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 params 3320312 FLOPs6 71.89M train 97.9s
+[lvdK2 deep s1] step 1/3000 K8 loss 2.3380 elapsed 0.1s
+[lvdK2 deep s1] step 600/3000 K3 loss 0.8262 elapsed 20.2s
+  [eval step 600] mean 0.690 byK 0.52 0.62 0.60 0.77 0.98 0.64 0.78 0.62
+[lvdK2 deep s1] step 1200/3000 K5 loss 0.1733 elapsed 40.6s
+  [eval step 1200] mean 0.939 byK 0.66 0.88 0.97 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s1] step 1800/3000 K8 loss 0.0666 elapsed 60.3s
+  [eval step 1800] mean 0.987 byK 0.92 0.98 1.00 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s1] step 2400/3000 K8 loss 0.0296 elapsed 78.9s
+  [eval step 2400] mean 0.996 byK 0.97 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s1] step 3000/3000 K9 loss 0.0235 elapsed 100.4s
+[deep s1] mean 0.998 byK 0.984 1.000 1.000 1.000 1.000 1.000 1.000 1.000 params 3320312 FLOPs6 71.89M train 100.4s
+[lvdK2 deep s2] step 1/3000 K9 loss 2.2331 elapsed 0.1s
+[lvdK2 deep s2] step 600/3000 K9 loss 0.8170 elapsed 34.2s
+  [eval step 600] mean 0.706 byK 0.52 0.60 0.73 0.83 0.90 0.59 0.80 0.69
+[lvdK2 deep s2] step 1200/3000 K10 loss 0.1462 elapsed 74.4s
+  [eval step 1200] mean 0.936 byK 0.65 0.87 0.98 1.00 1.00 1.00 0.99 1.00
+[lvdK2 deep s2] step 1800/3000 K4 loss 0.0751 elapsed 114.1s
+  [eval step 1800] mean 0.968 byK 0.75 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s2] step 2400/3000 K9 loss 0.0488 elapsed 154.0s
+  [eval step 2400] mean 0.983 byK 0.86 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[lvdK2 deep s2] step 3000/3000 K9 loss 0.0308 elapsed 196.0s
+[deep s2] mean 0.989 byK 0.912 1.000 1.000 1.000 1.000 1.000 1.000 1.000 params 3320312 FLOPs6 71.89M train 196.0s
+[lvdK2 loop_mid s0] step 1/3000 K10 loss 2.1795 elapsed 0.2s
+[lvdK2 loop_mid s0] step 600/3000 K8 loss 1.2005 elapsed 46.4s
+  [eval step 600] mean 0.410 byK 0.52 0.39 0.46 0.38 0.42 0.33 0.40 0.38
+[lvdK2 loop_mid s0] step 1200/3000 K7 loss 0.6360 elapsed 82.9s
+  [eval step 1200] mean 0.731 byK 0.88 0.87 0.90 0.68 0.74 0.59 0.66 0.52
+[lvdK2 loop_mid s0] step 1800/3000 K4 loss 0.0650 elapsed 114.7s
+  [eval step 1800] mean 0.990 byK 1.00 1.00 1.00 0.97 1.00 1.00 0.99 0.97
+[lvdK2 loop_mid s0] step 2400/3000 K5 loss 0.0228 elapsed 147.0s
+  [eval step 2400] mean 0.999 byK 1.00 1.00 1.00 0.99 1.00 1.00 1.00 1.00
+[lvdK2 loop_mid s0] step 3000/3000 K10 loss 0.0204 elapsed 179.3s
+[loop_mid s0] mean 1.000 byK 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 params 998676 FLOPs6 71.89M train 179.3s
+[lvdK2 loop_mid s1] step 1/3000 K8 loss 2.3602 elapsed 0.1s
+[lvdK2 loop_mid s1] step 600/3000 K3 loss 1.3313 elapsed 32.3s
+  [eval step 600] mean 0.437 byK 0.45 0.54 0.53 0.49 0.42 0.32 0.36 0.36
+[lvdK2 loop_mid s1] step 1200/3000 K5 loss 1.0652 elapsed 64.9s
+  [eval step 1200] mean 0.513 byK 0.54 0.60 0.60 0.59 0.47 0.46 0.44 0.41
+[lvdK2 loop_mid s1] step 1800/3000 K8 loss 0.7017 elapsed 97.7s
+  [eval step 1800] mean 0.746 byK 0.57 0.71 0.90 0.86 0.79 0.69 0.76 0.69
+[lvdK2 loop_mid s1] step 2400/3000 K8 loss 0.2848 elapsed 130.6s
+  [eval step 2400] mean 0.909 byK 0.64 0.85 1.00 0.98 0.98 0.96 0.93 0.94
+[lvdK2 loop_mid s1] step 3000/3000 K9 loss 0.1273 elapsed 157.4s
+[loop_mid s1] mean 0.935 byK 0.672 0.853 0.996 0.996 0.995 0.992 0.981 0.992 params 998676 FLOPs6 71.89M train 157.4s
+[lvdK2 loop_mid s2] step 1/3000 K9 loss 2.2835 elapsed 0.1s
+[lvdK2 loop_mid s2] step 600/3000 K9 loss 1.3016 elapsed 32.9s
+  [eval step 600] mean 0.440 byK 0.52 0.53 0.44 0.49 0.40 0.32 0.39 0.43
+[lvdK2 loop_mid s2] step 1200/3000 K10 loss 0.9930 elapsed 69.2s
+  [eval step 1200] mean 0.557 byK 0.50 0.66 0.58 0.57 0.52 0.40 0.66 0.56
+[lvdK2 loop_mid s2] step 1800/3000 K4 loss 0.5298 elapsed 104.6s
+  [eval step 1800] mean 0.758 byK 0.70 0.80 0.83 0.77 0.70 0.78 0.78 0.72
+[lvdK2 loop_mid s2] step 2400/3000 K9 loss 0.2291 elapsed 140.0s
+  [eval step 2400] mean 0.901 byK 0.80 0.91 0.96 0.94 0.95 0.93 0.91 0.79
+[lvdK2 loop_mid s2] step 3000/3000 K9 loss 0.0948 elapsed 175.2s
+[loop_mid s2] mean 0.955 byK 0.876 0.923 0.988 0.984 0.991 0.996 0.974 0.909 params 998676 FLOPs6 71.89M train 175.2s
+[lvdK2 loop_all s0] step 1/3000 K10 loss 2.1819 elapsed 0.1s
+[lvdK2 loop_all s0] step 600/3000 K8 loss 1.3022 elapsed 39.4s
+  [eval step 600] mean 0.411 byK 0.37 0.50 0.35 0.45 0.37 0.35 0.49 0.41
+[lvdK2 loop_all s0] step 1200/3000 K7 loss 0.9796 elapsed 79.4s
+  [eval step 1200] mean 0.504 byK 0.52 0.65 0.50 0.47 0.35 0.29 0.67 0.59
+[lvdK2 loop_all s0] step 1800/3000 K4 loss 0.6411 elapsed 121.5s
+  [eval step 1800] mean 0.712 byK 0.81 0.64 0.71 0.56 0.68 0.73 0.80 0.76
+[lvdK2 loop_all s0] step 2400/3000 K5 loss 0.2999 elapsed 169.7s
+  [eval step 2400] mean 0.894 byK 0.92 0.83 0.89 0.80 0.79 0.94 0.99 0.98
+[lvdK2 loop_all s0] step 3000/3000 K10 loss 0.1664 elapsed 218.4s
+[loop_all s0] mean 0.943 byK 0.976 0.849 0.926 0.931 0.881 0.984 0.996 1.000 params 337932 FLOPs6 71.89M train 218.4s
+[lvdK2 loop_all s1] step 1/3000 K8 loss 2.3429 elapsed 0.1s
+[lvdK2 loop_all s1] step 600/3000 K3 loss 1.3262 elapsed 48.7s
+  [eval step 600] mean 0.389 byK 0.35 0.39 0.43 0.37 0.38 0.36 0.46 0.39
+[lvdK2 loop_all s1] step 1200/3000 K5 loss 1.0793 elapsed 96.7s
+  [eval step 1200] mean 0.452 byK 0.46 0.63 0.48 0.34 0.40 0.34 0.51 0.47
+[lvdK2 loop_all s1] step 1800/3000 K8 loss 0.7564 elapsed 143.2s
+  [eval step 1800] mean 0.605 byK 0.76 0.69 0.68 0.49 0.61 0.43 0.62 0.56
+[lvdK2 loop_all s1] step 2400/3000 K8 loss 0.3980 elapsed 191.4s
+  [eval step 2400] mean 0.848 byK 0.94 0.86 0.90 0.87 0.89 0.66 0.81 0.86
+[lvdK2 loop_all s1] step 3000/3000 K9 loss 0.2110 elapsed 238.7s
+[loop_all s1] mean 0.938 byK 0.992 0.896 0.949 0.943 0.959 0.883 0.952 0.930 params 337932 FLOPs6 71.89M train 238.7s
+[lvdK2 loop_all s2] step 1/3000 K9 loss 2.4006 elapsed 0.1s
+[lvdK2 loop_all s2] step 600/3000 K9 loss 1.3245 elapsed 46.2s
+  [eval step 600] mean 0.399 byK 0.43 0.43 0.41 0.34 0.39 0.34 0.47 0.38
+[lvdK2 loop_all s2] step 1200/3000 K10 loss 1.1705 elapsed 95.6s
+  [eval step 1200] mean 0.469 byK 0.41 0.63 0.53 0.38 0.39 0.48 0.49 0.45
+[lvdK2 loop_all s2] step 1800/3000 K4 loss 0.9242 elapsed 181.8s
+  [eval step 1800] mean 0.520 byK 0.43 0.66 0.57 0.42 0.44 0.54 0.55 0.56
+[lvdK2 loop_all s2] step 2400/3000 K9 loss 0.7175 elapsed 347.6s
+  [eval step 2400] mean 0.617 byK 0.60 0.71 0.60 0.68 0.45 0.62 0.62 0.66
+[lvdK2 loop_all s2] step 3000/3000 K9 loss 0.5730 elapsed 374.7s
+[loop_all s2] mean 0.693 byK 0.684 0.749 0.693 0.773 0.575 0.727 0.719 0.628 params 337932 FLOPs6 71.89M train 374.7s
+saved E:\file\ai\survive\arch_test\loop_vs_depth_vardepth_summary.json
+deep: mean 0.9957±0.0059 byK 0.965 1.000 1.000 1.000 1.000 1.000 1.000 1.000 params 3320312 FLOPs6 71.89M
+loop_mid: mean 0.9633±0.0334 byK 0.849 0.925 0.995 0.993 0.995 0.996 0.985 0.967 params 998676 FLOPs6 71.89M
+loop_all: mean 0.8582±0.1427 byK 0.884 0.831 0.856 0.883 0.805 0.865 0.889 0.853 params 337932 FLOPs6 71.89M

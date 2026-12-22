@@ -1,0 +1,2257 @@
+{
+ "meta": {
+  "created": "2026-12-22T23:14:42+08:00",
+  "python": "3.12.9",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "triton_cache_dir": "C:\\triton_cache",
+  "argv": [
+   "early_exit_more_graph.py"
+  ]
+ },
+ "config": {
+  "models": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt,E:\\file\\ai\\survive\\arch_test\\exit_scaled_s1.pt,E:\\file\\ai\\survive\\arch_test\\exit_scaled_s2.pt",
+  "seed_labels": "0,1,2",
+  "threshold": 0.5,
+  "bs": "64,128",
+  "T": 64,
+  "n_test": 2000,
+  "n_corr": 512,
+  "n_time": 1024,
+  "n_time_small": 128,
+  "reps": 5,
+  "reps_small": 1,
+  "warmup": 2,
+  "manual_graph": true,
+  "reason_diag": true,
+  "out": "E:\\file\\ai\\survive\\arch_test\\early_exit_more_graph.json",
+  "resume": false
+ },
+ "models": {
+  "0": {
+   "meta": {
+    "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+    "seed": 0,
+    "d": 256,
+    "L": 10,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "T": 64,
+    "n_params": 7937892
+   },
+   "full_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0
+   },
+   "ref_active_metrics": {
+    "acc": 0.9996363520622253,
+    "easy": 1.0,
+    "hard": 0.9992592334747314,
+    "avg_layers_eval": 1.4615999460220337,
+    "avg_layers_all": 2.418809413909912,
+    "frac_exit_before_last": 0.8888888955116272
+   },
+   "B": {
+    "B64": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "compiled_active": "active",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "compiled_active": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 64,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.07012324218891308,
+       "eager_active": 0.2177537109346872,
+       "eager_active_v2": 0.21686494140737977,
+       "compiled_full": 0.05650595702988426,
+       "compiled_active": 0.2327585937500487,
+       "cuda_graph_full": 0.0630982421867543
+      },
+      "peak_alloc_mib": {
+       "eager_full": 120.3583984375,
+       "eager_active": 888.984375,
+       "eager_active_v2": 880.42333984375,
+       "compiled_full": 104.3583984375,
+       "compiled_active": 880.42333984375,
+       "cuda_graph_full": 80.4833984375
+      },
+      "peak_reserved_mib": {
+       "eager_full": 984.0,
+       "eager_active": 984.0,
+       "eager_active_v2": 984.0,
+       "compiled_full": 984.0,
+       "compiled_active": 984.0,
+       "cuda_graph_full": 984.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.07012324218891308,
+        0.07000400390566597,
+        0.07018652343759868,
+        0.06995683593657986,
+        0.07020097656251778
+       ],
+       "eager_active": [
+        0.22000625000018204,
+        0.2177537109346872,
+        0.21763173828404092,
+        0.2173503906242047,
+        0.2666758789082735
+       ],
+       "eager_active_v2": [
+        0.21686494140737977,
+        0.21620390624832453,
+        0.2173337890631899,
+        0.2157337890622557,
+        0.22203251953101244
+       ],
+       "compiled_full": [
+        0.05653388671689186,
+        0.05654746093597396,
+        0.05647275390430195,
+        0.05650595702988426,
+        0.05650117187627757
+       ],
+       "compiled_active": [
+        0.2327585937500487,
+        0.232532324218937,
+        0.23225722656050607,
+        0.23346171875004984,
+        0.2328385742167427
+       ],
+       "cuda_graph_full": [
+        0.0630982421867543,
+        0.06319111328068061,
+        0.0630807617163498,
+        0.06335302734328252,
+        0.0630701171857595
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05650595702988426,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.21686494140737977,
+       "best_speedup_active_vs_best_full": 0.26055828417069077,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2594948062530727,
+        "eager_active_v2": 0.26055828417069077,
+        "compiled_active": 0.24276636200407717
+       },
+       "eager_speedup_active_v2_vs_full": 0.3233498311614458,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.1444091796875e-05,
+        "mean_abs_diff": 4.2648318299143284e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.71661376953125e-05,
+        "mean_abs_diff": 9.446169997318066e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.71661376953125e-05,
+        "mean_abs_diff": 9.446169997318066e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184,
+        "avg_layers_eval": 1.462890625,
+        "avg_layers_all": 2.4199838638305664,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 2.0503997802734375e-05,
+        "mean_abs_diff": 7.018306291683984e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 4.673004150390625e-05,
+        "mean_abs_diff": 1.4163815649226308e-06,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184,
+        "avg_layers_eval": 1.462890625,
+        "avg_layers_all": 2.4199838638305664,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.1444091796875e-05,
+        "mean_abs_diff": 4.2648318299143284e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    },
+    "B128": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "compiled_active": "active",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "compiled_active": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 128,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.04842792968773324,
+       "eager_active": 0.1732078125016301,
+       "eager_active_v2": 0.20885371093726235,
+       "compiled_full": 0.04121513671861976,
+       "compiled_active": 0.22952167968881554,
+       "cuda_graph_full": 0.04516201171966827
+      },
+      "peak_alloc_mib": {
+       "eager_full": 179.9130859375,
+       "eager_active": 1716.53515625,
+       "eager_active_v2": 1699.78466796875,
+       "compiled_full": 147.9130859375,
+       "compiled_active": 1699.78466796875,
+       "cuda_graph_full": 100.1630859375
+      },
+      "peak_reserved_mib": {
+       "eager_full": 1988.0,
+       "eager_active": 1988.0,
+       "eager_active_v2": 1988.0,
+       "compiled_full": 1988.0,
+       "compiled_active": 1988.0,
+       "cuda_graph_full": 1988.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.04842792968773324,
+        0.04825634765381892,
+        0.048833984376273065,
+        0.04836230468541203,
+        0.04854208984284014
+       ],
+       "eager_active": [
+        0.22917880859552042,
+        0.156303808594771,
+        0.23114208984509332,
+        0.15975693359493448,
+        0.1732078125016301
+       ],
+       "eager_active_v2": [
+        0.2252926757790874,
+        0.20885371093726235,
+        0.22422412109079914,
+        0.1716623046874588,
+        0.17128662109300308
+       ],
+       "compiled_full": [
+        0.04121513671861976,
+        0.04125566406187886,
+        0.04118339843728336,
+        0.04115273437221845,
+        0.04126152343886247
+       ],
+       "compiled_active": [
+        0.2310212890606067,
+        0.2306024414053809,
+        0.22952167968881554,
+        0.17259111328016274,
+        0.15797392578065228
+       ],
+       "cuda_graph_full": [
+        0.04516201171966827,
+        0.045518749999473584,
+        0.04506572265583486,
+        0.04536406249755487,
+        0.04514472656325097
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04121513671861976,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.1732078125016301,
+       "best_speedup_active_vs_best_full": 0.23795194987657892,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.23795194987657892,
+        "eager_active_v2": 0.19733973858381856,
+        "compiled_active": 0.17956968934045384
+       },
+       "eager_speedup_active_v2_vs_full": 0.2318748825213861,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184,
+        "avg_layers_eval": 1.462890625,
+        "avg_layers_all": 2.4199838638305664,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 2.1696090698242188e-05,
+        "mean_abs_diff": 4.94289338348608e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 4.7206878662109375e-05,
+        "mean_abs_diff": 9.981984021578683e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184,
+        "avg_layers_eval": 1.462890625,
+        "avg_layers_all": 2.4199838638305664,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    }
+   },
+   "quality_v2_crosscheck": {
+    "quality_v2_acc": 0.9996363520622253,
+    "ref_active_acc": 0.9996363520622253,
+    "abs_acc_diff": 0.0,
+    "quality_v2_avg_layers_eval": 1.4615999460220337,
+    "ref_avg_layers_eval": 1.4615999460220337
+   },
+   "compile": {
+    "compiled_full_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 6.925,
+     "cudagraph_skips_delta": 0
+    },
+    "compiled_active_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 1.088,
+     "cudagraph_skips_delta": 0
+    },
+    "B64": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "s, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\ky\\ckyaa5prswbg6iqs4nzrms5nvehhfkluxi7km4udy64toupxw2dk.py\", line 706, in partition_0\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 4032, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1272, in run\n    self.autotune_to_one_config(*args, **kwargs)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1048, in autotune_to_one_config\n    timings = self.benchmark_all_configs(*args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1023, in benchmark_all_configs\n    launcher: self.bench(launcher, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 891, in bench\n    return benchmarker.benchmark_gpu(kernel_call, rep=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 39, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 250, in benchmark_gpu\n    _callable()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 875, in kernel_call\n    launcher(\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 2.287,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\r7\\cr7cxxdadz3o74lawxrvobat2jx2fqc4f4tl2fuodtayy2gnlhri.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 4032, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.34,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B64": {
+      "mode": "manual-cuda-graph",
+      "B": 64,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.025
+     }
+    },
+    "B128": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "s, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\lv\\clvviumo5tt2ahentjsva2sutzts7jlg4doovjh3eghxlq22zzcl.py\", line 706, in partition_0\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1272, in run\n    self.autotune_to_one_config(*args, **kwargs)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1048, in autotune_to_one_config\n    timings = self.benchmark_all_configs(*args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1023, in benchmark_all_configs\n    launcher: self.bench(launcher, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 891, in bench\n    return benchmarker.benchmark_gpu(kernel_call, rep=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 39, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 250, in benchmark_gpu\n    _callable()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 875, in kernel_call\n    launcher(\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.926,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\vr\\cvrzplnus7n5qe5i6igh7xeyc6xhzruppdjt7dhzehb4ouwhjc3l.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.336,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B128": {
+      "mode": "manual-cuda-graph",
+      "B": 128,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.03
+     }
+    }
+   },
+   "diagnose_done": true,
+   "cudagraph_reason_diag_active": {
+    "attempted": true,
+    "raised": true,
+    "perf_hints": [],
+    "error": "OverflowError('Python int too large to convert to C long')",
+    "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\vr\\cvrzplnus7n5qe5i6igh7xeyc6xhzruppdjt7dhzehb4ouwhjc3l.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n"
+   }
+  },
+  "1": {
+   "meta": {
+    "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s1.pt",
+    "seed": 1,
+    "d": 256,
+    "L": 10,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "T": 64,
+    "n_params": 7937892
+   },
+   "full_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0
+   },
+   "ref_active_metrics": {
+    "acc": 0.9998363852500916,
+    "easy": 0.9999821186065674,
+    "hard": 0.9996851682662964,
+    "avg_layers_eval": 1.0000636577606201,
+    "avg_layers_all": 2.000206232070923,
+    "frac_exit_before_last": 0.8888888955116272
+   },
+   "B": {
+    "B64": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "compiled_active": "active",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "compiled_active": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 64,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.07036542968563708,
+       "eager_active": 0.2022040039051376,
+       "eager_active_v2": 0.19986386718784388,
+       "compiled_full": 0.05653642578096196,
+       "compiled_active": 0.2176391601551586,
+       "cuda_graph_full": 0.06315546875157452
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "compiled_active": 860.14208984375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "peak_reserved_mib": {
+       "eager_full": 964.0,
+       "eager_active": 964.0,
+       "eager_active_v2": 964.0,
+       "compiled_full": 964.0,
+       "compiled_active": 964.0,
+       "cuda_graph_full": 964.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.07036542968563708,
+        0.07016210937749179,
+        0.0704217773446203,
+        0.07034707031294829,
+        0.07099619140404911
+       ],
+       "eager_active": [
+        0.2022040039051376,
+        0.20011826171639768,
+        0.41682617187532855,
+        0.20140507812627106,
+        0.41897714843841527
+       ],
+       "eager_active_v2": [
+        0.19892138671906423,
+        0.19986386718784388,
+        0.2312171874976343,
+        0.19954648437447986,
+        0.40384218749878187
+       ],
+       "compiled_full": [
+        0.05645156250011496,
+        0.056539257812460164,
+        0.05657568359396237,
+        0.05641093749986226,
+        0.05653642578096196
+       ],
+       "compiled_active": [
+        0.217129003907246,
+        0.2176391601551586,
+        0.21816074218961035,
+        0.217585156249811,
+        0.21876611328153217
+       ],
+       "cuda_graph_full": [
+        0.06313222656118,
+        0.06339394531451603,
+        0.06312929687624091,
+        0.06342226562594533,
+        0.06315546875157452
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05653642578096196,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.19986386718784388,
+       "best_speedup_active_vs_best_full": 0.2828746715274236,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2796009212927632,
+        "eager_active_v2": 0.2828746715274236,
+        "compiled_active": 0.2597713837006915
+       },
+       "eager_speedup_active_v2_vs_full": 0.35206678763752475,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 4.154720159021963e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 9.726620646688389e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 9.726620646688389e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301,
+        "avg_layers_eval": 1.0000710487365723,
+        "avg_layers_all": 2.000123977661133,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.239776611328125e-05,
+        "mean_abs_diff": 6.95731614541728e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 3.0517578125e-05,
+        "mean_abs_diff": 1.4055224255571375e-06,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301,
+        "avg_layers_eval": 1.0000710487365723,
+        "avg_layers_all": 2.000123977661133,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 4.154720159021963e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    },
+    "B128": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "compiled_active": "active",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "compiled_active": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 128,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.04844296874750853,
+       "eager_active": 0.13900722656146058,
+       "eager_active_v2": 0.14242841796985317,
+       "compiled_full": 0.041240527341557254,
+       "compiled_active": 0.14180351562487203,
+       "cuda_graph_full": 0.04522578124976917
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "compiled_active": 1659.82080078125,
+       "cuda_graph_full": 60.19921875
+      },
+      "peak_reserved_mib": {
+       "eager_full": 1948.0,
+       "eager_active": 1948.0,
+       "eager_active_v2": 1948.0,
+       "compiled_full": 1948.0,
+       "compiled_active": 1948.0,
+       "cuda_graph_full": 1948.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.04844296874750853,
+        0.04848564453396875,
+        0.048633789063501354,
+        0.04829677734363713,
+        0.048438378907889046
+       ],
+       "eager_active": [
+        0.13844541015473055,
+        0.15500566406245753,
+        0.1543515625002101,
+        0.13900722656146058,
+        0.13900634765562359
+       ],
+       "eager_active_v2": [
+        0.1450653320311801,
+        0.1542648437506955,
+        0.14242841796985317,
+        0.14100478515644,
+        0.13964189453119502
+       ],
+       "compiled_full": [
+        0.04122011718976637,
+        0.041247460938365066,
+        0.041240527341557254,
+        0.04122187499788765,
+        0.04136972656354487
+       ],
+       "compiled_active": [
+        0.15548359375117116,
+        0.15454091797195701,
+        0.1412113281240579,
+        0.14180351562487203,
+        0.1412234375024468
+       ],
+       "cuda_graph_full": [
+        0.04520058593726617,
+        0.045378125001604985,
+        0.04522578124976917,
+        0.04538730468794938,
+        0.045004882814225766
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.041240527341557254,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.13900722656146058,
+       "best_speedup_active_vs_best_full": 0.2966790170676716,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2966790170676716,
+        "eager_active_v2": 0.28955266041280014,
+        "compiled_active": 0.2908286664108894
+       },
+       "eager_speedup_active_v2_vs_full": 0.3401215111282224,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301,
+        "avg_layers_eval": 1.0000710487365723,
+        "avg_layers_all": 2.000123977661133,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.6316771507263184e-05,
+        "mean_abs_diff": 5.053431664236996e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 3.0517578125e-05,
+        "mean_abs_diff": 9.084438943318673e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301,
+        "avg_layers_eval": 1.0000710487365723,
+        "avg_layers_all": 2.000123977661133,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    }
+   },
+   "quality_v2_crosscheck": {
+    "quality_v2_acc": 0.9998363852500916,
+    "ref_active_acc": 0.9998363852500916,
+    "abs_acc_diff": 0.0,
+    "quality_v2_avg_layers_eval": 1.0000636577606201,
+    "ref_avg_layers_eval": 1.0000636577606201
+   },
+   "compile": {
+    "compiled_full_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 0.012,
+     "cudagraph_skips_delta": 0
+    },
+    "compiled_active_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 0.041,
+     "cudagraph_skips_delta": 0
+    },
+    "B64": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "s, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\ky\\ckyaa5prswbg6iqs4nzrms5nvehhfkluxi7km4udy64toupxw2dk.py\", line 706, in partition_0\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 4032, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1272, in run\n    self.autotune_to_one_config(*args, **kwargs)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1048, in autotune_to_one_config\n    timings = self.benchmark_all_configs(*args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1023, in benchmark_all_configs\n    launcher: self.bench(launcher, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 891, in bench\n    return benchmarker.benchmark_gpu(kernel_call, rep=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 39, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 250, in benchmark_gpu\n    _callable()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 875, in kernel_call\n    launcher(\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.028,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\r7\\cr7cxxdadz3o74lawxrvobat2jx2fqc4f4tl2fuodtayy2gnlhri.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 4032, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.005,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B64": {
+      "mode": "manual-cuda-graph",
+      "B": 64,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.022
+     }
+    },
+    "B128": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "s, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\lv\\clvviumo5tt2ahentjsva2sutzts7jlg4doovjh3eghxlq22zzcl.py\", line 706, in partition_0\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1272, in run\n    self.autotune_to_one_config(*args, **kwargs)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1048, in autotune_to_one_config\n    timings = self.benchmark_all_configs(*args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1023, in benchmark_all_configs\n    launcher: self.bench(launcher, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 891, in bench\n    return benchmarker.benchmark_gpu(kernel_call, rep=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 39, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 250, in benchmark_gpu\n    _callable()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 875, in kernel_call\n    launcher(\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.008,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\vr\\cvrzplnus7n5qe5i6igh7xeyc6xhzruppdjt7dhzehb4ouwhjc3l.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.005,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B128": {
+      "mode": "manual-cuda-graph",
+      "B": 128,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.03
+     }
+    }
+   }
+  },
+  "2": {
+   "meta": {
+    "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s2.pt",
+    "seed": 2,
+    "d": 256,
+    "L": 10,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "T": 64,
+    "n_params": 7937892
+   },
+   "full_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0
+   },
+   "ref_active_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0,
+    "avg_layers_eval": 1.0,
+    "avg_layers_all": 2.0,
+    "frac_exit_before_last": 0.8888888955116272
+   },
+   "B": {
+    "B64": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "compiled_active": "active",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "compiled_active": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 64,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.0706339843752346,
+       "eager_active": 0.24637041015651562,
+       "eager_active_v2": 0.2515197265609004,
+       "compiled_full": 0.056193066406251546,
+       "compiled_active": 0.2722285156266935,
+       "cuda_graph_full": 0.0631937499981916
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "compiled_active": 860.14208984375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "peak_reserved_mib": {
+       "eager_full": 964.0,
+       "eager_active": 964.0,
+       "eager_active_v2": 964.0,
+       "compiled_full": 964.0,
+       "compiled_active": 964.0,
+       "cuda_graph_full": 964.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.0704194335945374,
+        0.07076162109243,
+        0.07096425781227822,
+        0.07023076171819298,
+        0.0706339843752346
+       ],
+       "eager_active": [
+        0.23595478515758828,
+        0.40922441406365806,
+        0.37457470703117224,
+        0.20659082031571074,
+        0.24637041015651562
+       ],
+       "eager_active_v2": [
+        0.19780058593710237,
+        0.42254648437278775,
+        0.2515197265609004,
+        0.25238027343732483,
+        0.25056796875233545
+       ],
+       "compiled_full": [
+        0.05609433593534163,
+        0.056243359374263946,
+        0.056355859374690453,
+        0.056193066406251546,
+        0.05610263671584903
+       ],
+       "compiled_active": [
+        0.4104643554683207,
+        0.4133772460939156,
+        0.21859687500125347,
+        0.22001591797149445,
+        0.2722285156266935
+       ],
+       "cuda_graph_full": [
+        0.0631937499981916,
+        0.06329785156111711,
+        0.06317246093701101,
+        0.06319609375182722,
+        0.0631489257791884
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.056193066406251546,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.24637041015651562,
+       "best_speedup_active_vs_best_full": 0.22808366625908075,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.22808366625908075,
+        "eager_active_v2": 0.22341415194185787,
+        "compiled_active": 0.20641873712932046
+       },
+       "eager_speedup_active_v2_vs_full": 0.28082880552166956,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.33514404296875e-05,
+        "mean_abs_diff": 4.5144648197492643e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.52587890625e-05,
+        "mean_abs_diff": 7.894308851064125e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.52587890625e-05,
+        "mean_abs_diff": 7.894308851064125e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0,
+        "avg_layers_eval": 1.0,
+        "avg_layers_all": 2.0,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 6.720621854583442e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.621246337890625e-05,
+        "mean_abs_diff": 1.0243015822197776e-06,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0,
+        "avg_layers_eval": 1.0,
+        "avg_layers_all": 2.0,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.33514404296875e-05,
+        "mean_abs_diff": 4.5144648197492643e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    },
+    "B128": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "compiled_active": "active",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "compiled_active": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 128,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.04840283203222384,
+       "eager_active": 0.15212841796952148,
+       "eager_active_v2": 0.13999814453313775,
+       "compiled_full": 0.04121103515331015,
+       "compiled_active": 0.14786103515973537,
+       "cuda_graph_full": 0.04528964843686367
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "compiled_active": 1659.82080078125,
+       "cuda_graph_full": 60.19921875
+      },
+      "peak_reserved_mib": {
+       "eager_full": 1948.0,
+       "eager_active": 1948.0,
+       "eager_active_v2": 1948.0,
+       "compiled_full": 1948.0,
+       "compiled_active": 1948.0,
+       "cuda_graph_full": 1948.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.04839160156322464,
+        0.04840283203222384,
+        0.04849697265640884,
+        0.04827070312529713,
+        0.04859179687599635
+       ],
+       "eager_active": [
+        0.15212841796952148,
+        0.15215908203103368,
+        0.1528319335903916,
+        0.1373130859363414,
+        0.1374666992184359
+       ],
+       "eager_active_v2": [
+        0.13999814453313775,
+        0.15378769531437797,
+        0.1528542968749491,
+        0.1396765624974705,
+        0.1396839843721409
+       ],
+       "compiled_full": [
+        0.04121103515331015,
+        0.04115781250035866,
+        0.041294433593463964,
+        0.04119589844009397,
+        0.04141191406148437
+       ],
+       "compiled_active": [
+        0.14786103515973537,
+        0.1543253906248765,
+        0.1413001953132209,
+        0.20107509765665554,
+        0.14064335937646888
+       ],
+       "cuda_graph_full": [
+        0.04516386718833587,
+        0.045503906250132786,
+        0.04528964843686367,
+        0.04548457031106068,
+        0.04512988281391017
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04121103515331015,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.13999814453313775,
+       "best_speedup_active_vs_best_full": 0.2943684381728034,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.27089636310795445,
+        "eager_active_v2": 0.2943684381728034,
+        "compiled_active": 0.2787146397885661
+       },
+       "eager_speedup_active_v2_vs_full": 0.3457390967118627,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0,
+        "avg_layers_eval": 1.0,
+        "avg_layers_all": 2.0,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 6.332993507385254e-06,
+        "mean_abs_diff": 4.480600352962938e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.6689300537109375e-05,
+        "mean_abs_diff": 6.166068828861171e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0,
+        "avg_layers_eval": 1.0,
+        "avg_layers_all": 2.0,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    }
+   },
+   "quality_v2_crosscheck": {
+    "quality_v2_acc": 1.0,
+    "ref_active_acc": 1.0,
+    "abs_acc_diff": 0.0,
+    "quality_v2_avg_layers_eval": 1.0,
+    "ref_avg_layers_eval": 1.0
+   },
+   "compile": {
+    "compiled_full_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 0.013,
+     "cudagraph_skips_delta": 0
+    },
+    "compiled_active_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 0.038,
+     "cudagraph_skips_delta": 0
+    },
+    "B64": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "s, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\ky\\ckyaa5prswbg6iqs4nzrms5nvehhfkluxi7km4udy64toupxw2dk.py\", line 706, in partition_0\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 4032, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1272, in run\n    self.autotune_to_one_config(*args, **kwargs)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1048, in autotune_to_one_config\n    timings = self.benchmark_all_configs(*args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1023, in benchmark_all_configs\n    launcher: self.bench(launcher, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 891, in bench\n    return benchmarker.benchmark_gpu(kernel_call, rep=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 39, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 250, in benchmark_gpu\n    _callable()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 875, in kernel_call\n    launcher(\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.028,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\r7\\cr7cxxdadz3o74lawxrvobat2jx2fqc4f4tl2fuodtayy2gnlhri.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 4032, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.005,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B64": {
+      "mode": "manual-cuda-graph",
+      "B": 64,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.022
+     }
+    },
+    "B128": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "s, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\lv\\clvviumo5tt2ahentjsva2sutzts7jlg4doovjh3eghxlq22zzcl.py\", line 706, in partition_0\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0.run(arg0_1, arg1_1, arg2_1, arg3_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1272, in run\n    self.autotune_to_one_config(*args, **kwargs)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1048, in autotune_to_one_config\n    timings = self.benchmark_all_configs(*args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1023, in benchmark_all_configs\n    launcher: self.bench(launcher, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 891, in bench\n    return benchmarker.benchmark_gpu(kernel_call, rep=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 39, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\benchmarking.py\", line 250, in benchmark_gpu\n    _callable()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 875, in kernel_call\n    launcher(\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.008,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "traceback_tail": "ition0_args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1772, in run\n    return compiled_fn(new_inputs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 404, in deferred_cudagraphify\n    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 463, in cudagraphify\n    return manager.add_function(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2316, in add_function\n    return fn, fn(inputs)\n               ^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2012, in run\n    out = self._run(new_inputs, function_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2116, in _run\n    return self.run_eager(new_inputs, function_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 2277, in run_eager\n    return node.run(new_inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\cudagraph_trees.py\", line 686, in run\n    out = self.wrapped_function.model(new_inputs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\triton_cache\\inductor\\vr\\cvrzplnus7n5qe5i6igh7xeyc6xhzruppdjt7dhzehb4ouwhjc3l.py\", line 118, in partition_0\n    triton_per_fused_add_mean_mul_pow_rsqrt_0.run(arg0_1, arg1_1, buf1, 8064, 256, stream=stream0)\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1310, in run\n    return launcher(\n           ^^^^^^^^^\n  File \"<string>\", line 5, in launcher\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\static_cuda_launcher.py\", line 244, in run\n    _StaticCudaLauncher._launch_kernel(\nOverflowError: Python int too large to convert to C long\n",
+      "seconds": 0.004,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B128": {
+      "mode": "manual-cuda-graph",
+      "B": 128,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.03
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "per_B": {
+   "B64": {
+    "per_label": {
+     "0": {
+      "ms_per_seq": {
+       "eager_full": 0.07012324218891308,
+       "eager_active": 0.2177537109346872,
+       "eager_active_v2": 0.21686494140737977,
+       "compiled_full": 0.05650595702988426,
+       "compiled_active": 0.2327585937500487,
+       "cuda_graph_full": 0.0630982421867543
+      },
+      "peak_alloc_mib": {
+       "eager_full": 120.3583984375,
+       "eager_active": 888.984375,
+       "eager_active_v2": 880.42333984375,
+       "compiled_full": 104.3583984375,
+       "compiled_active": 880.42333984375,
+       "cuda_graph_full": 80.4833984375
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05650595702988426,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.21686494140737977,
+       "best_speedup_active_vs_best_full": 0.26055828417069077,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2594948062530727,
+        "eager_active_v2": 0.26055828417069077,
+        "compiled_active": 0.24276636200407717
+       },
+       "eager_speedup_active_v2_vs_full": 0.3233498311614458,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "1": {
+      "ms_per_seq": {
+       "eager_full": 0.07036542968563708,
+       "eager_active": 0.2022040039051376,
+       "eager_active_v2": 0.19986386718784388,
+       "compiled_full": 0.05653642578096196,
+       "compiled_active": 0.2176391601551586,
+       "cuda_graph_full": 0.06315546875157452
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "compiled_active": 860.14208984375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05653642578096196,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.19986386718784388,
+       "best_speedup_active_vs_best_full": 0.2828746715274236,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2796009212927632,
+        "eager_active_v2": 0.2828746715274236,
+        "compiled_active": 0.2597713837006915
+       },
+       "eager_speedup_active_v2_vs_full": 0.35206678763752475,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "2": {
+      "ms_per_seq": {
+       "eager_full": 0.0706339843752346,
+       "eager_active": 0.24637041015651562,
+       "eager_active_v2": 0.2515197265609004,
+       "compiled_full": 0.056193066406251546,
+       "compiled_active": 0.2722285156266935,
+       "cuda_graph_full": 0.0631937499981916
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "compiled_active": 860.14208984375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.056193066406251546,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.24637041015651562,
+       "best_speedup_active_vs_best_full": 0.22808366625908075,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.22808366625908075,
+        "eager_active_v2": 0.22341415194185787,
+        "compiled_active": 0.20641873712932046
+       },
+       "eager_speedup_active_v2_vs_full": 0.28082880552166956,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     }
+    },
+    "variant_aggregate": {
+     "compiled_active": {
+      "n_seeds": 3,
+      "mean_ms": 0.24087542317730026,
+      "median_ms": 0.2327585937500487,
+      "min_ms": 0.2176391601551586,
+      "max_ms": 0.2722285156266935
+     },
+     "compiled_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.056411816405699255,
+      "median_ms": 0.05650595702988426,
+      "min_ms": 0.056193066406251546,
+      "max_ms": 0.05653642578096196
+     },
+     "cuda_graph_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.06314915364550681,
+      "median_ms": 0.06315546875157452,
+      "min_ms": 0.0630982421867543,
+      "max_ms": 0.0631937499981916
+     },
+     "eager_active": {
+      "n_seeds": 3,
+      "mean_ms": 0.22210937499878014,
+      "median_ms": 0.2177537109346872,
+      "min_ms": 0.2022040039051376,
+      "max_ms": 0.24637041015651562
+     },
+     "eager_active_v2": {
+      "n_seeds": 3,
+      "mean_ms": 0.22274951171870802,
+      "median_ms": 0.21686494140737977,
+      "min_ms": 0.19986386718784388,
+      "max_ms": 0.2515197265609004
+     },
+     "eager_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.07037421874992826,
+      "median_ms": 0.07036542968563708,
+      "min_ms": 0.07012324218891308,
+      "max_ms": 0.0706339843752346
+     }
+    },
+    "n_seeds_with_speedup": 3,
+    "best_speedup_mean": 0.25717220731906504,
+    "best_speedup_min": 0.22808366625908075,
+    "best_speedup_max": 0.2828746715274236,
+    "any_seed_active_faster_than_best_full": false,
+    "all_seeds_active_faster_than_best_full": false,
+    "n_seeds_with_graph_active": 0,
+    "graph_active_speedup_mean": null,
+    "graph_active_speedup_min": null,
+    "graph_active_speedup_max": null,
+    "any_seed_graph_active_faster_than_best_full": false
+   },
+   "B128": {
+    "per_label": {
+     "0": {
+      "ms_per_seq": {
+       "eager_full": 0.04842792968773324,
+       "eager_active": 0.1732078125016301,
+       "eager_active_v2": 0.20885371093726235,
+       "compiled_full": 0.04121513671861976,
+       "compiled_active": 0.22952167968881554,
+       "cuda_graph_full": 0.04516201171966827
+      },
+      "peak_alloc_mib": {
+       "eager_full": 179.9130859375,
+       "eager_active": 1716.53515625,
+       "eager_active_v2": 1699.78466796875,
+       "compiled_full": 147.9130859375,
+       "compiled_active": 1699.78466796875,
+       "cuda_graph_full": 100.1630859375
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04121513671861976,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.1732078125016301,
+       "best_speedup_active_vs_best_full": 0.23795194987657892,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.23795194987657892,
+        "eager_active_v2": 0.19733973858381856,
+        "compiled_active": 0.17956968934045384
+       },
+       "eager_speedup_active_v2_vs_full": 0.2318748825213861,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "1": {
+      "ms_per_seq": {
+       "eager_full": 0.04844296874750853,
+       "eager_active": 0.13900722656146058,
+       "eager_active_v2": 0.14242841796985317,
+       "compiled_full": 0.041240527341557254,
+       "compiled_active": 0.14180351562487203,
+       "cuda_graph_full": 0.04522578124976917
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "compiled_active": 1659.82080078125,
+       "cuda_graph_full": 60.19921875
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.041240527341557254,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.13900722656146058,
+       "best_speedup_active_vs_best_full": 0.2966790170676716,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2966790170676716,
+        "eager_active_v2": 0.28955266041280014,
+        "compiled_active": 0.2908286664108894
+       },
+       "eager_speedup_active_v2_vs_full": 0.3401215111282224,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "2": {
+      "ms_per_seq": {
+       "eager_full": 0.04840283203222384,
+       "eager_active": 0.15212841796952148,
+       "eager_active_v2": 0.13999814453313775,
+       "compiled_full": 0.04121103515331015,
+       "compiled_active": 0.14786103515973537,
+       "cuda_graph_full": 0.04528964843686367
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "compiled_active": 1659.82080078125,
+       "cuda_graph_full": 60.19921875
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04121103515331015,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.13999814453313775,
+       "best_speedup_active_vs_best_full": 0.2943684381728034,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.27089636310795445,
+        "eager_active_v2": 0.2943684381728034,
+        "compiled_active": 0.2787146397885661
+       },
+       "eager_speedup_active_v2_vs_full": 0.3457390967118627,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "compiled_active": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     }
+    },
+    "variant_aggregate": {
+     "compiled_active": {
+      "n_seeds": 3,
+      "mean_ms": 0.1730620768244743,
+      "median_ms": 0.14786103515973537,
+      "min_ms": 0.14180351562487203,
+      "max_ms": 0.22952167968881554
+     },
+     "compiled_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.041222233071162385,
+      "median_ms": 0.04121513671861976,
+      "min_ms": 0.04121103515331015,
+      "max_ms": 0.041240527341557254
+     },
+     "cuda_graph_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.04522581380210037,
+      "median_ms": 0.04522578124976917,
+      "min_ms": 0.04516201171966827,
+      "max_ms": 0.04528964843686367
+     },
+     "eager_active": {
+      "n_seeds": 3,
+      "mean_ms": 0.15478115234420406,
+      "median_ms": 0.15212841796952148,
+      "min_ms": 0.13900722656146058,
+      "max_ms": 0.1732078125016301
+     },
+     "eager_active_v2": {
+      "n_seeds": 3,
+      "mean_ms": 0.16376009114675108,
+      "median_ms": 0.14242841796985317,
+      "min_ms": 0.13999814453313775,
+      "max_ms": 0.20885371093726235
+     },
+     "eager_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.04842457682248854,
+      "median_ms": 0.04842792968773324,
+      "min_ms": 0.04840283203222384,
+      "max_ms": 0.04844296874750853
+     }
+    },
+    "n_seeds_with_speedup": 3,
+    "best_speedup_mean": 0.27633313503901796,
+    "best_speedup_min": 0.23795194987657892,
+    "best_speedup_max": 0.2966790170676716,
+    "any_seed_active_faster_than_best_full": false,
+    "all_seeds_active_faster_than_best_full": false,
+    "n_seeds_with_graph_active": 0,
+    "graph_active_speedup_mean": null,
+    "graph_active_speedup_min": null,
+    "graph_active_speedup_max": null,
+    "any_seed_graph_active_faster_than_best_full": false
+   }
+  }
+ }
+}

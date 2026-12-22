@@ -92,3 +92,13 @@
 - shared 下界：`arch_test/fork_shared_runs.json/_summary.json/_log`
 - pilot（任务调试过程）：`fork_pilot*`（pilot1 无学习；pilot2 太易；pilot3 act 失败；pilot4 act=v0 可学，采用）
 - 计划：`arch_test/VALIDATION_PLAN.md`
+
+---
+
+## 7. Round 24 补测（#4d/#4c）——异步/并行与 wall-clock 已实测
+
+> 详见 [`fork_async.md`](fork_async.md) 与 [`fork_exits_act.md`](fork_exits_act.md) §7。旧“未测异步/并行 wall-clock”一条已被本轮替代。
+
+- **CUDA streams 异步/并行分支（单卡）无收益**：总延迟 0.96–1.12×串行、TFO 0.96–1.14×、TTA 0.93–1.05×；预注册的 ≤0.90× 总延迟 / ≤0.70× TFO 均未通过。
+- **同步 batch-3 向量化 LoRA 分支**（`lora_batched`）在 B=1/32/128 比原串行 LoRA 快约 2×、比当前串行 full 快 10–23%；B=512 时 full 更快（batched 慢 ~1.39–1.40×）。质量同档（重训 LoRA R6 macro .9995、R8 .9983；full R6 .9916、R8 .9967），logit 差 ≤1.2×10⁻⁵。**修正旧“只省参数、没实测 wall-clock”的边界**：本实现/toy/单卡/小中 batch 确有 wall-clock 改善，但不是异步 stream 的功劳、FLOPs 仍高于 full，且 full 未做 grouped/batched 优化；不能外推真实 LLM 或大 batch。
+- **行动出口**：温度校准/ECE/期望代价与冻结 backbone 弃权门控见 `fork_exits_act.md` §7；未做全参非对称 action 微调。

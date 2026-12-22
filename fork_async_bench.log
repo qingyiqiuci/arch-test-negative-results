@@ -1,0 +1,40 @@
+[bench lora R6 s0] diff {'batched': 9.5367431640625e-06, 'stream': 0.0} ok
+  B1: serial=17.3923 stream=15.5321 batched=7.2372 | TFO serial=3.692 stream=3.717 TTA serial=10.432 stream=10.862
+  B32: serial=0.4420 stream=0.4555 batched=0.2164 | TFO serial=3.089 stream=3.709 TTA serial=9.957 stream=10.703
+  B128: serial=0.0945 stream=0.0932 batched=0.0457 | TFO serial=4.005 stream=3.584 TTA serial=10.794 stream=10.294
+  B512: serial=0.0222 stream=0.0224 batched=0.0193 | TFO serial=3.251 stream=3.387 TTA serial=9.742 stream=10.405
+[bench lora R6 s1] diff {'batched': 6.67572021484375e-06, 'stream': 0.0} ok
+  B1: serial=14.0773 stream=13.9433 batched=7.0620 | TFO serial=3.628 stream=3.670 TTA serial=10.524 stream=11.103
+  B32: serial=0.4189 stream=0.4413 batched=0.2000 | TFO serial=3.568 stream=4.039 TTA serial=10.448 stream=11.076
+  B128: serial=0.0961 stream=0.0999 batched=0.0486 | TFO serial=3.607 stream=3.834 TTA serial=10.610 stream=10.718
+  B512: serial=0.0221 stream=0.0250 batched=0.0195 | TFO serial=3.232 stream=3.418 TTA serial=9.463 stream=9.985
+[bench lora R6 s2] diff {'batched': 1.1444091796875e-05, 'stream': 0.0} ok
+  B1: serial=12.9786 stream=13.0471 batched=6.2127 | TFO serial=3.607 stream=3.205 TTA serial=10.463 stream=11.014
+  B32: serial=0.4560 stream=0.4494 batched=0.2395 | TFO serial=3.209 stream=3.481 TTA serial=10.549 stream=10.516
+  B128: serial=0.0947 stream=0.0942 batched=0.0480 | TFO serial=3.401 stream=3.157 TTA serial=9.766 stream=9.903
+  B512: serial=0.0231 stream=0.0232 batched=0.0194 | TFO serial=3.179 stream=2.865 TTA serial=9.634 stream=9.529
+[bench lora R8 s0] diff {'batched': 7.62939453125e-06, 'stream': 0.0} ok
+  B1: serial=18.3017 stream=19.9206 batched=8.6673 | TFO serial=4.776 stream=4.774 TTA serial=13.978 stream=13.772
+  B32: serial=0.5465 stream=0.5283 batched=0.2980 | TFO serial=4.891 stream=5.220 TTA serial=14.867 stream=14.389
+  B128: serial=0.1201 stream=0.1183 batched=0.0570 | TFO serial=4.428 stream=4.424 TTA serial=13.071 stream=13.065
+  B512: serial=0.0277 stream=0.0296 batched=0.0251 | TFO serial=4.376 stream=4.330 TTA serial=12.829 stream=12.233
+[bench lora R8 s1] diff {'batched': 9.5367431640625e-06, 'stream': 0.0} ok
+  B1: serial=18.3205 stream=18.5554 batched=9.7550 | TFO serial=5.202 stream=4.970 TTA serial=17.878 stream=14.349
+  B32: serial=0.5399 stream=0.5604 batched=0.2492 | TFO serial=4.935 stream=4.935 TTA serial=14.294 stream=14.039
+  B128: serial=0.1399 stream=0.1652 batched=0.0764 | TFO serial=5.613 stream=5.630 TTA serial=16.048 stream=17.875
+  B512: serial=0.0371 stream=0.0388 batched=0.0277 | TFO serial=6.039 stream=7.045 TTA serial=20.355 stream=20.508
+[bench lora R8 s2] diff {'batched': 8.58306884765625e-06, 'stream': 0.0} ok
+  B1: serial=18.4186 stream=19.2257 batched=8.5126 | TFO serial=4.629 stream=4.806 TTA serial=13.882 stream=14.534
+  B32: serial=0.5518 stream=0.5453 batched=0.2581 | TFO serial=6.176 stream=5.376 TTA serial=17.449 stream=17.166
+  B128: serial=0.1614 stream=0.1650 batched=0.0755 | TFO serial=6.348 stream=6.125 TTA serial=18.883 stream=18.264
+  B512: serial=0.0304 stream=0.0385 batched=0.0269 | TFO serial=5.121 stream=6.071 TTA serial=17.220 stream=17.824
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\fork_async.py", line 468, in <module>
+    main()
+  File "E:\file\ai\survive\arch_test\fork_async.py", line 449, in main
+    r = bench_one(model, ck, cfg, Xtime, Bs, n_time=args.n_time, rounds=5)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\file\ai\survive\arch_test\fork_async.py", line 300, in bench_one
+    o = f(idxc)
+        ^^^^^^^
+TypeError: 'NoneType' object is not callable

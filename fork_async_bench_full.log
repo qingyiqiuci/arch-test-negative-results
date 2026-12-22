@@ -1,0 +1,46 @@
+[bench full R6 s0] diff {'stream': 0.0} ok
+  B1: serial=7.2272 stream=6.8666 | TFO serial=1.824 stream=2.435 TTA serial=5.824 stream=6.035
+  B32: serial=0.2920 stream=0.2983 | TFO serial=1.920 stream=1.846 TTA serial=5.653 stream=5.735
+  B128: serial=0.0702 stream=0.0796 | TFO serial=2.191 stream=2.170 TTA serial=5.770 stream=5.442
+  B512: serial=0.0136 stream=0.0181 | TFO serial=2.079 stream=2.191 TTA serial=6.879 stream=7.109
+[bench full R6 s1] diff {'stream': 0.0} ok
+  B1: serial=8.5370 stream=8.5890 | TFO serial=1.792 stream=1.689 TTA serial=5.505 stream=5.611
+  B32: serial=0.2359 stream=0.2424 | TFO serial=1.819 stream=1.677 TTA serial=5.374 stream=5.533
+  B128: serial=0.0532 stream=0.0550 | TFO serial=2.390 stream=2.507 TTA serial=7.719 stream=5.874
+  B512: serial=0.0136 stream=0.0126 | TFO serial=1.872 stream=1.905 TTA serial=6.080 stream=5.262
+[bench full R6 s2] diff {'stream': 0.0} ok
+  B1: serial=7.4932 stream=7.9410 | TFO serial=1.680 stream=1.836 TTA serial=5.453 stream=5.591
+  B32: serial=0.2851 stream=0.2383 | TFO serial=1.697 stream=1.786 TTA serial=5.622 stream=5.851
+  B128: serial=0.0620 stream=0.0621 | TFO serial=1.804 stream=1.600 TTA serial=5.216 stream=5.483
+  B512: serial=0.0145 stream=0.0172 | TFO serial=1.708 stream=1.992 TTA serial=5.553 stream=5.292
+[bench full R8 s0] diff {'stream': 0.0} ok
+  B1: serial=10.4892 stream=10.3023 | TFO serial=3.113 stream=3.193 TTA serial=10.017 stream=9.762
+  B32: serial=0.3537 stream=0.3307 | TFO serial=2.431 stream=2.853 TTA serial=7.545 stream=7.657
+  B128: serial=0.0935 stream=0.1008 | TFO serial=4.375 stream=4.211 TTA serial=12.990 stream=12.512
+  B512: serial=0.0234 stream=0.0243 | TFO serial=2.757 stream=2.730 TTA serial=7.616 stream=8.478
+[bench full R8 s1] diff {'stream': 0.0} ok
+  B1: serial=9.2348 stream=9.5238 | TFO serial=2.754 stream=3.619 TTA serial=9.115 stream=10.066
+  B32: serial=0.3596 stream=0.2880 | TFO serial=2.136 stream=2.323 TTA serial=7.122 stream=7.306
+  B128: serial=0.0676 stream=0.0681 | TFO serial=2.830 stream=2.197 TTA serial=7.574 stream=7.817
+  B512: serial=0.0170 stream=0.0158 | TFO serial=2.506 stream=2.818 TTA serial=7.230 stream=6.999
+[bench full R8 s2] diff {'stream': 0.0} ok
+  B1: serial=10.9287 stream=11.0479 | TFO serial=5.937 stream=3.601 TTA serial=15.686 stream=10.280
+  B32: serial=0.3138 stream=0.3278 | TFO serial=2.289 stream=2.170 TTA serial=7.165 stream=7.423
+  B128: serial=0.0696 stream=0.0698 | TFO serial=2.345 stream=2.552 TTA serial=6.968 stream=7.553
+  B512: serial=0.0170 stream=0.0166 | TFO serial=2.384 stream=2.877 TTA serial=7.564 stream=7.368
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\fork_async.py", line 468, in <module>
+    main()
+  File "E:\file\ai\survive\arch_test\fork_async.py", line 462, in main
+    agg = aggregate_runs(runs, Bs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\file\ai\survive\arch_test\fork_async.py", line 363, in aggregate_runs
+    "params": int(np.mean([s["n_params"] for s in g["seeds"]])),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\numpy\_core\fromnumeric.py", line 3862, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\numpy\_core\_methods.py", line 132, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'

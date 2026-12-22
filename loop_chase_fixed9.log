@@ -1,0 +1,41 @@
+[chase fixed s0] step 1/3000 loss 2.1990 elapsed 1.3s
+[chase fixed s0] step 300/3000 loss 0.2840 elapsed 27.3s
+[chase fixed s0] step 600/3000 loss 0.0714 elapsed 53.1s
+[chase fixed s0] step 900/3000 loss 0.0556 elapsed 78.5s
+[chase fixed s0] step 1200/3000 loss 0.0309 elapsed 103.7s
+[chase fixed s0] step 1500/3000 loss 0.0305 elapsed 129.0s
+[chase fixed s0] step 1800/3000 loss 0.0201 elapsed 154.7s
+[chase fixed s0] step 2100/3000 loss 0.0200 elapsed 180.3s
+[chase fixed s0] step 2400/3000 loss 0.0200 elapsed 206.2s
+[chase fixed s0] step 2700/3000 loss 0.0200 elapsed 230.5s
+[chase fixed s0] step 3000/3000 loss 0.0200 elapsed 250.8s
+[fixed s0] acc by K: 0.158 0.153 0.376 0.246 0.645 0.471 0.124 0.137 1.000 0.141
+[chase fixed s1] step 1/3000 loss 2.3761 elapsed 0.1s
+[chase fixed s1] step 300/3000 loss 0.5827 elapsed 25.5s
+[chase fixed s1] step 600/3000 loss 0.3544 elapsed 53.7s
+[chase fixed s1] step 900/3000 loss 0.2108 elapsed 81.8s
+[chase fixed s1] step 1200/3000 loss 0.1215 elapsed 110.0s
+[chase fixed s1] step 1500/3000 loss 0.0639 elapsed 137.4s
+[chase fixed s1] step 1800/3000 loss 0.0457 elapsed 164.4s
+[chase fixed s1] step 2100/3000 loss 0.0272 elapsed 193.8s
+[chase fixed s1] step 2400/3000 loss 0.0207 elapsed 223.3s
+[chase fixed s1] step 2700/3000 loss 0.0201 elapsed 253.0s
+[chase fixed s1] step 3000/3000 loss 0.0200 elapsed 283.4s
+[fixed s1] acc by K: 0.129 0.153 0.455 0.476 0.514 0.341 0.277 0.316 0.702 0.272
+[chase fixed s2] step 1/3000 loss 2.2822 elapsed 0.1s
+[chase fixed s2] step 300/3000 loss 0.4090 elapsed 36.6s
+[chase fixed s2] step 600/3000 loss 0.1800 elapsed 72.7s
+[chase fixed s2] step 900/3000 loss 0.1217 elapsed 109.2s
+[chase fixed s2] step 1200/3000 loss 0.0583 elapsed 145.7s
+[chase fixed s2] step 1500/3000 loss 0.0354 elapsed 181.8s
+[chase fixed s2] step 1800/3000 loss 0.0313 elapsed 216.8s
+[chase fixed s2] step 2100/3000 loss 0.0261 elapsed 251.7s
+[chase fixed s2] step 2400/3000 loss 0.0201 elapsed 287.7s
+[chase fixed s2] step 2700/3000 loss 0.0200 elapsed 323.6s
+[chase fixed s2] step 3000/3000 loss 0.0200 elapsed 357.3s
+[fixed s2] acc by K: 0.129 0.153 0.524 0.340 0.617 0.471 0.153 0.158 0.975 0.146
+saved loop_chase_fixed9_summary.json
+
+## fixed: acc_mean 0.139 0.153 0.451 0.354 0.592 0.428 0.185 0.204 0.892 0.186
+acc_sd 0.017 0.000 0.074 0.116 0.069 0.075 0.081 0.098 0.165 0.075
+best K per seed [9, 9, 9]

@@ -1,0 +1,86 @@
+[lora s0] T_act 0.300 ECE raw/cal 0.0007/0.0000 | raw thr cost 0.000 | cal thr cost 0.000 | val-opt cost 0.001 | gate cost 0.000 cov 1.000
+[lora s1] T_act 0.458 ECE raw/cal 0.0009/0.0002 | raw thr cost 0.001 | cal thr cost 0.000 | val-opt cost 0.001 | gate cost 0.002 cov 1.000
+[lora s2] T_act 0.300 ECE raw/cal 0.0013/0.0006 | raw thr cost 0.002 | cal thr cost 0.003 | val-opt cost 0.003 | gate cost 0.003 cov 1.000
+[full s0] T_act 1.223 ECE raw/cal 0.0045/0.0033 | raw thr cost 0.054 | cal thr cost 0.054 | val-opt cost 0.058 | gate cost 0.065 cov 1.000
+[full s1] T_act 1.071 ECE raw/cal 0.0030/0.0027 | raw thr cost 0.010 | cal thr cost 0.009 | val-opt cost 0.009 | gate cost 0.013 cov 1.000
+[full s2] T_act 1.368 ECE raw/cal 0.0136/0.0062 | raw thr cost 0.133 | cal thr cost 0.128 | val-opt cost 0.131 | gate cost 0.160 cov 1.000
+AGG {
+ "lora": {
+  "n_seeds": 3,
+  "ece_act_raw": {
+   "mean": 0.0009528256588511998,
+   "sd": 0.0003408587903544107
+  },
+  "ece_act_cal": {
+   "mean": 0.00028460878133773805,
+   "sd": 0.000313664578114422
+  },
+  "T_act": {
+   "mean": 0.35260416666666666,
+   "sd": 0.09111308935648782
+  },
+  "raw_bayes_cost": {
+   "mean": 0.0009999999698872368,
+   "sd": 0.0012018503799947921
+  },
+  "cal_bayes_cost": {
+   "mean": 0.0012222222479370732,
+   "sd": 0.001835856896367826
+  },
+  "cal_valopt_cost": {
+   "mean": 0.0015555555777003367,
+   "sd": 0.001539600768561973
+  },
+  "gate_cost": {
+   "mean": 0.0016666667070239782,
+   "sd": 0.0016666667070239782
+  },
+  "gate_coverage": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "gate_err": {
+   "mean": 0.00033334891001383465,
+   "sd": 0.0003333389763504538
+  }
+ },
+ "full": {
+  "n_seeds": 3,
+  "ece_act_raw": {
+   "mean": 0.007023788256777658,
+   "sd": 0.005734777320024035
+  },
+  "ece_act_cal": {
+   "mean": 0.004051069683498806,
+   "sd": 0.0018822527979441251
+  },
+  "T_act": {
+   "mean": 1.220703125,
+   "sd": 0.14864243665457527
+  },
+  "raw_bayes_cost": {
+   "mean": 0.06566666501263778,
+   "sd": 0.062113692838008654
+  },
+  "cal_bayes_cost": {
+   "mean": 0.06366666530569394,
+   "sd": 0.060291881144036046
+  },
+  "cal_valopt_cost": {
+   "mean": 0.06600000088413556,
+   "sd": 0.061590946208718605
+  },
+  "gate_cost": {
+   "mean": 0.07944444256524245,
+   "sd": 0.07439260033272027
+  },
+  "gate_coverage": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "gate_err": {
+   "mean": 0.01588888963063558,
+   "sd": 0.014878528592001504
+  }
+ }
+}

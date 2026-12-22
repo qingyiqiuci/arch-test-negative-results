@@ -1,0 +1,12 @@
+=== qwen_latent_v2 | method=parity | n=30 | device=cuda | 2026-12-22 22:38:01 ===
+[gpu] NVIDIA GeForce RTX 5080 | mem_allocated=0.00GB mem_reserved=0.00GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 41437.22it/s]
+[load] model+adapter+tokenizer loaded in 1.7s on cuda
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+[prereg] T30: >17.0 = exceeds prev best, >=25.0 = token parity; T120: >67.0 = exceeds old P, >=77.0 = clearly, >=85.0 = token parity
+[prereg] T120 gates: ensemble/EMA/ema_ens require T30 mean > 17.0; P_rev requires T30 mean >= 15.0
+[parity] reference=qwen_latent_proj_seeds.json selection_match=True rows_checked=30
+[parity] seed 0: rows=30 match=True mismatches=0 (correct on checked rows 17; old 17)
+[parity] seed 1: rows=30 match=True mismatches=0 (correct on checked rows 16; old 16)
+[parity] seed 2: rows=30 match=True mismatches=0 (correct on checked rows 13; old 13)
+[parity] all_match=True -> E:\file\ai\survive\arch_test\qwen_latent_v2_parity.json

@@ -1,0 +1,85 @@
+[resume] reused [] completed models
+
+===== calibration seed 0: E:\file\ai\survive\arch_test\exit_scaled_s0.pt =====
+[s0 val] FULL: acc 1.0000 easy 1.0000 hard 1.0000 ECE 0.0001 (conf 1.000 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0001->0.0000
+[s0 val] thr 0.10: acc 0.6487 easy 1.0000 hard 0.2844 avgL eval 1.00 ECE 0.0071 (conf 0.643 acc 0.649) T 0.697 ECE* 0.0085 NLL 0.7385->0.7347
+[s0 val] thr 0.20: acc 0.6487 easy 1.0000 hard 0.2844 avgL eval 1.00 ECE 0.0071 (conf 0.643 acc 0.649) T 0.697 ECE* 0.0085 NLL 0.7384->0.7346
+[s0 val] thr 0.30: acc 0.9930 easy 1.0000 hard 0.9857 avgL eval 1.45 ECE 0.0058 (conf 0.988 acc 0.993) T 0.579 ECE* 0.0027 NLL 0.0218->0.0179
+[s0 val] thr 0.40: acc 0.9988 easy 1.0000 hard 0.9975 avgL eval 1.46 ECE 0.0052 (conf 0.994 acc 0.999) T 0.507 ECE* 0.0008 NLL 0.0092->0.0045
+[s0 val] thr 0.50: acc 0.9996 easy 1.0000 hard 0.9991 avgL eval 1.46 ECE 0.0052 (conf 0.994 acc 1.000) T 0.440 ECE* 0.0002 NLL 0.0073->0.0022
+[s0 val] thr 0.60: acc 0.9999 easy 1.0000 hard 0.9997 avgL eval 1.46 ECE 0.0047 (conf 0.995 acc 1.000) T 0.336 ECE* 0.0001 NLL 0.0057->0.0010
+[s0 val] thr 0.70: acc 0.9999 easy 1.0000 hard 0.9999 avgL eval 1.47 ECE 0.0035 (conf 0.996 acc 1.000) T 0.378 ECE* 0.0000 NLL 0.0040->0.0004
+[s0 val] thr 0.80: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.47 ECE 0.0022 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0023->0.0008
+[s0 val] thr 0.90: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.48 ECE 0.0015 (conf 0.999 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0015->0.0005
+[s0 val] thr 0.95: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.48 ECE 0.0012 (conf 0.999 acc 1.000) T 0.573 ECE* 0.0000 NLL 0.0013->0.0001
+[s0 val] thr 0.99: acc 0.9999 easy 1.0000 hard 0.9998 avgL eval 1.51 ECE 0.0008 (conf 0.999 acc 1.000) T 0.637 ECE* 0.0001 NLL 0.0012->0.0004
+[s0 test] FULL: acc 1.0000 easy 1.0000 hard 1.0000 ECE 0.0001 (conf 1.000 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0001->0.0000
+[s0 test] thr 0.10: acc 0.6482 easy 1.0000 hard 0.2833 avgL eval 1.00 ECE 0.0058 (conf 0.643 acc 0.648) T 0.697 ECE* 0.0093 NLL 0.7377->0.7336
+[s0 test] thr 0.20: acc 0.6482 easy 1.0000 hard 0.2834 avgL eval 1.00 ECE 0.0058 (conf 0.643 acc 0.648) T 0.697 ECE* 0.0092 NLL 0.7377->0.7335
+[s0 test] thr 0.30: acc 0.9940 easy 1.0000 hard 0.9878 avgL eval 1.45 ECE 0.0056 (conf 0.989 acc 0.994) T 0.579 ECE* 0.0024 NLL 0.0202->0.0159
+[s0 test] thr 0.40: acc 0.9990 easy 1.0000 hard 0.9980 avgL eval 1.46 ECE 0.0054 (conf 0.994 acc 0.999) T 0.507 ECE* 0.0007 NLL 0.0089->0.0040
+[s0 test] thr 0.50: acc 0.9996 easy 1.0000 hard 0.9993 avgL eval 1.46 ECE 0.0053 (conf 0.994 acc 1.000) T 0.440 ECE* 0.0002 NLL 0.0073->0.0020
+[s0 test] thr 0.60: acc 0.9998 easy 1.0000 hard 0.9996 avgL eval 1.46 ECE 0.0048 (conf 0.995 acc 1.000) T 0.336 ECE* 0.0001 NLL 0.0060->0.0012
+[s0 test] thr 0.70: acc 0.9999 easy 1.0000 hard 0.9999 avgL eval 1.47 ECE 0.0035 (conf 0.996 acc 1.000) T 0.378 ECE* 0.0000 NLL 0.0040->0.0006
+[s0 test] thr 0.80: acc 1.0000 easy 1.0000 hard 0.9999 avgL eval 1.47 ECE 0.0022 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0024->0.0019
+[s0 test] thr 0.90: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.48 ECE 0.0014 (conf 0.999 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0015->0.0014
+[s0 test] thr 0.95: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.48 ECE 0.0012 (conf 0.999 acc 1.000) T 0.573 ECE* 0.0000 NLL 0.0012->0.0001
+[s0 test] thr 0.99: acc 0.9999 easy 1.0000 hard 0.9998 avgL eval 1.51 ECE 0.0009 (conf 0.999 acc 1.000) T 0.637 ECE* 0.0000 NLL 0.0011->0.0003
+[s0] tau* 0.4 | val acc@tau 0.9987909197807312 avgL 1.4605454206466675 | test acc@tau 0.9990181922912598 avgL 1.4603909254074097 ECE 0.005377888091314902 ECE*(T_val) 0.0007392784199931786
+
+===== calibration seed 1: E:\file\ai\survive\arch_test\exit_scaled_s1.pt =====
+[s1 val] FULL: acc 1.0000 easy 1.0000 hard 1.0000 ECE 0.0000 (conf 1.000 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0000->0.0000
+[s1 val] thr 0.10: acc 0.9998 easy 0.9999 hard 0.9996 avgL eval 1.00 ECE 0.0058 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0000 NLL 0.0065->0.0005
+[s1 val] thr 0.20: acc 0.9998 easy 0.9999 hard 0.9996 avgL eval 1.00 ECE 0.0058 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0000 NLL 0.0065->0.0005
+[s1 val] thr 0.30: acc 0.9998 easy 0.9999 hard 0.9996 avgL eval 1.00 ECE 0.0058 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0000 NLL 0.0065->0.0005
+[s1 val] thr 0.40: acc 0.9998 easy 0.9999 hard 0.9996 avgL eval 1.00 ECE 0.0058 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0000 NLL 0.0065->0.0005
+[s1 val] thr 0.50: acc 0.9998 easy 0.9999 hard 0.9997 avgL eval 1.00 ECE 0.0058 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0000 NLL 0.0064->0.0005
+[s1 val] thr 0.60: acc 1.0000 easy 1.0000 hard 0.9999 avgL eval 1.00 ECE 0.0057 (conf 0.994 acc 1.000) T 0.199 ECE* 0.0000 NLL 0.0060->0.0002
+[s1 val] thr 0.70: acc 1.0000 easy 1.0000 hard 0.9999 avgL eval 1.00 ECE 0.0052 (conf 0.995 acc 1.000) T 0.260 ECE* 0.0000 NLL 0.0055->0.0001
+[s1 val] thr 0.80: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0046 (conf 0.995 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0047->0.0000
+[s1 val] thr 0.90: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.01 ECE 0.0038 (conf 0.996 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0038->0.0000
+[s1 val] thr 0.95: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.02 ECE 0.0031 (conf 0.997 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0032->0.0007
+[s1 val] thr 0.99: acc 0.9999 easy 1.0000 hard 0.9998 avgL eval 1.11 ECE 0.0017 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0001 NLL 0.0020->0.0052
+[s1 test] FULL: acc 1.0000 easy 1.0000 hard 1.0000 ECE 0.0001 (conf 1.000 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0001->0.0000
+[s1 test] thr 0.10: acc 0.9998 easy 1.0000 hard 0.9996 avgL eval 1.00 ECE 0.0057 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0001 NLL 0.0064->0.0005
+[s1 test] thr 0.20: acc 0.9998 easy 1.0000 hard 0.9996 avgL eval 1.00 ECE 0.0057 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0001 NLL 0.0064->0.0005
+[s1 test] thr 0.30: acc 0.9998 easy 1.0000 hard 0.9996 avgL eval 1.00 ECE 0.0057 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0001 NLL 0.0064->0.0005
+[s1 test] thr 0.40: acc 0.9998 easy 1.0000 hard 0.9996 avgL eval 1.00 ECE 0.0057 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0001 NLL 0.0064->0.0005
+[s1 test] thr 0.50: acc 0.9998 easy 1.0000 hard 0.9997 avgL eval 1.00 ECE 0.0057 (conf 0.994 acc 1.000) T 0.189 ECE* 0.0000 NLL 0.0063->0.0005
+[s1 test] thr 0.60: acc 1.0000 easy 1.0000 hard 0.9999 avgL eval 1.00 ECE 0.0056 (conf 0.994 acc 1.000) T 0.199 ECE* 0.0000 NLL 0.0060->0.0002
+[s1 test] thr 0.70: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0052 (conf 0.995 acc 1.000) T 0.260 ECE* 0.0000 NLL 0.0055->0.0001
+[s1 test] thr 0.80: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0046 (conf 0.995 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0047->0.0000
+[s1 test] thr 0.90: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.01 ECE 0.0038 (conf 0.996 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0039->0.0014
+[s1 test] thr 0.95: acc 1.0000 easy 1.0000 hard 0.9999 avgL eval 1.02 ECE 0.0031 (conf 0.997 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0033->0.0021
+[s1 test] thr 0.99: acc 0.9999 easy 1.0000 hard 0.9997 avgL eval 1.11 ECE 0.0016 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0001 NLL 0.0022->0.0098
+[s1] tau* 0.1 | val acc@tau 0.9997909069061279 avgL 1.0 | test acc@tau 0.9997909069061279 avgL 1.0 ECE 0.005732597760449764 ECE*(T_val) 5.279787291173473e-05
+
+===== calibration seed 2: E:\file\ai\survive\arch_test\exit_scaled_s2.pt =====
+[s2 val] FULL: acc 1.0000 easy 1.0000 hard 1.0000 ECE 0.0001 (conf 1.000 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0001->0.0000
+[s2 val] thr 0.10: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.20: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.30: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.40: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.50: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.60: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.70: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.80: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 val] thr 0.90: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0020 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0020->0.0000
+[s2 val] thr 0.95: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0019 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0019->0.0000
+[s2 val] thr 0.99: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.04 ECE 0.0012 (conf 0.999 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0013->0.0009
+[s2 test] FULL: acc 1.0000 easy 1.0000 hard 1.0000 ECE 0.0000 (conf 1.000 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0000->0.0000
+[s2 test] thr 0.10: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.20: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.30: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.40: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.50: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.60: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.70: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.80: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0021 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0021->0.0000
+[s2 test] thr 0.90: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0020 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0020->0.0000
+[s2 test] thr 0.95: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.00 ECE 0.0019 (conf 0.998 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0019->0.0000
+[s2 test] thr 0.99: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.04 ECE 0.0012 (conf 0.999 acc 1.000) T 0.050 ECE* 0.0000 NLL 0.0012->0.0000
+[s2] tau* 0.1 | val acc@tau 1.0 avgL 1.0 | test acc@tau 1.0 avgL 1.0 ECE 0.002063436837087947 ECE*(T_val) 0.0
+
+[saved] E:\file\ai\survive\arch_test\early_exit_more_calib.json
+{"per_seed": {"0": {"tau_star": 0.4, "val_full_acc": 1.0, "val_acc_at_tau": 0.9987909197807312, "test_full_acc": 1.0, "test_acc_at_tau": 0.9990181922912598, "test_quality_loss_pp_vs_full": 0.09818077087402344, "val_avg_layers_eval_at_tau": 1.4605454206466675, "test_avg_layers_eval_at_tau": 1.4603909254074097, "val_ece_at_tau": 0.00524750112972481, "test_ece_at_tau": 0.005377888091314902, "test_ece_at_tau_with_val_temp": 0.0007392784199931786, "test_nll_at_tau_raw": 0.008939291350543499, "test_nll_at_tau_with_val_temp": 0.00401413394138217, "temp_from_val": 0.5074072778871961, "val_full_ece": 6.072635054588105e-05, "test_full_ece": 6.10566719011496e-05, "test_full_ece_with_val_temp": 0.0, "val_full_ece_with_val_temp": 0.0, "test_full_nll_raw": 6.106180808274075e-05, "test_full_nll_with_val_temp": 0.0}, "1": {"tau_star": 0.1, "val_full_acc": 1.0, "val_acc_at_tau": 0.9997909069061279, "test_full_acc": 1.0, "test_acc_at_tau": 0.9997909069061279, "test_quality_loss_pp_vs_full": 0.02090930938720703, "val_avg_layers_eval_at_tau": 1.0, "test_avg_layers_eval_at_tau": 1.0, "val_ece_at_tau": 0.005792629947445605, "test_ece_at_tau": 0.005732597760449764, "test_ece_at_tau_with_val_temp": 5.279787291173473e-05, "test_nll_at_tau_raw": 0.006377449259161949, "test_nll_at_tau_with_val_temp": 0.000510973040945828, "temp_from_val": 0.18886164577245473, "val_full_ece": 4.9831672690126005e-05, "test_full_ece": 5.0192368030499424e-05, "test_full_ece_with_val_temp": 0.0, "val_full_ece_with_val_temp": 0.0, "test_full_nll_raw": 5.019491072744131e-05, "test_full_nll_with_val_temp": 0.0}, "2": {"tau_star": 0.1, "val_full_acc": 1.0, "val_acc_at_tau": 1.0, "test_full_acc": 1.0, "test_acc_at_tau": 1.0, "test_quality_loss_pp_vs_full": 0.0, "val_avg_layers_eval_at_tau": 1.0, "test_avg_layers_eval_at_tau": 1.0, "val_ece_at_tau": 0.002068476386503698, "test_ece_at_tau": 0.002063436837087947, "test_ece_at_tau_with_val_temp": 0.0, "test_nll_at_tau_raw": 0.002082695486024022, "test_nll_at_tau_with_val_temp": 0.0, "temp_from_val": 0.05000000000328216, "val_full_ece": 5.0217272476671404e-05, "test_full_ece": 4.99291848052863e-05, "test_full_ece_with_val_temp": 0.0, "val_full_ece_with_val_temp": 0.0, "test_full_nll_raw": 4.9928687076317146e-05, "test_full_nll_with_val_temp": 0.0}}, "pooled": {"full_val_acc_mean": 1.0, "full_test_acc_mean": 1.0, "full_val_ece_mean": 5.3591765237559486e-05, "full_test_ece_mean": 5.3726074912311773e-05, "tau_star_pooled": 0.3, "val_threshold_table": [{"threshold": 0

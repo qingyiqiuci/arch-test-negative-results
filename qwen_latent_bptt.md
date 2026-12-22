@@ -61,6 +61,6 @@
 ## 6. 文件
 
 - 脚本：`arch_test/qwen_latent_bptt.py`
-- smoke：`qwen_latent_bptt_smoke{,2,3}.json/.log`、对应 `_smoke*.pt`
-- LoRA pilot：`qwen_latent_bptt_lora.json/.log`、`qwen_latent_bptt_lora.pt`（+ `.lora` 若保存）
+- smoke：`qwen_latent_bptt_smoke{,2,3}.json/.log`；**对应 `_smoke*.pt` 未保存在归档中**（只保留 JSON/log；脚本仅在 eval 刷新 best 时保存，实际归档盘点为 0 个 `*bptt*.pt`）
+- LoRA pilot：`qwen_latent_bptt_lora.json/.log`；`qwen_latent_bptt_lora.pt` 未保存（归档中不存在 `.pt/.lora`；如需续跑只能重训，JSON/log 可复核指标）
 - 前序：`qwen_latent_proj.md`、`qwen_latent_dagger.md`、`latent_feedback.md`；计划：`VALIDATION_PLAN.md`

@@ -1,0 +1,19 @@
+D6 deep      B1  : params 1.988M base 8.27 MB peak 17.95 MB delta 9.68 MB reserved 31.46 MB
+D6 deep      B32 : params 1.988M base 17.83 MB peak 21.41 MB delta 3.57 MB reserved 33.55 MB
+D6 deep      B128: params 1.988M base 17.83 MB peak 32.13 MB delta 14.30 MB reserved 52.43 MB
+D6 loop_mid  B1  : params 0.997M base 13.87 MB peak 13.99 MB delta 0.12 MB reserved 27.26 MB
+D6 loop_mid  B32 : params 0.997M base 13.87 MB peak 17.74 MB delta 3.87 MB reserved 31.46 MB
+D6 loop_mid  B128: params 0.997M base 13.87 MB peak 29.34 MB delta 15.48 MB reserved 48.23 MB
+D6 loop_all  B1  : params 0.336M base 11.22 MB peak 11.35 MB delta 0.12 MB reserved 25.17 MB
+D6 loop_all  B32 : params 0.336M base 11.22 MB peak 15.09 MB delta 3.87 MB reserved 27.26 MB
+D6 loop_all  B128: params 0.336M base 11.22 MB peak 26.70 MB delta 15.48 MB reserved 46.14 MB
+D8 deep      B1  : params 2.649M base 20.48 MB peak 20.59 MB delta 0.11 MB reserved 33.55 MB
+D8 deep      B32 : params 2.649M base 20.48 MB peak 24.05 MB delta 3.57 MB reserved 37.75 MB
+D8 deep      B128: params 2.649M base 20.48 MB peak 34.77 MB delta 14.30 MB reserved 54.53 MB
+D8 loop_mid  B1  : params 0.997M base 13.87 MB peak 13.99 MB delta 0.12 MB reserved 27.26 MB
+D8 loop_mid  B32 : params 0.997M base 13.87 MB peak 17.74 MB delta 3.87 MB reserved 31.46 MB
+D8 loop_mid  B128: params 0.997M base 13.87 MB peak 29.34 MB delta 15.48 MB reserved 48.23 MB
+D8 loop_all  B1  : params 0.336M base 11.23 MB peak 11.35 MB delta 0.12 MB reserved 25.17 MB
+D8 loop_all  B32 : params 0.336M base 11.23 MB peak 15.10 MB delta 3.87 MB reserved 27.26 MB
+D8 loop_all  B128: params 0.336M base 11.23 MB peak 26.70 MB delta 15.48 MB reserved 46.14 MB
+saved E:\file\ai\survive\arch_test\lvd_infer_memory.json

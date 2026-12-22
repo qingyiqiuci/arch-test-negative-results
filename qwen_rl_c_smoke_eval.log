@@ -1,0 +1,7 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 3814.82it/s]
+loaded adapter arch_test/qwen_rl_c_smoke.pt on cpu in 1.1s
+[pilot smoke] 1/1 in 1.1s -> E:\file\ai\survive\arch_test\qwen_rl_c_smoke_eval.json
+  idx 0 gold='49' ok=True text=' 12 - 5 = 7\n7 * 7 = 49\n#### 49'

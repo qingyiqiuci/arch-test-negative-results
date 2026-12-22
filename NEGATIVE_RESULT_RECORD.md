@@ -17,6 +17,23 @@
 
 ---
 
+## 0.1 Round 24 更新（2026-12-22 晚；冲突处以本节为准）
+
+> 用户要求“把没做的都做完”后按 `GAP_AUDIT.md` 补测；完整报告见 `fork_async.md`、`loop_vs_depth_more.md`、`loop_more.md`、`jepa_v2.md`、`qwen_rl_c.md`、`qwen_latent_v2.md`、`early_exit_more.md`；台账 `GAP_CLOSURE_PLAN.md`。以下修正/补充 §0–§1 的历史结论。
+
+1. **#4d 异步 vs 向量化**：CUDA-stream 异步/并行分支**无收益**（总延迟 0.96–1.12× 串行、TFO 0.96–1.14×；预注册阈值未达）。但**同步 batch-3 向量化 LoRA 分支** `lora_batched` 相对串行 LoRA 0.46–0.50×（B≤128；B512 0.84–0.86×），相对当前串行 full 基线 **0.77–0.905×（B=1/32/128，快 10–23%）**，**B=512 反转（慢 1.39–1.40×）**；质量同档（LoRA R6 macro .9995/R8 .9983；full R6 .9916/R8 .9967），logit 差 ≤1.2×10⁻⁵。→ **“LoRA 只省参数、不省时间”须改为**：本实现/toy/单卡/小中 batch 存在真实 wall-clock 改善；不是 FLOPs 更少、不是异步 stream 的功劳；full 未做 grouped 优化、大 batch 下 full 更快；不能外推真实 LLM。§6 的“先证明新机制”仍适用于真实规模。
+2. **#4c 行动**：温度缩放降低 act ECE（full .0070→.0041；LoRA .0010→.0003）；5:1 代价下 full 的 Bayes 阈值/校准阈值/学习门控期望代价 .0657/.0637/.0794；端到端 gate 微调 .0772 vs .0616 → **未证明训练出的保守行动优于阈值**。真实动作/非对称代价未测；仍为操作化 proxy。
+3. **#6c 压缩/JEPA**：perceiver2 2-hop c6 **1.0000**、c9 **.9994±.0010**（原 perceiver c9 .477、learned c9 .8803）→ 原 perceiver 失败主要是架构/优化问题。JEPA-v2 在 c6 ceiling 无最终增量（jepa_ft .9989≈sup_matched .9973/sup_long 1.000；frozen .823）；同总 FLOPs 无净收益，仅早期微调 +5pp 弱正信号。**端到端 FLOPs 真降**（learned c6 0.233× none；perceiver2 c6 0.417×，前端占 50.9%），但 tiny eager **wall-clock 未普遍加速**（learned c6 B1 0.952×、B32/128 1.02–1.04×；perceiver2 慢 1.5–1.8×）。3-hop：none/learned c6 1.000；perceiver2 c6 **.9203±.0824**（−8pp，仍在升）。§1.5 的“未实测前端成本”已补。
+4. **#8**：compile 对所有 variant 加速 1.44–2.30× 但 loop 无一致优势（±4%）。**推理峰值显存**（隔离单模型 B128）：D6 deep 32.13→loop_mid 29.34/loop_all 26.70（−8.7%/−16.9%）；D8 34.77→29.34/26.70（−15.6%/−23.2%）→ 局部正结果（只省参数/显存，不省时间）。**variable-depth 旧不收敛是 bug**（K 未输入 + batch K/标签错配）；修复后 3 seeds：deep .9957、loop_mid .9633、loop_all .8582；step600 deep .709 vs loop .429/.400 → 等 FLOPs 下 deep 更快/更高。D=10/p=8 1-seed pilot deep/loop_mid 均 1.000、非饱和，loop_mid 与 deep 曲线重合（1 seed 不定论；loop_all OOM 中止）。
+5. **#1c/#2**：fixed-K=3/6/9 峰值在 K=3/6/9（.633/.590/.892，均 3/3 seeds）→ phase-lock 随训练 K 移动（K-embedding OOD 边界）；learned step-embedding 短 K 反降（Δmean K1–3 −.0439，负结果）；路由：freeze2_only .9989 vs forced .9477（3/3 seeds 正），random_from2 .9177 / random_all .6966 / 静态专家对 .49–.57 → 路由内容 + 学习式重路由都重要。
+6. **#7c T2/T3**：T2 全 520 batched：base 421/520=80.96% → RL g0/g1/g2 **436/437/446=84.55% 均值（+3.59pp）**，3/3 正、Holm 显著；120 顺序主结果仍 85→91/94/95（batched 120 为 85/91/93/94，g1/g2 各 1 题 bf16 批处理差异 idx226/idx37，按旧顺序为准）；120 pass@8 .792→.858/.875/.883。T9 符号代理：strict CoT support 不升（73.08→72.7–72.9%），first-eq +2.9–5.0pp → **无证据表明过程更忠实**；无泄漏/格式刷分。**T3 压缩版**（mine300 仅 mixed=8；20 步；KL .05/clip .2；3 seeds；仅 30/120）：30 26/26/25、120 **93/91/89（mean 91.0，+5.0pp）**、pass@8 .883/.875/.850（mean .8694）；相对 #7b/T2 无进一步增益（120 mean 91 vs 92.67/93.33），预注册严格判据仅 1/3 raw p<.05 → 弱/未确认；KL≈0、clip 命中率均值 .13%（mean .0009）、reward 第 3–5 步饱和、mixed 组 70–75% 步为 0。迁移/全520 T3 未做。
+7. **#3d 纯 latent**：P 集成 16/30、EMA β=.25 seed0 12/30（提前停）、P_rev 10/10/11（mean 10.33）→ 均未过 17 门槛、未跑 T120；仍停在旧 P 17/30（s0）/15.33（3-seed）/120 题 67/120。不能写“不可行”。
+8. **#5e**：reduce-overhead 在本机编译失败（`OverflowError`，未生成 graph）；手写 CUDA graph 仅 full 可用（.0455 vs compiled_full .0414ms，B128）；active 最优 .142–.159ms，best speedup **0.26–0.29×**，无收益；E4 val 校准/ECE 完成（τ*=.4/.1/.1，pooled .3；ECE raw .004–.006 → val-T ≤.001，但 avgL 1.00–1.46、无时间收益）；E2 31.6M full_acc .7282 未收敛（不作转正结论）；E3 Triton kernel 因 shared-memory `OutOfResources` 失败（未验证）。止损结论维持；仍需可行 fused/sparse kernel。
+
+**仍未做/边界**：T3 迁移 SVAMP/multiarith、T3 全 520、对抗 probe、KL/clip 消融未做；T120 纯 latent 按预注册未跑；EMA 仅 1/6 配置；E2 bench/E3 重试未做；完整 fused/sparse 图未实现；真实 LLM/多模态/AGI、Qwen 全参/真规模 loop、更强新训练法、full grouped 优化仍是范围外。OOM 事件：并发过多曾将显存顶到 15.7GB，已停掉非关键任务并改为串行；本文件所有新结果均来自已落盘 JSON/log。
+
+---
+
 ## 1. 路线逐项（数字、判定、边界）
 
 ### 1.1 早退出（#5 / #5b / #5c / #5d）——FLOPs 降了，时间没降

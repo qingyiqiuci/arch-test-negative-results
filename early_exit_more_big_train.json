@@ -1,0 +1,208 @@
+{
+ "meta": {
+  "updated": "2026-12-22T22:51:34+08:00",
+  "stage": "train",
+  "argv": [
+   "early_exit_more_big.py",
+   "--stage",
+   "train",
+   "--resume"
+  ],
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "torch": "2.9.1+cu128",
+  "triton_cache_dir": "C:\\triton_cache"
+ },
+ "config": {
+  "stage": "train",
+  "seeds": "0,1",
+  "T": 64,
+  "L": 10,
+  "d": 512,
+  "n_heads": 16,
+  "d_ff": 2048,
+  "steps": 1600,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "aux_w": 0.5,
+  "n_train": 30000,
+  "n_test": 2000,
+  "eval_bs": 64,
+  "thresholds": "0.5,0.7,0.9",
+  "log_every": 200,
+  "smoke_steps": 10,
+  "max_train_seconds": 900.0,
+  "hard_max_train_seconds": 1200.0,
+  "auto_second_seed": true,
+  "second_seed_limit_seconds": 300.0,
+  "reuse_ckpt": true,
+  "overwrite_ckpt": false,
+  "resume": true,
+  "weights": "auto",
+  "compile": true,
+  "bench_batches": "1,32,128",
+  "n_time": 1024,
+  "n_time_small": 128,
+  "reps": 5,
+  "reps_small": 1,
+  "n_corr": 256,
+  "warmup_bench": 2,
+  "train_out": "E:\\file\\ai\\survive\\arch_test\\early_exit_more_big_train.json",
+  "bench_out": "E:\\file\\ai\\survive\\arch_test\\early_exit_more_big_bench.json"
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "status": "completed",
+   "n_params": 31604324,
+   "config": {
+    "vocab": 10,
+    "T": 64,
+    "L": 10,
+    "d": 512,
+    "n_heads": 16,
+    "d_ff": 2048
+   },
+   "steps_run": 1600,
+   "steps_target": 1600,
+   "smoke_steps": 10,
+   "smoke_est_seconds": 157.66628728731547,
+   "max_train_seconds": 900.0,
+   "hard_max_train_seconds": 1200.0,
+   "train_seconds": 166.1514391899109,
+   "final_train_loss": 1.3108715081214906,
+   "avg_step_ms_tail": 103.10700381487071,
+   "train_loss_trace": [
+    3.6170620918273926,
+    1.9233145713806152,
+    1.9323055744171143,
+    1.4797109365463257,
+    1.4680653810501099,
+    1.4553663730621338,
+    1.4590753316879272,
+    1.4950001239776611,
+    1.472230315208435,
+    1.4570223093032837,
+    1.454817771911621,
+    1.4106014966964722,
+    1.4107766151428223,
+    1.3953710794448853,
+    1.3872053623199463,
+    1.3728928565979004,
+    1.3435128927230835,
+    1.3390023708343506,
+    1.3255361318588257,
+    1.3153190612792969
+   ],
+   "full_acc": 0.7282272577285767,
+   "full_easy": 0.9999821186065674,
+   "full_hard": 0.44640740752220154,
+   "layer_easy": [
+    0.9996071457862854,
+    0.9998214244842529,
+    0.9999285936355591,
+    1.0,
+    1.0,
+    0.9999821186065674,
+    0.9999821186065674,
+    0.9999821186065674,
+    0.9999821186065674,
+    0.9999821186065674
+   ],
+   "layer_hard": [
+    0.2040925920009613,
+    0.20927777886390686,
+    0.22366666793823242,
+    0.2407592535018921,
+    0.25046294927597046,
+    0.3001851737499237,
+    0.3362407386302948,
+    0.36872223019599915,
+    0.4122962951660156,
+    0.44640740752220154
+   ],
+   "layer_all": [
+    0.6090818047523499,
+    0.6117363572120667,
+    0.6188545227050781,
+    0.6272818446159363,
+    0.6320454478263855,
+    0.6564454436302185,
+    0.6741454601287842,
+    0.6900908946990967,
+    0.7114818096160889,
+    0.7282272577285767
+   ],
+   "thresholds": [
+    {
+     "mode": "proj",
+     "threshold": 0.5,
+     "acc": 0.6234999895095825,
+     "easy_acc": 0.9997143149375916,
+     "hard_acc": 0.23335185647010803,
+     "avg_layers_eval": 5.226627349853516,
+     "avg_layers_all": 5.832769870758057,
+     "easy_avg_layers": 1.0005357265472412,
+     "hard_avg_layers": 9.609240531921387,
+     "frac_exit_before_last": 0.5536984205245972
+    },
+    {
+     "mode": "proj",
+     "threshold": 0.7,
+     "acc": 0.6223363876342773,
+     "easy_acc": 0.9999464154243469,
+     "hard_acc": 0.2307407408952713,
+     "avg_layers_eval": 5.408181667327881,
+     "avg_layers_all": 5.991270065307617,
+     "easy_avg_layers": 1.0047142505645752,
+     "hard_avg_layers": 9.974740982055664,
+     "frac_exit_before_last": 0.45359525084495544
+    },
+    {
+     "mode": "proj",
+     "threshold": 0.9,
+     "acc": 0.6223182082176208,
+     "easy_acc": 0.9999821186065674,
+     "hard_acc": 0.23066666722297668,
+     "avg_layers_eval": 5.426691055297852,
+     "avg_layers_all": 6.0074286460876465,
+     "easy_avg_layers": 1.016785740852356,
+     "hard_avg_layers": 9.99992561340332,
+     "frac_exit_before_last": 0.4440952241420746
+    }
+   ],
+   "quality_status": "not_converged",
+   "ckpt": "E:\\file\\ai\\survive\\arch_test\\exit_big_s0.pt"
+  }
+ ],
+ "skipped_seeds": [
+  {
+   "seed": 1,
+   "reason": "seed0 not_converged"
+  }
+ ],
+ "summary": {
+  "n_trained": 1,
+  "seeds_trained": [
+   0
+  ],
+  "statuses": {
+   "0": "completed"
+  },
+  "full_acc_mean": 0.7282272577285767,
+  "proj@0.5": {
+   "acc_mean": 0.6234999895095825,
+   "avg_layers_eval_mean": 5.226627349853516
+  },
+  "proj@0.7": {
+   "acc_mean": 0.6223363876342773,
+   "avg_layers_eval_mean": 5.408181667327881
+  },
+  "proj@0.9": {
+   "acc_mean": 0.6223182082176208,
+   "avg_layers_eval_mean": 5.426691055297852
+  }
+ }
+}

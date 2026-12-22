@@ -1,0 +1,19 @@
+
+===== big model train seed 0: d=512 L=10 d_ff=2048 heads=16 steps=1600 =====
+[big s0] step 1/1600 loss 3.6171 elapsed 1.3s
+[big s0] smoke gate @step 10: elapsed 2.16s avg 97.8 ms/step -> projected 157.7s for 1600 steps (gate 900s)
+[big s0] step 200/1600 loss 1.7629 elapsed 20.2s
+[big s0] step 400/1600 loss 1.4667 elapsed 39.6s
+[big s0] step 600/1600 loss 1.4777 elapsed 59.9s
+[big s0] step 800/1600 loss 1.4326 elapsed 87.2s
+[big s0] step 1000/1600 loss 1.4021 elapsed 106.8s
+[big s0] step 1200/1600 loss 1.3721 elapsed 126.2s
+[big s0] step 1400/1600 loss 1.3414 elapsed 145.8s
+[big s0] step 1600/1600 loss 1.3109 elapsed 166.2s
+[big s0] trained 1600 steps in 166.2s; saved E:\file\ai\survive\arch_test\exit_big_s0.pt
+[big s0] full_acc 0.7282 easy 1.0000 hard 0.4464 quality_status not_converged
+  [big s0] proj@0.5: acc 0.6235 easy 0.9997 hard 0.2334 avgL eval 5.23/all 5.83 exit<last 0.554
+  [big s0] proj@0.7: acc 0.6223 easy 0.9999 hard 0.2307 avgL eval 5.41/all 5.99 exit<last 0.454
+  [big s0] proj@0.9: acc 0.6223 easy 1.0000 hard 0.2307 avgL eval 5.43/all 6.01 exit<last 0.444
+[big] skipping remaining seeds [1] (seed0 not converged)
+[train] saved E:\file\ai\survive\arch_test\early_exit_more_big_train.json; summary {"n_trained": 1, "seeds_trained": [0], "statuses": {"0": "completed"}, "full_acc_mean": 0.7282272577285767, "proj@0.5": {"acc_mean": 0.6234999895095825, "avg_layers_eval_mean": 5.226627349853516}, "proj@0.7": {"acc_mean": 0.6223363876342773, "avg_layers_eval_mean": 5.408181667327881}, "proj@0.9": {"acc_mean": 0.6223182082176208, "avg_layers_eval_mean": 5.426691055297852}}

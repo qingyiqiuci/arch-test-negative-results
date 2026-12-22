@@ -1,0 +1,10 @@
+=== qwen_latent_v2 | method=ema | n=30 | device=cuda | 2026-12-22 22:46:08 ===
+[gpu] NVIDIA GeForce RTX 5080 | mem_allocated=0.00GB mem_reserved=0.00GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 52703.68it/s]
+[load] model+adapter+tokenizer loaded in 1.7s on cuda
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+[prereg] T30: >17.0 = exceeds prev best, >=25.0 = token parity; T120: >67.0 = exceeds old P, >=77.0 = clearly, >=85.0 = token parity
+[prereg] T120 gates: ensemble/EMA/ema_ens require T30 mean > 17.0; P_rev requires T30 mean >= 15.0
+[ema] beta=0.25,init=zero seed 0: 12/30 = 0.400 in 191.5s
+
+[early_stop] 2026-12-22 22:52 +08:00: remaining EMA configs (beta=0.25 seeds 1,2; beta=0.5 seeds 0,1,2; vocabmean init; ema_ens) were NOT run per lead instruction after shared-GPU contention; beta=0.25 seed0=12/30 already clearly below 17. Partial result retained in JSON. No T120 (gate not met).

@@ -1,0 +1,2000 @@
+{
+ "meta": {
+  "created": "2026-12-22T23:12:29+08:00",
+  "python": "3.12.9",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "triton_cache_dir": "C:\\triton_cache",
+  "argv": [
+   "early_exit_more_graph.py",
+   "--resume"
+  ]
+ },
+ "config": {
+  "models": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt,E:\\file\\ai\\survive\\arch_test\\exit_scaled_s1.pt,E:\\file\\ai\\survive\\arch_test\\exit_scaled_s2.pt",
+  "seed_labels": "0,1,2",
+  "threshold": 0.5,
+  "bs": "64,128",
+  "T": 64,
+  "n_test": 2000,
+  "n_corr": 512,
+  "n_time": 1024,
+  "n_time_small": 128,
+  "reps": 5,
+  "reps_small": 1,
+  "warmup": 2,
+  "manual_graph": true,
+  "reason_diag": true,
+  "out": "E:\\file\\ai\\survive\\arch_test\\early_exit_more_graph.json",
+  "resume": true
+ },
+ "models": {
+  "0": {
+   "meta": {
+    "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+    "seed": 0,
+    "d": 256,
+    "L": 10,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "T": 64,
+    "n_params": 7937892
+   },
+   "full_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0
+   },
+   "ref_active_metrics": {
+    "acc": 0.9996363520622253,
+    "easy": 1.0,
+    "hard": 0.9992592334747314,
+    "avg_layers_eval": 1.4615999460220337,
+    "avg_layers_all": 2.418809413909912,
+    "frac_exit_before_last": 0.8888888955116272
+   },
+   "B": {
+    "B64": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 64,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.07041933593754379,
+       "eager_active": 0.2194865234379506,
+       "eager_active_v2": 0.21801337890536843,
+       "compiled_full": 0.05706308593644849,
+       "cuda_graph_full": 0.06339853515768823
+      },
+      "peak_alloc_mib": {
+       "eager_full": 120.38916015625,
+       "eager_active": 889.01513671875,
+       "eager_active_v2": 880.4541015625,
+       "compiled_full": 104.38916015625,
+       "cuda_graph_full": 80.51416015625
+      },
+      "peak_reserved_mib": {
+       "eager_full": 984.0,
+       "eager_active": 984.0,
+       "eager_active_v2": 984.0,
+       "compiled_full": 984.0,
+       "cuda_graph_full": 984.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.07008730468527347,
+        0.07022294921910088,
+        0.07041933593754379,
+        0.0705596679679843,
+        0.07073642578347972
+       ],
+       "eager_active": [
+        0.22077695312461287,
+        0.2271262695288101,
+        0.21823232421880334,
+        0.21863105468611366,
+        0.2194865234379506
+       ],
+       "eager_active_v2": [
+        0.21640292968783115,
+        0.2673030273427912,
+        0.21808935547085184,
+        0.21709716796891598,
+        0.21801337890536843
+       ],
+       "compiled_full": [
+        0.05650322265537966,
+        0.05715175781162429,
+        0.056639257813628774,
+        0.057250097654559795,
+        0.05706308593644849
+       ],
+       "cuda_graph_full": [
+        0.06321777343742951,
+        0.06339853515768823,
+        0.06342666015513032,
+        0.06357158203229574,
+        0.06331582031293692
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05706308593644849,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.21801337890536843,
+       "best_speedup_active_vs_best_full": 0.26174121158508107,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.25998446302139533,
+        "eager_active_v2": 0.26174121158508107
+       },
+       "eager_speedup_active_v2_vs_full": 0.32300465361857555,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.1444091796875e-05,
+        "mean_abs_diff": 4.2648318299143284e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.71661376953125e-05,
+        "mean_abs_diff": 9.446169997318066e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.71661376953125e-05,
+        "mean_abs_diff": 9.446169997318066e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184,
+        "avg_layers_eval": 1.462890625,
+        "avg_layers_all": 2.4199838638305664,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 2.0503997802734375e-05,
+        "mean_abs_diff": 7.018306291683984e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.1444091796875e-05,
+        "mean_abs_diff": 4.2648318299143284e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    },
+    "B128": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 128,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.048461132813315544,
+       "eager_active": 0.15872685546725052,
+       "eager_active_v2": 0.16266455077840192,
+       "compiled_full": 0.04135419921880157,
+       "cuda_graph_full": 0.045548535155148784
+      },
+      "peak_alloc_mib": {
+       "eager_full": 179.94384765625,
+       "eager_active": 1716.56591796875,
+       "eager_active_v2": 1699.8154296875,
+       "compiled_full": 147.94384765625,
+       "cuda_graph_full": 100.19384765625
+      },
+      "peak_reserved_mib": {
+       "eager_full": 1988.0,
+       "eager_active": 1988.0,
+       "eager_active_v2": 1988.0,
+       "compiled_full": 1988.0,
+       "cuda_graph_full": 1988.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.048461132813315544,
+        0.048364843749482134,
+        0.04850654297072765,
+        0.04828779297127994,
+        0.04863603515659065
+       ],
+       "eager_active": [
+        0.15718779296847174,
+        0.15872685546725052,
+        0.17288710937535257,
+        0.15689531250018263,
+        0.17276953125033856
+       ],
+       "eager_active_v2": [
+        0.15766992187593587,
+        0.1582331054663655,
+        0.17215966796868543,
+        0.16266455077840192,
+        0.1713740234379202
+       ],
+       "compiled_full": [
+        0.04135234375013397,
+        0.041564355470313785,
+        0.04131884765712357,
+        0.04164892578017998,
+        0.04135419921880157
+       ],
+       "cuda_graph_full": [
+        0.045403222657114384,
+        0.045548535155148784,
+        0.04551650390638429,
+        0.045593261717158384,
+        0.04556464843830099
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04135419921880157,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.15872685546725052,
+       "best_speedup_active_vs_best_full": 0.26053687699580247,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.26053687699580247,
+        "eager_active_v2": 0.25422994144027383
+       },
+       "eager_speedup_active_v2_vs_full": 0.2979206752879685,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9996803998947144,
+        "easy": 1.0,
+        "hard": 0.9993489384651184,
+        "avg_layers_eval": 1.462890625,
+        "avg_layers_all": 2.4199838638305664,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9996803998947144,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 2.1696090698242188e-05,
+        "mean_abs_diff": 4.94289338348608e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    }
+   },
+   "quality_v2_crosscheck": {
+    "quality_v2_acc": 0.9996363520622253,
+    "ref_active_acc": 0.9996363520622253,
+    "abs_acc_diff": 0.0,
+    "quality_v2_avg_layers_eval": 1.4615999460220337,
+    "ref_avg_layers_eval": 1.4615999460220337
+   },
+   "compile": {
+    "compiled_full_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 7.113,
+     "cudagraph_skips_delta": 0
+    },
+    "compiled_active_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": false,
+     "warnings": [],
+     "perf_hints": [],
+     "error": "BackendCompilerFailed('backend=\\'inductor\\' raised:\\nRuntimeError: Failed to import C:\\\\Users\\\\ROG\\\\AppData\\\\Local\\\\Temp\\\\torchinductor_清漪秋辞\\\\nw\\\\cnw3ktyq6cxphytu4s2tqq7gind2g3evstpnxhob72lfni5dzs5a.py\\nUnicodeDecodeError: \\'utf-8\\' codec can\\'t decode byte 0xc7 in position 1575: invalid continuation byte\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+     "seconds": 1.075,
+     "cudagraph_skips_delta": 0
+    },
+    "B64": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 3.991,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.426,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B64": {
+      "mode": "manual-cuda-graph",
+      "B": 64,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.024
+     }
+    },
+    "B128": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 3.703,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.432,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B128": {
+      "mode": "manual-cuda-graph",
+      "B": 128,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.033
+     }
+    }
+   },
+   "diagnose_done": true,
+   "cudagraph_reason_diag_active": {
+    "attempted": true,
+    "raised": true,
+    "perf_hints": [],
+    "error": "OverflowError('Python int too large to convert to C long')"
+   }
+  },
+  "1": {
+   "meta": {
+    "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s1.pt",
+    "seed": 1,
+    "d": 256,
+    "L": 10,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "T": 64,
+    "n_params": 7937892
+   },
+   "full_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0
+   },
+   "ref_active_metrics": {
+    "acc": 0.9998363852500916,
+    "easy": 0.9999821186065674,
+    "hard": 0.9996851682662964,
+    "avg_layers_eval": 1.0000636577606201,
+    "avg_layers_all": 2.000206232070923,
+    "frac_exit_before_last": 0.8888888955116272
+   },
+   "B": {
+    "B64": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 64,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.07050039062406199,
+       "eager_active": 0.20006943359263119,
+       "eager_active_v2": 0.2002961914051582,
+       "compiled_full": 0.056767382812239475,
+       "cuda_graph_full": 0.06348134765588043
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "peak_reserved_mib": {
+       "eager_full": 964.0,
+       "eager_active": 964.0,
+       "eager_active_v2": 964.0,
+       "compiled_full": 964.0,
+       "cuda_graph_full": 964.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.07030283202880128,
+        0.07107490234403713,
+        0.07107451171606272,
+        0.07050039062406199,
+        0.07036962890438758
+       ],
+       "eager_active": [
+        0.1988141601536597,
+        0.23793857421949838,
+        0.36656865234618863,
+        0.19888681640622963,
+        0.20006943359263119
+       ],
+       "eager_active_v2": [
+        0.19910634765452073,
+        0.2002961914051582,
+        0.2533255859376027,
+        0.20351767577864166,
+        0.19987519531383668
+       ],
+       "compiled_full": [
+        0.05664335937538567,
+        0.057180078126606304,
+        0.056767382812239475,
+        0.05693808593676408,
+        0.05675888671774487
+       ],
+       "cuda_graph_full": [
+        0.06348134765588043,
+        0.06365673828057083,
+        0.06339121093645872,
+        0.06345341796887283,
+        0.06371074218591843
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.056767382812239475,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.20006943359263119,
+       "best_speedup_active_vs_best_full": 0.28373840917561477,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.28373840917561477,
+        "eager_active_v2": 0.28341718538926525
+       },
+       "eager_speedup_active_v2_vs_full": 0.35198068485213546,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 4.154720159021963e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 9.726620646688389e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 9.726620646688389e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301,
+        "avg_layers_eval": 1.0000710487365723,
+        "avg_layers_all": 2.000123977661133,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.239776611328125e-05,
+        "mean_abs_diff": 6.95731614541728e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 4.154720159021963e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    },
+    "B128": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 128,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.048630273436600646,
+       "eager_active": 0.14768632812689475,
+       "eager_active_v2": 0.14214863281480916,
+       "compiled_full": 0.04140322265655527,
+       "cuda_graph_full": 0.045425585938119184
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "cuda_graph_full": 60.19921875
+      },
+      "peak_reserved_mib": {
+       "eager_full": 1948.0,
+       "eager_active": 1948.0,
+       "eager_active_v2": 1948.0,
+       "compiled_full": 1948.0,
+       "cuda_graph_full": 1948.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.048630273436600646,
+        0.04837812499758343,
+        0.048748437500023556,
+        0.04860302734499555,
+        0.04871962890717896
+       ],
+       "eager_active": [
+        0.14768632812689475,
+        0.1542785156267712,
+        0.1545711914054948,
+        0.13890136718686108,
+        0.1395275390621009
+       ],
+       "eager_active_v2": [
+        0.1548088867160402,
+        0.15555498046992966,
+        0.14214863281480916,
+        0.14059541015498667,
+        0.14011464843832755
+       ],
+       "compiled_full": [
+        0.04140322265655527,
+        0.04165341796991129,
+        0.041382421876789977,
+        0.04164580078125368,
+        0.04139316406437388
+       ],
+       "cuda_graph_full": [
+        0.045297656249942975,
+        0.04544902343894819,
+        0.045307421874696274,
+        0.045425585938119184,
+        0.045432714841808775
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04140322265655527,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.14214863281480916,
+       "best_speedup_active_vs_best_full": 0.2912671183443268,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.28034567032488533,
+        "eager_active_v2": 0.2912671183443268
+       },
+       "eager_speedup_active_v2_vs_full": 0.34210862583501617,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 0.9999289512634277,
+        "easy": 1.0,
+        "hard": 0.9998553395271301,
+        "avg_layers_eval": 1.0000710487365723,
+        "avg_layers_all": 2.000123977661133,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 0.9999289512634277,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.6316771507263184e-05,
+        "mean_abs_diff": 5.053431664236996e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    }
+   },
+   "quality_v2_crosscheck": {
+    "quality_v2_acc": 0.9998363852500916,
+    "ref_active_acc": 0.9998363852500916,
+    "abs_acc_diff": 0.0,
+    "quality_v2_avg_layers_eval": 1.0000636577606201,
+    "ref_avg_layers_eval": 1.0000636577606201
+   },
+   "compile": {
+    "compiled_full_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 0.013,
+     "cudagraph_skips_delta": 0
+    },
+    "compiled_active_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": false,
+     "warnings": [],
+     "perf_hints": [],
+     "error": "BackendCompilerFailed('backend=\\'inductor\\' raised:\\nRuntimeError: Failed to import C:\\\\Users\\\\ROG\\\\AppData\\\\Local\\\\Temp\\\\torchinductor_清漪秋辞\\\\nw\\\\cnw3ktyq6cxphytu4s2tqq7gind2g3evstpnxhob72lfni5dzs5a.py\\nUnicodeDecodeError: \\'utf-8\\' codec can\\'t decode byte 0xc7 in position 1575: invalid continuation byte\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+     "seconds": 0.076,
+     "cudagraph_skips_delta": 0
+    },
+    "B64": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.024,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.005,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B64": {
+      "mode": "manual-cuda-graph",
+      "B": 64,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.026
+     }
+    },
+    "B128": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.007,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.004,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B128": {
+      "mode": "manual-cuda-graph",
+      "B": 128,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.03
+     }
+    }
+   }
+  },
+  "2": {
+   "meta": {
+    "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s2.pt",
+    "seed": 2,
+    "d": 256,
+    "L": 10,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "T": 64,
+    "n_params": 7937892
+   },
+   "full_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0
+   },
+   "ref_active_metrics": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0,
+    "avg_layers_eval": 1.0,
+    "avg_layers_all": 2.0,
+    "frac_exit_before_last": 0.8888888955116272
+   },
+   "B": {
+    "B64": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 64,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.07104033203120252,
+       "eager_active": 0.38410195312366113,
+       "eager_active_v2": 0.369558203125564,
+       "compiled_full": 0.05666748047161718,
+       "cuda_graph_full": 0.06347187499855522
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "peak_reserved_mib": {
+       "eager_full": 964.0,
+       "eager_active": 964.0,
+       "eager_active_v2": 964.0,
+       "compiled_full": 964.0,
+       "cuda_graph_full": 964.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.07120830078122253,
+        0.07092285156318212,
+        0.07107744140810723,
+        0.0706921874993327,
+        0.07104033203120252
+       ],
+       "eager_active": [
+        0.3604022460947931,
+        0.4118777343755653,
+        0.38410195312366113,
+        0.19618388671815978,
+        0.41497451172034516
+       ],
+       "eager_active_v2": [
+        0.42232871093972335,
+        0.42406718749887773,
+        0.2042791015597345,
+        0.19904902343981234,
+        0.369558203125564
+       ],
+       "compiled_full": [
+        0.05666748047161718,
+        0.057172363280955096,
+        0.056629199217894666,
+        0.0571523437500332,
+        0.05657666015679297
+       ],
+       "cuda_graph_full": [
+        0.06342880859477873,
+        0.06360156249840543,
+        0.06347187499855522,
+        0.06354160156263333,
+        0.06328828125035102
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05666748047161718,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.369558203125564,
+       "best_speedup_active_vs_best_full": 0.15333844572342883,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.14753239344600041,
+        "eager_active_v2": 0.15333844572342883
+       },
+       "eager_speedup_active_v2_vs_full": 0.19223042928116335,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.33514404296875e-05,
+        "mean_abs_diff": 4.5144648197492643e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.52587890625e-05,
+        "mean_abs_diff": 7.894308851064125e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.52587890625e-05,
+        "mean_abs_diff": 7.894308851064125e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0,
+        "avg_layers_eval": 1.0,
+        "avg_layers_all": 2.0,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.430511474609375e-05,
+        "mean_abs_diff": 6.720621854583442e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 1.33514404296875e-05,
+        "mean_abs_diff": 4.5144648197492643e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    },
+    "B128": {
+     "n_correctness": 512,
+     "variants": {
+      "eager_full": "full",
+      "eager_active": "active",
+      "eager_active_v2": "active",
+      "compiled_full": "full",
+      "cuda_graph_full": "full"
+     },
+     "cudagraph_used": {
+      "eager_full": false,
+      "eager_active": false,
+      "eager_active_v2": false,
+      "compiled_full": false,
+      "cuda_graph_full": true
+     },
+     "timing": {
+      "B": 128,
+      "n": 1024,
+      "n_requested": 1024,
+      "reps": 5,
+      "ms_per_seq": {
+       "eager_full": 0.04853359374834554,
+       "eager_active": 0.14526201172060382,
+       "eager_active_v2": 0.15288974609362072,
+       "compiled_full": 0.04150361328214558,
+       "cuda_graph_full": 0.04544599609346278
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "cuda_graph_full": 60.19921875
+      },
+      "peak_reserved_mib": {
+       "eager_full": 1948.0,
+       "eager_active": 1948.0,
+       "eager_active_v2": 1948.0,
+       "compiled_full": 1948.0,
+       "cuda_graph_full": 1948.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        0.04859843749827064,
+        0.048517675779180536,
+        0.04853359374834554,
+        0.048350000000141335,
+        0.04878916015726986
+       ],
+       "eager_active": [
+        0.14033828125192827,
+        0.13807246093477943,
+        0.15208623047158198,
+        0.14526201172060382,
+        0.15223916015472128
+       ],
+       "eager_active_v2": [
+        0.14046992187388696,
+        0.14155117187542032,
+        0.15288974609362072,
+        0.1543569335922257,
+        0.1543951171889546
+       ],
+       "compiled_full": [
+        0.04150361328214558,
+        0.04171933593610788,
+        0.04137998046971347,
+        0.04165371093733938,
+        0.04142109374782876
+       ],
+       "cuda_graph_full": [
+        0.04540732421887128,
+        0.04562705078114959,
+        0.04542861328005188,
+        0.045646386716668985,
+        0.04544599609346278
+       ]
+      },
+      "errors": {},
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04150361328214558,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.14526201172060382,
+       "best_speedup_active_vs_best_full": 0.2857155342304732,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2857155342304732,
+        "eager_active_v2": 0.2714610648691326
+       },
+       "eager_speedup_active_v2_vs_full": 0.31744178395473566,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      },
+      "failed_variants": {}
+     },
+     "correctness": {
+      "eager_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": null,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "eager_active_v2": {
+       "vs": "eager_active_v2",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "exit_layer_match": 1.0,
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0,
+        "avg_layers_eval": 1.0,
+        "avg_layers_all": 2.0,
+        "frac_exit_before_last": 0.8888888955116272
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "compiled_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 6.332993507385254e-06,
+        "mean_abs_diff": 4.480600352962938e-07,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      },
+      "cuda_graph_full": {
+       "vs": "eager_full",
+       "logits": {
+        "shape_ok": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "argmax_match_frac": 1.0,
+        "n_elements": 322560
+       },
+       "metrics": {
+        "acc": 1.0,
+        "easy": 1.0,
+        "hard": 1.0
+       },
+       "ref_acc": 1.0,
+       "valid": true
+      }
+     }
+    }
+   },
+   "quality_v2_crosscheck": {
+    "quality_v2_acc": 1.0,
+    "ref_active_acc": 1.0,
+    "abs_acc_diff": 0.0,
+    "quality_v2_avg_layers_eval": 1.0,
+    "ref_avg_layers_eval": 1.0
+   },
+   "compile": {
+    "compiled_full_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": true,
+     "warnings": [],
+     "perf_hints": [],
+     "seconds": 0.012,
+     "cudagraph_skips_delta": 0
+    },
+    "compiled_active_default": {
+     "mode": "default",
+     "dynamic": true,
+     "ok": false,
+     "warnings": [],
+     "perf_hints": [],
+     "error": "BackendCompilerFailed('backend=\\'inductor\\' raised:\\nRuntimeError: Failed to import C:\\\\Users\\\\ROG\\\\AppData\\\\Local\\\\Temp\\\\torchinductor_清漪秋辞\\\\nw\\\\cnw3ktyq6cxphytu4s2tqq7gind2g3evstpnxhob72lfni5dzs5a.py\\nUnicodeDecodeError: \\'utf-8\\' codec can\\'t decode byte 0xc7 in position 1575: invalid continuation byte\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+     "seconds": 0.069,
+     "cudagraph_skips_delta": 0
+    },
+    "B64": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.026,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 64,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.004,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B64": {
+      "mode": "manual-cuda-graph",
+      "B": 64,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.023
+     }
+    },
+    "B128": {
+     "compiled_full_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.007,
+      "cudagraph_skips_delta": 0
+     },
+     "compiled_active_reduce_overhead": {
+      "mode": "reduce-overhead",
+      "dynamic": false,
+      "B": 128,
+      "ok": false,
+      "warnings": [],
+      "perf_hints": [],
+      "cudagraph_skipped": false,
+      "cudagraph_used": false,
+      "error": "OverflowError('Python int too large to convert to C long')",
+      "seconds": 0.004,
+      "cudagraph_skips_delta": 0
+     },
+     "cuda_graph_full_B128": {
+      "mode": "manual-cuda-graph",
+      "B": 128,
+      "ok": true,
+      "cudagraph_skipped": false,
+      "cudagraph_used": true,
+      "seconds": 0.029
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "per_B": {
+   "B64": {
+    "per_label": {
+     "0": {
+      "ms_per_seq": {
+       "eager_full": 0.07041933593754379,
+       "eager_active": 0.2194865234379506,
+       "eager_active_v2": 0.21801337890536843,
+       "compiled_full": 0.05706308593644849,
+       "cuda_graph_full": 0.06339853515768823
+      },
+      "peak_alloc_mib": {
+       "eager_full": 120.38916015625,
+       "eager_active": 889.01513671875,
+       "eager_active_v2": 880.4541015625,
+       "compiled_full": 104.38916015625,
+       "cuda_graph_full": 80.51416015625
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05706308593644849,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.21801337890536843,
+       "best_speedup_active_vs_best_full": 0.26174121158508107,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.25998446302139533,
+        "eager_active_v2": 0.26174121158508107
+       },
+       "eager_speedup_active_v2_vs_full": 0.32300465361857555,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "1": {
+      "ms_per_seq": {
+       "eager_full": 0.07050039062406199,
+       "eager_active": 0.20006943359263119,
+       "eager_active_v2": 0.2002961914051582,
+       "compiled_full": 0.056767382812239475,
+       "cuda_graph_full": 0.06348134765588043
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.056767382812239475,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.20006943359263119,
+       "best_speedup_active_vs_best_full": 0.28373840917561477,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.28373840917561477,
+        "eager_active_v2": 0.28341718538926525
+       },
+       "eager_speedup_active_v2_vs_full": 0.35198068485213546,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "2": {
+      "ms_per_seq": {
+       "eager_full": 0.07104033203120252,
+       "eager_active": 0.38410195312366113,
+       "eager_active_v2": 0.369558203125564,
+       "compiled_full": 0.05666748047161718,
+       "cuda_graph_full": 0.06347187499855522
+      },
+      "peak_alloc_mib": {
+       "eager_full": 100.0771484375,
+       "eager_active": 868.703125,
+       "eager_active_v2": 860.14208984375,
+       "compiled_full": 84.0771484375,
+       "cuda_graph_full": 60.2021484375
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.05666748047161718,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.369558203125564,
+       "best_speedup_active_vs_best_full": 0.15333844572342883,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.14753239344600041,
+        "eager_active_v2": 0.15333844572342883
+       },
+       "eager_speedup_active_v2_vs_full": 0.19223042928116335,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     }
+    },
+    "variant_aggregate": {
+     "compiled_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.056832649740101715,
+      "median_ms": 0.056767382812239475,
+      "min_ms": 0.05666748047161718,
+      "max_ms": 0.05706308593644849
+     },
+     "cuda_graph_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.06345058593737463,
+      "median_ms": 0.06347187499855522,
+      "min_ms": 0.06339853515768823,
+      "max_ms": 0.06348134765588043
+     },
+     "eager_active": {
+      "n_seeds": 3,
+      "mean_ms": 0.2678859700514143,
+      "median_ms": 0.2194865234379506,
+      "min_ms": 0.20006943359263119,
+      "max_ms": 0.38410195312366113
+     },
+     "eager_active_v2": {
+      "n_seeds": 3,
+      "mean_ms": 0.2626225911453635,
+      "median_ms": 0.21801337890536843,
+      "min_ms": 0.2002961914051582,
+      "max_ms": 0.369558203125564
+     },
+     "eager_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.07065335286426944,
+      "median_ms": 0.07050039062406199,
+      "min_ms": 0.07041933593754379,
+      "max_ms": 0.07104033203120252
+     }
+    },
+    "n_seeds_with_speedup": 3,
+    "best_speedup_mean": 0.2329393554947082,
+    "best_speedup_min": 0.15333844572342883,
+    "best_speedup_max": 0.28373840917561477,
+    "any_seed_active_faster_than_best_full": false,
+    "all_seeds_active_faster_than_best_full": false,
+    "n_seeds_with_graph_active": 0,
+    "graph_active_speedup_mean": null,
+    "graph_active_speedup_min": null,
+    "graph_active_speedup_max": null,
+    "any_seed_graph_active_faster_than_best_full": false
+   },
+   "B128": {
+    "per_label": {
+     "0": {
+      "ms_per_seq": {
+       "eager_full": 0.048461132813315544,
+       "eager_active": 0.15872685546725052,
+       "eager_active_v2": 0.16266455077840192,
+       "compiled_full": 0.04135419921880157,
+       "cuda_graph_full": 0.045548535155148784
+      },
+      "peak_alloc_mib": {
+       "eager_full": 179.94384765625,
+       "eager_active": 1716.56591796875,
+       "eager_active_v2": 1699.8154296875,
+       "compiled_full": 147.94384765625,
+       "cuda_graph_full": 100.19384765625
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04135419921880157,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.15872685546725052,
+       "best_speedup_active_vs_best_full": 0.26053687699580247,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.26053687699580247,
+        "eager_active_v2": 0.25422994144027383
+       },
+       "eager_speedup_active_v2_vs_full": 0.2979206752879685,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "1": {
+      "ms_per_seq": {
+       "eager_full": 0.048630273436600646,
+       "eager_active": 0.14768632812689475,
+       "eager_active_v2": 0.14214863281480916,
+       "compiled_full": 0.04140322265655527,
+       "cuda_graph_full": 0.045425585938119184
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "cuda_graph_full": 60.19921875
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04140322265655527,
+       "best_active_name": "eager_active_v2",
+       "best_active_ms": 0.14214863281480916,
+       "best_speedup_active_vs_best_full": 0.2912671183443268,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.28034567032488533,
+        "eager_active_v2": 0.2912671183443268
+       },
+       "eager_speedup_active_v2_vs_full": 0.34210862583501617,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     },
+     "2": {
+      "ms_per_seq": {
+       "eager_full": 0.04853359374834554,
+       "eager_active": 0.14526201172060382,
+       "eager_active_v2": 0.15288974609362072,
+       "compiled_full": 0.04150361328214558,
+       "cuda_graph_full": 0.04544599609346278
+      },
+      "peak_alloc_mib": {
+       "eager_full": 139.94921875,
+       "eager_active": 1675.8251953125,
+       "eager_active_v2": 1659.82080078125,
+       "compiled_full": 107.94921875,
+       "cuda_graph_full": 60.19921875
+      },
+      "speedup": {
+       "best_full_name": "compiled_full",
+       "best_full_ms": 0.04150361328214558,
+       "best_active_name": "eager_active",
+       "best_active_ms": 0.14526201172060382,
+       "best_speedup_active_vs_best_full": 0.2857155342304732,
+       "active_vs_best_full_per_variant": {
+        "eager_active": 0.2857155342304732,
+        "eager_active_v2": 0.2714610648691326
+       },
+       "eager_speedup_active_v2_vs_full": 0.31744178395473566,
+       "cudagraph_used": {
+        "eager_full": false,
+        "eager_active": false,
+        "eager_active_v2": false,
+        "compiled_full": false,
+        "cuda_graph_full": true
+       },
+       "active_graph_variants": [],
+       "full_graph_variants": [
+        "cuda_graph_full"
+       ],
+       "best_active_graph_name": null,
+       "best_active_graph_ms": null,
+       "cudagraph_active_speedup_vs_best_full": null,
+       "cudagraph_active_speedup_vs_best_full_graph": null
+      }
+     }
+    },
+    "variant_aggregate": {
+     "compiled_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.04142034505250081,
+      "median_ms": 0.04140322265655527,
+      "min_ms": 0.04135419921880157,
+      "max_ms": 0.04150361328214558
+     },
+     "cuda_graph_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.045473372395576916,
+      "median_ms": 0.04544599609346278,
+      "min_ms": 0.045425585938119184,
+      "max_ms": 0.045548535155148784
+     },
+     "eager_active": {
+      "n_seeds": 3,
+      "mean_ms": 0.1505583984382497,
+      "median_ms": 0.14768632812689475,
+      "min_ms": 0.14526201172060382,
+      "max_ms": 0.15872685546725052
+     },
+     "eager_active_v2": {
+      "n_seeds": 3,
+      "mean_ms": 0.15256764322894392,
+      "median_ms": 0.15288974609362072,
+      "min_ms": 0.14214863281480916,
+      "max_ms": 0.16266455077840192
+     },
+     "eager_full": {
+      "n_seeds": 3,
+      "mean_ms": 0.048541666666087245,
+      "median_ms": 0.04853359374834554,
+      "min_ms": 0.048461132813315544,
+      "max_ms": 0.048630273436600646
+     }
+    },
+    "n_seeds_with_speedup": 3,
+    "best_speedup_mean": 0.27917317652353413,
+    "best_speedup_min": 0.26053687699580247,
+    "best_speedup_max": 0.2912671183443268,
+    "any_seed_active_faster_than_best_full": false,
+    "all_seeds_active_faster_than_best_full": false,
+    "n_seeds_with_graph_active": 0,
+    "graph_active_speedup_mean": null,
+    "graph_active_speedup_min": null,
+    "graph_active_speedup_max": null,
+    "any_seed_graph_active_faster_than_best_full": false
+   }
+  }
+ }
+}

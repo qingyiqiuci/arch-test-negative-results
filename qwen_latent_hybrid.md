@@ -104,6 +104,6 @@
 ## 5. 文件
 
 - 脚本：`arch_test/qwen_latent_hybrid.py`、`arch_test/qwen_latent_bptt.py`（新 full-chain 设置）
-- 结果：`arch_test/qwen_latent_hybrid.json/.log`；`qwen_latent_hybrid_120.json/.log`（120 题）；`qwen_latent_hybrid_controls.json/.log`（对照）；`qwen_latent_fullbptt.json/.log/.pt`；smoke：`qwen_latent_fullbptt_smoke.*`
+- 结果：`arch_test/qwen_latent_hybrid.json/.log`；`qwen_latent_hybrid_120.json/.log`（120 题）；`qwen_latent_hybrid_controls.json/.log`（对照）；`qwen_latent_fullbptt.json/.log`；smoke：`qwen_latent_fullbptt_smoke.*`。**`qwen_latent_fullbptt.pt` 未保存在归档中**（目录实测无 `*bptt*.pt`；只保留 JSON/log 指标）。
 - 前序：`qwen_latent_proj.md`、`qwen_latent_dagger.md`、`qwen_latent_bptt.md`
 - 计划：`arch_test/VALIDATION_PLAN.md`

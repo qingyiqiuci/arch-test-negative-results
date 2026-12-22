@@ -1,0 +1,56 @@
+
+===== jepa_cost.py start 2026-12-22 23:11:15 smoke=False torch=2.9.1+cu128 dev=cuda =====
+gpu: NVIDIA GeForce RTX 5080
+[flops] none_c1: params 536200 (front 3584) front 0.000M backbone 20.664M e2e 20.664M direct 20.664M
+[flops] learned_c6: params 632712 (front 102016) front 0.590M backbone 4.229M e2e 4.819M direct 4.819M
+[flops] learned_c9: params 681736 (front 151168) front 0.590M backbone 3.166M e2e 3.756M direct 3.756M
+[flops] perceiver_c6: params 600968 (front 70272) front 1.404M backbone 4.229M e2e 5.633M direct 5.633M
+[flops] perceiver_c9: params 600712 (front 70144) front 1.329M backbone 3.166M e2e 4.495M direct 4.495M
+[flops] perceiver2_c6: params 932488 (front 401792) front 4.390M backbone 4.229M e2e 8.619M direct 8.619M
+[flops] perceiver2_c9: params 932232 (front 401664) front 3.711M backbone 3.166M e2e 6.877M direct 6.877M
+[time B1] none_c1: e2e 1.1553 ms/seq (cuda) 1.1556 (wall) | front 0.0405 (cuda) 0.0406 (wall)
+[time B1] learned_c6: e2e 1.0713 ms/seq (cuda) 1.0841 (wall) | front 0.0570 (cuda) 0.0572 (wall)
+[time B1] learned_c9: e2e 1.0979 ms/seq (cuda) 1.0983 (wall) | front 0.0582 (cuda) 0.0584 (wall)
+[time B1] perceiver_c6: e2e 1.3030 ms/seq (cuda) 1.3033 (wall) | front 0.1904 (cuda) 0.1907 (wall)
+[time B1] perceiver_c9: e2e 1.3039 ms/seq (cuda) 1.3041 (wall) | front 0.1901 (cuda) 0.1903 (wall)
+[time B1] perceiver2_c6: e2e 1.7524 ms/seq (cuda) 1.7526 (wall) | front 0.6558 (cuda) 0.6560 (wall)
+[time B1] perceiver2_c9: e2e 1.7206 ms/seq (cuda) 1.7208 (wall) | front 0.6492 (cuda) 0.6494 (wall)
+[time B32] none_c1: e2e 0.0360 ms/seq (cuda) 0.0361 (wall) | front 0.0013 (cuda) 0.0013 (wall)
+[time B32] learned_c6: e2e 0.0372 ms/seq (cuda) 0.0372 (wall) | front 0.0020 (cuda) 0.0020 (wall)
+[time B32] learned_c9: e2e 0.0365 ms/seq (cuda) 0.0365 (wall) | front 0.0020 (cuda) 0.0020 (wall)
+[time B32] perceiver_c6: e2e 0.0461 ms/seq (cuda) 0.0462 (wall) | front 0.0080 (cuda) 0.0080 (wall)
+[time B32] perceiver_c9: e2e 0.0457 ms/seq (cuda) 0.0457 (wall) | front 0.0080 (cuda) 0.0080 (wall)
+[time B32] perceiver2_c6: e2e 0.0641 ms/seq (cuda) 0.0641 (wall) | front 0.0274 (cuda) 0.0274 (wall)
+[time B32] perceiver2_c9: e2e 0.0642 ms/seq (cuda) 0.0643 (wall) | front 0.0276 (cuda) 0.0276 (wall)
+[time B128] none_c1: e2e 0.0088 ms/seq (cuda) 0.0088 (wall) | front 0.0003 (cuda) 0.0003 (wall)
+[time B128] learned_c6: e2e 0.0091 ms/seq (cuda) 0.0092 (wall) | front 0.0005 (cuda) 0.0005 (wall)
+[time B128] learned_c9: e2e 0.0092 ms/seq (cuda) 0.0092 (wall) | front 0.0005 (cuda) 0.0005 (wall)
+[time B128] perceiver_c6: e2e 0.0114 ms/seq (cuda) 0.0114 (wall) | front 0.0020 (cuda) 0.0020 (wall)
+[time B128] perceiver_c9: e2e 0.0115 ms/seq (cuda) 0.0116 (wall) | front 0.0020 (cuda) 0.0020 (wall)
+[time B128] perceiver2_c6: e2e 0.0159 ms/seq (cuda) 0.0159 (wall) | front 0.0068 (cuda) 0.0068 (wall)
+[time B128] perceiver2_c9: e2e 0.0161 ms/seq (cuda) 0.0161 (wall) | front 0.0069 (cuda) 0.0069 (wall)
+[mem] none_c1: infer peak B=128 37.8 MB
+[mem] learned_c6: infer peak B=128 31.2 MB
+[mem] learned_c9: infer peak B=128 30.7 MB
+[mem] perceiver_c6: infer peak B=128 34.1 MB
+[mem] perceiver_c9: infer peak B=128 34.1 MB
+[mem] perceiver2_c6: infer peak B=128 34.5 MB
+[mem] perceiver2_c9: infer peak B=128 34.3 MB
+[trainflops] none_c1: sup step 7.982 GFLOPs (fwd+bwd, B=128)
+[trainflops] learned_c6: sup step 1.853 GFLOPs (fwd+bwd, B=128)
+[trainflops] perceiver_c6: sup step 2.165 GFLOPs (fwd+bwd, B=128)
+[trainflops] perceiver_c9: sup step 1.727 GFLOPs (fwd+bwd, B=128)
+[trainflops] perceiver2_c6: sup step 3.316 GFLOPs (fwd+bwd, B=128)
+[trainflops] perceiver2_c9: sup step 2.645 GFLOPs (fwd+bwd, B=128)
+[trainflops] perceiver2_c6: JEPA pre step 3.412 GFLOPs (fwd+bwd, B=128)
+[trainflops] perceiver2_c9: JEPA pre step 2.673 GFLOPs (fwd+bwd, B=128)
+saved E:\file\ai\survive\arch_test\jepa_cost.json
+===== summary: e2e FLOPs/seq, wall ms/seq (B1/32/128), peak MB =====
+none_c1: FLOPs 20.664M (1.000x none) front 0.000M | B1 1.1556 B32 0.0361 B128 0.0088 ms/seq | mem 37.8MB
+learned_c6: FLOPs 4.819M (0.233x none) front 0.590M | B1 1.0841 B32 0.0372 B128 0.0092 ms/seq | mem 31.2MB
+learned_c9: FLOPs 3.756M (0.182x none) front 0.590M | B1 1.0983 B32 0.0365 B128 0.0092 ms/seq | mem 30.7MB
+perceiver_c6: FLOPs 5.633M (0.273x none) front 1.404M | B1 1.3033 B32 0.0462 B128 0.0114 ms/seq | mem 34.1MB
+perceiver_c9: FLOPs 4.495M (0.218x none) front 1.329M | B1 1.3041 B32 0.0457 B128 0.0116 ms/seq | mem 34.1MB
+perceiver2_c6: FLOPs 8.619M (0.417x none) front 4.390M | B1 1.7526 B32 0.0641 B128 0.0159 ms/seq | mem 34.5MB
+perceiver2_c9: FLOPs 6.877M (0.333x none) front 3.711M | B1 1.7208 B32 0.0643 B128 0.0161 ms/seq | mem 34.3MB
+===== jepa_cost.py done 2026-12-22 23:11:30 =====

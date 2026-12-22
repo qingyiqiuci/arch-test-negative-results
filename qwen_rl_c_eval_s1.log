@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   8%|��         | 23/290 [00:00<00:01, 199.99it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 2035.09it/s]
+loaded adapter arch_test/qwen_rl_c_s1.pt on cuda in 1.3s
+[eval s1] greedy30 26/30 = 0.8667 in 6.2s
+[eval s1] greedy120 91/120 = 0.7583 in 17.7s
+[eval s1] pass@8_120 [('1', 0.726), ('2', 0.783), ('4', 0.828), ('8', 0.875)] mean_reward 0.726 in 115.3s
+[eval s1] main done -> E:\file\ai\survive\arch_test\qwen_rl_c_eval_s1.json (139.2s this run)

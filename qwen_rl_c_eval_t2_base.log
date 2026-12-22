@@ -1,0 +1,11 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   7%|��         | 19/290 [00:00<00:01, 155.10it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1526.31it/s]
+loaded adapter ckpt_QM8_MAWPS_full_s0/adapter.pt on cuda in 1.3s
+[eval t2_base] greedy520 421/520 = 0.8096 in 174.2s
+[eval t2_base] greedy30 (derived) 25/30 = 0.8333
+[eval t2_base] greedy120 (derived) 85/120 = 0.7083
+[eval t2_base] pass@8_120 [('1', 0.677), ('2', 0.729), ('4', 0.767), ('8', 0.792)] mean_reward 0.677 in 304.2s
+[eval t2_base] main done -> E:\file\ai\survive\arch_test\qwen_rl_c_eval_t2_base.json (478.4s this run)

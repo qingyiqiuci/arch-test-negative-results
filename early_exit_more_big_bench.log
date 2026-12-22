@@ -1,0 +1,1 @@
+[bench] seeds=[0] weight_source=trained (using existing trained checkpoints (quality_status per checkpoint; non-converged checkpoints are timing-only); missing seeds skipped)

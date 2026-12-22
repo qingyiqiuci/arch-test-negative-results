@@ -1,0 +1,51 @@
+D:\python1123\Lib\site-packages\torch\_inductor\compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+D:\python1123\Lib\site-packages\torch\_inductor\lowering.py:7242: UserWarning: 
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+D:\python1123\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+D:\python1123\Lib\site-packages\torch\_inductor\lowering.py:7242: UserWarning: 
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+D:\python1123\Lib\site-packages\torch\_inductor\lowering.py:7242: UserWarning: 
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+[D6 B128] eager_deep=0.0318 eager_loop_mid=0.0346 eager_loop_all=0.0349 compiled_deep=0.0160 compiled_loop_mid=0.0156 compiled_loop_all=0.0156
+[D6 B512] eager_deep=0.0084 eager_loop_mid=0.0094 eager_loop_all=0.0098 compiled_deep=0.0058 compiled_loop_mid=0.0060 compiled_loop_all=0.0058
+D:\python1123\Lib\site-packages\torch\_inductor\lowering.py:7242: UserWarning: 
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+D:\python1123\Lib\site-packages\torch\_inductor\lowering.py:7242: UserWarning: 
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+D:\python1123\Lib\site-packages\torch\_inductor\lowering.py:7242: UserWarning: 
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+[D8 B128] eager_deep=0.0580 eager_loop_mid=0.0634 eager_loop_all=0.0622 compiled_deep=0.0282 compiled_loop_mid=0.0290 compiled_loop_all=0.0271
+[D8 B512] eager_deep=0.0154 eager_loop_mid=0.0153 eager_loop_all=0.0161 compiled_deep=0.0079 compiled_loop_mid=0.0076 compiled_loop_all=0.0080
+saved E:\file\ai\survive\arch_test\lvd_compile_mem.json

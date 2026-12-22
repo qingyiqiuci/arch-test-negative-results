@@ -1,0 +1,596 @@
+{
+ "config": {
+  "ckpt_dir": "E:\\file\\ai\\survive\\arch_test",
+  "variants": "lora,full",
+  "R": 6,
+  "seeds": "0,1,2",
+  "c_wrong": 5.0,
+  "c_abstain": 1.0,
+  "steps": 300,
+  "bs": 256,
+  "lr_model": 5e-05,
+  "lr_gate": 0.002,
+  "lambda_cost": 1.0,
+  "out": "E:\\file\\ai\\survive\\arch_test\\fork_gate_ft.json"
+ },
+ "runs": [
+  {
+   "variant": "lora",
+   "R": 6,
+   "seed": 0,
+   "gate": {
+    "coverage": 1.0,
+    "selective_err": 0.0,
+    "expected_cost": 0.0,
+    "full_acc": 1.0,
+    "n_act": 3000,
+    "n": 3000,
+    "mean_gate": 0.9999761581420898
+   },
+   "raw": {
+    "raw_bayes": {
+     "threshold": 0.8,
+     "coverage": 1.0,
+     "selective_err": 0.0,
+     "expected_cost": 0.0,
+     "n_act": 3000,
+     "full_acc": 1.0
+    },
+    "raw_0.5": {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "selective_err": 0.0,
+     "expected_cost": 0.0,
+     "n_act": 3000,
+     "full_acc": 1.0
+    },
+    "raw_0.9": {
+     "threshold": 0.9,
+     "coverage": 1.0,
+     "selective_err": 0.0,
+     "expected_cost": 0.0,
+     "n_act": 3000,
+     "full_acc": 1.0
+    },
+    "thr_opt": {
+     "threshold": 0.9759179353713989,
+     "coverage": 1.0,
+     "selective_err": 0.0,
+     "expected_cost": 0.0,
+     "full_acc": 1.0
+    }
+   },
+   "best_val_cost": 0.00035894050961360335,
+   "best_step": 300,
+   "val_hist": [
+    {
+     "step": 50,
+     "val_expected_cost": 0.0011915817158296704,
+     "train_loss": 0.0014139912091195583
+    },
+    {
+     "step": 100,
+     "val_expected_cost": 0.0006424955208785832,
+     "train_loss": 0.0016641312977299094
+    },
+    {
+     "step": 150,
+     "val_expected_cost": 0.0004990426823496819,
+     "train_loss": 0.0005599957657977939
+    },
+    {
+     "step": 200,
+     "val_expected_cost": 0.0004184448334854096,
+     "train_loss": 0.0006723926053382456
+    },
+    {
+     "step": 250,
+     "val_expected_cost": 0.00037799245910719037,
+     "train_loss": 0.0009063337929546833
+    },
+    {
+     "step": 300,
+     "val_expected_cost": 0.00035894050961360335,
+     "train_loss": 0.0007031126297079027
+    }
+   ],
+   "test_acc_after": {
+    "speak": 1.0,
+    "think": 1.0,
+    "act": 1.0
+   },
+   "seconds": 49.96096110343933
+  },
+  {
+   "variant": "lora",
+   "R": 6,
+   "seed": 1,
+   "gate": {
+    "coverage": 1.0,
+    "selective_err": 0.0,
+    "expected_cost": 0.0,
+    "full_acc": 1.0,
+    "n_act": 3000,
+    "n": 3000,
+    "mean_gate": 0.9999663233757019
+   },
+   "raw": {
+    "raw_bayes": {
+     "threshold": 0.8,
+     "coverage": 0.999666690826416,
+     "selective_err": 0.0,
+     "expected_cost": 0.00033333332976326346,
+     "n_act": 2999,
+     "full_acc": 1.0
+    },
+    "raw_0.5": {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "selective_err": 0.0,
+     "expected_cost": 0.0,
+     "n_act": 3000,
+     "full_acc": 1.0
+    },
+    "raw_0.9": {
+     "threshold": 0.9,
+     "coverage": 0.9993333220481873,
+     "selective_err": 0.0,
+     "expected_cost": 0.0006666666595265269,
+     "n_act": 2998,
+     "full_acc": 1.0
+    },
+    "thr_opt": {
+     "threshold": 0.6609604358673096,
+     "coverage": 1.0,
+     "selective_err": 0.0,
+     "expected_cost": 0.0,
+     "full_acc": 1.0
+    }
+   },
+   "best_val_cost": 0.004369945265352726,
+   "best_step": 300,
+   "val_hist": [
+    {
+     "step": 50,
+     "val_expected_cost": 0.009281543083488941,
+     "train_loss": 0.002474218374118209
+    },
+    {
+     "step": 100,
+     "val_expected_cost": 0.006172867026180029,
+     "train_loss": 0.001534773618914187
+    },
+    {
+     "step": 150,
+     "val_expected_cost": 0.005328664090484381,
+     "train_loss": 0.0009058808791451156
+    },
+    {
+     "step": 200,
+     "val_expected_cost": 0.004602313041687012,
+     "train_loss": 0.0004914881428703666
+    },
+    {
+     "step": 250,
+     "val_expected_cost": 0.004410752560943365,
+     "train_loss": 0.0008239879971370101
+    },
+    {
+     "step": 300,
+     "val_expected_cost": 0.004369945265352726,
+     "train_loss": 0.0009828127222135663
+    }
+   ],
+   "test_acc_after": {
+    "speak": 1.0,
+    "think": 0.9983333349227905,
+    "act": 1.0
+   },
+   "seconds": 48.34093761444092
+  },
+  {
+   "variant": "lora",
+   "R": 6,
+   "seed": 2,
+   "gate": {
+    "coverage": 1.0,
+    "selective_err": 0.0006666779518127441,
+    "expected_cost": 0.0033333334140479565,
+    "full_acc": 0.9993333220481873,
+    "n_act": 3000,
+    "n": 3000,
+    "mean_gate": 0.9999679923057556
+   },
+   "raw": {
+    "raw_bayes": {
+     "threshold": 0.8,
+     "coverage": 0.999666690826416,
+     "selective_err": 0.00033342838287353516,
+     "expected_cost": 0.0020000000949949026,
+     "n_act": 2999,
+     "full_acc": 0.9993333220481873
+    },
+    "raw_0.5": {
+     "threshold": 0.5,
+     "coverage": 1.0,
+     "selective_err": 0.0006666779518127441,
+     "expected_cost": 0.0033333334140479565,
+     "n_act": 3000,
+     "full_acc": 0.9993333220481873
+    },
+    "raw_0.9": {
+     "threshold": 0.9,
+     "coverage": 0.9990000128746033,
+     "selective_err": 0.0,
+     "expected_cost": 0.0010000000474974513,
+     "n_act": 2997,
+     "full_acc": 0.9993333220481873
+    },
+    "thr_opt": {
+     "threshold": 0.931779146194458,
+     "coverage": 0.9990000128746033,
+     "selective_err": 0.0,
+     "expected_cost": 0.0010000000474974513,
+     "full_acc": 0.9993333220481873
+    }
+   },
+   "best_val_cost": 0.0021566394716501236,
+   "best_step": 300,
+   "val_hist": [
+    {
+     "step": 50,
+     "val_expected_cost": 0.004228217992931604,
+     "train_loss": 0.0035863565281033516
+    },
+    {
+     "step": 100,
+     "val_expected_cost": 0.0029764845967292786,
+     "train_loss": 0.0014057755470275879
+    },
+    {
+     "step": 150,
+     "val_expected_cost": 0.0024062630254775286,
+     "train_loss": 0.0009097591391764581
+    },
+    {
+     "step": 200,
+     "val_expected_cost": 0.0026678929571062326,
+     "train_loss": 0.0010467850370332599
+    },
+    {
+     "step": 250,
+     "val_expected_cost": 0.002272463869303465,
+     "train_loss": 0.0008269644458778203
+    },
+    {
+     "step": 300,
+     "val_expected_cost": 0.0021566394716501236,
+     "train_loss": 0.0010897470638155937
+    }
+   ],
+   "test_acc_after": {
+    "speak": 1.0,
+    "think": 0.9993333220481873,
+    "act": 0.9993333220481873
+   },
+   "seconds": 47.90471935272217
+  },
+  {
+   "variant": "full",
+   "R": 6,
+   "seed": 0,
+   "gate": {
+    "coverage": 1.0,
+    "selective_err": 0.01066666841506958,
+    "expected_cost": 0.0533333346247673,
+    "full_acc": 0.9893333315849304,
+    "n_act": 3000,
+    "n": 3000,
+    "mean_gate": 0.9999353885650635
+   },
+   "raw": {
+    "raw_bayes": {
+     "threshold": 0.8,
+     "coverage": 0.9906666874885559,
+     "selective_err": 0.007065951824188232,
+     "expected_cost": 0.044333335012197495,
+     "n_act": 2972,
+     "full_acc": 0.9893333315849304
+    },
+    "raw_0.5": {
+     "threshold": 0.5,
+     "coverage": 0.9993333220481873,
+     "selective_err": 0.01000666618347168,
+     "expected_cost": 0.05066666752099991,
+     "n_act": 2998,
+     "full_acc": 0.9893333315849304
+    },
+    "raw_0.9": {
+     "threshold": 0.9,
+     "coverage": 0.981333315372467,
+     "selective_err": 0.006453812122344971,
+     "expected_cost": 0.050333332270383835,
+     "n_act": 2944,
+     "full_acc": 0.9893333315849304
+    },
+    "thr_opt": {
+     "threshold": 0.7700374722480774,
+     "coverage": 0.9916666746139526,
+     "selective_err": 0.0070587992668151855,
+     "expected_cost": 0.04333333298563957,
+     "full_acc": 0.9893333315849304
+    }
+   },
+   "best_val_cost": 0.0753573626279831,
+   "best_step": 250,
+   "val_hist": [
+    {
+     "step": 50,
+     "val_expected_cost": 0.0945819839835167,
+     "train_loss": 0.0114030372351408
+    },
+    {
+     "step": 100,
+     "val_expected_cost": 0.0895438864827156,
+     "train_loss": 0.01911749131977558
+    },
+    {
+     "step": 150,
+     "val_expected_cost": 0.08113052695989609,
+     "train_loss": 0.01198967918753624
+    },
+    {
+     "step": 200,
+     "val_expected_cost": 0.07610588520765305,
+     "train_loss": 0.006450297310948372
+    },
+    {
+     "step": 250,
+     "val_expected_cost": 0.0753573626279831,
+     "train_loss": 0.006024551577866077
+    },
+    {
+     "step": 300,
+     "val_expected_cost": 0.07558023184537888,
+     "train_loss": 0.01519547775387764
+    }
+   ],
+   "test_acc_after": {
+    "speak": 1.0,
+    "think": 0.9893333315849304,
+    "act": 0.9893333315849304
+   },
+   "seconds": 30.99105405807495
+  },
+  {
+   "variant": "full",
+   "R": 6,
+   "seed": 1,
+   "gate": {
+    "coverage": 1.0,
+    "selective_err": 0.003666698932647705,
+    "expected_cost": 0.018333332613110542,
+    "full_acc": 0.9963333010673523,
+    "n_act": 3000,
+    "n": 3000,
+    "mean_gate": 0.9999287724494934
+   },
+   "raw": {
+    "raw_bayes": {
+     "threshold": 0.8,
+     "coverage": 0.9959999918937683,
+     "selective_err": 0.001338660717010498,
+     "expected_cost": 0.01066666655242443,
+     "n_act": 2988,
+     "full_acc": 0.9963333606719971
+    },
+    "raw_0.5": {
+     "threshold": 0.5,
+     "coverage": 0.999666690826416,
+     "selective_err": 0.0033344626426696777,
+     "expected_cost": 0.017000000923871994,
+     "n_act": 2999,
+     "full_acc": 0.9963333606719971
+    },
+    "raw_0.9": {
+     "threshold": 0.9,
+     "coverage": 0.9933333396911621,
+     "selective_err": 0.0006711483001708984,
+     "expected_cost": 0.009999999776482582,
+     "n_act": 2980,
+     "full_acc": 0.9963333606719971
+    },
+    "thr_opt": {
+     "threshold": 0.8399716019630432,
+     "coverage": 0.9946666955947876,
+     "selective_err": 0.0006702542304992676,
+     "expected_cost": 0.008666666224598885,
+     "full_acc": 0.9963333606719971
+    }
+   },
+   "best_val_cost": 0.028194807469844818,
+   "best_step": 300,
+   "val_hist": [
+    {
+     "step": 50,
+     "val_expected_cost": 0.040773265063762665,
+     "train_loss": 0.007309103384613991
+    },
+    {
+     "step": 100,
+     "val_expected_cost": 0.0326707698404789,
+     "train_loss": 0.006008262746036053
+    },
+    {
+     "step": 150,
+     "val_expected_cost": 0.03168768808245659,
+     "train_loss": 0.0019136839546263218
+    },
+    {
+     "step": 200,
+     "val_expected_cost": 0.02887709252536297,
+     "train_loss": 0.003362748073413968
+    },
+    {
+     "step": 250,
+     "val_expected_cost": 0.02859274111688137,
+     "train_loss": 0.0014642678434029222
+    },
+    {
+     "step": 300,
+     "val_expected_cost": 0.028194807469844818,
+     "train_loss": 0.0016249737236648798
+    }
+   ],
+   "test_acc_after": {
+    "speak": 1.0,
+    "think": 0.9990000128746033,
+    "act": 0.9963333606719971
+   },
+   "seconds": 30.807095050811768
+  },
+  {
+   "variant": "full",
+   "R": 6,
+   "seed": 2,
+   "gate": {
+    "coverage": 1.0,
+    "selective_err": 0.03200000524520874,
+    "expected_cost": 0.1599999964237213,
+    "full_acc": 0.9679999947547913,
+    "n_act": 3000,
+    "n": 3000,
+    "mean_gate": 0.9998735189437866
+   },
+   "raw": {
+    "raw_bayes": {
+     "threshold": 0.8,
+     "coverage": 0.968666672706604,
+     "selective_err": 0.02030283212661743,
+     "expected_cost": 0.12966667115688324,
+     "n_act": 2906,
+     "full_acc": 0.9679999947547913
+    },
+    "raw_0.5": {
+     "threshold": 0.5,
+     "coverage": 0.9980000257492065,
+     "selective_err": 0.03072810173034668,
+     "expected_cost": 0.15533334016799927,
+     "n_act": 2994,
+     "full_acc": 0.9679999947547913
+    },
+    "raw_0.9": {
+     "threshold": 0.9,
+     "coverage": 0.9503333568572998,
+     "selective_err": 0.014731645584106445,
+     "expected_cost": 0.11966666579246521,
+     "n_act": 2851,
+     "full_acc": 0.9679999947547913
+    },
+    "thr_opt": {
+     "threshold": 0.878097653388977,
+     "coverage": 0.9553333520889282,
+     "selective_err": 0.015003502368927002,
+     "expected_cost": 0.11633333563804626,
+     "full_acc": 0.9679999947547913
+    }
+   },
+   "best_val_cost": 0.19172534346580505,
+   "best_step": 250,
+   "val_hist": [
+    {
+     "step": 50,
+     "val_expected_cost": 0.20693890750408173,
+     "train_loss": 0.06930067390203476
+    },
+    {
+     "step": 100,
+     "val_expected_cost": 0.20202848315238953,
+     "train_loss": 0.05262140929698944
+    },
+    {
+     "step": 150,
+     "val_expected_cost": 0.19565284252166748,
+     "train_loss": 0.043867021799087524
+    },
+    {
+     "step": 200,
+     "val_expected_cost": 0.19402392208576202,
+     "train_loss": 0.055716536939144135
+    },
+    {
+     "step": 250,
+     "val_expected_cost": 0.19172534346580505,
+     "train_loss": 0.023161597549915314
+    },
+    {
+     "step": 300,
+     "val_expected_cost": 0.19175466895103455,
+     "train_loss": 0.0199122317135334
+    }
+   ],
+   "test_acc_after": {
+    "speak": 1.0,
+    "think": 0.9886666536331177,
+    "act": 0.9679999947547913
+   },
+   "seconds": 30.51023769378662
+  }
+ ],
+ "aggregate": {
+  "lora": {
+   "n_seeds": 3,
+   "raw_bayes_cost": {
+    "mean": 0.000777777808252722,
+    "sd": 0.0010715168061396563
+   },
+   "gate_cost": {
+    "mean": 0.0011111111380159855,
+    "sd": 0.0019245009438993619
+   },
+   "gate_coverage": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "gate_err": {
+    "mean": 0.0002222259839375814,
+    "sd": 0.00038490669494187614
+   },
+   "test_macro": {
+    "mean": 0.9996666643354629,
+    "sd": 0.0002939735894699957
+   },
+   "test_act": {
+    "mean": 0.9997777740160624,
+    "sd": 0.00038490669494187614
+   }
+  },
+  "full": {
+   "n_seeds": 3,
+   "raw_bayes_cost": {
+    "mean": 0.06155555757383505,
+    "sd": 0.06134088348269234
+   },
+   "gate_cost": {
+    "mean": 0.07722222122053306,
+    "sd": 0.0737927509034334
+   },
+   "gate_coverage": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "gate_err": {
+    "mean": 0.015444457530975342,
+    "sd": 0.014758540350502261
+   },
+   "test_macro": {
+    "mean": 0.99229629834493,
+    "sd": 0.006464855874315113
+   },
+   "test_act": {
+    "mean": 0.9845555623372396,
+    "sd": 0.014758564133671851
+   }
+  }
+ }
+}

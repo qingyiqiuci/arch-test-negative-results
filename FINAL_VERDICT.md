@@ -102,3 +102,34 @@
 - **Seed 审计（`SEED_AUDIT.md`）**：不能再说“每项都 ≥3 seeds”。准确：**7 项主实验多数 3 seeds**；但 **Qwen #3 的 P/DAgger/BPTT/hybrid 是 seed0 单 checkpoint**（25/30、17/30、23–24/30、15/30 都是同一 seed0 的确定性结果；30 题 23/24/25 无统计意义；120 题也是同一 P 更大 test 而非多种子）；**#5b/#5c 2 seeds**；#4 rank64/128 2 seeds、shared 1 seed；#7 首轮 1 seed；**#5d 3 seeds；#7b 3 seeds；#1/#1b/#2/#4 主/#6/#8 3 seeds**。
 - **#7b** 3 seeds 真实（g0/g1/g2 三次训练）；120 子集 91/94/95；base 85 是共享 SFT 参考；train∩test=0；是标准 LoRA GRPO，不是新架构证据。
 - **67/67/67 审计（Round 23，`ANOMALY_67_AUDIT.md` / `audit_p_seeds_anomaly.py` / `ANOMALY_67_AUDIT.json`）**：三个 P checkpoint SHA256 不同（`cf9e…`/`f65a…`/`b8e7…`），6/6 key 不同（max abs diff .238–.263）；120 题两两生成 58–61/120 不同、答案 43–45 不同、对错各 8 题不同；正确集合 pairwise 交集 63、三重 61；seed0 与更早 hybrid_120 proj 运行 120/120 一致 → **真实总数巧合，不是同一 checkpoint/缓存/输出不受 P 影响**。55.83% 可引用但须说明正确集合不同、67<68、远低于 token 85/120。**措辞收窄**：#5d 仅限本 PyTorch 实现 + 7.94M 规模（full 1.000、任务太简单，不能外推真实 LLM；止损合理≠真实 LLM 不可行）；纯 latent 写“当前训练方法下没超过 17/30”，不写“不可行”。
+
+---
+
+## 7. Round 24 收口补测（2026-12-22 晚）——对 §0 与各项判定的增补
+
+> 用户要求“把没做的都做完”后，按 `GAP_AUDIT.md` 执行；详细报告见 [`fork_async.md`](fork_async.md)、[`loop_vs_depth_more.md`](loop_vs_depth_more.md)、[`loop_more.md`](loop_more.md)、[`jepa_v2.md`](jepa_v2.md)、[`qwen_rl_c.md`](qwen_rl_c.md)、[`qwen_latent_v2.md`](qwen_latent_v2.md)、[`early_exit_more.md`](early_exit_more.md)，台账 [`GAP_CLOSURE_PLAN.md`](GAP_CLOSURE_PLAN.md)。**下列新结果优先级高于上文历史表述，冲突处以本节为准。**
+
+1. **#4d 异步/并行与 wall-clock（修正“LoRA 只省参数、没实测时间”）**：重训 LoRA r16/full（R6/R8×3 seeds；LoRA R6 macro .9995、R8 .9983；full R6 .9916、R8 .9967，同档/略高）。
+   - **CUDA-stream 异步/并行无收益**：总延迟 0.96–1.12× 串行、TFO 0.96–1.14×、TTA 0.93–1.05×；预注册 ≤0.90×/≤0.70× 未达。
+   - **同步 batch-3 向量化 LoRA (`lora_batched`) 有真实 wall-clock 改善**：相对串行 LoRA 0.46–0.50×（B≤128；B512 0.84–0.86×）；相对当前串行 full 为 **0.77–0.905×（B=1/32/128，快 10–23%）**，**B=512 反转（慢 1.39–1.40×）**；logit max diff ≤1.2×10⁻⁵。**这是本实现/toy/单卡的小中 batch 正结果；不是 FLOPs 更少、不是异步流功劳；full 未做 grouped/batched 优化，不能外推真实 LLM/大 batch。** §0“没有任何路线更便宜”须按此限定。
+   - **#4c 行动校准/期望代价**：温度缩放降低 act ECE（full .0070→.0041，LoRA .0010→.0003）；5:1 代价下 full 的 Bayes 阈值/校准阈值/学习弃权门控期望代价 .0657/.0637/.0794（门控未超阈值；lora 错误率极低）；端到端 gate 微调也负/中性（.0772 vs .0616）。**未证明训练出的保守行动优于阈值**；真实动作/代价未测。
+2. **#6c 压缩/JEPA（`jepa_v2.md`）**：
+   - **perceiver2（多层 cross-attn+self-attn+FFN+residual/LN）**：2-hop c6 **1.0000±.0000**（3/3）、c9 **.9994±.0010**（超 learned c9 .8803±.0660；比原 perceiver c9 .477 高 52pp）→ 原 perceiver 失败主要是架构/优化问题。
+   - **JEPA-v2**：c6 已饱和；sup_short .9986、sup_long 1.0000、sup_matched(16.205T) .9973、jepa_ft(16.205T) .9989（持平），jepa_frozen .8231；同 ft 步数早期 +5pp 但同总 FLOPs 无净收益（11.94T: .950 vs sup_long 1.000）。
+   - **成本/时延（独占 `jepa_cost_excl.json`）**：端到端 FLOPs none 20.664M→learned c6 **4.819M（0.233×）**、perceiver2 c6 8.619M（0.417×，前端占 50.9%）；但 wall-clock 仅 learned c6 B=1 略快（1.064 vs 1.118ms，0.952×），B=32/128 1.02/1.04×；perceiver2 慢 1.5–1.8×。**压缩省 FLOPs 但未转化为 tiny eager 的端到端 wall-clock 加速。**
+   - **3-hop**：none 1.000、learned c6 1.000、perceiver2 c6 **.9203±.0824**（−8pp，仍在升，未收敛）；c6 结论在 3-hop 上仅 learned 成立。
+3. **#8 补充（`loop_vs_depth_more.md`）**：
+   - `torch.compile` 对所有 variant 加速 1.44–2.30×；D6/D8 B128/B512 下 loop 相对 deep −4%~+4%、方向不稳定；compile 后 loop 无一致速度优势。
+   - **推理峰值显存（隔离单模型）确有节省**：B128 D6 deep 32.13→loop_mid 29.34（−8.7%）/loop_all 26.70MB（−16.9%）；D8 34.77→29.34/26.70MB（−15.6%/−23.2%）。这是局部正结果（仅省参数/显存，不省时间）。
+   - **variable-depth 旧不收敛是 bug**：旧 `loop_vs_depth_k.py` 未输入 K 且 batch K 与标签错配。修复后 3 seeds：mean deep **.9957**、loop_mid **.9633**、loop_all **.8582**；step600 deep .709 vs loop .429/.400；**等 FLOPs 下 deep 更快/更高，loop 无优势**。
+   - D=10/p=8（1-seed pilot）：deep/loop_mid 均 1.000，step200–450 非饱和；loop_mid 与 deep 曲线重合（无 deep 早期优势，但 1 seed 不能定论）；loop_all 未完成。
+4. **#7c RL 加固（T2/T3 均已完成）**：
+   - **全 520 greedy**（batched，四 adapter 同口径）：SFT base 421/520=80.96%；RL g0/g1/g2 **436/437/446=83.85/84.04/85.77%**；Δ +2.88/+3.08/+4.81pp；3-seed mean 84.55%（+3.59pp）；all 3 seeds 正、McNemar/Holm 显著。**120 子集顺序主结果**仍为 85→91/94/95（+5.00/+7.50/+8.33pp）；batched 120 为 85/91/93/94（g1/g2 各 1 题 bf16 批处理差异：idx226、idx37），按旧顺序为主。全 520 的 batched 近似已给敏感性（结论不变），未跑顺序 520。
+   - **120 pass@8**：base .792 → g0 .858 / g1 .875 / g2 .883（+6.7~+9.2pp；any-correct 95→103/105/106）。
+   - T9 符号代理：strict CoT support 不升（73.08→72.69/72.88/72.88%），first-eq support +2.88/+3.08/+5.00pp；**不能称过程更忠实**；无泄漏/格式刷分/重复 hack；`####` 100%。
+   - **T3 压缩版（mine_n=300、20 步、KL β=.05 + PPO clip ε=.2、3 seeds；只评 30/120+pass@8）**：300 行长候选只挖出 **8 个 mixed prompts**（5 all-wrong、287 all-right）；30 题 **26/26/25（mean 25.67）**、120 题 **93/91/89（mean 91.0，+5.0pp）**、pass@8 **.883/.875/.850（mean .8694）**；reward 第 4 步起饱和、mixed 组 70% 步为 0、KL≈0、clip 命中率均值 .09% → **相对 T2（120 mean 93.33、pass@8 mean .872）无进一步增益**；预注册严格判据（≥2/3 raw p<.05）未满足（仅 s0 p=.0078）→ **未确认**。大池未能扩大 mixed 池（SFT 已强，287/300 全对）；迁移 SVAMP/multiarith 未做（时间不足），全 520 T3 未跑。
+5. **#1c/#2（`loop_more.md`）**：fixed-K=3 峰值 K3 .633（[3,3,3]）、fixed-K=9 峰值 K9 .892（[9,9,9]）、fixed-K=6 峰值 K6 .590（[6,6,6]）→ phase-lock 峰值随训练 K 移动；learned step-embedding 短 K 反降（Δmean K1–3 −.0439，负结果）；#2 只冻 loop-2 恢复（freeze2_only A5–10 .9989 vs forced_loop1 .9477，3/3 seeds 正），随机重路由 worse（from2 .9177；all .6966），静态全局专家对 .49–.57 → 路由内容与后续学习式重路由都重要。
+6. **#3d 纯 latent 便宜新接口（`qwen_latent_v2.md`）**：P 集成 **16/30**（未过 17）、EMA β=.25 seed0 12/30（提前停）、递推投影 P_rev **10/10/11（mean 10.33）**；均未过 T30 门槛、未跑 T120；纯 latent 仍停在旧 P 17/30（s0）/15.33（3-seed）/120 题 67/120。**仍有新训练法（on-policy/门控双流/更大 LoRA/全参/RL）未测，不能写不可行。**
+7. **#5e 止损后复测（`early_exit_more.md`）**：E1 reduce-overhead 编译在环境上报 `OverflowError`（active/full 均失败），手写 CUDA graph 仅 full 成功（0.0455ms B128，慢于 compiled_full 0.0414）；active 最优 .142–.159ms，best speedup **0.26–0.29×**，无 active更快 → **止损结论不变**。E4 val 校准/ECE 完成（τ*：s0 .4 / s1/s2 .1；test ECE @τ* 约 .0054/.0057/.0021，val 温度后近乎 0；但 avgL 1.00–1.46，无时间收益）。E2 31.6M 单 seed 1600 步 full_acc **.7282**（hard .446）未收敛，按预注册不作质量/转正结论；E3 手写 Triton kernel 因 shared memory `OutOfResources(102400,101376)` 全 seeds 失败（未验证）。**仍缺真正 fused/sparse kernel 的可行实现。**
+
+**仍未做/边界（如实保留）**：真实 LLM/多模态/AGI、Qwen 真规模 loop/早退、Qwen 全参预训练、#3 更强新训练法、#5 可行的专用 kernel、#4 full grouped/batched 优化、全部可选超参网格；T3 迁移/全 520 未做；T120 纯 latent 按预注册未跑；D10 仅 1-seed pilot；E2/E3 未成功。详见 `qwen_rl_c.md`、`qwen_latent_v2.md`、`early_exit_more.md`。

@@ -1,0 +1,200 @@
+{
+ "config": {
+  "script": "qwen_latent_v2.py",
+  "prereg": "arch_test/qwen_latent_v2.md",
+  "method": "parity",
+  "n": 30,
+  "length_min": 10,
+  "length_max": 40,
+  "eval_seed": 0,
+  "max_new": 56,
+  "greedy": true,
+  "eos_token_id": 151645,
+  "model_dir": "E:\\file\\ai\\survive\\models\\Qwen2.5-0.5B-Instruct",
+  "adapter_path": "E:\\file\\ai\\survive\\ckpt_QM8_MAWPS_full_s0\\adapter.pt",
+  "data": "E:\\file\\ai\\survive\\data\\real\\calc_mawps.json",
+  "report": "E:\\file\\ai\\survive\\reports\\QM8_MAWPS_full_s0.json",
+  "proj_prefix": "arch_test/qwen_latent_proj_s",
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "numpy": "2.5.2",
+  "no_token_anchor": {
+   "pure_latent": true,
+   "token_or_argmax_embedding_fed": false,
+   "softmax_embedding_fed": false,
+   "gold_token_feedback": false,
+   "allowed_W_uses": [
+    "training targets: gold next-token embedding",
+    "P_rev prev: embedding of last prompt token at j=0; gold previous-token embedding in training",
+    "EMA optional vocabmean initial state: mean of the full vocabulary embedding matrix",
+    "metrics/diagnostics (argmax embedding norm, cosines, target norms)"
+   ],
+   "argmax_use": "logging/top1/entropy/cosine and EOS stopping only (same as qwen_latent_proj.run_proj)",
+   "description": "At every feedback step the only vector fed to Qwen is a continuous vector produced by the latent projector(s) from hidden states and previously fed projected vectors (or the fixed prompt-last-token embedding as P_rev's first prev). No W[argmax], no softmax(logits)@W, no generated/gold token embedding is ever fed back."
+  }
+ },
+ "selection": {
+  "raw_test_total": 520,
+  "kept_after_filter": 520,
+  "eligible_length_range": [
+   10,
+   40
+  ],
+  "n_eligible": 520,
+  "n_selected": 30,
+  "selection": "random.Random(seed).sample(sorted eligible row indices), then sorted by test index"
+ },
+ "reference": "E:\\file\\ai\\survive\\arch_test\\qwen_latent_proj_seeds.json",
+ "selection_matches_old": true,
+ "rows_checked": 30,
+ "rows": [
+  {
+   "index": 41,
+   "gold": "235"
+  },
+  {
+   "index": 63,
+   "gold": "295/3"
+  },
+  {
+   "index": 75,
+   "gold": "352"
+  },
+  {
+   "index": 97,
+   "gold": "59/4"
+  },
+  {
+   "index": 101,
+   "gold": "713/29"
+  },
+  {
+   "index": 103,
+   "gold": "101"
+  },
+  {
+   "index": 142,
+   "gold": "126"
+  },
+  {
+   "index": 143,
+   "gold": "38"
+  },
+  {
+   "index": 150,
+   "gold": "140"
+  },
+  {
+   "index": 209,
+   "gold": "106"
+  },
+  {
+   "index": 223,
+   "gold": "69/4"
+  },
+  {
+   "index": 256,
+   "gold": "552/7"
+  },
+  {
+   "index": 265,
+   "gold": "53/11"
+  },
+  {
+   "index": 266,
+   "gold": "38/7"
+  },
+  {
+   "index": 288,
+   "gold": "40/17"
+  },
+  {
+   "index": 310,
+   "gold": "58"
+  },
+  {
+   "index": 317,
+   "gold": "29/6"
+  },
+  {
+   "index": 323,
+   "gold": "48"
+  },
+  {
+   "index": 338,
+   "gold": "13/4"
+  },
+  {
+   "index": 362,
+   "gold": "93"
+  },
+  {
+   "index": 366,
+   "gold": "75"
+  },
+  {
+   "index": 394,
+   "gold": "143"
+  },
+  {
+   "index": 414,
+   "gold": "196/31"
+  },
+  {
+   "index": 430,
+   "gold": "219"
+  },
+  {
+   "index": 444,
+   "gold": "259"
+  },
+  {
+   "index": 453,
+   "gold": "53/19"
+  },
+  {
+   "index": 483,
+   "gold": "21/5"
+  },
+  {
+   "index": 488,
+   "gold": "782"
+  },
+  {
+   "index": 497,
+   "gold": "253/26"
+  },
+  {
+   "index": 516,
+   "gold": "133/2"
+  }
+ ],
+ "seeds": {
+  "0": {
+   "rows": 30,
+   "gen_ids_ok": true,
+   "n_mismatch": 0,
+   "mismatches": [],
+   "correct_on_checked_rows": 17,
+   "old_correct_on_checked_rows": 17
+  },
+  "1": {
+   "rows": 30,
+   "gen_ids_ok": true,
+   "n_mismatch": 0,
+   "mismatches": [],
+   "correct_on_checked_rows": 16,
+   "old_correct_on_checked_rows": 16
+  },
+  "2": {
+   "rows": 30,
+   "gen_ids_ok": true,
+   "n_mismatch": 0,
+   "mismatches": [],
+   "correct_on_checked_rows": 13,
+   "old_correct_on_checked_rows": 13
+  }
+ },
+ "all_match": true,
+ "note": "Compares run_v2(single) content gen_ids/text/ok against the saved qwen_latent_proj_seeds JSON for the first K rows of the current selection. all_match must be true for this round's results to count."
+}

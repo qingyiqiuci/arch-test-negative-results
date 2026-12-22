@@ -1,0 +1,437 @@
+{
+ "created": "2026-12-22 23:17:44",
+ "note": "CPU-only post-hoc verification; no model was rerun, numbers come from the saved JSON.",
+ "checks": [
+  {
+   "name": "P1 fixed-3: recomputed pass == summary",
+   "pass": true,
+   "detail": "mean_peak=3 n_seed_peak_at_train=3"
+  },
+  {
+   "name": "P1 fixed-3: matches summary",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P1 fixed-6: recomputed pass == summary",
+   "pass": true,
+   "detail": "mean_peak=6 n_seed_peak_at_train=3"
+  },
+  {
+   "name": "P1 fixed-9: recomputed pass == summary",
+   "pass": true,
+   "detail": "mean_peak=9 n_seed_peak_at_train=3"
+  },
+  {
+   "name": "P1 fixed-9: matches summary",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P1 all_pass == true",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "fixed-6 baseline row == original loop_chase_summary.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P2 K=3: fixed-3 is column max",
+   "pass": true,
+   "detail": "0.6332 vs max other 0.5150, margin +0.1182"
+  },
+  {
+   "name": "P2 K=6: fixed-6 is column max",
+   "pass": true,
+   "detail": "0.5904 vs max other 0.4275, margin +0.1629"
+  },
+  {
+   "name": "P2 K=9: fixed-9 is column max",
+   "pass": true,
+   "detail": "0.8923 vs max other 0.3838, margin +0.5084"
+  },
+  {
+   "name": "P2 all_pass == true",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "L1 recomputed == summary (false: no improvement)",
+   "pass": true,
+   "detail": "delta_mean(K1..3)=-0.0439, delta(K1)=-0.0447, thresholds +0.08/+0.05"
+  },
+  {
+   "name": "L2 recomputed == summary (guardrail holds)",
+   "pass": true,
+   "detail": "min learned K>=6 = 0.9983; min delta K>=6 = -0.0015"
+  },
+  {
+   "name": "#1c all criteria flags == summary",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "learned params diff 1760",
+   "pass": true,
+   "detail": "[440876, 440876, 440876] -> [442636, 442636, 442636]"
+  },
+  {
+   "name": "G0 strict float tolerance (1e-9) -- preregistered literal",
+   "pass": false,
+   "detail": "max abs acc diff = 3.495e-08 (expected to fail only by mean rounding)"
+  },
+  {
+   "name": "G0 count-level exact reproduction (3 seeds x 2 conds x 10 K)",
+   "pass": true,
+   "detail": "count mismatches = 0/60; n_train=590"
+  },
+  {
+   "name": "G0 final training loss bit-identical (all 3 seeds)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G0 n_params identical (all 3 seeds)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C0 sanity pass",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 recomputed decision == summary",
+   "pass": true,
+   "detail": "d=+0.0511 -> loops_ge3_natural_rerouting_recovers_ge_2pp"
+  },
+  {
+   "name": "C1 per-seed direction 3/3 positive",
+   "pass": true,
+   "detail": "[0.0585, 0.0548, 0.0401]"
+  },
+  {
+   "name": "C2 recomputed decision == summary",
+   "pass": true,
+   "detail": "r2-n=-0.0823, r2-f=-0.0300 -> random_worse_than_frozen"
+  },
+  {
+   "name": "C3 recomputed decision == summary",
+   "pass": true,
+   "detail": "g=0.5654, z=0.4891, f=0.9477 -> static_pairs_far_below_frozen"
+  },
+  {
+   "name": "random_all: acc_mean == mean over seeds of per-seed draw-means",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "random_from2: acc_mean == mean over seeds of per-seed draw-means",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "random draws per seed == 10",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "n_checks": 27,
+ "n_pass": 26,
+ "all_checks_pass": false,
+ "expected_precision_artifact_failures": [
+  "G0 strict float tolerance (1e-9) -- preregistered literal"
+ ],
+ "all_except_expected_precision_artifact_pass": true,
+ "reproduction_count_level": {
+  "n_train": 590,
+  "max_abs_acc_diff": 3.495458833491227e-08,
+  "count_mismatches": 0,
+  "strict_tolerance": 1e-09,
+  "strict_all_match": false,
+  "count_level_all_match": true,
+  "final_loss_bit_identical": true,
+  "n_params_match": true,
+  "per_seed": {
+   "s0_natural": {
+    "max_abs_acc_diff": 1.7982418221151875e-08,
+    "count_mismatches": 0,
+    "counts_rerun": [
+     115,
+     370,
+     558,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590
+    ],
+    "counts_baseline": [
+     115,
+     370,
+     558,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590
+    ],
+    "strict_1e-9_pass": false,
+    "count_level_exact": true
+   },
+   "s0_forced_loop1": {
+    "max_abs_acc_diff": 3.495458833491227e-08,
+    "count_mismatches": 0,
+    "counts_rerun": [
+     115,
+     364,
+     524,
+     556,
+     560,
+     560,
+     556,
+     553,
+     553,
+     551
+    ],
+    "counts_baseline": [
+     115,
+     364,
+     524,
+     556,
+     560,
+     560,
+     556,
+     553,
+     553,
+     551
+    ],
+    "strict_1e-9_pass": false,
+    "count_level_exact": true
+   },
+   "s1_natural": {
+    "max_abs_acc_diff": 1.9800865058705597e-08,
+    "count_mismatches": 0,
+    "counts_rerun": [
+     100,
+     336,
+     541,
+     589,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590
+    ],
+    "counts_baseline": [
+     100,
+     336,
+     541,
+     589,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590
+    ],
+    "strict_1e-9_pass": false,
+    "count_level_exact": true
+   },
+   "s1_forced_loop1": {
+    "max_abs_acc_diff": 2.7680801095719687e-08,
+    "count_mismatches": 0,
+    "counts_rerun": [
+     100,
+     321,
+     516,
+     554,
+     557,
+     558,
+     560,
+     558,
+     557,
+     556
+    ],
+    "counts_baseline": [
+     100,
+     321,
+     516,
+     554,
+     557,
+     558,
+     560,
+     558,
+     557,
+     556
+    ],
+    "strict_1e-9_pass": false,
+    "count_level_exact": true
+   },
+   "s2_natural": {
+    "max_abs_acc_diff": 8.081985719554652e-09,
+    "count_mismatches": 0,
+    "counts_rerun": [
+     95,
+     367,
+     566,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590
+    ],
+    "counts_baseline": [
+     95,
+     367,
+     566,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590,
+     590
+    ],
+    "strict_1e-9_pass": false,
+    "count_level_exact": true
+   },
+   "s2_forced_loop1": {
+    "max_abs_acc_diff": 2.6064403968462102e-08,
+    "count_mismatches": 0,
+    "counts_rerun": [
+     95,
+     358,
+     534,
+     567,
+     567,
+     567,
+     565,
+     564,
+     563,
+     560
+    ],
+    "counts_baseline": [
+     95,
+     358,
+     534,
+     567,
+     567,
+     567,
+     565,
+     564,
+     563,
+     560
+    ],
+    "strict_1e-9_pass": false,
+    "count_level_exact": true
+   }
+  },
+  "post_hoc_note": "Baseline loop_routing_sum.json accuracies were stored as numpy float64 means while this rerun stores torch float32 means; differences are ~1e-8 with zero integer correctness-count changes over all 60 values, and final train loss is bit-identical. The preregistered strict 1e-9 gate literally fails; reproduction is established at count level (post-hoc diagnostic, does not change the strict verdict)."
+ },
+ "headline": {
+  "fixed_sweep_acc_mean": {
+   "fixed3": [
+    0.137161,
+    0.244224,
+    0.633157,
+    0.293194,
+    0.258652,
+    0.197309,
+    0.282178,
+    0.266667,
+    0.20202,
+    0.134585
+   ],
+   "fixed6": [
+    0.124402,
+    0.168317,
+    0.514991,
+    0.453752,
+    0.17122,
+    0.590433,
+    0.130363,
+    0.380702,
+    0.383838,
+    0.342723
+   ],
+   "fixed9": [
+    0.138756,
+    0.153465,
+    0.451499,
+    0.354276,
+    0.591985,
+    0.427504,
+    0.184818,
+    0.203509,
+    0.892256,
+    0.186228
+   ]
+  },
+  "fixed_sweep_best_k_per_seed": {
+   "fixed3": [
+    3,
+    3,
+    3
+   ],
+   "fixed6": [
+    6,
+    6,
+    6
+   ],
+   "fixed9": [
+    9,
+    9,
+    9
+   ]
+  },
+  "learned_acc_mean": [
+   0.298246,
+   0.544554,
+   0.744268,
+   0.91274,
+   1.0,
+   0.998505,
+   1.0,
+   1.0,
+   0.998317,
+   1.0
+  ],
+  "learned_delta_mean": [
+   -0.044657,
+   -0.041254,
+   -0.045855,
+   -0.005236,
+   0.007286,
+   -0.001495,
+   0.0,
+   0.003509,
+   0.037037,
+   0.001565
+  ],
+  "routing_a_5_10": {
+   "natural": 1.0,
+   "forced_loop1": 0.94774,
+   "freeze2_only": 0.99887,
+   "freeze2_k2_readout": 1.0,
+   "fixed_01": 0.489077,
+   "fixed_loop1_group": 0.565443,
+   "random_all": 0.696638,
+   "random_from2": 0.917702
+  },
+  "routing_decisions": {
+   "C1": "loops_ge3_natural_rerouting_recovers_ge_2pp",
+   "C2": "random_worse_than_frozen",
+   "C3": "static_pairs_far_below_frozen"
+  }
+ }
+}

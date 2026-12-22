@@ -1,0 +1,814 @@
+{
+ "ts": "2026-12-22 22:14:09",
+ "tag": "jepa_cost_smoke",
+ "torch": "2.9.1+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080",
+ "rounds": 2,
+ "batch_sizes": [
+  1,
+  32,
+  128
+ ],
+ "reps": [
+  3,
+  3,
+  3
+ ],
+ "note": "FLOPs = FlopCounterMode forward matmul/addmm/bmm/SDPA counts only; elementwise, LayerNorm, softmax, embedding lookup and CE are not counted. Timing: eval + no_grad, CUDA events around a loop of n_rep forwards; median over interleaved rounds; weights = seed-0 checkpoint if present.",
+ "variants": {
+  "none_c1": {
+   "mode": "none",
+   "c": 1,
+   "M": 18,
+   "weights": "jepa_v2_ckpt_hard_hop3_none_c1_sup_long_s0.pt",
+   "params": 536200,
+   "frontend_params": 3584,
+   "backbone_params": 532616,
+   "flops_per_seq": {
+    "frontend_flops": 0.0,
+    "backbone_flops": 20664320.0,
+    "e2e_flops": 20664320.0,
+    "e2e_direct_flops": 20664320.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 0,
+    "backbone_flops": 330629120,
+    "e2e_flops": 330629120,
+    "e2e_direct_flops": 330629120
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 1.744927962621053,
+     "e2e_wall_ms_per_seq_median": 1.774933333156999,
+     "front_cuda_ms_per_seq_median": 0.08337066570917766,
+     "front_wall_ms_per_seq_median": 0.11296666646861316,
+     "e2e_cuda_all": [
+      2.082314650217692,
+      1.407541275024414
+     ],
+     "e2e_wall_all": [
+      2.134966666441566,
+      1.414899999872432
+     ],
+     "front_cuda_all": [
+      0.08522666494051616,
+      0.08151466647783916
+     ],
+     "front_wall_all": [
+      0.14043333309624964,
+      0.08549999984097667
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.06488899886608124,
+     "e2e_wall_ms_per_seq_median": 0.06719427084552385,
+     "front_cuda_ms_per_seq_median": 0.001635833332935969,
+     "front_wall_ms_per_seq_median": 0.0026114583325428007,
+     "e2e_cuda_all": [
+      0.06463866432507832,
+      0.06513933340708415
+     ],
+     "e2e_wall_all": [
+      0.06692708334791557,
+      0.06746145834313211
+     ],
+     "front_cuda_all": [
+      0.001913000053415696,
+      0.0013586666124562423
+     ],
+     "front_wall_all": [
+      0.0036354166657777873,
+      0.0015874999993078138
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.016476249943176906,
+     "e2e_wall_ms_per_seq_median": 0.016911979168791426,
+     "front_cuda_ms_per_seq_median": 0.0005907916735547285,
+     "front_wall_ms_per_seq_median": 0.0010045572930531912,
+     "e2e_cuda_all": [
+      0.01625058303276698,
+      0.016701916853586834
+     ],
+     "e2e_wall_all": [
+      0.01660208333476021,
+      0.017221875002822646
+     ],
+     "front_cuda_all": [
+      0.00048566667828708887,
+      0.000695916668822368
+     ],
+     "front_wall_all": [
+      0.0008036458325477724,
+      0.0012054687535586102
+     ]
+    }
+   },
+   "train_flops": {
+    "sup_step_flops": 7982415872
+   },
+   "infer_peak_mem_mb_b128": 37.7578125
+  },
+  "learned_c6": {
+   "mode": "learned",
+   "c": 6,
+   "M": 3,
+   "weights": "jepa_v2_ckpt_perceiver_hop2_learned_c6_sup_long_s0.pt",
+   "params": 632712,
+   "frontend_params": 102016,
+   "backbone_params": 530696,
+   "flops_per_seq": {
+    "frontend_flops": 589824.0,
+    "backbone_flops": 4229120.0,
+    "e2e_flops": 4818944.0,
+    "e2e_direct_flops": 4818944.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 9437184,
+    "backbone_flops": 67665920,
+    "e2e_flops": 77103104,
+    "e2e_direct_flops": 77103104
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 2.5074986616770425,
+     "e2e_wall_ms_per_seq_median": 2.576766666607,
+     "front_cuda_ms_per_seq_median": 0.06073066840569179,
+     "front_wall_ms_per_seq_median": 0.18398333334819958,
+     "e2e_cuda_all": [
+      3.295167922973633,
+      1.7198294003804524
+     ],
+     "e2e_wall_all": [
+      3.376366666998365,
+      1.777166666215635
+     ],
+     "front_cuda_all": [
+      0.061280002196629844,
+      0.06018133461475372
+     ],
+     "front_wall_all": [
+      0.24883333329247156,
+      0.11913333340392758
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.0814134975274404,
+     "e2e_wall_ms_per_seq_median": 0.08364166665349633,
+     "front_cuda_ms_per_seq_median": 0.0029808332910761237,
+     "front_wall_ms_per_seq_median": 0.006575000014663601,
+     "e2e_cuda_all": [
+      0.0934399962425232,
+      0.06938699881235759
+     ],
+     "e2e_wall_all": [
+      0.09621145831791485,
+      0.07107187498907781
+     ],
+     "front_cuda_all": [
+      0.0009526667029907306,
+      0.005008999879161517
+     ],
+     "front_wall_all": [
+      0.007900000014160469,
+      0.005250000015166734
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.016364541525642075,
+     "e2e_wall_ms_per_seq_median": 0.01683450520791515,
+     "front_cuda_ms_per_seq_median": 0.0006789583324765165,
+     "front_wall_ms_per_seq_median": 0.0011489583352878676,
+     "e2e_cuda_all": [
+      0.016071499635775883,
+      0.01665758341550827
+     ],
+     "e2e_wall_all": [
+      0.016474218748877927,
+      0.01719479166695237
+     ],
+     "front_cuda_all": [
+      0.0005154166525850693,
+      0.0008425000123679638
+     ],
+     "front_wall_all": [
+      0.0009567708332269831,
+      0.0013411458373487524
+     ]
+    }
+   },
+   "train_flops": {
+    "sup_step_flops": 1852571648
+   },
+   "infer_peak_mem_mb_b128": 31.17626953125
+  },
+  "learned_c9": {
+   "mode": "learned",
+   "c": 9,
+   "M": 2,
+   "weights": "random_init_seed0",
+   "params": 681736,
+   "frontend_params": 151168,
+   "backbone_params": 530568,
+   "flops_per_seq": {
+    "frontend_flops": 589824.0,
+    "backbone_flops": 3166208.0,
+    "e2e_flops": 3756032.0,
+    "e2e_direct_flops": 3756032.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 9437184,
+    "backbone_flops": 50659328,
+    "e2e_flops": 60096512,
+    "e2e_direct_flops": 60096512
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 1.9855093161265054,
+     "e2e_wall_ms_per_seq_median": 2.04321666691006,
+     "front_cuda_ms_per_seq_median": 0.08013333131869635,
+     "front_wall_ms_per_seq_median": 0.1354000002417403,
+     "e2e_cuda_all": [
+      2.043242613474528,
+      1.9277760187784831
+     ],
+     "e2e_wall_all": [
+      2.100800000334857,
+      1.9856333334852632
+     ],
+     "front_cuda_all": [
+      0.09661866227785747,
+      0.06364800035953522
+     ],
+     "front_wall_all": [
+      0.15080000048328657,
+      0.12000000000019402
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.07277166843414307,
+     "e2e_wall_ms_per_seq_median": 0.07501197916326419,
+     "front_cuda_ms_per_seq_median": 0.0035018334165215492,
+     "front_wall_ms_per_seq_median": 0.00459635415950288,
+     "e2e_cuda_all": [
+      0.07343633472919464,
+      0.07210700213909149
+     ],
+     "e2e_wall_all": [
+      0.07576354166379436,
+      0.07426041666273402
+     ],
+     "front_cuda_all": [
+      0.002737333377202352,
+      0.004266333455840747
+     ],
+     "front_wall_all": [
+      0.004768749988670606,
+      0.004423958330335154
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.016359916577736538,
+     "e2e_wall_ms_per_seq_median": 0.01680130208351708,
+     "front_cuda_ms_per_seq_median": 0.0009590416836241882,
+     "front_wall_ms_per_seq_median": 0.001491927082023873,
+     "e2e_cuda_all": [
+      0.017896166692177456,
+      0.014823666463295618
+     ],
+     "e2e_wall_all": [
+      0.01827291666719096,
+      0.015329687499843203
+     ],
+     "front_cuda_all": [
+      0.0008448333634684483,
+      0.001073250003779928
+     ],
+     "front_wall_all": [
+      0.0014486979154071378,
+      0.0015351562486406085
+     ]
+    }
+   },
+   "train_flops": {},
+   "infer_peak_mem_mb_b128": 30.73876953125
+  },
+  "perceiver_c6": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "weights": "jepa_v2_ckpt_perceiver_hop2_perceiver_c6_sup_long_s0.pt",
+   "params": 600968,
+   "frontend_params": 70272,
+   "backbone_params": 530696,
+   "flops_per_seq": {
+    "frontend_flops": 1403904.0,
+    "backbone_flops": 4229120.0,
+    "e2e_flops": 5633024.0,
+    "e2e_direct_flops": 5633024.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 22462464,
+    "backbone_flops": 67665920,
+    "e2e_flops": 90128384,
+    "e2e_direct_flops": 90128384
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 2.110400040944417,
+     "e2e_wall_ms_per_seq_median": 2.213333333202172,
+     "front_cuda_ms_per_seq_median": 0.2640640040238698,
+     "front_wall_ms_per_seq_median": 0.36571666684418835,
+     "e2e_cuda_all": [
+      2.085632006327311,
+      2.1351680755615234
+     ],
+     "e2e_wall_all": [
+      2.1473333332930147,
+      2.2793333331113295
+     ],
+     "front_cuda_all": [
+      0.2998613317807515,
+      0.22826667626698813
+     ],
+     "front_wall_all": [
+      0.43800000033418957,
+      0.2934333333541872
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.09438033401966095,
+     "e2e_wall_ms_per_seq_median": 0.09603958333552023,
+     "front_cuda_ms_per_seq_median": 0.012176666408777237,
+     "front_wall_ms_per_seq_median": 0.013548437493682286,
+     "e2e_cuda_all": [
+      0.09743666648864746,
+      0.09132400155067444
+     ],
+     "e2e_wall_all": [
+      0.10054270832900632,
+      0.09153645834203417
+     ],
+     "front_cuda_all": [
+      0.014017666379610697,
+      0.010335666437943777
+     ],
+     "front_wall_all": [
+      0.016546874993158173,
+      0.010549999994206397
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.018378999705115952,
+     "e2e_wall_ms_per_seq_median": 0.018629427081862104,
+     "front_cuda_ms_per_seq_median": 0.00341241667047143,
+     "front_wall_ms_per_seq_median": 0.003934244790097333,
+     "e2e_cuda_all": [
+      0.018786583095788956,
+      0.01797141631444295
+     ],
+     "e2e_wall_all": [
+      0.01884739583128218,
+      0.018411458332442027
+     ],
+     "front_cuda_all": [
+      0.0034425832952062287,
+      0.003382250045736631
+     ],
+     "front_wall_all": [
+      0.003975520831052866,
+      0.003892968749141801
+     ]
+    }
+   },
+   "train_flops": {
+    "sup_step_flops": 2165178368
+   },
+   "infer_peak_mem_mb_b128": 34.11376953125
+  },
+  "perceiver_c9": {
+   "mode": "perceiver",
+   "c": 9,
+   "M": 2,
+   "weights": "random_init_seed0",
+   "params": 600712,
+   "frontend_params": 70144,
+   "backbone_params": 530568,
+   "flops_per_seq": {
+    "frontend_flops": 1329152.0,
+    "backbone_flops": 3166208.0,
+    "e2e_flops": 4495360.0,
+    "e2e_direct_flops": 4495360.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 21266432,
+    "backbone_flops": 50659328,
+    "e2e_flops": 71925760,
+    "e2e_direct_flops": 71925760
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 2.3067093690236407,
+     "e2e_wall_ms_per_seq_median": 2.3371833334143353,
+     "front_cuda_ms_per_seq_median": 0.359824001789093,
+     "front_wall_ms_per_seq_median": 0.3883166664309101,
+     "e2e_cuda_all": [
+      2.645077387491862,
+      1.96834135055542
+     ],
+     "e2e_wall_all": [
+      2.698866666833055,
+      1.975499999995615
+     ],
+     "front_cuda_all": [
+      0.5290986696879069,
+      0.19054933389027914
+     ],
+     "front_wall_all": [
+      0.5359000000074351,
+      0.24073333285438517
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.10333549976348877,
+     "e2e_wall_ms_per_seq_median": 0.1055640625035418,
+     "front_cuda_ms_per_seq_median": 0.014420833438634872,
+     "front_wall_ms_per_seq_median": 0.016324479152748005,
+     "e2e_cuda_all": [
+      0.13380433122316995,
+      0.07286666830380757
+     ],
+     "e2e_wall_all": [
+      0.13603749999901993,
+      0.0750906250080637
+     ],
+     "front_cuda_all": [
+      0.015843333055575688,
+      0.012998333821694056
+     ],
+     "front_wall_all": [
+      0.017543749985785933,
+      0.015105208319710073
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.018983458479245506,
+     "e2e_wall_ms_per_seq_median": 0.019436197916888887,
+     "front_cuda_ms_per_seq_median": 0.0030284166956941285,
+     "front_wall_ms_per_seq_median": 0.0034738281253036503,
+     "e2e_cuda_all": [
+      0.019190583378076553,
+      0.018776333580414455
+     ],
+     "e2e_wall_all": [
+      0.01929296874910354,
+      0.019579427084674233
+     ],
+     "front_cuda_all": [
+      0.003001416722933451,
+      0.003055416668454806
+     ],
+     "front_wall_all": [
+      0.003423958332859911,
+      0.003523697917747389
+     ]
+    }
+   },
+   "train_flops": {
+    "sup_step_flops": 1727397888
+   },
+   "infer_peak_mem_mb_b128": 34.05126953125
+  },
+  "perceiver2_c6": {
+   "mode": "perceiver2",
+   "c": 6,
+   "M": 3,
+   "weights": "jepa_v2_ckpt_perceiver_hop2_perceiver2_c6_sup_long_s0.pt",
+   "params": 932488,
+   "frontend_params": 401792,
+   "backbone_params": 530696,
+   "flops_per_seq": {
+    "frontend_flops": 4389888.0,
+    "backbone_flops": 4229120.0,
+    "e2e_flops": 8619008.0,
+    "e2e_direct_flops": 8619008.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 70238208,
+    "backbone_flops": 67665920,
+    "e2e_flops": 137904128,
+    "e2e_direct_flops": 137904128
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 2.666522741317749,
+     "e2e_wall_ms_per_seq_median": 2.746600000136823,
+     "front_cuda_ms_per_seq_median": 0.8462400039037069,
+     "front_wall_ms_per_seq_median": 0.9498333332279192,
+     "e2e_cuda_all": [
+      2.842677434285482,
+      2.490368048350016
+     ],
+     "e2e_wall_all": [
+      2.918566666873327,
+      2.574633333400319
+     ],
+     "front_cuda_all": [
+      0.9598933060963949,
+      0.7325867017110189
+     ],
+     "front_wall_all": [
+      1.1095333332680941,
+      0.7901333331877444
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.1237241675456365,
+     "e2e_wall_ms_per_seq_median": 0.12577552083333407,
+     "front_cuda_ms_per_seq_median": 0.04427383467555046,
+     "front_wall_ms_per_seq_median": 0.04589010416111705,
+     "e2e_cuda_all": [
+      0.13742700219154358,
+      0.11002133289972942
+     ],
+     "e2e_wall_all": [
+      0.13962187500737855,
+      0.11192916665928958
+     ],
+     "front_cuda_all": [
+      0.05016200244426727,
+      0.03838566690683365
+     ],
+     "front_wall_all": [
+      0.0532010416615473,
+      0.0385791666606868
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.025591208289066948,
+     "e2e_wall_ms_per_seq_median": 0.026011197917341633,
+     "front_cuda_ms_per_seq_median": 0.011371832961837452,
+     "front_wall_ms_per_seq_median": 0.011791276042079819,
+     "e2e_cuda_all": [
+      0.024498750766118366,
+      0.026683665812015533
+     ],
+     "e2e_wall_all": [
+      0.02486145833321037,
+      0.027160937501472898
+     ],
+     "front_cuda_all": [
+      0.011147999515136084,
+      0.011595666408538818
+     ],
+     "front_wall_all": [
+      0.01156927083438101,
+      0.012013281249778629
+     ]
+    }
+   },
+   "train_flops": {
+    "sup_step_flops": 3315924992,
+    "pre_step_flops": 3412131840
+   },
+   "infer_peak_mem_mb_b128": 34.48876953125
+  },
+  "perceiver2_c9": {
+   "mode": "perceiver2",
+   "c": 9,
+   "M": 2,
+   "weights": "jepa_v2_ckpt_perceiver_hop2_perceiver2_c9_sup_long_s0.pt",
+   "params": 932232,
+   "frontend_params": 401664,
+   "backbone_params": 530568,
+   "flops_per_seq": {
+    "frontend_flops": 3710976.0,
+    "backbone_flops": 3166208.0,
+    "e2e_flops": 6877184.0,
+    "e2e_direct_flops": 6877184.0
+   },
+   "flops_raw_b16": {
+    "frontend_flops": 59375616,
+    "backbone_flops": 50659328,
+    "e2e_flops": 110034944,
+    "e2e_direct_flops": 110034944
+   },
+   "timing": {
+    "B1": {
+     "e2e_cuda_ms_per_seq_median": 2.3678879737854004,
+     "e2e_wall_ms_per_seq_median": 2.417516666658533,
+     "front_cuda_ms_per_seq_median": 0.7376053333282471,
+     "front_wall_ms_per_seq_median": 0.7663333335585776,
+     "e2e_cuda_all": [
+      2.51637331644694,
+      2.219402631123861
+     ],
+     "e2e_wall_all": [
+      2.571699999559011,
+      2.2633333337580552
+     ],
+     "front_cuda_all": [
+      0.7579200267791748,
+      0.7172906398773193
+     ],
+     "front_wall_all": [
+      0.8089000002655666,
+      0.7237666668515885
+     ]
+    },
+    "B32": {
+     "e2e_cuda_ms_per_seq_median": 0.12014699975649516,
+     "e2e_wall_ms_per_seq_median": 0.12223802084084431,
+     "front_cuda_ms_per_seq_median": 0.04427666589617729,
+     "front_wall_ms_per_seq_median": 0.04694270833738301,
+     "e2e_cuda_all": [
+      0.14015700419743857,
+      0.10013699531555176
+     ],
+     "e2e_wall_all": [
+      0.14238958334544805,
+      0.10208645833624057
+     ],
+     "front_cuda_all": [
+      0.0542086660861969,
+      0.034344665706157684
+     ],
+     "front_wall_all": [
+      0.057821875013056946,
+      0.036063541661709074
+     ]
+    },
+    "B128": {
+     "e2e_cuda_ms_per_seq_median": 0.025521083424488705,
+     "e2e_wall_ms_per_seq_median": 0.02597109375083543,
+     "front_cuda_ms_per_seq_median": 0.012682958195606869,
+     "front_wall_ms_per_seq_median": 0.01322734375245697,
+     "e2e_cuda_all": [
+      0.024899500111738842,
+      0.026142666737238567
+     ],
+     "e2e_wall_all": [
+      0.025327604168031332,
+      0.02661458333363953
+     ],
+     "front_cuda_all": [
+      0.012286916375160217,
+      0.013079000016053518
+     ],
+     "front_wall_all": [
+      0.012741666670497883,
+      0.013713020834416056
+     ]
+    }
+   },
+   "train_flops": {
+    "sup_step_flops": 2644639744,
+    "pre_step_flops": 2672820224
+   },
+   "infer_peak_mem_mb_b128": 34.30126953125
+  }
+ },
+ "summary": {
+  "none_c1": {
+   "params": 536200,
+   "frontend_params": 3584,
+   "frontend_flops_per_seq": 0.0,
+   "e2e_flops_per_seq": 20664320.0,
+   "e2e_flops_ratio_vs_none": 1.0,
+   "infer_peak_mem_mb_b128": 37.7578125,
+   "B1_e2e_wall_ms_per_seq": 1.774933333156999,
+   "B1_e2e_cuda_ms_per_seq": 1.744927962621053,
+   "B1_front_wall_ms_per_seq": 0.11296666646861316,
+   "B1_e2e_speedup_vs_none": 1.0,
+   "B32_e2e_wall_ms_per_seq": 0.06719427084552385,
+   "B32_e2e_cuda_ms_per_seq": 0.06488899886608124,
+   "B32_front_wall_ms_per_seq": 0.0026114583325428007,
+   "B32_e2e_speedup_vs_none": 1.0,
+   "B128_e2e_wall_ms_per_seq": 0.016911979168791426,
+   "B128_e2e_cuda_ms_per_seq": 0.016476249943176906,
+   "B128_front_wall_ms_per_seq": 0.0010045572930531912,
+   "B128_e2e_speedup_vs_none": 1.0
+  },
+  "learned_c6": {
+   "params": 632712,
+   "frontend_params": 102016,
+   "frontend_flops_per_seq": 589824.0,
+   "e2e_flops_per_seq": 4818944.0,
+   "e2e_flops_ratio_vs_none": 0.233201189296333,
+   "infer_peak_mem_mb_b128": 31.17626953125,
+   "B1_e2e_wall_ms_per_seq": 2.576766666607,
+   "B1_e2e_cuda_ms_per_seq": 2.5074986616770425,
+   "B1_front_wall_ms_per_seq": 0.18398333334819958,
+   "B1_e2e_speedup_vs_none": 0.6888219085409746,
+   "B32_e2e_wall_ms_per_seq": 0.08364166665349633,
+   "B32_e2e_cuda_ms_per_seq": 0.0814134975274404,
+   "B32_front_wall_ms_per_seq": 0.006575000014663601,
+   "B32_e2e_speedup_vs_none": 0.803358822629523,
+   "B128_e2e_wall_ms_per_seq": 0.01683450520791515,
+   "B128_e2e_cuda_ms_per_seq": 0.016364541525642075,
+   "B128_front_wall_ms_per_seq": 0.0011489583352878676,
+   "B128_e2e_speedup_vs_none": 1.004602093136652
+  },
+  "learned_c9": {
+   "params": 681736,
+   "frontend_params": 151168,
+   "frontend_flops_per_seq": 589824.0,
+   "e2e_flops_per_seq": 3756032.0,
+   "e2e_flops_ratio_vs_none": 0.1817641228939544,
+   "infer_peak_mem_mb_b128": 30.73876953125,
+   "B1_e2e_wall_ms_per_seq": 2.04321666691006,
+   "B1_e2e_cuda_ms_per_seq": 1.9855093161265054,
+   "B1_front_wall_ms_per_seq": 0.1354000002417403,
+   "B1_e2e_speedup_vs_none": 0.8686956023323831,
+   "B32_e2e_wall_ms_per_seq": 0.07501197916326419,
+   "B32_e2e_cuda_ms_per_seq": 0.07277166843414307,
+   "B32_front_wall_ms_per_seq": 0.00459635415950288,
+   "B32_e2e_speedup_vs_none": 0.895780535256575,
+   "B128_e2e_wall_ms_per_seq": 0.01680130208351708,
+   "B128_e2e_cuda_ms_per_seq": 0.016359916577736538,
+   "B128_front_wall_ms_per_seq": 0.001491927082023873,
+   "B128_e2e_speedup_vs_none": 1.006587411185406
+  },
+  "perceiver_c6": {
+   "params": 600968,
+   "frontend_params": 70272,
+   "frontend_flops_per_seq": 1403904.0,
+   "e2e_flops_per_seq": 5633024.0,
+   "e2e_flops_ratio_vs_none": 0.2725966303270565,
+   "infer_peak_mem_mb_b128": 34.11376953125,
+   "B1_e2e_wall_ms_per_seq": 2.213333333202172,
+   "B1_e2e_cuda_ms_per_seq": 2.110400040944417,
+   "B1_front_wall_ms_per_seq": 0.36571666684418835,
+   "B1_e2e_speedup_vs_none": 0.8019277108112263,
+   "B32_e2e_wall_ms_per_seq": 0.09603958333552023,
+   "B32_e2e_cuda_ms_per_seq": 0.09438033401966095,
+   "B32_front_wall_ms_per_seq": 0.013548437493682286,
+   "B32_e2e_speedup_vs_none": 0.6996518363764292,
+   "B128_e2e_wall_ms_per_seq": 0.018629427081862104,
+   "B128_e2e_cuda_ms_per_seq": 0.018378999705115952,
+   "B128_front_wall_ms_per_seq": 0.003934244790097333,
+   "B128_e2e_speedup_vs_none": 0.9078099446899893
+  },
+  "perceiver_c9": {
+   "params": 600712,
+   "frontend_params": 70144,
+   "frontend_flops_per_seq": 1329152.0,
+   "e2e_flops_per_seq": 4495360.0,
+   "e2e_flops_ratio_vs_none": 0.21754212091179387,
+   "infer_peak_mem_mb_b128": 34.05126953125,
+   "B1_e2e_wall_ms_per_seq": 2.3371833334143353,
+   "B1_e2e_cuda_ms_per_seq": 2.3067093690236407,
+   "B1_front_wall_ms_per_seq": 0.3883166664309101,
+   "B1_e2e_speedup_vs_none": 0.7594326503107659,
+   "B32_e2e_wall_ms_per_seq": 0.1055640625035418,
+   "B32_e2e_cuda_ms_per_seq": 0.10333549976348877,
+   "B32_front_wall_ms_per_seq": 0.016324479152748005,
+   "B32_e2e_speedup_vs_none": 0.6365260037550127,
+   "B128_e2e_wall_ms_per_seq": 0.019436197916888887,
+   "B128_e2e_cuda_ms_per_seq": 0.018983458479245506,
+   "B128_front_wall_ms_per_seq": 0.0034738281253036503,
+   "B128_e2e_speedup_vs_none": 0.8701279561521615
+  },
+  "perceiver2_c6": {
+   "params": 932488,
+   "frontend_params": 401792,
+   "frontend_flops_per_seq": 4389888.0,
+   "e2e_flops_per_seq": 8619008.0,
+   "e2e_flops_ratio_vs_none": 0.41709613478691776,
+   "infer_peak_mem_mb_b128": 34.48876953125,
+   "B1_e2e_wall_ms_per_seq": 2.746600000136823,
+   "B1_e2e_cuda_ms_per_seq": 2.666522741317749,
+   "B1_front_wall_ms_per_seq": 0.9498333332279192,
+   "B1_e2e_speedup_vs_none": 0.6462292773132527,
+   "B32_e2e_wall_ms_per_seq": 0.12577552083333407,
+   "B32_e2e_cuda_ms_per_seq": 0.1237241675456365,
+   "B32_front_wall_ms_per_seq": 0.04589010416111705,
+   "B32_e2e_speedup_vs_none": 0.5342396549052132,
+   "B128_e2e_wall_ms_per_seq": 0.026011197917341633,
+   "B128_e2e_cuda_ms_per_seq": 0.025591208289066948,
+   "B128_front_wall_ms_per_seq": 0.011791276042079819,
+   "B128_e2e_speedup_vs_none": 0.6501807114971906
+  },
+  "perceiver2_c9": {
+   "params": 932232,
+   "frontend_params": 401664,
+   "frontend_flops_per_seq": 3710976.0,
+   "e2e_flops_per_seq": 6877184.0,
+   "e2e_flops_ratio_vs_none": 0.33280475718533203,
+   "infer_peak_mem_mb_b128": 34.30126953125,
+   "B1_e2e_wall_ms_per_seq": 2.417516666658533,
+   "B1_e2e_cuda_ms_per_seq": 2.3678879737854004,
+   "B1_front_wall_ms_per_seq": 0.7663333335585776,
+   "B1_e2e_speedup_vs_none": 0.7341969375583639,
+   "B32_e2e_wall_ms_per_seq": 0.12223802084084431,
+   "B32_e2e_cuda_ms_per_seq": 0.12014699975649516,
+   "B32_front_wall_ms_per_seq": 0.04694270833738301,
+   "B32_e2e_speedup_vs_none": 0.5497002518799922,
+   "B128_e2e_wall_ms_per_seq": 0.02597109375083543,
+   "B128_e2e_cuda_ms_per_seq": 0.025521083424488705,
+   "B128_front_wall_ms_per_seq": 0.01322734375245697,
+   "B128_e2e_speedup_vs_none": 0.6511847106264983
+  }
+ },
+ "none_flops_per_seq": 20664320.0
+}
