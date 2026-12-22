@@ -1,6 +1,6 @@
 # GAP_CLOSURE_PLAN.md — 按用户“把没做的都做完”的收口执行台账（Round 24 最终版）
 
-**建立**：2026-12-22 22:20；**最后更新**：2026-12-22 23:25（Asia/Shanghai）。**依据**：`GAP_AUDIT.md`（63 条编号缺口 + Top 10）。
+**建立**：2026-12-22 22:20；**最后更新**：2026-12-22 23:41（Asia/Shanghai）。**依据**：`GAP_AUDIT.md`（63 条编号缺口 + Top 10）。
 **原则**：文档中凡“可验证实验/补测/补 seed/明确可选项”的缺口，逐项给出可核验结果（正或负）；纯范围声明（AGI、真实多模态、真实 LLM、Qwen 全参预训练等）不硬做，只保留边界。实验先写判据，失败保留；所有新数字落 JSON/log + 报告。
 
 ## 1. 状态总表
@@ -55,5 +55,11 @@
 - [x] #4d/#4c、#8、#6c、#1c/#2、#3d、#5e、T2 落盘与报告
 - [x] 只读对账（7-08、缺失 .pt、计数）
 - [x] T3 大池 KL/clip 压缩版收尾并写入 `qwen_rl_c.md`（23:34；3 seeds；仅 30/120）
-- [ ] 同步 `E:\file\arch-test-negative-results`，提交推送 GitHub，核验远端
-- [ ] Goal 完成前核查所有 job/agent 已结束、数字可追 JSON/log
+- [x] 同步 `E:\file\arch-test-negative-results`，提交 **`0b6f432`** 并推送 GitHub；远端 `refs/heads/main`=`0b6f4325…`，raw README/`fork_async.md`/`jepa_cost_excl.json` 可读；仓库 tracked 476 文件（207 JSON、153 log、63 py、47 md、3 txt、2 ps1、1 gitignore），**0 个 `.pt`**；约 28MB。
+- [x] 原工作仓库 `E:/file/ai` 的 `survive/arch_test` 同步提交 **`fcaea60`**（仅该目录），工作区 clean；无关文件未动。
+- [x] Goal 完成前核查：GPU 空闲（0%，851MiB）；无 Python 进程；所有 subagent 已结束；无残留 job；数字可追 JSON/log。
+
+## 6. 最终结论（给用户）
+
+- **已补**：#4d 异步/并行 + batch-3 wall-clock；#4c ECE/期望代价/弃权门控+端到端 FT；#6c 强 perceiver2/JEPA-v2/3-hop/前端成本；#7c 全 520/pass@k/大池+KL+clip（压缩版）；#8 compile/推理显存/variable-depth 修复/D10 pilot；#1c fixed-K 3/9/learned step-emb；#2 八种路由干预；#3d 纯 latent 集成/EMA/P_rev；#5e reduce-overhead/CUDA graph/val-ECE/31.6M/Triton 尝试；只读对账（seed2 错题、缺失 `.pt`）。
+- **仍明确未做/边界**：T3 迁移/全 520；T120 纯 latent（按预注册未过门槛）；EMA 仅 1/6 配置；E2 大模型未收敛无 bench；Triton 失败未重试/无可行 fused kernel；D10 仅 1-seed pilot；自适应 halt/K>10 外推；#4 full grouped 优化/低优先消融；真实 LLM/多模态/AGI/Qwen 全参/真规模 loop 均范围外。**“把能做的可验证缺口都做了；不能做的/范围边界已写清，不用伪造结果填满。”**
