@@ -55,7 +55,7 @@
 - [x] #4d/#4c、#8、#6c、#1c/#2、#3d、#5e、T2 落盘与报告
 - [x] 只读对账（7-08、缺失 .pt、计数）
 - [x] T3 大池 KL/clip 压缩版收尾并写入 `qwen_rl_c.md`（23:34；3 seeds；仅 30/120）
-- [x] 同步 `E:\file\arch-test-negative-results`，提交 **`0b6f432`** 并推送 GitHub；远端 `refs/heads/main`=`0b6f4325…`，raw README/`fork_async.md`/`jepa_cost_excl.json` 可读；仓库 tracked 476 文件（207 JSON、153 log、63 py、47 md、3 txt、2 ps1、1 gitignore），**0 个 `.pt`**；约 28MB。
+- [x] 同步 `E:\file\arch-test-negative-results`：结果提交 **`0b6f432`** + 文档定稿提交已推送 GitHub；raw README/`fork_async.md`/`jepa_cost_excl.json` 可读；仓库 tracked 476 文件（207 JSON、153 log、63 py、47 md、3 txt、2 ps1、1 gitignore），**0 个 `.pt`**；约 28MB。当前远端 head 以 `git ls-remote origin refs/heads/main` 为准（后续仅文档提交不改结果）。
 - [x] 原工作仓库 `E:/file/ai` 的 `survive/arch_test` 同步提交 **`fcaea60`**（仅该目录），工作区 clean；无关文件未动。
 - [x] Goal 完成前核查：GPU 空闲（0%，851MiB）；无 Python 进程；所有 subagent 已结束；无残留 job；数字可追 JSON/log。
 
