@@ -1,0 +1,70 @@
+{
+ "tag": "jepa_ema",
+ "config": {
+  "settings": "perceiver:6,perceiver:9",
+  "conds": "ema_ft,ema_frozen",
+  "seeds": "0,1,2",
+  "pre_steps": 1500,
+  "sup_short": 1800,
+  "bs": 128,
+  "lr": 0.0012,
+  "pre_lr": 0.0012,
+  "lr_min": 0.0001,
+  "wd": 0.01,
+  "ema": 0.99,
+  "d": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "d_ff": 256,
+  "n_train": 30000,
+  "n_test": 3000,
+  "out": "arch_test\\jepa_ema_runs.json",
+  "tag": "jepa_ema"
+ },
+ "aggregate": {
+  "perceiver_c6_ema_ft": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "cond": "ema_ft",
+   "n_seeds": 3,
+   "acc_mean": 0.6191111207008362,
+   "acc_sd": 0.09759574827406019,
+   "loss_mean": 0.9653276999791464,
+   "loss_sd": 0.2205766611435622
+  },
+  "perceiver_c6_ema_frozen": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "cond": "ema_frozen",
+   "n_seeds": 3,
+   "acc_mean": 0.38055556019147235,
+   "acc_sd": 0.007456040340102504,
+   "loss_mean": 1.5167487462361653,
+   "loss_sd": 0.029368329780266263
+  },
+  "perceiver_c9_ema_ft": {
+   "mode": "perceiver",
+   "c": 9,
+   "M": 2,
+   "cond": "ema_ft",
+   "n_seeds": 3,
+   "acc_mean": 0.40666666626930237,
+   "acc_sd": 0.007767448743313695,
+   "loss_mean": 1.4253146648406982,
+   "loss_sd": 0.01975657239925134
+  },
+  "perceiver_c9_ema_frozen": {
+   "mode": "perceiver",
+   "c": 9,
+   "M": 2,
+   "cond": "ema_frozen",
+   "n_seeds": 3,
+   "acc_mean": 0.3731110990047455,
+   "acc_sd": 0.0039487437777246115,
+   "loss_mean": 1.522124171257019,
+   "loss_sd": 0.031355187048809866
+  }
+ }
+}

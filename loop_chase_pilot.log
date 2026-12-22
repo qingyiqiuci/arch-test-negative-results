@@ -1,0 +1,21 @@
+[chase rand s0] step 1/1200 loss 2.3049 elapsed 1.2s
+[chase rand s0] step 300/1200 loss 1.7801 elapsed 13.8s
+[chase rand s0] step 600/1200 loss 1.0811 elapsed 23.9s
+[chase rand s0] step 900/1200 loss 0.8624 elapsed 33.9s
+[chase rand s0] step 1200/1200 loss 0.7439 elapsed 45.6s
+[rand s0] acc by K: 0.321 0.411 0.476 0.610 0.750 0.921 0.990 0.625 0.648 0.726
+[chase fixed s0] step 1/1200 loss 2.2960 elapsed 0.0s
+[chase fixed s0] step 300/1200 loss 1.2217 elapsed 11.7s
+[chase fixed s0] step 600/1200 loss 0.1821 elapsed 23.7s
+[chase fixed s0] step 900/1200 loss 0.0268 elapsed 33.1s
+[chase fixed s0] step 1200/1200 loss 0.0204 elapsed 44.6s
+[fixed s0] acc by K: 0.179 0.105 0.369 0.460 0.146 0.371 0.127 0.286 0.241 0.231
+saved arch_test\loop_chase_pilot_summary.json
+
+## fixed: acc_mean 0.179 0.105 0.369 0.460 0.146 0.371 0.127 0.286 0.241 0.231
+acc_sd 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+best K per seed [4]
+
+## rand: acc_mean 0.321 0.411 0.476 0.610 0.750 0.921 0.990 0.625 0.648 0.726
+acc_sd 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+best K per seed [7]

@@ -1,0 +1,52 @@
+{
+ "tag": "jepa_smoke",
+ "config": {
+  "settings": "perceiver:6",
+  "conds": "sup_short,jepa_ft",
+  "seeds": "0",
+  "pre_steps": 150,
+  "sup_short": 200,
+  "sup_long": 400,
+  "bs": 128,
+  "lr": 0.0012,
+  "pre_lr": 0.0012,
+  "lr_min": 0.0001,
+  "wd": 0.01,
+  "d": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "d_ff": 256,
+  "n_train": 5000,
+  "n_test": 500,
+  "out": "arch_test\\jepa_smoke_runs.json",
+  "tag": "jepa_smoke"
+ },
+ "aggregate": {
+  "perceiver_c6_sup_short": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "cond": "sup_short",
+   "n_seeds": 1,
+   "acc_mean": 0.32199999690055847,
+   "acc_sd": 0.0,
+   "loss_mean": 1.6819566488265991,
+   "loss_sd": 0.0,
+   "params": 600968,
+   "trainable_params": 600968
+  },
+  "perceiver_c6_jepa_ft": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "cond": "jepa_ft",
+   "n_seeds": 1,
+   "acc_mean": 0.3179999887943268,
+   "acc_sd": 0.0,
+   "loss_mean": 1.6884535551071167,
+   "loss_sd": 0.0,
+   "params": 600968,
+   "trainable_params": 600968
+  }
+ }
+}

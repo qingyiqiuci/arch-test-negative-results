@@ -1,0 +1,15 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  12%|█▏        | 34/290 [00:00<00:00, 319.25it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2624.44it/s]
+blend a=0.25: 23/30 = 0.767 (26.8s)
+blend_wrong a=0.25: 10/30 = 0.333 (29.6s)
+blend_wrong a=0.5: 0/30 = 0.000 (41.1s)
+resid_wrong a=0.25: 0/30 = 0.000 (58.4s)
+zeroP a=0.25: 0/30 = 0.000 (18.2s)
+zeroP a=0.5: 20/30 = 0.667 (25.5s)
+zeroP a=0.75: 25/30 = 0.833 (29.8s)
+noiseP a=0.25: 0/30 = 0.000 (62.8s)
+noiseP a=0.5: 4/30 = 0.133 (32.0s)
+noise_only a=0.0: 0/30 = 0.000 (55.8s)

@@ -1,0 +1,1 @@
+[{"mode": "perceiver", "c": 6, "M": 3, "cond": "ema_ft", "seed": 0, "test_loss": 1.6762406826019287, "test_acc": 0.3199999928474426, "pre_final_mse": 0.06559480756521224, "pre_secs": 1.4395387172698975, "sup_final_loss": 1.6546067929267883, "sup_secs": 1.7410292625427246, "n_params": 600968, "trainable_params": 600968, "tag": "jepa_ema_smoke"}]

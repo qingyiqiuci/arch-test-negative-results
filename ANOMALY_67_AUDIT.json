@@ -1,0 +1,669 @@
+{
+ "p_checkpoints": {
+  "0": {
+   "path": "arch_test/qwen_latent_proj_s0.pt",
+   "bytes": 3686053,
+   "sha256": "cf9ea610bc3a97e6defbab5272d87ad8fad4674938ef0881231f484f9beefc10"
+  },
+  "1": {
+   "path": "arch_test/qwen_latent_proj_s1.pt",
+   "bytes": 3686053,
+   "sha256": "f65ae6c83a7ec4bbb47cee79edd5f5f2bfa4b12c8553bedd2522cd31fb5a9589"
+  },
+  "2": {
+   "path": "arch_test/qwen_latent_proj_s2.pt",
+   "bytes": 3686053,
+   "sha256": "b8e70e1468c8f880bc0e91bc00b30b3ac85453b7e6f313049c7d35702804b824"
+  }
+ },
+ "weight_diffs": {
+  "0_vs_1": {
+   "max_abs_diff": 0.26007580757141113,
+   "per_key_max_abs_diff": {
+    "ln.weight": 0.10231935977935791,
+    "ln.bias": 0.26007580757141113,
+    "fc1.weight": 0.11518563330173492,
+    "fc1.bias": 0.07119261473417282,
+    "fc2.weight": 0.12101444602012634,
+    "fc2.bias": 0.07762890309095383
+   },
+   "keys_differing": 6,
+   "n_keys": 6
+  },
+  "0_vs_2": {
+   "max_abs_diff": 0.23795467615127563,
+   "per_key_max_abs_diff": {
+    "ln.weight": 0.12138617038726807,
+    "ln.bias": 0.23795467615127563,
+    "fc1.weight": 0.17108574509620667,
+    "fc1.bias": 0.07403964549303055,
+    "fc2.weight": 0.12489937990903854,
+    "fc2.bias": 0.07696370780467987
+   },
+   "keys_differing": 6,
+   "n_keys": 6
+  },
+  "1_vs_2": {
+   "max_abs_diff": 0.2629094123840332,
+   "per_key_max_abs_diff": {
+    "ln.weight": 0.09628307819366455,
+    "ln.bias": 0.2629094123840332,
+    "fc1.weight": 0.18348824977874756,
+    "fc1.bias": 0.07415874302387238,
+    "fc2.weight": 0.1369728147983551,
+    "fc2.bias": 0.08303605020046234
+   },
+   "keys_differing": 6,
+   "n_keys": 6
+  }
+ },
+ "30_test": {
+  "n": 30,
+  "ids_same_order": true,
+  "correct": {
+   "0": 17,
+   "1": 16,
+   "2": 13
+  },
+  "identical_gen_across_3": 13,
+  "pairs": {
+   "0_vs_1": {
+    "ok_pattern_diff": 3,
+    "gen_ids_diff": 16,
+    "answer_diff": 10,
+    "discordant": [
+     {
+      "id": "mawps__9NybOPuMyKhM7niU",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__twXIw90VsRcYdJC6",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__Q3nlHSCuvwrUf2ab",
+      "ok_a": false,
+      "ok_b": true
+     }
+    ]
+   },
+   "0_vs_2": {
+    "ok_pattern_diff": 4,
+    "gen_ids_diff": 17,
+    "answer_diff": 12,
+    "discordant": [
+     {
+      "id": "mawps__9NybOPuMyKhM7niU",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__yCGxfRLGUbocEjAQ",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__twXIw90VsRcYdJC6",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__3hfhsFryIncLdth1",
+      "ok_a": true,
+      "ok_b": false
+     }
+    ]
+   },
+   "1_vs_2": {
+    "ok_pattern_diff": 3,
+    "gen_ids_diff": 16,
+    "answer_diff": 14,
+    "discordant": [
+     {
+      "id": "mawps__yCGxfRLGUbocEjAQ",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__3hfhsFryIncLdth1",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__Q3nlHSCuvwrUf2ab",
+      "ok_a": true,
+      "ok_b": false
+     }
+    ]
+   }
+  },
+  "correct_id_sets": {
+   "0": [
+    "mawps__2p0tHu4tGY0yDCsk",
+    "mawps__3VCZsMSz3P2fZj4g",
+    "mawps__3XgRIftYC1Gp5Ivu",
+    "mawps__3hfhsFryIncLdth1",
+    "mawps__9NybOPuMyKhM7niU",
+    "mawps__As6IH7htuYOzVjES",
+    "mawps__BjjIc0tJaXkfBZeS",
+    "mawps__HNsxi8aa9ygEKxO4",
+    "mawps__Pv8osvfl7ATkWiFL",
+    "mawps__RIzvChYLIQY4K40X",
+    "mawps__VZHO08xXIt8n239D",
+    "mawps__cQXEQyUV4pD8ZAHc",
+    "mawps__kSRLQD39bsLRyz3I",
+    "mawps__kqIpJXcjDSZ92dgd",
+    "mawps__tDweyZhS5UjZdRqs",
+    "mawps__twXIw90VsRcYdJC6",
+    "mawps__yCGxfRLGUbocEjAQ"
+   ],
+   "1": [
+    "mawps__2p0tHu4tGY0yDCsk",
+    "mawps__3VCZsMSz3P2fZj4g",
+    "mawps__3XgRIftYC1Gp5Ivu",
+    "mawps__3hfhsFryIncLdth1",
+    "mawps__As6IH7htuYOzVjES",
+    "mawps__BjjIc0tJaXkfBZeS",
+    "mawps__HNsxi8aa9ygEKxO4",
+    "mawps__Pv8osvfl7ATkWiFL",
+    "mawps__Q3nlHSCuvwrUf2ab",
+    "mawps__RIzvChYLIQY4K40X",
+    "mawps__VZHO08xXIt8n239D",
+    "mawps__cQXEQyUV4pD8ZAHc",
+    "mawps__kSRLQD39bsLRyz3I",
+    "mawps__kqIpJXcjDSZ92dgd",
+    "mawps__tDweyZhS5UjZdRqs",
+    "mawps__yCGxfRLGUbocEjAQ"
+   ],
+   "2": [
+    "mawps__2p0tHu4tGY0yDCsk",
+    "mawps__3VCZsMSz3P2fZj4g",
+    "mawps__3XgRIftYC1Gp5Ivu",
+    "mawps__As6IH7htuYOzVjES",
+    "mawps__BjjIc0tJaXkfBZeS",
+    "mawps__HNsxi8aa9ygEKxO4",
+    "mawps__Pv8osvfl7ATkWiFL",
+    "mawps__RIzvChYLIQY4K40X",
+    "mawps__VZHO08xXIt8n239D",
+    "mawps__cQXEQyUV4pD8ZAHc",
+    "mawps__kSRLQD39bsLRyz3I",
+    "mawps__kqIpJXcjDSZ92dgd",
+    "mawps__tDweyZhS5UjZdRqs"
+   ]
+  },
+  "sets_equal": {
+   "0_vs_1": false,
+   "0_vs_2": false,
+   "1_vs_2": false
+  },
+  "examples_diff_rows": [
+   {
+    "id": "mawps__2R7Va3oEf5mO2FTk",
+    "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. ",
+    "gold": "295/3",
+    "answers": {
+     "0": "91",
+     "1": "91",
+     "2": "98"
+    },
+    "ok": {
+     "0": false,
+     "1": false,
+     "2": false
+    }
+   },
+   {
+    "id": "mawps__9NybOPuMyKhM7niU",
+    "question": "Peggy wants to share some Biscuit among 22 friends.If each friend get ",
+    "gold": "352",
+    "answers": {
+     "0": "352",
+     "1": "322",
+     "2": "327"
+    },
+    "ok": {
+     "0": true,
+     "1": false,
+     "2": false
+    }
+   },
+   {
+    "id": "mawps__yCGxfRLGUbocEjAQ",
+    "question": "Kelley had 177 Chocolates. He dispenses all Chocolates evenly among so",
+    "gold": "59/4",
+    "answers": {
+     "0": "177/12",
+     "1": "177/12",
+     "2": "157/12"
+    },
+    "ok": {
+     "0": true,
+     "1": true,
+     "2": false
+    }
+   }
+  ]
+ },
+ "120_test": {
+  "n": 120,
+  "ids_same_order": true,
+  "correct": {
+   "0": 67,
+   "1": 67,
+   "2": 67
+  },
+  "identical_gen_across_3": 58,
+  "pairs": {
+   "0_vs_1": {
+    "ok_pattern_diff": 8,
+    "gen_ids_diff": 58,
+    "answer_diff": 43,
+    "discordant": [
+     {
+      "id": "mawps__H9Yh5q42psEgBoBY",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__9NybOPuMyKhM7niU",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__QwfetvuHi9BMHtXx",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__eNcBnyDKTzHeduId",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__gQfv6JE1LMoLF6jF",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__3L2yW6ROMh08IzDX",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__twXIw90VsRcYdJC6",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__RSvBWKNKKSyzqwt6",
+      "ok_a": false,
+      "ok_b": true
+     }
+    ]
+   },
+   "0_vs_2": {
+    "ok_pattern_diff": 8,
+    "gen_ids_diff": 61,
+    "answer_diff": 45,
+    "discordant": [
+     {
+      "id": "mawps__H9Yh5q42psEgBoBY",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__9NybOPuMyKhM7niU",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__yCGxfRLGUbocEjAQ",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__eNcBnyDKTzHeduId",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__twXIw90VsRcYdJC6",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__ruqzaKCzIXYPXREI",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__3hfhsFryIncLdth1",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__BnJ4FwkjWHb7rABs",
+      "ok_a": false,
+      "ok_b": true
+     }
+    ]
+   },
+   "1_vs_2": {
+    "ok_pattern_diff": 8,
+    "gen_ids_diff": 59,
+    "answer_diff": 45,
+    "discordant": [
+     {
+      "id": "mawps__yCGxfRLGUbocEjAQ",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__QwfetvuHi9BMHtXx",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__gQfv6JE1LMoLF6jF",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__3L2yW6ROMh08IzDX",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__ruqzaKCzIXYPXREI",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__3hfhsFryIncLdth1",
+      "ok_a": true,
+      "ok_b": false
+     },
+     {
+      "id": "mawps__BnJ4FwkjWHb7rABs",
+      "ok_a": false,
+      "ok_b": true
+     },
+     {
+      "id": "mawps__RSvBWKNKKSyzqwt6",
+      "ok_a": true,
+      "ok_b": false
+     }
+    ]
+   }
+  },
+  "correct_id_sets": {
+   "0": [
+    "mawps__1I7v1VUo057Yd5lj",
+    "mawps__1ZwIZyivn9Ut4Ani",
+    "mawps__2Ngk11GfzqZ1KuBS",
+    "mawps__2p0tHu4tGY0yDCsk",
+    "mawps__3L2yW6ROMh08IzDX",
+    "mawps__3VCZsMSz3P2fZj4g",
+    "mawps__3hfhsFryIncLdth1",
+    "mawps__41JIeV0QIZ5xIvxn",
+    "mawps__5iSfH79XU0fJS5xK",
+    "mawps__6LGfd4N7vu0Raf3N",
+    "mawps__6QZ84GxLGzaqJzsB",
+    "mawps__75tkQDv43QamjwzX",
+    "mawps__7p4GDClTXa6IJxmb",
+    "mawps__8SNPLxfKsZN6iobE",
+    "mawps__9NybOPuMyKhM7niU",
+    "mawps__Ag4mWTZ2OWEniWnO",
+    "mawps__As6IH7htuYOzVjES",
+    "mawps__B5zrggDSrjfxvbFG",
+    "mawps__Bm1cVG4AscnAX5Rd",
+    "mawps__Cf0G7lapJiDJo3GN",
+    "mawps__EExMY9glnaTCFj8l",
+    "mawps__FIP6noL04Qv2LBQW",
+    "mawps__G8XvxAq5ICC9c4Dz",
+    "mawps__HNsxi8aa9ygEKxO4",
+    "mawps__KIHFD9ZIk4nK0TuA",
+    "mawps__KXNRmo2GMM9gsbkc",
+    "mawps__KYqLfkZZKXwLU8Kc",
+    "mawps__KnKfFfkw3o8J4Toc",
+    "mawps__KnlExeAgqew7Vrhz",
+    "mawps__LNRx6wUHD5ZD13rS",
+    "mawps__PX22UCUXEImQ7IBF",
+    "mawps__PqBjDPh0HfJt0RNa",
+    "mawps__QTzoyfGyeeHX4STP",
+    "mawps__QwKQbJCObTSwDm1T",
+    "mawps__RvKsBO3QPIMYUrHm",
+    "mawps__VqkRfikvVdcRDA8M",
+    "mawps__WUBMwBe8qcJTDSQB",
+    "mawps__WiugDz5NcHjAHgaG",
+    "mawps__Y6fkfnHNheCzM51v",
+    "mawps__YOTlBxlJLfn6Yirn",
+    "mawps__YsGfmV2Rsg89yI8S",
+    "mawps__a04r3cW8ubp2Noz3",
+    "mawps__cEmIWKFxN2xGzKvi",
+    "mawps__cdo42gUQynfBSoKj",
+    "mawps__fb37NfKs7shvWFoa",
+    "mawps__fyTz5DE2o6Lbmobs",
+    "mawps__gQfv6JE1LMoLF6jF",
+    "mawps__jfpKBStJQPl6Scw9",
+    "mawps__lDH1CLVOB3plRQWB",
+    "mawps__mChnt4YeW0tms4LR",
+    "mawps__n7INBvpnnNsjfSHG",
+    "mawps__nNAw8SHSc1nL8DCP",
+    "mawps__p64dGu9S6y5Aol7r",
+    "mawps__qXihXsiqqUFAJEYr",
+    "mawps__rMlMWJgoFt0Er0Cp",
+    "mawps__tDweyZhS5UjZdRqs",
+    "mawps__tcicbaa15O7CKuBO",
+    "mawps__twXIw90VsRcYdJC6",
+    "mawps__uSDdsGd8ne6Vr86e",
+    "mawps__wDunV1cOC2eRmJ3X",
+    "mawps__wvnfVnDrOXbV0S0u",
+    "mawps__x4kgCaPbJdqMMsLu",
+    "mawps__yBeQMIaSm5pArV5s",
+    "mawps__yCG5jGSKjPM9koup",
+    "mawps__yCGxfRLGUbocEjAQ",
+    "mawps__zkwALB4mmsH3qGpq",
+    "mawps__zrwEuST5AqEqPeHr"
+   ],
+   "1": [
+    "mawps__1I7v1VUo057Yd5lj",
+    "mawps__1ZwIZyivn9Ut4Ani",
+    "mawps__2Ngk11GfzqZ1KuBS",
+    "mawps__2p0tHu4tGY0yDCsk",
+    "mawps__3VCZsMSz3P2fZj4g",
+    "mawps__3hfhsFryIncLdth1",
+    "mawps__41JIeV0QIZ5xIvxn",
+    "mawps__5iSfH79XU0fJS5xK",
+    "mawps__6LGfd4N7vu0Raf3N",
+    "mawps__6QZ84GxLGzaqJzsB",
+    "mawps__75tkQDv43QamjwzX",
+    "mawps__7p4GDClTXa6IJxmb",
+    "mawps__8SNPLxfKsZN6iobE",
+    "mawps__Ag4mWTZ2OWEniWnO",
+    "mawps__As6IH7htuYOzVjES",
+    "mawps__B5zrggDSrjfxvbFG",
+    "mawps__Bm1cVG4AscnAX5Rd",
+    "mawps__Cf0G7lapJiDJo3GN",
+    "mawps__EExMY9glnaTCFj8l",
+    "mawps__FIP6noL04Qv2LBQW",
+    "mawps__G8XvxAq5ICC9c4Dz",
+    "mawps__H9Yh5q42psEgBoBY",
+    "mawps__HNsxi8aa9ygEKxO4",
+    "mawps__KIHFD9ZIk4nK0TuA",
+    "mawps__KXNRmo2GMM9gsbkc",
+    "mawps__KYqLfkZZKXwLU8Kc",
+    "mawps__KnKfFfkw3o8J4Toc",
+    "mawps__KnlExeAgqew7Vrhz",
+    "mawps__LNRx6wUHD5ZD13rS",
+    "mawps__PX22UCUXEImQ7IBF",
+    "mawps__PqBjDPh0HfJt0RNa",
+    "mawps__QTzoyfGyeeHX4STP",
+    "mawps__QwKQbJCObTSwDm1T",
+    "mawps__QwfetvuHi9BMHtXx",
+    "mawps__RSvBWKNKKSyzqwt6",
+    "mawps__RvKsBO3QPIMYUrHm",
+    "mawps__VqkRfikvVdcRDA8M",
+    "mawps__WUBMwBe8qcJTDSQB",
+    "mawps__WiugDz5NcHjAHgaG",
+    "mawps__Y6fkfnHNheCzM51v",
+    "mawps__YOTlBxlJLfn6Yirn",
+    "mawps__YsGfmV2Rsg89yI8S",
+    "mawps__a04r3cW8ubp2Noz3",
+    "mawps__cEmIWKFxN2xGzKvi",
+    "mawps__cdo42gUQynfBSoKj",
+    "mawps__eNcBnyDKTzHeduId",
+    "mawps__fb37NfKs7shvWFoa",
+    "mawps__fyTz5DE2o6Lbmobs",
+    "mawps__jfpKBStJQPl6Scw9",
+    "mawps__lDH1CLVOB3plRQWB",
+    "mawps__mChnt4YeW0tms4LR",
+    "mawps__n7INBvpnnNsjfSHG",
+    "mawps__nNAw8SHSc1nL8DCP",
+    "mawps__p64dGu9S6y5Aol7r",
+    "mawps__qXihXsiqqUFAJEYr",
+    "mawps__rMlMWJgoFt0Er0Cp",
+    "mawps__tDweyZhS5UjZdRqs",
+    "mawps__tcicbaa15O7CKuBO",
+    "mawps__uSDdsGd8ne6Vr86e",
+    "mawps__wDunV1cOC2eRmJ3X",
+    "mawps__wvnfVnDrOXbV0S0u",
+    "mawps__x4kgCaPbJdqMMsLu",
+    "mawps__yBeQMIaSm5pArV5s",
+    "mawps__yCG5jGSKjPM9koup",
+    "mawps__yCGxfRLGUbocEjAQ",
+    "mawps__zkwALB4mmsH3qGpq",
+    "mawps__zrwEuST5AqEqPeHr"
+   ],
+   "2": [
+    "mawps__1I7v1VUo057Yd5lj",
+    "mawps__1ZwIZyivn9Ut4Ani",
+    "mawps__2Ngk11GfzqZ1KuBS",
+    "mawps__2p0tHu4tGY0yDCsk",
+    "mawps__3L2yW6ROMh08IzDX",
+    "mawps__3VCZsMSz3P2fZj4g",
+    "mawps__41JIeV0QIZ5xIvxn",
+    "mawps__5iSfH79XU0fJS5xK",
+    "mawps__6LGfd4N7vu0Raf3N",
+    "mawps__6QZ84GxLGzaqJzsB",
+    "mawps__75tkQDv43QamjwzX",
+    "mawps__7p4GDClTXa6IJxmb",
+    "mawps__8SNPLxfKsZN6iobE",
+    "mawps__Ag4mWTZ2OWEniWnO",
+    "mawps__As6IH7htuYOzVjES",
+    "mawps__B5zrggDSrjfxvbFG",
+    "mawps__Bm1cVG4AscnAX5Rd",
+    "mawps__BnJ4FwkjWHb7rABs",
+    "mawps__Cf0G7lapJiDJo3GN",
+    "mawps__EExMY9glnaTCFj8l",
+    "mawps__FIP6noL04Qv2LBQW",
+    "mawps__G8XvxAq5ICC9c4Dz",
+    "mawps__H9Yh5q42psEgBoBY",
+    "mawps__HNsxi8aa9ygEKxO4",
+    "mawps__KIHFD9ZIk4nK0TuA",
+    "mawps__KXNRmo2GMM9gsbkc",
+    "mawps__KYqLfkZZKXwLU8Kc",
+    "mawps__KnKfFfkw3o8J4Toc",
+    "mawps__KnlExeAgqew7Vrhz",
+    "mawps__LNRx6wUHD5ZD13rS",
+    "mawps__PX22UCUXEImQ7IBF",
+    "mawps__PqBjDPh0HfJt0RNa",
+    "mawps__QTzoyfGyeeHX4STP",
+    "mawps__QwKQbJCObTSwDm1T",
+    "mawps__RvKsBO3QPIMYUrHm",
+    "mawps__VqkRfikvVdcRDA8M",
+    "mawps__WUBMwBe8qcJTDSQB",
+    "mawps__WiugDz5NcHjAHgaG",
+    "mawps__Y6fkfnHNheCzM51v",
+    "mawps__YOTlBxlJLfn6Yirn",
+    "mawps__YsGfmV2Rsg89yI8S",
+    "mawps__a04r3cW8ubp2Noz3",
+    "mawps__cEmIWKFxN2xGzKvi",
+    "mawps__cdo42gUQynfBSoKj",
+    "mawps__eNcBnyDKTzHeduId",
+    "mawps__fb37NfKs7shvWFoa",
+    "mawps__fyTz5DE2o6Lbmobs",
+    "mawps__gQfv6JE1LMoLF6jF",
+    "mawps__jfpKBStJQPl6Scw9",
+    "mawps__lDH1CLVOB3plRQWB",
+    "mawps__mChnt4YeW0tms4LR",
+    "mawps__n7INBvpnnNsjfSHG",
+    "mawps__nNAw8SHSc1nL8DCP",
+    "mawps__p64dGu9S6y5Aol7r",
+    "mawps__qXihXsiqqUFAJEYr",
+    "mawps__rMlMWJgoFt0Er0Cp",
+    "mawps__ruqzaKCzIXYPXREI",
+    "mawps__tDweyZhS5UjZdRqs",
+    "mawps__tcicbaa15O7CKuBO",
+    "mawps__uSDdsGd8ne6Vr86e",
+    "mawps__wDunV1cOC2eRmJ3X",
+    "mawps__wvnfVnDrOXbV0S0u",
+    "mawps__x4kgCaPbJdqMMsLu",
+    "mawps__yBeQMIaSm5pArV5s",
+    "mawps__yCG5jGSKjPM9koup",
+    "mawps__zkwALB4mmsH3qGpq",
+    "mawps__zrwEuST5AqEqPeHr"
+   ]
+  },
+  "sets_equal": {
+   "0_vs_1": false,
+   "0_vs_2": false,
+   "1_vs_2": false
+  },
+  "examples_diff_rows": [
+   {
+    "id": "mawps__H9Yh5q42psEgBoBY",
+    "question": "Sarah wants to share some papaya among 4 friends.If each friend get 39",
+    "gold": "156",
+    "answers": {
+     "0": "84",
+     "1": "156",
+     "2": "156"
+    },
+    "ok": {
+     "0": false,
+     "1": true,
+     "2": true
+    }
+   },
+   {
+    "id": "mawps__fNonSOjrbOK1ss5F",
+    "question": "Lindsey had some Chocolate. He chop each Chocolate into 26 slices. If ",
+    "gold": "115/26",
+    "answers": {
+     "0": "15/24",
+     "1": "1111111111111111",
+     "2": null
+    },
+    "ok": {
+     "0": false,
+     "1": false,
+     "2": false
+    }
+   },
+   {
+    "id": "mawps__ZRCRp7W5eL70jS1f",
+    "question": "Beth wants to share some banana among 25 friends.If each friend get 28",
+    "gold": "700",
+    "answers": {
+     "0": "720",
+     "1": "620",
+     "2": "625"
+    },
+    "ok": {
+     "0": false,
+     "1": false,
+     "2": false
+    }
+   }
+  ]
+ },
+ "crosscheck_seed0_vs_hybrid120_proj": {
+  "n": 120,
+  "ids_same_order": true,
+  "ok_match": 120,
+  "text_match": 120
+ }
+}

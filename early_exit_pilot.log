@@ -1,0 +1,16 @@
+[exit s0] step 1/800 loss 3.7091 elapsed 0.9s
+[exit s0] step 400/800 loss 2.0256 elapsed 6.7s
+[exit s0] step 800/800 loss 1.7435 elapsed 12.3s
+[s0] full 0.9092 easy 1.0000 hard 0.8003
+  layer_all: [0.59, 0.825, 0.869, 0.898, 0.903, 0.909]
+saved arch_test\early_exit_pilot_summary.json
+FULL 0.9092272520065308 easy 1.0 hard 0.8003000020980835
+copy@0.8: acc 0.5985 easy 1.0000 hard 0.1166 avgL 4.30/3.07 exit<last 0.380
+copy@0.9: acc 0.6011 easy 1.0000 hard 0.1224 avgL 4.38/3.21 exit<last 0.349
+copy@0.95: acc 0.6043 easy 1.0000 hard 0.1294 avgL 4.43/3.28 exit<last 0.333
+proj@0.8: acc 0.8765 easy 1.0000 hard 0.7284 avgL 3.89/2.35 exit<last 0.478
+proj@0.9: acc 0.8779 easy 1.0000 hard 0.7314 avgL 3.99/2.53 exit<last 0.460
+proj@0.95: acc 0.8787 easy 1.0000 hard 0.7331 avgL 4.09/2.70 exit<last 0.443
+zero@0.8: acc 0.5949 easy 1.0000 hard 0.1087 avgL 4.38/3.19 exit<last 0.351
+zero@0.9: acc 0.5975 easy 1.0000 hard 0.1145 avgL 4.41/3.25 exit<last 0.338
+zero@0.95: acc 0.6026 easy 1.0000 hard 0.1258 avgL 4.43/3.29 exit<last 0.328

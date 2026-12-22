@@ -1,0 +1,7 @@
+[s0] thr 0.5: full 0.9284; active 0.8991/0.8991 avgL 1.89/3.41; ms full 2.63, dense 7.53, active 9.06; token-layer ratio 0.569; flops ratio 0.675 (17.9 vs 12.1 MFLOPs/seq)
+[s0] thr 0.7: full 0.9284; active 0.9099/0.9099 avgL 1.95/3.44; ms full 2.64, dense 8.01, active 12.51; token-layer ratio 0.574; flops ratio 0.678 (17.9 vs 12.1 MFLOPs/seq)
+[s0] thr 0.9: full 0.9284; active 0.9132/0.9132 avgL 2.04/3.50; ms full 2.64, dense 7.76, active 11.28; token-layer ratio 0.582; flops ratio 0.682 (17.9 vs 12.2 MFLOPs/seq)
+[s1] thr 0.5: full 1.0000; active 0.9990/0.9990 avgL 1.12/2.91; ms full 2.61, dense 7.56, active 8.97; token-layer ratio 0.485; flops ratio 0.613 (17.9 vs 11.0 MFLOPs/seq)
+[s1] thr 0.7: full 1.0000; active 0.9999/0.9999 avgL 1.20/2.96; ms full 2.62, dense 7.62, active 9.85; token-layer ratio 0.494; flops ratio 0.620 (17.9 vs 11.1 MFLOPs/seq)
+[s1] thr 0.9: full 1.0000; active 0.9999/0.9999 avgL 1.41/3.12; ms full 2.72, dense 7.59, active 11.22; token-layer ratio 0.519; flops ratio 0.639 (17.9 vs 11.4 MFLOPs/seq)
+saved arch_test/early_exit_active.json

@@ -1,0 +1,9 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5742.56it/s]
+token a=0.0: 85/120 = 0.708 (110.3s)
+proj a=0.0: 67/120 = 0.558 (117.4s)
+blend a=0.25: 82/120 = 0.683 (107.0s)
+blend a=0.5: 83/120 = 0.692 (105.6s)
+resid a=0.25: 85/120 = 0.708 (107.3s)

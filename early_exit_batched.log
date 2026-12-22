@@ -1,0 +1,27 @@
+[model 0] full 0.9284 easy 0.9999 hard 0.8425
+ thr 0.5: batched active acc 0.8991/0.8991 avgL 1.89/3.41
+   B32: full 0.072 dense 0.206 active 0.247 ms/seq; speedup vs full 0.29x
+   B64: full 0.032 dense 0.102 active 0.124 ms/seq; speedup vs full 0.26x
+   B128: full 0.015 dense 0.051 active 0.062 ms/seq; speedup vs full 0.24x
+ thr 0.7: batched active acc 0.9099/0.9099 avgL 1.95/3.44
+   B32: full 0.082 dense 0.207 active 0.423 ms/seq; speedup vs full 0.19x
+   B64: full 0.072 dense 0.260 active 0.163 ms/seq; speedup vs full 0.45x
+   B128: full 0.015 dense 0.052 active 0.063 ms/seq; speedup vs full 0.24x
+ thr 0.9: batched active acc 0.9132/0.9132 avgL 2.04/3.50
+   B32: full 0.064 dense 0.286 active 0.292 ms/seq; speedup vs full 0.22x
+   B64: full 0.032 dense 0.104 active 0.127 ms/seq; speedup vs full 0.25x
+   B128: full 0.015 dense 0.052 active 0.063 ms/seq; speedup vs full 0.24x
+[model 1] full 1.0000 easy 1.0000 hard 1.0000
+ thr 0.5: batched active acc 0.9990/0.9990 avgL 1.12/2.91
+   B32: full 0.064 dense 0.196 active 0.227 ms/seq; speedup vs full 0.28x
+   B64: full 0.033 dense 0.101 active 0.113 ms/seq; speedup vs full 0.29x
+   B128: full 0.015 dense 0.049 active 0.073 ms/seq; speedup vs full 0.21x
+ thr 0.7: batched active acc 0.9999/0.9999 avgL 1.20/2.96
+   B32: full 0.072 dense 0.270 active 0.246 ms/seq; speedup vs full 0.29x
+   B64: full 0.032 dense 0.102 active 0.117 ms/seq; speedup vs full 0.27x
+   B128: full 0.015 dense 0.049 active 0.057 ms/seq; speedup vs full 0.26x
+ thr 0.9: batched active acc 0.9999/0.9999 avgL 1.41/3.12
+   B32: full 0.079 dense 0.215 active 0.241 ms/seq; speedup vs full 0.33x
+   B64: full 0.032 dense 0.103 active 0.122 ms/seq; speedup vs full 0.26x
+   B128: full 0.015 dense 0.050 active 0.061 ms/seq; speedup vs full 0.25x
+saved arch_test/early_exit_batched.json

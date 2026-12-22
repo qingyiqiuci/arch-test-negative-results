@@ -1,0 +1,12 @@
+train rows 1074; test 30
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 64483.28it/s]
+LoRA tensors 336, params 17596416
+BASELINE greedy: pass@1 0.4667 (5.7s)
+BASELINE pass@2: [('1', 0.567), ('2', 0.633)] (3.4s)
+[rl] step 1/2 trainR 1.000 mixed 0.00 loss -0.0000 elapsed 1.1s
+  EVAL step 2 greedy 14/30 (0.4667)
+FINAL pass@2: [('1', 0.483), ('2', 0.533)] (3.0s)
+saved arch_test\qwen_rl_smoke.json total 8.054699897766113

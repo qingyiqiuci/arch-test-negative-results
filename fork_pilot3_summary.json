@@ -1,0 +1,105 @@
+{
+ "tag": "fork_pilot3",
+ "config": {
+  "variants": "adapter,full",
+  "depths": "4,8",
+  "seeds": "0",
+  "steps": 1500,
+  "bs": 256,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "trunk_layers": 4,
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "adapter_r": 16,
+  "n_train": 24000,
+  "n_test": 3000,
+  "out": "arch_test\\fork_pilot3_runs.json",
+  "tag": "fork_pilot3"
+ },
+ "aggregate": {
+  "adapter_R4": {
+   "variant": "adapter",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 1118548,
+   "flops_est": 77272064.0,
+   "acc_macro": {
+    "mean": 0.7716666559378306,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9829999804496765,
+   "acc_act": 0.3319999873638153,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 0.3395833373069763,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 0.34466665983200073,
+   "act_cov_thr9": 0.0,
+   "act_err_thr9": null
+  },
+  "adapter_R8": {
+   "variant": "adapter",
+   "R": 8,
+   "n_seeds": 1,
+   "params": 1701396,
+   "flops_est": 135664640.0,
+   "acc_macro": {
+    "mean": 0.7712222139040629,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9993333220481873,
+   "acc_act": 0.31433331966400146,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 0.32499998807907104,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 0.33666667342185974,
+   "act_cov_thr9": 0.0,
+   "act_err_thr9": null
+  },
+  "full_R4": {
+   "variant": "full",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 2122388,
+   "flops_est": 75502592.0,
+   "acc_macro": {
+    "mean": 0.7551110982894897,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9929999709129333,
+   "acc_act": 0.2723333239555359,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 0.27791666984558105,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 0.2720000147819519,
+   "act_cov_thr9": 0.02266666665673256,
+   "act_err_thr9": 0.7352941036224365
+  },
+  "full_R8": {
+   "variant": "full",
+   "R": 8,
+   "n_seeds": 1,
+   "params": 3709076,
+   "flops_est": 132125696.0,
+   "acc_macro": {
+    "mean": 0.764000008503596,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.999666690826416,
+   "acc_act": 0.29233333468437195,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 0.29624998569488525,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 0.3006666600704193,
+   "act_cov_thr9": 0.023333333432674408,
+   "act_err_thr9": 0.8142856955528259
+  }
+ }
+}

@@ -1,0 +1,12 @@
+=== train rand seed 0 ===
+[rand s0] step 1/1500 loss 2.6720 lr 1.50e-05 elapsed 1.4s
+[rand s0] step 250/1500 loss 0.0204 lr 1.46e-03 elapsed 18.0s
+[rand s0] step 500/1500 loss 0.0201 lr 1.24e-03 elapsed 34.8s
+[rand s0] step 750/1500 loss 0.0323 lr 8.78e-04 elapsed 51.8s
+[rand s0] step 1000/1500 loss 0.0201 lr 4.96e-04 elapsed 68.9s
+[rand s0] step 1250/1500 loss 0.0201 lr 2.07e-04 elapsed 85.8s
+[rand s0] step 1500/1500 loss 0.0200 lr 1.00e-04 elapsed 102.9s
+[rand s0] acc per K: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+[rand s0] best K=1 acc=0.0000 nll6=13.3572 nll10=14.0343 time=102.9s
+=== train rand seed 1 ===
+[rand s1] step 1/1500 loss 2.5200 lr 1.50e-05 elapsed 0.1s

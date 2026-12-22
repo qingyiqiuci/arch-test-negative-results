@@ -1,0 +1,37 @@
+{
+ "tag": "jepa_ema_smoke",
+ "config": {
+  "settings": "perceiver:6",
+  "conds": "ema_ft",
+  "seeds": "0",
+  "pre_steps": 150,
+  "sup_short": 200,
+  "bs": 128,
+  "lr": 0.0012,
+  "pre_lr": 0.0012,
+  "lr_min": 0.0001,
+  "wd": 0.01,
+  "ema": 0.99,
+  "d": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "d_ff": 256,
+  "n_train": 5000,
+  "n_test": 500,
+  "out": "arch_test\\jepa_ema_smoke_runs.json",
+  "tag": "jepa_ema_smoke"
+ },
+ "aggregate": {
+  "perceiver_c6_ema_ft": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "cond": "ema_ft",
+   "n_seeds": 1,
+   "acc_mean": 0.3199999928474426,
+   "acc_sd": 0.0,
+   "loss_mean": 1.6762406826019287,
+   "loss_sd": 0.0
+  }
+ }
+}

@@ -1,0 +1,33 @@
+[chase rand s0] step 1/3000 loss 2.1744 elapsed 1.2s
+[chase rand s0] step 300/3000 loss 1.7798 elapsed 12.5s
+[chase rand s0] step 600/3000 loss 1.1976 elapsed 22.3s
+[chase rand s0] step 900/3000 loss 1.0555 elapsed 31.9s
+[chase rand s0] step 1200/3000 loss 0.9660 elapsed 43.9s
+[chase rand s0] step 1500/3000 loss 0.8733 elapsed 54.2s
+[chase rand s0] step 1800/3000 loss 0.6517 elapsed 65.3s
+[chase rand s0] step 2100/3000 loss 0.4368 elapsed 75.4s
+[chase rand s0] step 2400/3000 loss 0.3422 elapsed 85.7s
+[chase rand s0] step 2700/3000 loss 0.3196 elapsed 97.3s
+[chase rand s0] step 3000/3000 loss 0.3078 elapsed 107.2s
+[rand s0] acc by K: 0.340 0.545 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+[chase fixed s0] step 1/3000 loss 2.2078 elapsed 0.0s
+[chase fixed s0] step 300/3000 loss 1.4529 elapsed 11.0s
+[chase fixed s0] step 600/3000 loss 0.6903 elapsed 20.8s
+[chase fixed s0] step 900/3000 loss 0.2458 elapsed 31.6s
+[chase fixed s0] step 1200/3000 loss 0.1222 elapsed 42.2s
+[chase fixed s0] step 1500/3000 loss 0.0758 elapsed 53.9s
+[chase fixed s0] step 1800/3000 loss 0.0415 elapsed 65.3s
+[chase fixed s0] step 2100/3000 loss 0.0307 elapsed 74.4s
+[chase fixed s0] step 2400/3000 loss 0.0202 elapsed 85.2s
+[chase fixed s0] step 2700/3000 loss 0.0201 elapsed 96.5s
+[chase fixed s0] step 3000/3000 loss 0.0200 elapsed 107.7s
+[fixed s0] acc by K: 0.120 0.163 0.519 0.445 0.191 0.637 0.129 0.342 0.399 0.385
+saved arch_test\loop_chase_v2_summary.json
+
+## fixed: acc_mean 0.120 0.163 0.519 0.445 0.191 0.637 0.129 0.342 0.399 0.385
+acc_sd 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+best K per seed [6]
+
+## rand: acc_mean 0.340 0.545 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+acc_sd 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+best K per seed [4]

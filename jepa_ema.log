@@ -1,0 +1,137 @@
+  [ema pre] step 1/1500 mse 1.0343 elapsed 0.8s
+  [ema pre] step 300/1500 mse 0.1504 elapsed 2.4s
+  [ema pre] step 600/1500 mse 0.3055 elapsed 3.9s
+  [ema pre] step 900/1500 mse 0.3133 elapsed 5.6s
+  [ema pre] step 1200/1500 mse 0.3054 elapsed 7.4s
+  [ema pre] step 1500/1500 mse 0.2940 elapsed 9.0s
+  [sup] step 1/1800 loss 2.1898 elapsed 0.3s
+  [sup] step 600/1800 loss 1.5168 elapsed 5.4s
+  [sup] step 1200/1800 loss 1.2649 elapsed 9.6s
+  [sup] step 1800/1800 loss 0.6607 elapsed 15.1s
+[perceiver c6 ema_ft s0] acc 0.7110 loss 0.7560 pre_mse 0.2940
+  [ema pre] step 1/1500 mse 1.0627 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1271 elapsed 1.6s
+  [ema pre] step 600/1500 mse 0.2665 elapsed 3.2s
+  [ema pre] step 900/1500 mse 0.2886 elapsed 4.9s
+  [ema pre] step 1200/1500 mse 0.2736 elapsed 6.4s
+  [ema pre] step 1500/1500 mse 0.2605 elapsed 8.0s
+  [sup] step 1/1800 loss 2.1174 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5157 elapsed 4.4s
+  [sup] step 1200/1800 loss 1.3952 elapsed 9.7s
+  [sup] step 1800/1800 loss 1.1029 elapsed 15.6s
+[perceiver c6 ema_ft s1] acc 0.5167 loss 1.1956 pre_mse 0.2605
+  [ema pre] step 1/1500 mse 1.0579 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1574 elapsed 1.4s
+  [ema pre] step 600/1500 mse 0.2906 elapsed 2.8s
+  [ema pre] step 900/1500 mse 0.2938 elapsed 4.2s
+  [ema pre] step 1200/1500 mse 0.3005 elapsed 5.5s
+  [ema pre] step 1500/1500 mse 0.2765 elapsed 6.9s
+  [sup] step 1/1800 loss 2.1394 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5146 elapsed 4.8s
+  [sup] step 1200/1800 loss 1.2220 elapsed 10.9s
+  [sup] step 1800/1800 loss 0.8015 elapsed 16.3s
+[perceiver c6 ema_ft s2] acc 0.6297 loss 0.9444 pre_mse 0.2765
+  [ema pre] step 1/1500 mse 1.0343 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1504 elapsed 1.3s
+  [ema pre] step 600/1500 mse 0.3055 elapsed 2.8s
+  [ema pre] step 900/1500 mse 0.3133 elapsed 4.6s
+  [ema pre] step 1200/1500 mse 0.3054 elapsed 6.3s
+  [ema pre] step 1500/1500 mse 0.2940 elapsed 8.0s
+  [sup] step 1/1800 loss 2.1898 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5659 elapsed 4.3s
+  [sup] step 1200/1800 loss 1.4947 elapsed 8.7s
+  [sup] step 1800/1800 loss 1.4500 elapsed 13.2s
+[perceiver c6 ema_frozen s0] acc 0.3857 loss 1.5031 pre_mse 0.2940
+  [ema pre] step 1/1500 mse 1.0627 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1271 elapsed 1.3s
+  [ema pre] step 600/1500 mse 0.2665 elapsed 2.6s
+  [ema pre] step 900/1500 mse 0.2886 elapsed 3.9s
+  [ema pre] step 1200/1500 mse 0.2736 elapsed 5.2s
+  [ema pre] step 1500/1500 mse 0.2605 elapsed 6.4s
+  [sup] step 1/1800 loss 2.1174 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5803 elapsed 4.7s
+  [sup] step 1200/1800 loss 1.5527 elapsed 9.8s
+  [sup] step 1800/1800 loss 1.5219 elapsed 14.8s
+[perceiver c6 ema_frozen s1] acc 0.3720 loss 1.5505 pre_mse 0.2605
+  [ema pre] step 1/1500 mse 1.0579 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1574 elapsed 1.5s
+  [ema pre] step 600/1500 mse 0.2906 elapsed 2.8s
+  [ema pre] step 900/1500 mse 0.2938 elapsed 4.2s
+  [ema pre] step 1200/1500 mse 0.3005 elapsed 5.5s
+  [ema pre] step 1500/1500 mse 0.2765 elapsed 6.9s
+  [sup] step 1/1800 loss 2.1394 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5577 elapsed 5.2s
+  [sup] step 1200/1800 loss 1.4733 elapsed 10.8s
+  [sup] step 1800/1800 loss 1.4201 elapsed 15.0s
+[perceiver c6 ema_frozen s2] acc 0.3840 loss 1.4967 pre_mse 0.2765
+  [ema pre] step 1/1500 mse 1.0393 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1715 elapsed 1.3s
+  [ema pre] step 600/1500 mse 0.2938 elapsed 2.6s
+  [ema pre] step 900/1500 mse 0.3142 elapsed 3.8s
+  [ema pre] step 1200/1500 mse 0.3191 elapsed 5.4s
+  [ema pre] step 1500/1500 mse 0.3173 elapsed 7.1s
+  [sup] step 1/1800 loss 2.1499 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5561 elapsed 5.8s
+  [sup] step 1200/1800 loss 1.4160 elapsed 10.1s
+  [sup] step 1800/1800 loss 1.3260 elapsed 14.4s
+[perceiver c9 ema_ft s0] acc 0.4043 loss 1.4189 pre_mse 0.3173
+  [ema pre] step 1/1500 mse 1.0441 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1631 elapsed 1.4s
+  [ema pre] step 600/1500 mse 0.2915 elapsed 2.8s
+  [ema pre] step 900/1500 mse 0.3237 elapsed 4.5s
+  [ema pre] step 1200/1500 mse 0.3157 elapsed 6.1s
+  [ema pre] step 1500/1500 mse 0.3042 elapsed 7.6s
+  [sup] step 1/1800 loss 2.3340 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5267 elapsed 6.1s
+  [sup] step 1200/1800 loss 1.4528 elapsed 10.8s
+  [sup] step 1800/1800 loss 1.3613 elapsed 15.7s
+[perceiver c9 ema_ft s1] acc 0.4003 loss 1.4475 pre_mse 0.3042
+  [ema pre] step 1/1500 mse 1.0477 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1582 elapsed 1.4s
+  [ema pre] step 600/1500 mse 0.2782 elapsed 2.7s
+  [ema pre] step 900/1500 mse 0.2770 elapsed 4.0s
+  [ema pre] step 1200/1500 mse 0.2821 elapsed 5.3s
+  [ema pre] step 1500/1500 mse 0.2801 elapsed 6.6s
+  [sup] step 1/1800 loss 2.3753 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5745 elapsed 4.4s
+  [sup] step 1200/1800 loss 1.4399 elapsed 9.4s
+  [sup] step 1800/1800 loss 1.3205 elapsed 15.6s
+[perceiver c9 ema_ft s2] acc 0.4153 loss 1.4095 pre_mse 0.2801
+  [ema pre] step 1/1500 mse 1.0393 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1715 elapsed 1.5s
+  [ema pre] step 600/1500 mse 0.2938 elapsed 3.1s
+  [ema pre] step 900/1500 mse 0.3142 elapsed 4.7s
+  [ema pre] step 1200/1500 mse 0.3191 elapsed 6.5s
+  [ema pre] step 1500/1500 mse 0.3173 elapsed 8.0s
+  [sup] step 1/1800 loss 2.1499 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5512 elapsed 4.3s
+  [sup] step 1200/1800 loss 1.4535 elapsed 8.3s
+  [sup] step 1800/1800 loss 1.4020 elapsed 12.8s
+[perceiver c9 ema_frozen s0] acc 0.3777 loss 1.4896 pre_mse 0.3173
+  [ema pre] step 1/1500 mse 1.0441 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1631 elapsed 1.6s
+  [ema pre] step 600/1500 mse 0.2915 elapsed 3.2s
+  [ema pre] step 900/1500 mse 0.3237 elapsed 4.9s
+  [ema pre] step 1200/1500 mse 0.3157 elapsed 6.4s
+  [ema pre] step 1500/1500 mse 0.3042 elapsed 7.7s
+  [sup] step 1/1800 loss 2.3340 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5589 elapsed 3.8s
+  [sup] step 1200/1800 loss 1.5173 elapsed 8.6s
+  [sup] step 1800/1800 loss 1.4857 elapsed 14.0s
+[perceiver c9 ema_frozen s1] acc 0.3710 loss 1.5246 pre_mse 0.3042
+  [ema pre] step 1/1500 mse 1.0477 elapsed 0.0s
+  [ema pre] step 300/1500 mse 0.1582 elapsed 1.8s
+  [ema pre] step 600/1500 mse 0.2782 elapsed 3.6s
+  [ema pre] step 900/1500 mse 0.2770 elapsed 5.0s
+  [ema pre] step 1200/1500 mse 0.2821 elapsed 6.3s
+  [ema pre] step 1500/1500 mse 0.2801 elapsed 7.7s
+  [sup] step 1/1800 loss 2.3753 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5963 elapsed 3.9s
+  [sup] step 1200/1800 loss 1.5433 elapsed 9.0s
+  [sup] step 1800/1800 loss 1.5219 elapsed 14.5s
+[perceiver c9 ema_frozen s2] acc 0.3707 loss 1.5522 pre_mse 0.2801
+saved arch_test\jepa_ema_summary.json
+perceiver_c6_ema_ft: acc 0.6191±0.0976 loss 0.9653
+perceiver_c6_ema_frozen: acc 0.3806±0.0075 loss 1.5167
+perceiver_c9_ema_ft: acc 0.4067±0.0078 loss 1.4253
+perceiver_c9_ema_frozen: acc 0.3731±0.0039 loss 1.5221

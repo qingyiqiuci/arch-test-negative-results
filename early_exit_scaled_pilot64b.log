@@ -1,0 +1,12 @@
+[exit s0] step 1/1600 loss 3.6325 elapsed 1.0s
+[exit s0] step 400/1600 loss 0.6512 elapsed 11.4s
+[exit s0] step 800/1600 loss 0.4250 elapsed 22.0s
+[exit s0] step 1200/1600 loss 0.4228 elapsed 32.5s
+[exit s0] step 1600/1600 loss 0.4212 elapsed 43.1s
+[s0] full 1.0000 easy 1.0000 hard 1.0000
+  layer_all: [0.649, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+saved arch_test\early_exit_scaled_pilot64b_summary.json
+FULL 1.0 easy 1.0 hard 1.0
+proj@0.5: acc 0.9997 easy 1.0000 hard 0.9994 avgL 2.42/1.46 exit<last 0.889
+proj@0.7: acc 0.9999 easy 1.0000 hard 0.9998 avgL 2.42/1.47 exit<last 0.889
+proj@0.9: acc 1.0000 easy 1.0000 hard 1.0000 avgL 2.43/1.48 exit<last 0.889

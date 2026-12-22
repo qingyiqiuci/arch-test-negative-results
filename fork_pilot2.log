@@ -1,0 +1,15 @@
+[fork adapter R4 s0] step 1/1200 loss 2.0625 elapsed 1.0s
+[fork adapter R4 s0] step 300/1200 loss 0.0055 elapsed 9.5s
+[fork adapter R4 s0] step 600/1200 loss 0.0001 elapsed 18.2s
+[fork adapter R4 s0] step 900/1200 loss 0.0000 elapsed 26.7s
+[fork adapter R4 s0] step 1200/1200 loss 0.0000 elapsed 35.5s
+[adapter R4 s0] test {'speak': 1.0, 'think': 1.0, 'act': 1.0, 'macro': 1.0} params 1382996
+[fork full R4 s0] step 1/1200 loss 2.1084 elapsed 0.1s
+[fork full R4 s0] step 300/1200 loss 0.0108 elapsed 7.2s
+[fork full R4 s0] step 600/1200 loss 0.0000 elapsed 14.2s
+[fork full R4 s0] step 900/1200 loss 0.0000 elapsed 22.0s
+[fork full R4 s0] step 1200/1200 loss 0.0000 elapsed 30.1s
+[full R4 s0] test {'speak': 1.0, 'think': 1.0, 'act': 1.0, 'macro': 1.0} params 2386836
+saved arch_test\fork_pilot2_summary.json
+adapter_R4: params 1382996, macro 1.0000��0.0000, speak 1.000, think 1.000, act 1.000
+full_R4: params 2386836, macro 1.0000��0.0000, speak 1.000, think 1.000, act 1.000

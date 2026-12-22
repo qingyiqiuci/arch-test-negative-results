@@ -1,0 +1,49 @@
+{
+ "config": {
+  "models": "arch_test/exit_scaled_s0.pt",
+  "seed_labels": "0",
+  "threshold": 0.5,
+  "n_test": 1000,
+  "n_time": 1024,
+  "bs": "64,128",
+  "out": "arch_test\\early_exit_d_compile_s0.json"
+ },
+ "models": {
+  "0": {
+   "quality_v2": {
+    "acc": 0.9997090697288513,
+    "easy": 1.0,
+    "hard": 0.9994074106216431,
+    "avg_layers_eval": 1.462145447731018
+   },
+   "variants": {
+    "compiled_full_compile_seconds": 9.632157802581787,
+    "compiled_active_compile_seconds": 1.3364393711090088,
+    "B64": {
+     "ms_per_seq": {
+      "eager_full": 0.07652724609386041,
+      "eager_active": 0.24592587890648332,
+      "eager_active_v2": 0.2403852539067941,
+      "compiled_full": 0.06160820312572923,
+      "compiled_active": 0.24987167968770763
+     },
+     "best_full_ms": 0.06160820312572923,
+     "best_active_ms": 0.2403852539067941,
+     "best_speedup_vs_best_full": 0.25628944423361727
+    },
+    "B128": {
+     "ms_per_seq": {
+      "eager_full": 0.05060898437481143,
+      "eager_active": 0.16393652343804632,
+      "eager_active_v2": 0.16203544921911117,
+      "compiled_full": 0.04267753906272986,
+      "compiled_active": 0.1618628906250308
+     },
+     "best_full_ms": 0.04267753906272986,
+     "best_active_ms": 0.1618628906250308,
+     "best_speedup_vs_best_full": 0.263664752914836
+    }
+   }
+  }
+ }
+}

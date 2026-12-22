@@ -1,0 +1,34 @@
+=== routing top2 seed 0 ===
+[routing s0] step 1/1500 loss 2.6347 lr 1.50e-05 elapsed 1.3s
+[routing s0] step 300/1500 loss 0.2221 lr 1.43e-03 elapsed 15.4s
+[routing s0] step 600/1500 loss 0.0882 lr 1.10e-03 elapsed 27.1s
+[routing s0] step 900/1500 loss 0.0345 lr 6.44e-04 elapsed 39.7s
+[routing s0] step 1200/1500 loss 0.0202 lr 2.53e-04 elapsed 51.7s
+[routing s0] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 64.0s
+[s0] natural acc: 0.195 0.627 0.946 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+[s0] forced  acc: 0.195 0.617 0.888 0.942 0.949 0.949 0.942 0.937 0.937 0.934
+[s0] train_s=64.0
+=== routing top2 seed 1 ===
+[routing s1] step 1/1500 loss 2.6180 lr 1.50e-05 elapsed 0.1s
+[routing s1] step 300/1500 loss 0.1932 lr 1.43e-03 elapsed 13.4s
+[routing s1] step 600/1500 loss 0.0853 lr 1.10e-03 elapsed 27.2s
+[routing s1] step 900/1500 loss 0.0264 lr 6.44e-04 elapsed 41.2s
+[routing s1] step 1200/1500 loss 0.0202 lr 2.53e-04 elapsed 54.9s
+[routing s1] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 67.0s
+[s1] natural acc: 0.169 0.569 0.917 0.998 1.000 1.000 1.000 1.000 1.000 1.000
+[s1] forced  acc: 0.169 0.544 0.875 0.939 0.944 0.946 0.949 0.946 0.944 0.942
+[s1] train_s=67.0
+=== routing top2 seed 2 ===
+[routing s2] step 1/1500 loss 2.6229 lr 1.50e-05 elapsed 0.1s
+[routing s2] step 300/1500 loss 0.1996 lr 1.43e-03 elapsed 12.1s
+[routing s2] step 600/1500 loss 0.0662 lr 1.10e-03 elapsed 25.6s
+[routing s2] step 900/1500 loss 0.0251 lr 6.44e-04 elapsed 37.4s
+[routing s2] step 1200/1500 loss 0.0201 lr 2.53e-04 elapsed 49.9s
+[routing s2] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 64.5s
+[s2] natural acc: 0.161 0.622 0.959 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+[s2] forced  acc: 0.161 0.607 0.905 0.961 0.961 0.961 0.958 0.956 0.954 0.949
+[s2] train_s=64.5
+saved arch_test\loop_routing_sum.json
+natural train acc mean: 0.175 0.606 0.941 0.999 1.000 1.000 1.000 1.000 1.000 1.000
+forced  train acc mean: 0.175 0.589 0.889 0.947 0.951 0.952 0.950 0.946 0.945 0.942
+natural-forced train mean: +0.000 +0.017 +0.051 +0.052 +0.049 +0.048 +0.050 +0.054 +0.055 +0.058

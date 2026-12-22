@@ -1,0 +1,59 @@
+task tracking m=7 n_ops=4: prompt_len=16 chain_len=5 vocab=10 train=120000 test=3000
+token params 288007
+[token s0] step 1/2500 loss 2.0149 elapsed 1.0s
+[token s0] step 300/2500 loss 1.1306 elapsed 2.5s
+[token s0] step 600/2500 loss 0.4131 elapsed 4.3s
+[token s0] step 900/2500 loss 0.1435 elapsed 5.8s
+[token s0] step 1200/2500 loss 0.0016 elapsed 7.6s
+[token s0] step 1500/2500 loss 0.0003 elapsed 9.2s
+[token s0] step 1800/2500 loss 0.0002 elapsed 10.8s
+[token s0] step 2100/2500 loss 0.0002 elapsed 12.5s
+[token s0] step 2400/2500 loss 0.0001 elapsed 14.2s
+TOKEN {'answer_acc': 1.0, 'chain_step_acc': 1.0, 'exact_chain_acc': 1.0, 'teacher_forced_token_acc': 1.0}
+latent params 288007
+[latent dw=0.0 s0] step 1/2500 loss 2.0822 elapsed 0.0s
+[latent dw=0.0 s0] step 300/2500 loss 1.9466 elapsed 7.6s
+[latent dw=0.0 s0] step 600/2500 loss 1.8357 elapsed 14.6s
+[latent dw=0.0 s0] step 900/2500 loss 1.8312 elapsed 21.6s
+[latent dw=0.0 s0] step 1200/2500 loss 1.8268 elapsed 27.8s
+[latent dw=0.0 s0] step 1500/2500 loss 1.8263 elapsed 34.4s
+[latent dw=0.0 s0] step 1800/2500 loss 1.8185 elapsed 40.9s
+[latent dw=0.0 s0] step 2100/2500 loss 1.8078 elapsed 48.3s
+[latent dw=0.0 s0] step 2400/2500 loss 1.8085 elapsed 55.6s
+LATENT_FINAL {'answer_acc': 0.2253333330154419, 'state_step_acc_mean': 0.14516666531562805, 'answer_nll': 1.7997581958770752}
+[latent dw=1.0 s0] step 1/2500 loss 4.2408 elapsed 0.0s
+[latent dw=1.0 s0] step 300/2500 loss 3.6327 elapsed 6.0s
+[latent dw=1.0 s0] step 600/2500 loss 2.5929 elapsed 12.5s
+[latent dw=1.0 s0] step 900/2500 loss 0.6683 elapsed 19.4s
+[latent dw=1.0 s0] step 1200/2500 loss 0.0360 elapsed 25.9s
+[latent dw=1.0 s0] step 1500/2500 loss 0.0007 elapsed 32.6s
+[latent dw=1.0 s0] step 1800/2500 loss 0.0004 elapsed 39.4s
+[latent dw=1.0 s0] step 2100/2500 loss 0.0003 elapsed 47.2s
+[latent dw=1.0 s0] step 2400/2500 loss 0.0003 elapsed 53.2s
+LATENT_DISTILL {'answer_acc': 1.0, 'state_step_acc_mean': 1.0, 'answer_nll': 6.197520269779488e-05}
+saved arch_test\tracking_seed0.json params_match True
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 10625792.0,
+  "latent_feedback": 11175680.0,
+  "latent_over_token": 1.0517503071771026,
+  "saving_pct": -5.175030717710261,
+  "head_share_token": 0.0010118775146360855,
+  "prompt_tokens": 16,
+  "chain_tokens": 5
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_cot_GFLOPs": 1.964146688,
+   "latent_feedback_GFLOPs": 0.906493952,
+   "latent_over_token": 0.4615204951535677,
+   "saving_pct": 53.847950484643235
+  },
+  "Lp=50": {
+   "token_cot_GFLOPs": 2.977988608,
+   "latent_feedback_GFLOPs": 1.920335872,
+   "latent_over_token": 0.6448432565662789,
+   "saving_pct": 35.515674343372105
+  }
+ }
+}

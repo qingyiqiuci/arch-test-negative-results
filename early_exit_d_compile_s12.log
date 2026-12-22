@@ -1,0 +1,11 @@
+[s1] active_v2 quality {'acc': 0.9998727440834045, 'easy': 1.0, 'hard': 0.999740719795227, 'avg_layers_eval': 1.000036358833313}
+[s1] compiled compiled_full in 4.2s
+[s1] compiled compiled_active in 1.2s
+[s1] B64 eager_full=0.070 eager_active=0.209 eager_active_v2=0.208 compiled_full=0.057 compiled_active=0.229 | best speedup 0.28x
+[s1] B128 eager_full=0.050 eager_active=0.146 eager_active_v2=0.144 compiled_full=0.043 compiled_active=0.157 | best speedup 0.30x
+[s2] active_v2 quality {'acc': 1.0, 'easy': 1.0, 'hard': 1.0, 'avg_layers_eval': 1.0}
+[s2] compiled compiled_full in 0.0s
+[s2] compiled compiled_active in 0.0s
+[s2] B64 eager_full=0.071 eager_active=0.250 eager_active_v2=0.244 compiled_full=0.057 compiled_active=0.277 | best speedup 0.23x
+[s2] B128 eager_full=0.050 eager_active=0.148 eager_active_v2=0.156 compiled_full=0.042 compiled_active=0.156 | best speedup 0.29x
+saved arch_test\early_exit_d_compile_s12.json

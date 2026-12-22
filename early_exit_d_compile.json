@@ -1,0 +1,109 @@
+{
+ "config": {
+  "models": "arch_test/exit_scaled_s0.pt,arch_test/exit_scaled_s1.pt,arch_test/exit_scaled_s2.pt",
+  "seed_labels": "0,1,2",
+  "threshold": 0.5,
+  "n_test": 1000,
+  "n_time": 1024,
+  "bs": "64,128",
+  "out": "arch_test\\early_exit_d_compile.json"
+ },
+ "models": {
+  "0": {
+   "quality_v2": {
+    "acc": 0.9997090697288513,
+    "easy": 1.0,
+    "hard": 0.9994074106216431,
+    "avg_layers_eval": 1.462145447731018
+   },
+   "variants": {
+    "compiled_full_error": "TritonMissing('Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "compiled_active_error": "TritonMissing('Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "B64": {
+     "ms_per_seq": {
+      "eager_full": 0.0705369140625578,
+      "eager_active": 0.26975078124991114,
+      "eager_active_v2": 0.2702973632811023
+     },
+     "best_full_ms": 0.0705369140625578,
+     "best_active_ms": 0.26975078124991114,
+     "best_speedup_vs_best_full": 0.2614891928606084
+    },
+    "B128": {
+     "ms_per_seq": {
+      "eager_full": 0.05003749999943352,
+      "eager_active": 0.17056582031216294,
+      "eager_active_v2": 0.17431054687566672
+     },
+     "best_full_ms": 0.05003749999943352,
+     "best_active_ms": 0.17056582031216294,
+     "best_speedup_vs_best_full": 0.29336182306547015
+    }
+   }
+  },
+  "1": {
+   "quality_v2": {
+    "acc": 0.9998727440834045,
+    "easy": 1.0,
+    "hard": 0.999740719795227,
+    "avg_layers_eval": 1.000036358833313
+   },
+   "variants": {
+    "compiled_full_error": "TritonMissing('Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "compiled_active_error": "TritonMissing('Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "B64": {
+     "ms_per_seq": {
+      "eager_full": 0.07104658203083147,
+      "eager_active": 0.22029121093769533,
+      "eager_active_v2": 0.21431425781237579
+     },
+     "best_full_ms": 0.07104658203083147,
+     "best_active_ms": 0.21431425781237579,
+     "best_speedup_vs_best_full": 0.3315065584345309
+    },
+    "B128": {
+     "ms_per_seq": {
+      "eager_full": 0.0500015625002348,
+      "eager_active": 0.14619912109381517,
+      "eager_active_v2": 0.1460723632806804
+     },
+     "best_full_ms": 0.0500015625002348,
+     "best_active_ms": 0.1460723632806804,
+     "best_speedup_vs_best_full": 0.3423067949147642
+    }
+   }
+  },
+  "2": {
+   "quality_v2": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0,
+    "avg_layers_eval": 1.0
+   },
+   "variants": {
+    "compiled_full_error": "TritonMissing('Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "compiled_active_error": "TritonMissing('Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "B64": {
+     "ms_per_seq": {
+      "eager_full": 0.07304589843748488,
+      "eager_active": 0.2147933593743545,
+      "eager_active_v2": 0.22217958984338537
+     },
+     "best_full_ms": 0.07304589843748488,
+     "best_active_ms": 0.2147933593743545,
+     "best_speedup_vs_best_full": 0.3400752176429076
+    },
+    "B128": {
+     "ms_per_seq": {
+      "eager_full": 0.050321875000314265,
+      "eager_active": 0.1509668945312015,
+      "eager_active_v2": 0.14704013671895666
+     },
+     "best_full_ms": 0.050321875000314265,
+     "best_active_ms": 0.14704013671895666,
+     "best_speedup_vs_best_full": 0.34223223755903026
+    }
+   }
+  }
+ }
+}

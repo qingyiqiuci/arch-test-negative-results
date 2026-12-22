@@ -1,0 +1,105 @@
+{
+ "tag": "fork_pilot4",
+ "config": {
+  "variants": "adapter,full",
+  "depths": "4,8",
+  "seeds": "0",
+  "steps": 1200,
+  "bs": 256,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "trunk_layers": 4,
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "adapter_r": 16,
+  "n_train": 24000,
+  "n_test": 3000,
+  "out": "arch_test\\fork_pilot4_runs.json",
+  "tag": "fork_pilot4"
+ },
+ "aggregate": {
+  "adapter_R4": {
+   "variant": "adapter",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 1118548,
+   "flops_est": 77272064.0,
+   "acc_macro": {
+    "mean": 0.9901111125946045,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9703333377838135,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  },
+  "adapter_R8": {
+   "variant": "adapter",
+   "R": 8,
+   "n_seeds": 1,
+   "params": 1701396,
+   "flops_est": 135664640.0,
+   "acc_macro": {
+    "mean": 0.9819999933242798,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9459999799728394,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  },
+  "full_R4": {
+   "variant": "full",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 2122388,
+   "flops_est": 75502592.0,
+   "acc_macro": {
+    "mean": 0.9939999977747599,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9819999933242798,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  },
+  "full_R8": {
+   "variant": "full",
+   "R": 8,
+   "n_seeds": 1,
+   "params": 3709076,
+   "flops_est": 132125696.0,
+   "acc_macro": {
+    "mean": 0.9998888969421387,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.999666690826416,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  }
+ }
+}

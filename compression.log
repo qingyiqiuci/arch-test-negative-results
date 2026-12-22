@@ -1,0 +1,376 @@
+[comp none c1 s0] step 1/1800 loss 2.3460 elapsed 0.9s
+[comp none c1 s0] step 300/1800 loss 0.0013 elapsed 3.7s
+[comp none c1 s0] step 600/1800 loss 0.0003 elapsed 6.4s
+[comp none c1 s0] step 900/1800 loss 0.0002 elapsed 9.0s
+[comp none c1 s0] step 1200/1800 loss 0.0001 elapsed 11.7s
+[comp none c1 s0] step 1500/1800 loss 0.0001 elapsed 14.2s
+[comp none c1 s0] step 1800/1800 loss 0.0001 elapsed 16.4s
+[none c1 s0] loss 0.0001 acc 1.0000 params 536072
+[comp none c1 s1] step 1/1800 loss 2.2584 elapsed 0.0s
+[comp none c1 s1] step 300/1800 loss 0.0011 elapsed 2.8s
+[comp none c1 s1] step 600/1800 loss 0.0003 elapsed 5.6s
+[comp none c1 s1] step 900/1800 loss 0.0002 elapsed 8.4s
+[comp none c1 s1] step 1200/1800 loss 0.0001 elapsed 11.1s
+[comp none c1 s1] step 1500/1800 loss 0.0001 elapsed 13.7s
+[comp none c1 s1] step 1800/1800 loss 0.0001 elapsed 16.3s
+[none c1 s1] loss 0.0001 acc 1.0000 params 536072
+[comp none c1 s2] step 1/1800 loss 2.2149 elapsed 0.0s
+[comp none c1 s2] step 300/1800 loss 0.0009 elapsed 2.8s
+[comp none c1 s2] step 600/1800 loss 0.0003 elapsed 5.9s
+[comp none c1 s2] step 900/1800 loss 0.0002 elapsed 8.6s
+[comp none c1 s2] step 1200/1800 loss 0.0001 elapsed 10.8s
+[comp none c1 s2] step 1500/1800 loss 0.0001 elapsed 13.5s
+[comp none c1 s2] step 1800/1800 loss 0.0001 elapsed 16.2s
+[none c1 s2] loss 0.0001 acc 1.0000 params 536072
+[comp avgpool c2 s0] step 1/1800 loss 2.2178 elapsed 0.1s
+[comp avgpool c2 s0] step 300/1800 loss 0.0011 elapsed 3.0s
+[comp avgpool c2 s0] step 600/1800 loss 0.0003 elapsed 6.0s
+[comp avgpool c2 s0] step 900/1800 loss 0.0002 elapsed 8.7s
+[comp avgpool c2 s0] step 1200/1800 loss 0.0001 elapsed 10.9s
+[comp avgpool c2 s0] step 1500/1800 loss 0.0001 elapsed 13.1s
+[comp avgpool c2 s0] step 1800/1800 loss 0.0001 elapsed 15.6s
+[avgpool c2 s0] loss 0.0001 acc 1.0000 params 534920
+[comp avgpool c2 s1] step 1/1800 loss 2.0731 elapsed 0.0s
+[comp avgpool c2 s1] step 300/1800 loss 0.0175 elapsed 2.8s
+[comp avgpool c2 s1] step 600/1800 loss 0.0003 elapsed 5.8s
+[comp avgpool c2 s1] step 900/1800 loss 0.0002 elapsed 8.7s
+[comp avgpool c2 s1] step 1200/1800 loss 0.0001 elapsed 11.0s
+[comp avgpool c2 s1] step 1500/1800 loss 0.0001 elapsed 13.2s
+[comp avgpool c2 s1] step 1800/1800 loss 0.0001 elapsed 15.5s
+[avgpool c2 s1] loss 0.0001 acc 1.0000 params 534920
+[comp avgpool c2 s2] step 1/1800 loss 2.1782 elapsed 0.0s
+[comp avgpool c2 s2] step 300/1800 loss 0.0010 elapsed 2.9s
+[comp avgpool c2 s2] step 600/1800 loss 0.0003 elapsed 5.4s
+[comp avgpool c2 s2] step 900/1800 loss 0.0002 elapsed 8.1s
+[comp avgpool c2 s2] step 1200/1800 loss 0.0001 elapsed 10.9s
+[comp avgpool c2 s2] step 1500/1800 loss 0.0001 elapsed 13.3s
+[comp avgpool c2 s2] step 1800/1800 loss 0.0001 elapsed 15.4s
+[avgpool c2 s2] loss 0.0001 acc 1.0000 params 534920
+[comp avgpool c3 s0] step 1/1800 loss 2.3062 elapsed 0.0s
+[comp avgpool c3 s0] step 300/1800 loss 1.2496 elapsed 2.8s
+[comp avgpool c3 s0] step 600/1800 loss 1.0537 elapsed 5.8s
+[comp avgpool c3 s0] step 900/1800 loss 0.9280 elapsed 8.6s
+[comp avgpool c3 s0] step 1200/1800 loss 0.8700 elapsed 11.2s
+[comp avgpool c3 s0] step 1500/1800 loss 0.8182 elapsed 13.7s
+[comp avgpool c3 s0] step 1800/1800 loss 0.7964 elapsed 16.2s
+[avgpool c3 s0] loss 0.9191 acc 0.5600 params 534536
+[comp avgpool c3 s1] step 1/1800 loss 2.2394 elapsed 0.0s
+[comp avgpool c3 s1] step 300/1800 loss 1.2382 elapsed 2.3s
+[comp avgpool c3 s1] step 600/1800 loss 1.0569 elapsed 5.3s
+[comp avgpool c3 s1] step 900/1800 loss 0.9246 elapsed 8.0s
+[comp avgpool c3 s1] step 1200/1800 loss 0.8643 elapsed 10.7s
+[comp avgpool c3 s1] step 1500/1800 loss 0.8250 elapsed 12.8s
+[comp avgpool c3 s1] step 1800/1800 loss 0.8024 elapsed 15.0s
+[avgpool c3 s1] loss 0.9186 acc 0.5590 params 534536
+[comp avgpool c3 s2] step 1/1800 loss 2.1489 elapsed 0.0s
+[comp avgpool c3 s2] step 300/1800 loss 1.2617 elapsed 2.2s
+[comp avgpool c3 s2] step 600/1800 loss 1.0610 elapsed 4.6s
+[comp avgpool c3 s2] step 900/1800 loss 0.9318 elapsed 7.1s
+[comp avgpool c3 s2] step 1200/1800 loss 0.8619 elapsed 9.5s
+[comp avgpool c3 s2] step 1500/1800 loss 0.8086 elapsed 11.9s
+[comp avgpool c3 s2] step 1800/1800 loss 0.8046 elapsed 14.1s
+[avgpool c3 s2] loss 0.9232 acc 0.5637 params 534536
+[comp avgpool c6 s0] step 1/1800 loss 2.3609 elapsed 0.0s
+[comp avgpool c6 s0] step 300/1800 loss 1.6079 elapsed 2.1s
+[comp avgpool c6 s0] step 600/1800 loss 1.5249 elapsed 4.4s
+[comp avgpool c6 s0] step 900/1800 loss 1.4754 elapsed 6.5s
+[comp avgpool c6 s0] step 1200/1800 loss 1.4266 elapsed 8.6s
+[comp avgpool c6 s0] step 1500/1800 loss 1.3846 elapsed 10.7s
+[comp avgpool c6 s0] step 1800/1800 loss 1.3702 elapsed 12.8s
+[avgpool c6 s0] loss 1.4522 acc 0.3947 params 534152
+[comp avgpool c6 s1] step 1/1800 loss 2.2151 elapsed 0.0s
+[comp avgpool c6 s1] step 300/1800 loss 1.5953 elapsed 2.0s
+[comp avgpool c6 s1] step 600/1800 loss 1.5138 elapsed 3.9s
+[comp avgpool c6 s1] step 900/1800 loss 1.4681 elapsed 6.0s
+[comp avgpool c6 s1] step 1200/1800 loss 1.4438 elapsed 8.2s
+[comp avgpool c6 s1] step 1500/1800 loss 1.4005 elapsed 10.8s
+[comp avgpool c6 s1] step 1800/1800 loss 1.3719 elapsed 13.2s
+[avgpool c6 s1] loss 1.4545 acc 0.3993 params 534152
+[comp avgpool c6 s2] step 1/1800 loss 2.3584 elapsed 0.0s
+[comp avgpool c6 s2] step 300/1800 loss 1.6177 elapsed 2.5s
+[comp avgpool c6 s2] step 600/1800 loss 1.5305 elapsed 4.8s
+[comp avgpool c6 s2] step 900/1800 loss 1.4952 elapsed 7.0s
+[comp avgpool c6 s2] step 1200/1800 loss 1.4336 elapsed 9.4s
+[comp avgpool c6 s2] step 1500/1800 loss 1.3826 elapsed 11.6s
+[comp avgpool c6 s2] step 1800/1800 loss 1.3744 elapsed 13.8s
+[avgpool c6 s2] loss 1.4558 acc 0.3903 params 534152
+[comp avgpool c9 s0] step 1/1800 loss 2.2850 elapsed 0.0s
+[comp avgpool c9 s0] step 300/1800 loss 1.6585 elapsed 2.3s
+[comp avgpool c9 s0] step 600/1800 loss 1.5932 elapsed 4.4s
+[comp avgpool c9 s0] step 900/1800 loss 1.5479 elapsed 6.5s
+[comp avgpool c9 s0] step 1200/1800 loss 1.5241 elapsed 8.5s
+[comp avgpool c9 s0] step 1500/1800 loss 1.4831 elapsed 10.6s
+[comp avgpool c9 s0] step 1800/1800 loss 1.4860 elapsed 12.6s
+[avgpool c9 s0] loss 1.5343 acc 0.3780 params 534024
+[comp avgpool c9 s1] step 1/1800 loss 2.2888 elapsed 0.0s
+[comp avgpool c9 s1] step 300/1800 loss 1.6481 elapsed 2.1s
+[comp avgpool c9 s1] step 600/1800 loss 1.5665 elapsed 4.6s
+[comp avgpool c9 s1] step 900/1800 loss 1.5379 elapsed 7.0s
+[comp avgpool c9 s1] step 1200/1800 loss 1.5166 elapsed 9.3s
+[comp avgpool c9 s1] step 1500/1800 loss 1.4938 elapsed 11.6s
+[comp avgpool c9 s1] step 1800/1800 loss 1.4741 elapsed 13.8s
+[avgpool c9 s1] loss 1.5281 acc 0.3757 params 534024
+[comp avgpool c9 s2] step 1/1800 loss 2.2124 elapsed 0.0s
+[comp avgpool c9 s2] step 300/1800 loss 1.6782 elapsed 2.3s
+[comp avgpool c9 s2] step 600/1800 loss 1.5995 elapsed 4.6s
+[comp avgpool c9 s2] step 900/1800 loss 1.5542 elapsed 6.9s
+[comp avgpool c9 s2] step 1200/1800 loss 1.5111 elapsed 9.2s
+[comp avgpool c9 s2] step 1500/1800 loss 1.4799 elapsed 11.4s
+[comp avgpool c9 s2] step 1800/1800 loss 1.4841 elapsed 13.7s
+[avgpool c9 s2] loss 1.5313 acc 0.3837 params 534024
+[comp avgpool c18 s0] step 1/1800 loss 2.2223 elapsed 0.0s
+[comp avgpool c18 s0] step 300/1800 loss 1.7032 elapsed 2.3s
+[comp avgpool c18 s0] step 600/1800 loss 1.6341 elapsed 4.6s
+[comp avgpool c18 s0] step 900/1800 loss 1.6061 elapsed 6.8s
+[comp avgpool c18 s0] step 1200/1800 loss 1.5735 elapsed 8.9s
+[comp avgpool c18 s0] step 1500/1800 loss 1.5495 elapsed 11.2s
+[comp avgpool c18 s0] step 1800/1800 loss 1.5588 elapsed 13.4s
+[avgpool c18 s0] loss 1.5646 acc 0.3573 params 533896
+[comp avgpool c18 s1] step 1/1800 loss 2.1847 elapsed 0.0s
+[comp avgpool c18 s1] step 300/1800 loss 1.6818 elapsed 2.3s
+[comp avgpool c18 s1] step 600/1800 loss 1.6158 elapsed 4.5s
+[comp avgpool c18 s1] step 900/1800 loss 1.5865 elapsed 6.8s
+[comp avgpool c18 s1] step 1200/1800 loss 1.5787 elapsed 9.0s
+[comp avgpool c18 s1] step 1500/1800 loss 1.5633 elapsed 11.2s
+[comp avgpool c18 s1] step 1800/1800 loss 1.5525 elapsed 13.4s
+[avgpool c18 s1] loss 1.5660 acc 0.3550 params 533896
+[comp avgpool c18 s2] step 1/1800 loss 2.2167 elapsed 0.0s
+[comp avgpool c18 s2] step 300/1800 loss 1.7137 elapsed 2.1s
+[comp avgpool c18 s2] step 600/1800 loss 1.6347 elapsed 4.2s
+[comp avgpool c18 s2] step 900/1800 loss 1.6057 elapsed 6.3s
+[comp avgpool c18 s2] step 1200/1800 loss 1.5736 elapsed 8.4s
+[comp avgpool c18 s2] step 1500/1800 loss 1.5524 elapsed 10.7s
+[comp avgpool c18 s2] step 1800/1800 loss 1.5546 elapsed 13.0s
+[avgpool c18 s2] loss 1.5678 acc 0.3530 params 533896
+[comp learned c2 s0] step 1/1800 loss 2.2711 elapsed 0.0s
+[comp learned c2 s0] step 300/1800 loss 0.0013 elapsed 2.3s
+[comp learned c2 s0] step 600/1800 loss 0.0003 elapsed 4.8s
+[comp learned c2 s0] step 900/1800 loss 0.0002 elapsed 6.9s
+[comp learned c2 s0] step 1200/1800 loss 0.0001 elapsed 9.0s
+[comp learned c2 s0] step 1500/1800 loss 0.0001 elapsed 11.1s
+[comp learned c2 s0] step 1800/1800 loss 0.0001 elapsed 13.4s
+[learned c2 s0] loss 0.0001 acc 1.0000 params 567816
+[comp learned c2 s1] step 1/1800 loss 2.1537 elapsed 0.0s
+[comp learned c2 s1] step 300/1800 loss 0.0084 elapsed 2.1s
+[comp learned c2 s1] step 600/1800 loss 0.0003 elapsed 4.3s
+[comp learned c2 s1] step 900/1800 loss 0.0002 elapsed 6.4s
+[comp learned c2 s1] step 1200/1800 loss 0.0001 elapsed 8.6s
+[comp learned c2 s1] step 1500/1800 loss 0.0001 elapsed 10.7s
+[comp learned c2 s1] step 1800/1800 loss 0.0001 elapsed 12.9s
+[learned c2 s1] loss 0.0001 acc 1.0000 params 567816
+[comp learned c2 s2] step 1/1800 loss 2.1368 elapsed 0.0s
+[comp learned c2 s2] step 300/1800 loss 0.0200 elapsed 2.4s
+[comp learned c2 s2] step 600/1800 loss 0.0004 elapsed 4.8s
+[comp learned c2 s2] step 900/1800 loss 0.0002 elapsed 7.3s
+[comp learned c2 s2] step 1200/1800 loss 0.0001 elapsed 9.5s
+[comp learned c2 s2] step 1500/1800 loss 0.0001 elapsed 11.8s
+[comp learned c2 s2] step 1800/1800 loss 0.0001 elapsed 13.8s
+[learned c2 s2] loss 0.0001 acc 1.0000 params 567816
+[comp learned c3 s0] step 1/1800 loss 2.1229 elapsed 0.0s
+[comp learned c3 s0] step 300/1800 loss 0.2116 elapsed 2.1s
+[comp learned c3 s0] step 600/1800 loss 0.0033 elapsed 4.2s
+[comp learned c3 s0] step 900/1800 loss 0.0003 elapsed 6.2s
+[comp learned c3 s0] step 1200/1800 loss 0.0002 elapsed 8.4s
+[comp learned c3 s0] step 1500/1800 loss 0.0002 elapsed 10.6s
+[comp learned c3 s0] step 1800/1800 loss 0.0001 elapsed 12.7s
+[learned c3 s0] loss 0.0001 acc 1.0000 params 583816
+[comp learned c3 s1] step 1/1800 loss 2.3233 elapsed 0.0s
+[comp learned c3 s1] step 300/1800 loss 0.1821 elapsed 2.1s
+[comp learned c3 s1] step 600/1800 loss 0.0006 elapsed 4.1s
+[comp learned c3 s1] step 900/1800 loss 0.0092 elapsed 6.4s
+[comp learned c3 s1] step 1200/1800 loss 0.0002 elapsed 8.8s
+[comp learned c3 s1] step 1500/1800 loss 0.0002 elapsed 11.3s
+[comp learned c3 s1] step 1800/1800 loss 0.0002 elapsed 13.5s
+[learned c3 s1] loss 0.0002 acc 1.0000 params 583816
+[comp learned c3 s2] step 1/1800 loss 2.1256 elapsed 0.0s
+[comp learned c3 s2] step 300/1800 loss 0.4960 elapsed 2.1s
+[comp learned c3 s2] step 600/1800 loss 0.0122 elapsed 4.1s
+[comp learned c3 s2] step 900/1800 loss 0.0003 elapsed 6.2s
+[comp learned c3 s2] step 1200/1800 loss 0.0002 elapsed 8.2s
+[comp learned c3 s2] step 1500/1800 loss 0.0002 elapsed 10.4s
+[comp learned c3 s2] step 1800/1800 loss 0.0002 elapsed 12.5s
+[learned c3 s2] loss 0.0002 acc 1.0000 params 583816
+[comp learned c6 s0] step 1/1800 loss 2.1491 elapsed 0.0s
+[comp learned c6 s0] step 300/1800 loss 1.5066 elapsed 2.2s
+[comp learned c6 s0] step 600/1800 loss 0.9702 elapsed 4.3s
+[comp learned c6 s0] step 900/1800 loss 0.1195 elapsed 6.4s
+[comp learned c6 s0] step 1200/1800 loss 0.0079 elapsed 8.5s
+[comp learned c6 s0] step 1500/1800 loss 0.0009 elapsed 10.7s
+[comp learned c6 s0] step 1800/1800 loss 0.0007 elapsed 13.1s
+[learned c6 s0] loss 0.0012 acc 0.9997 params 632584
+[comp learned c6 s1] step 1/1800 loss 2.3060 elapsed 0.0s
+[comp learned c6 s1] step 300/1800 loss 1.4640 elapsed 2.5s
+[comp learned c6 s1] step 600/1800 loss 0.9032 elapsed 5.0s
+[comp learned c6 s1] step 900/1800 loss 0.1216 elapsed 7.4s
+[comp learned c6 s1] step 1200/1800 loss 0.0072 elapsed 9.6s
+[comp learned c6 s1] step 1500/1800 loss 0.0013 elapsed 11.7s
+[comp learned c6 s1] step 1800/1800 loss 0.0007 elapsed 14.1s
+[learned c6 s1] loss 0.0011 acc 0.9997 params 632584
+[comp learned c6 s2] step 1/1800 loss 2.2045 elapsed 0.0s
+[comp learned c6 s2] step 300/1800 loss 1.5240 elapsed 2.2s
+[comp learned c6 s2] step 600/1800 loss 1.1910 elapsed 4.7s
+[comp learned c6 s2] step 900/1800 loss 0.5200 elapsed 6.7s
+[comp learned c6 s2] step 1200/1800 loss 0.0691 elapsed 9.0s
+[comp learned c6 s2] step 1500/1800 loss 0.0080 elapsed 11.0s
+[comp learned c6 s2] step 1800/1800 loss 0.0027 elapsed 13.1s
+[learned c6 s2] loss 0.0063 acc 0.9987 params 632584
+[comp learned c9 s0] step 1/1800 loss 2.2663 elapsed 0.0s
+[comp learned c9 s0] step 300/1800 loss 1.6179 elapsed 2.1s
+[comp learned c9 s0] step 600/1800 loss 1.3822 elapsed 4.8s
+[comp learned c9 s0] step 900/1800 loss 1.1802 elapsed 7.5s
+[comp learned c9 s0] step 1200/1800 loss 1.0085 elapsed 9.9s
+[comp learned c9 s0] step 1500/1800 loss 0.8551 elapsed 12.3s
+[comp learned c9 s0] step 1800/1800 loss 0.7584 elapsed 14.7s
+[learned c9 s0] loss 0.9491 acc 0.5947 params 681608
+[comp learned c9 s1] step 1/1800 loss 2.1334 elapsed 0.0s
+[comp learned c9 s1] step 300/1800 loss 1.6127 elapsed 2.2s
+[comp learned c9 s1] step 600/1800 loss 1.3872 elapsed 4.5s
+[comp learned c9 s1] step 900/1800 loss 1.1750 elapsed 6.7s
+[comp learned c9 s1] step 1200/1800 loss 0.9683 elapsed 8.9s
+[comp learned c9 s1] step 1500/1800 loss 0.7734 elapsed 11.1s
+[comp learned c9 s1] step 1800/1800 loss 0.6762 elapsed 13.3s
+[learned c9 s1] loss 0.8861 acc 0.6220 params 681608
+[comp learned c9 s2] step 1/1800 loss 2.2491 elapsed 0.0s
+[comp learned c9 s2] step 300/1800 loss 1.6390 elapsed 2.2s
+[comp learned c9 s2] step 600/1800 loss 1.4112 elapsed 4.3s
+[comp learned c9 s2] step 900/1800 loss 1.2170 elapsed 6.5s
+[comp learned c9 s2] step 1200/1800 loss 1.0114 elapsed 8.9s
+[comp learned c9 s2] step 1500/1800 loss 0.8571 elapsed 11.2s
+[comp learned c9 s2] step 1800/1800 loss 0.7503 elapsed 13.7s
+[learned c9 s2] loss 0.9168 acc 0.5970 params 681608
+[comp learned c18 s0] step 1/1800 loss 2.1579 elapsed 0.0s
+[comp learned c18 s0] step 300/1800 loss 1.6836 elapsed 2.3s
+[comp learned c18 s0] step 600/1800 loss 1.6329 elapsed 4.5s
+[comp learned c18 s0] step 900/1800 loss 1.5920 elapsed 6.8s
+[comp learned c18 s0] step 1200/1800 loss 1.5101 elapsed 9.0s
+[comp learned c18 s0] step 1500/1800 loss 1.4298 elapsed 11.2s
+[comp learned c18 s0] step 1800/1800 loss 1.3983 elapsed 13.5s
+[learned c18 s0] loss 1.4523 acc 0.3993 params 828936
+[comp learned c18 s1] step 1/1800 loss 2.1835 elapsed 0.0s
+[comp learned c18 s1] step 300/1800 loss 1.6634 elapsed 2.4s
+[comp learned c18 s1] step 600/1800 loss 1.6115 elapsed 4.5s
+[comp learned c18 s1] step 900/1800 loss 1.5758 elapsed 6.6s
+[comp learned c18 s1] step 1200/1800 loss 1.5191 elapsed 8.7s
+[comp learned c18 s1] step 1500/1800 loss 1.4494 elapsed 11.0s
+[comp learned c18 s1] step 1800/1800 loss 1.4050 elapsed 13.4s
+[learned c18 s1] loss 1.4527 acc 0.4017 params 828936
+[comp learned c18 s2] step 1/1800 loss 2.2062 elapsed 0.0s
+[comp learned c18 s2] step 300/1800 loss 1.6928 elapsed 2.4s
+[comp learned c18 s2] step 600/1800 loss 1.6484 elapsed 4.5s
+[comp learned c18 s2] step 900/1800 loss 1.6047 elapsed 6.6s
+[comp learned c18 s2] step 1200/1800 loss 1.5225 elapsed 8.7s
+[comp learned c18 s2] step 1500/1800 loss 1.4306 elapsed 11.1s
+[comp learned c18 s2] step 1800/1800 loss 1.4078 elapsed 13.4s
+[learned c18 s2] loss 1.4501 acc 0.3943 params 828936
+[comp perceiver c2 s0] step 1/1800 loss 2.1298 elapsed 0.0s
+[comp perceiver c2 s0] step 300/1800 loss 1.6302 elapsed 2.6s
+[comp perceiver c2 s0] step 600/1800 loss 1.1380 elapsed 5.2s
+[comp perceiver c2 s0] step 900/1800 loss 0.1257 elapsed 7.8s
+[comp perceiver c2 s0] step 1200/1800 loss 0.0067 elapsed 10.5s
+[comp perceiver c2 s0] step 1500/1800 loss 0.0021 elapsed 13.1s
+[comp perceiver c2 s0] step 1800/1800 loss 0.0015 elapsed 15.7s
+[perceiver c2 s0] loss 0.0022 acc 0.9993 params 602376
+[comp perceiver c2 s1] step 1/1800 loss 2.4322 elapsed 0.0s
+[comp perceiver c2 s1] step 300/1800 loss 1.6264 elapsed 2.6s
+[comp perceiver c2 s1] step 600/1800 loss 0.9109 elapsed 5.4s
+[comp perceiver c2 s1] step 900/1800 loss 0.0016 elapsed 8.1s
+[comp perceiver c2 s1] step 1200/1800 loss 0.0009 elapsed 10.8s
+[comp perceiver c2 s1] step 1500/1800 loss 0.0007 elapsed 13.4s
+[comp perceiver c2 s1] step 1800/1800 loss 0.0006 elapsed 16.0s
+[perceiver c2 s1] loss 0.0006 acc 1.0000 params 602376
+[comp perceiver c2 s2] step 1/1800 loss 2.1280 elapsed 0.0s
+[comp perceiver c2 s2] step 300/1800 loss 1.6600 elapsed 2.9s
+[comp perceiver c2 s2] step 600/1800 loss 0.6702 elapsed 5.7s
+[comp perceiver c2 s2] step 900/1800 loss 0.0013 elapsed 8.3s
+[comp perceiver c2 s2] step 1200/1800 loss 0.0008 elapsed 10.8s
+[comp perceiver c2 s2] step 1500/1800 loss 0.0006 elapsed 13.4s
+[comp perceiver c2 s2] step 1800/1800 loss 0.0006 elapsed 16.3s
+[perceiver c2 s2] loss 0.0006 acc 1.0000 params 602376
+[comp perceiver c3 s0] step 1/1800 loss 2.1101 elapsed 0.0s
+[comp perceiver c3 s0] step 300/1800 loss 1.6275 elapsed 2.8s
+[comp perceiver c3 s0] step 600/1800 loss 1.4777 elapsed 5.5s
+[comp perceiver c3 s0] step 900/1800 loss 0.6357 elapsed 8.1s
+[comp perceiver c3 s0] step 1200/1800 loss 0.1467 elapsed 10.5s
+[comp perceiver c3 s0] step 1500/1800 loss 0.0140 elapsed 13.1s
+[comp perceiver c3 s0] step 1800/1800 loss 0.0046 elapsed 15.4s
+[perceiver c3 s0] loss 0.0058 acc 1.0000 params 601608
+[comp perceiver c3 s1] step 1/1800 loss 2.0859 elapsed 0.0s
+[comp perceiver c3 s1] step 300/1800 loss 1.6345 elapsed 2.4s
+[comp perceiver c3 s1] step 600/1800 loss 1.4181 elapsed 4.8s
+[comp perceiver c3 s1] step 900/1800 loss 0.5986 elapsed 7.2s
+[comp perceiver c3 s1] step 1200/1800 loss 0.1048 elapsed 9.8s
+[comp perceiver c3 s1] step 1500/1800 loss 0.0055 elapsed 12.4s
+[comp perceiver c3 s1] step 1800/1800 loss 0.0033 elapsed 15.1s
+[perceiver c3 s1] loss 0.0036 acc 1.0000 params 601608
+[comp perceiver c3 s2] step 1/1800 loss 2.1717 elapsed 0.0s
+[comp perceiver c3 s2] step 300/1800 loss 1.6188 elapsed 3.0s
+[comp perceiver c3 s2] step 600/1800 loss 1.3134 elapsed 6.0s
+[comp perceiver c3 s2] step 900/1800 loss 0.4451 elapsed 8.8s
+[comp perceiver c3 s2] step 1200/1800 loss 0.0928 elapsed 11.3s
+[comp perceiver c3 s2] step 1500/1800 loss 0.0065 elapsed 14.0s
+[comp perceiver c3 s2] step 1800/1800 loss 0.0031 elapsed 16.5s
+[perceiver c3 s2] loss 0.0038 acc 1.0000 params 601608
+[comp perceiver c6 s0] step 1/1800 loss 2.1238 elapsed 0.0s
+[comp perceiver c6 s0] step 300/1800 loss 1.6240 elapsed 2.3s
+[comp perceiver c6 s0] step 600/1800 loss 1.5393 elapsed 4.6s
+[comp perceiver c6 s0] step 900/1800 loss 1.4987 elapsed 6.9s
+[comp perceiver c6 s0] step 1200/1800 loss 1.4401 elapsed 9.1s
+[comp perceiver c6 s0] step 1500/1800 loss 1.3534 elapsed 11.4s
+[comp perceiver c6 s0] step 1800/1800 loss 1.2963 elapsed 14.0s
+[perceiver c6 s0] loss 1.3945 acc 0.4377 params 600840
+[comp perceiver c6 s1] step 1/1800 loss 2.2623 elapsed 0.0s
+[comp perceiver c6 s1] step 300/1800 loss 1.6142 elapsed 2.8s
+[comp perceiver c6 s1] step 600/1800 loss 1.5229 elapsed 5.8s
+[comp perceiver c6 s1] step 900/1800 loss 1.4682 elapsed 8.6s
+[comp perceiver c6 s1] step 1200/1800 loss 1.4007 elapsed 11.4s
+[comp perceiver c6 s1] step 1500/1800 loss 1.2860 elapsed 14.2s
+[comp perceiver c6 s1] step 1800/1800 loss 1.2148 elapsed 17.0s
+[perceiver c6 s1] loss 1.3445 acc 0.4430 params 600840
+[comp perceiver c6 s2] step 1/1800 loss 2.2566 elapsed 0.0s
+[comp perceiver c6 s2] step 300/1800 loss 1.6140 elapsed 2.4s
+[comp perceiver c6 s2] step 600/1800 loss 1.5517 elapsed 4.7s
+[comp perceiver c6 s2] step 900/1800 loss 1.4680 elapsed 7.1s
+[comp perceiver c6 s2] step 1200/1800 loss 1.3490 elapsed 9.5s
+[comp perceiver c6 s2] step 1500/1800 loss 1.1745 elapsed 11.8s
+[comp perceiver c6 s2] step 1800/1800 loss 1.0777 elapsed 14.0s
+[perceiver c6 s2] loss 1.1972 acc 0.5160 params 600840
+[comp perceiver c9 s0] step 1/1800 loss 2.3154 elapsed 0.0s
+[comp perceiver c9 s0] step 300/1800 loss 1.6606 elapsed 2.7s
+[comp perceiver c9 s0] step 600/1800 loss 1.5748 elapsed 5.6s
+[comp perceiver c9 s0] step 900/1800 loss 1.5312 elapsed 8.6s
+[comp perceiver c9 s0] step 1200/1800 loss 1.4645 elapsed 11.3s
+[comp perceiver c9 s0] step 1500/1800 loss 1.3850 elapsed 14.0s
+[comp perceiver c9 s0] step 1800/1800 loss 1.3771 elapsed 16.7s
+[perceiver c9 s0] loss 1.4394 acc 0.3987 params 600584
+[comp perceiver c9 s1] step 1/1800 loss 2.2082 elapsed 0.0s
+[comp perceiver c9 s1] step 300/1800 loss 1.6410 elapsed 2.6s
+[comp perceiver c9 s1] step 600/1800 loss 1.5616 elapsed 5.2s
+[comp perceiver c9 s1] step 900/1800 loss 1.5230 elapsed 7.9s
+[comp perceiver c9 s1] step 1200/1800 loss 1.4829 elapsed 10.4s
+[comp perceiver c9 s1] step 1500/1800 loss 1.4347 elapsed 12.9s
+[comp perceiver c9 s1] step 1800/1800 loss 1.4079 elapsed 15.3s
+[perceiver c9 s1] loss 1.4522 acc 0.3880 params 600584
+[comp perceiver c9 s2] step 1/1800 loss 2.3773 elapsed 0.0s
+[comp perceiver c9 s2] step 300/1800 loss 1.6581 elapsed 2.8s
+[comp perceiver c9 s2] step 600/1800 loss 1.5774 elapsed 5.3s
+[comp perceiver c9 s2] step 900/1800 loss 1.5118 elapsed 8.1s
+[comp perceiver c9 s2] step 1200/1800 loss 1.4423 elapsed 10.7s
+[comp perceiver c9 s2] step 1500/1800 loss 1.3408 elapsed 13.4s
+[comp perceiver c9 s2] step 1800/1800 loss 1.3044 elapsed 16.1s
+[perceiver c9 s2] loss 1.4090 acc 0.4283 params 600584
+saved arch_test\compression_summary.json
+none_c1: M 18 loss 0.0001 acc 1.0000 params 536072
+avgpool_c2: M 9 loss 0.0001 acc 1.0000 params 534920
+avgpool_c3: M 6 loss 0.9203 acc 0.5609 params 534536
+avgpool_c6: M 3 loss 1.4542 acc 0.3948 params 534152
+avgpool_c9: M 2 loss 1.5312 acc 0.3791 params 534024
+avgpool_c18: M 1 loss 1.5661 acc 0.3551 params 533896
+learned_c2: M 9 loss 0.0001 acc 1.0000 params 567816
+learned_c3: M 6 loss 0.0002 acc 1.0000 params 583816
+learned_c6: M 3 loss 0.0029 acc 0.9993 params 632584
+learned_c9: M 2 loss 0.9173 acc 0.6046 params 681608
+learned_c18: M 1 loss 1.4517 acc 0.3984 params 828936
+perceiver_c2: M 9 loss 0.0011 acc 0.9998 params 602376
+perceiver_c3: M 6 loss 0.0044 acc 1.0000 params 601608
+perceiver_c6: M 3 loss 1.3121 acc 0.4656 params 600840
+perceiver_c9: M 2 loss 1.4335 acc 0.4050 params 600584

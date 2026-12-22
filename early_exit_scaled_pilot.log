@@ -1,0 +1,7 @@
+[exit s0] step 1/300 loss 3.6828 elapsed 0.9s
+[s0] full 0.5940 easy 1.0000 hard 0.1811
+  layer_all: [0.552, 0.552, 0.553, 0.554, 0.556, 0.558, 0.563, 0.57, 0.574, 0.577, 0.584, 0.594]
+saved arch_test\early_exit_scaled_pilot_summary.json
+FULL 0.5939831733703613 easy 1.0 hard 0.1810847520828247
+proj@0.5: acc 0.5572 easy 1.0000 hard 0.1069 avgL 6.80/6.45 exit<last 0.473
+proj@0.9: acc 0.5571 easy 1.0000 hard 0.1068 avgL 6.80/6.45 exit<last 0.472

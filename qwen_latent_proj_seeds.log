@@ -1,0 +1,36 @@
+test 30; train rows 1074
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 58012.50it/s]
+extract 200/1074 rows, pairs=3616
+extract 400/1074 rows, pairs=7159
+extract 600/1074 rows, pairs=10807
+extract 800/1074 rows, pairs=14482
+extract 1000/1074 rows, pairs=18014
+extracted H (19430, 896) in 42.6s
+[proj] step 1/2500 mse 0.041669 elapsed 0.3s
+[proj] step 400/2500 mse 0.000039 elapsed 0.7s
+[proj] step 800/2500 mse 0.000015 elapsed 1.0s
+[proj] step 1200/2500 mse 0.000009 elapsed 1.3s
+[proj] step 1600/2500 mse 0.000007 elapsed 1.7s
+[proj] step 2000/2500 mse 0.000006 elapsed 2.1s
+[proj] step 2400/2500 mse 0.000005 elapsed 2.4s
+[P seed 0] 17/30 = 0.567 val_cos 0.9888 (23.1s)
+[proj] step 1/2500 mse 0.039390 elapsed 0.0s
+[proj] step 400/2500 mse 0.000037 elapsed 0.4s
+[proj] step 800/2500 mse 0.000015 elapsed 0.8s
+[proj] step 1200/2500 mse 0.000008 elapsed 1.2s
+[proj] step 1600/2500 mse 0.000006 elapsed 1.5s
+[proj] step 2000/2500 mse 0.000005 elapsed 1.9s
+[proj] step 2400/2500 mse 0.000005 elapsed 2.3s
+[P seed 1] 16/30 = 0.533 val_cos 0.9925 (23.9s)
+[proj] step 1/2500 mse 0.039722 elapsed 0.0s
+[proj] step 400/2500 mse 0.000038 elapsed 0.4s
+[proj] step 800/2500 mse 0.000014 elapsed 0.8s
+[proj] step 1200/2500 mse 0.000008 elapsed 1.2s
+[proj] step 1600/2500 mse 0.000006 elapsed 1.6s
+[proj] step 2000/2500 mse 0.000005 elapsed 2.0s
+[proj] step 2400/2500 mse 0.000004 elapsed 2.3s
+[P seed 2] 13/30 = 0.433 val_cos 0.9911 (21.6s)
+AGG {'correct': [17, 16, 13], 'mean_correct': 15.333333333333334, 'min': 13, 'max': 17}

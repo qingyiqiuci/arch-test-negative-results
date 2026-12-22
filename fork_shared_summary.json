@@ -1,0 +1,65 @@
+{
+ "tag": "fork_shared",
+ "config": {
+  "variants": "shared",
+  "depths": "6,8",
+  "seeds": "0",
+  "steps": 1000,
+  "bs": 256,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "trunk_layers": 4,
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "adapter_r": 16,
+  "n_train": 20000,
+  "n_test": 3000,
+  "out": "arch_test\\fork_shared_runs.json",
+  "tag": "fork_shared"
+ },
+ "aggregate": {
+  "shared_R6": {
+   "variant": "shared",
+   "R": 6,
+   "n_seeds": 1,
+   "params": 1329044,
+   "flops_est": 47191040.0,
+   "acc_macro": {
+    "mean": 0.9702222148577372,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.9106666445732117,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 0.999666690826416,
+   "act_err_thr9": 0.0
+  },
+  "shared_R8": {
+   "variant": "shared",
+   "R": 8,
+   "n_seeds": 1,
+   "params": 1593492,
+   "flops_est": 56628224.0,
+   "acc_macro": {
+    "mean": 0.964555561542511,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 0.893666684627533,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  }
+ }
+}

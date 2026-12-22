@@ -1,0 +1,28 @@
+[model 0] loaded arch_test/exit_scaled_s0.pt
+  full_acc 1.0000
+  thr 0.5: active quality {'acc': 0.9997090697288513, 'easy': 1.0, 'hard': 0.9994074106216431, 'avg_layers_eval': 1.462145447731018}
+  B1: full 3.096 active 11.212 ms/seq speedup 0.28x
+  B16: full 0.159 active 0.750 ms/seq speedup 0.21x
+  B32: full 0.108 active 0.409 ms/seq speedup 0.26x
+  B64: full 0.075 active 0.235 ms/seq speedup 0.32x
+  B128: full 0.053 active 0.175 ms/seq speedup 0.30x
+[model 1] loaded arch_test/exit_scaled_s1.pt
+  full_acc 1.0000
+  thr 0.5: active quality {'acc': 0.9998727440834045, 'easy': 1.0, 'hard': 0.999740719795227, 'avg_layers_eval': 1.000036358833313}
+  B1: full 3.016 active 10.770 ms/seq speedup 0.28x
+  B16: full 0.158 active 0.714 ms/seq speedup 0.22x
+  B32: full 0.139 active 0.498 ms/seq speedup 0.28x
+  B64: full 0.075 active 0.215 ms/seq speedup 0.35x
+  B128: full 0.053 active 0.158 ms/seq speedup 0.34x
+[model 2] loaded arch_test/exit_scaled_s2.pt
+  full_acc 1.0000
+  thr 0.5: active quality {'acc': 1.0, 'easy': 1.0, 'hard': 1.0, 'avg_layers_eval': 1.0}
+  B1: full 2.991 active 10.726 ms/seq speedup 0.28x
+  B16: full 0.159 active 0.722 ms/seq speedup 0.22x
+  B32: full 0.110 active 0.397 ms/seq speedup 0.28x
+  B64: full 0.075 active 0.253 ms/seq speedup 0.30x
+  B128: full 0.053 active 0.173 ms/seq speedup 0.31x
+SUMMARY best speedup per model:
+0 {'speedup': 0.3197275784353352, 'threshold': 0.5, 'B': 64, 'full_ms': 0.07498523437483584, 'active_ms': 0.23452851562506538}
+1 {'speedup': 0.34842606911397545, 'threshold': 0.5, 'B': 64, 'full_ms': 0.0748539648437685, 'active_ms': 0.2148345703124832}
+2 {'speedup': 0.3065921371615225, 'threshold': 0.5, 'B': 128, 'full_ms': 0.053127812499909055, 'active_ms': 0.1732849804687575}

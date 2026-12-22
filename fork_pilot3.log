@@ -1,0 +1,33 @@
+[fork adapter R4 s0] step 1/1500 loss 2.0059 elapsed 1.0s
+[fork adapter R4 s0] step 300/1500 loss 0.6486 elapsed 11.0s
+[fork adapter R4 s0] step 600/1500 loss 0.5056 elapsed 20.1s
+[fork adapter R4 s0] step 900/1500 loss 0.4466 elapsed 29.0s
+[fork adapter R4 s0] step 1200/1500 loss 0.4258 elapsed 38.2s
+[fork adapter R4 s0] step 1500/1500 loss 0.4179 elapsed 46.1s
+[adapter R4 s0] test {'speak': 1.0, 'think': 0.9829999804496765, 'act': 0.3319999873638153, 'macro': 0.7716666559378306} params 1118548
+[fork adapter R8 s0] step 1/1500 loss 2.0367 elapsed 0.1s
+[fork adapter R8 s0] step 300/1500 loss 0.6396 elapsed 14.9s
+[fork adapter R8 s0] step 600/1500 loss 0.5033 elapsed 29.8s
+[fork adapter R8 s0] step 900/1500 loss 0.4348 elapsed 44.0s
+[fork adapter R8 s0] step 1200/1500 loss 0.4188 elapsed 58.5s
+[fork adapter R8 s0] step 1500/1500 loss 0.3969 elapsed 75.0s
+[adapter R8 s0] test {'speak': 1.0, 'think': 0.9993333220481873, 'act': 0.31433331966400146, 'macro': 0.7712222139040629} params 1701396
+[fork full R4 s0] step 1/1500 loss 2.1143 elapsed 0.0s
+[fork full R4 s0] step 300/1500 loss 0.6433 elapsed 6.8s
+[fork full R4 s0] step 600/1500 loss 0.5164 elapsed 13.7s
+[fork full R4 s0] step 900/1500 loss 0.4274 elapsed 20.6s
+[fork full R4 s0] step 1200/1500 loss 0.3770 elapsed 27.1s
+[fork full R4 s0] step 1500/1500 loss 0.3170 elapsed 34.1s
+[full R4 s0] test {'speak': 1.0, 'think': 0.9929999709129333, 'act': 0.2723333239555359, 'macro': 0.7551110982894897} params 2122388
+[fork full R8 s0] step 1/1500 loss 2.3136 elapsed 0.1s
+[fork full R8 s0] step 300/1500 loss 0.6223 elapsed 12.0s
+[fork full R8 s0] step 600/1500 loss 0.4497 elapsed 24.1s
+[fork full R8 s0] step 900/1500 loss 0.4293 elapsed 34.9s
+[fork full R8 s0] step 1200/1500 loss 0.3909 elapsed 48.4s
+[fork full R8 s0] step 1500/1500 loss 0.3152 elapsed 60.4s
+[full R8 s0] test {'speak': 1.0, 'think': 0.999666690826416, 'act': 0.29233333468437195, 'macro': 0.764000008503596} params 3709076
+saved arch_test\fork_pilot3_summary.json
+adapter_R4: params 1118548, macro 0.7717��0.0000, speak 1.000, think 0.983, act 0.332
+adapter_R8: params 1701396, macro 0.7712��0.0000, speak 1.000, think 0.999, act 0.314
+full_R4: params 2122388, macro 0.7551��0.0000, speak 1.000, think 0.993, act 0.272
+full_R8: params 3709076, macro 0.7640��0.0000, speak 1.000, think 1.000, act 0.292

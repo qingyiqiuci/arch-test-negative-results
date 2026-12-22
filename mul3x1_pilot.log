@@ -1,0 +1,53 @@
+mul3x1: prompt_len=5 chain_len=10 answer_len=4 train=6200 test=1000
+token params 289162
+[token s0] step 1/3000 loss 2.4238 elapsed 1.0s
+[token s0] step 500/3000 loss 0.0006 elapsed 3.8s
+[token s0] step 1000/3000 loss 0.0001 elapsed 6.4s
+[token s0] step 1500/3000 loss 0.0001 elapsed 9.1s
+[token s0] step 2000/3000 loss 0.0001 elapsed 11.5s
+[token s0] step 2500/3000 loss 0.0000 elapsed 14.1s
+[token s0] step 3000/3000 loss 0.0000 elapsed 16.8s
+TOKEN {'answer_exact_acc': 1.0, 'answer_digit_acc': 1.0, 'intermediate_token_acc': 1.0, 'full_chain_exact_acc': 1.0, 'teacher_forced_token_acc': 1.0}
+latent params 289162
+[latent dw=0.0 s0] step 1/3000 loss 2.3640 elapsed 0.1s
+[latent dw=0.0 s0] step 500/3000 loss 0.0908 elapsed 19.6s
+[latent dw=0.0 s0] step 1000/3000 loss 0.0155 elapsed 39.9s
+[latent dw=0.0 s0] step 1500/3000 loss 0.0003 elapsed 59.5s
+[latent dw=0.0 s0] step 2000/3000 loss 0.0002 elapsed 79.9s
+[latent dw=0.0 s0] step 2500/3000 loss 0.0001 elapsed 100.5s
+[latent dw=0.0 s0] step 3000/3000 loss 0.0001 elapsed 125.3s
+LATENT_FINAL {'answer_exact_acc': 0.996, 'answer_digit_acc': 0.999, 'intermediate_token_acc': 0.1885, 'answer_nll': 0.0049}
+[latent dw=1.0 s0] step 1/3000 loss 4.9922 elapsed 0.0s
+[latent dw=1.0 s0] step 500/3000 loss 0.0777 elapsed 19.9s
+[latent dw=1.0 s0] step 1000/3000 loss 0.0005 elapsed 37.6s
+[latent dw=1.0 s0] step 1500/3000 loss 0.0002 elapsed 55.5s
+[latent dw=1.0 s0] step 2000/3000 loss 0.0001 elapsed 73.0s
+[latent dw=1.0 s0] step 2500/3000 loss 0.0001 elapsed 90.1s
+[latent dw=1.0 s0] step 3000/3000 loss 0.0001 elapsed 108.1s
+LATENT_DISTILL {'answer_exact_acc': 1.0, 'answer_digit_acc': 1.0, 'intermediate_token_acc': 1.0, 'answer_nll': 0.0001}
+saved arch_test\mul3x1_pilot.json params_match True
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 7660544.0,
+  "latent_feedback": 8194560.0,
+  "latent_over_token": 1.0697099318272958,
+  "saving_pct": -6.970993182729579,
+  "head_share_token": 0.003675979147172838,
+  "prompt_tokens": 5,
+  "chain_tokens": 10
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_cot_GFLOPs": 3.482615808,
+   "latent_feedback_GFLOPs": 1.063616512,
+   "latent_over_token": 0.30540736349864983,
+   "saving_pct": 69.45926365013501
+  },
+  "Lp=50": {
+   "token_cot_GFLOPs": 4.496457728,
+   "latent_feedback_GFLOPs": 2.077458432,
+   "latent_over_token": 0.46202111921644645,
+   "saving_pct": 53.79788807835535
+  }
+ }
+}

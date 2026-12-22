@@ -1,0 +1,49 @@
+[lvd deep D6 s0] step 1/2000 loss 2.2537 elapsed 1.0s
+[lvd deep D6 s0] step 600/2000 loss 0.3472 elapsed 14.7s
+[lvd deep D6 s0] step 1200/2000 loss 0.0265 elapsed 26.3s
+[lvd deep D6 s0] step 1800/2000 loss 0.0201 elapsed 38.6s
+[deep D6 s0] acc 1.0000 params 1987616 FLOPs/seq 71.89M train 42.9s infer 0.031ms/seq
+[lvd deep D6 s1] step 1/2000 loss 2.2483 elapsed 0.0s
+[lvd deep D6 s1] step 600/2000 loss 0.1027 elapsed 11.8s
+[lvd deep D6 s1] step 1200/2000 loss 0.0251 elapsed 23.4s
+[lvd deep D6 s1] step 1800/2000 loss 0.0201 elapsed 36.9s
+[deep D6 s1] acc 1.0000 params 1987616 FLOPs/seq 71.89M train 40.8s infer 0.034ms/seq
+[lvd deep D6 s2] step 1/2000 loss 2.2845 elapsed 0.0s
+[lvd deep D6 s2] step 600/2000 loss 0.1087 elapsed 11.6s
+[lvd deep D6 s2] step 1200/2000 loss 0.0292 elapsed 24.7s
+[lvd deep D6 s2] step 1800/2000 loss 0.0200 elapsed 36.9s
+[deep D6 s2] acc 1.0000 params 1987616 FLOPs/seq 71.89M train 41.4s infer 0.078ms/seq
+[lvd loop_mid D6 s0] step 1/2000 loss 2.3327 elapsed 0.1s
+[lvd loop_mid D6 s0] step 600/2000 loss 0.2907 elapsed 11.6s
+[lvd loop_mid D6 s0] step 1200/2000 loss 0.0330 elapsed 25.1s
+[lvd loop_mid D6 s0] step 1800/2000 loss 0.0201 elapsed 38.1s
+[loop_mid D6 s0] acc 1.0000 params 996756 FLOPs/seq 71.89M train 42.5s infer 0.082ms/seq
+[lvd loop_mid D6 s1] step 1/2000 loss 2.4134 elapsed 0.0s
+[lvd loop_mid D6 s1] step 600/2000 loss 0.8686 elapsed 12.8s
+[lvd loop_mid D6 s1] step 1200/2000 loss 0.0271 elapsed 25.7s
+[lvd loop_mid D6 s1] step 1800/2000 loss 0.0200 elapsed 38.3s
+[loop_mid D6 s1] acc 1.0000 params 996756 FLOPs/seq 71.89M train 43.0s infer 0.033ms/seq
+[lvd loop_mid D6 s2] step 1/2000 loss 2.2170 elapsed 0.0s
+[lvd loop_mid D6 s2] step 600/2000 loss 0.4863 elapsed 12.3s
+[lvd loop_mid D6 s2] step 1200/2000 loss 0.0354 elapsed 25.4s
+[lvd loop_mid D6 s2] step 1800/2000 loss 0.0201 elapsed 38.9s
+[loop_mid D6 s2] acc 1.0000 params 996756 FLOPs/seq 71.89M train 43.4s infer 0.047ms/seq
+[lvd loop_all D6 s0] step 1/2000 loss 2.3363 elapsed 0.0s
+[lvd loop_all D6 s0] step 600/2000 loss 0.2804 elapsed 11.9s
+[lvd loop_all D6 s0] step 1200/2000 loss 0.0229 elapsed 25.6s
+[lvd loop_all D6 s0] step 1800/2000 loss 0.0201 elapsed 38.7s
+[loop_all D6 s0] acc 1.0000 params 336012 FLOPs/seq 71.89M train 43.0s infer 0.049ms/seq
+[lvd loop_all D6 s1] step 1/2000 loss 2.3113 elapsed 0.0s
+[lvd loop_all D6 s1] step 600/2000 loss 0.2285 elapsed 12.7s
+[lvd loop_all D6 s1] step 1200/2000 loss 0.0307 elapsed 25.7s
+[lvd loop_all D6 s1] step 1800/2000 loss 0.0201 elapsed 39.2s
+[loop_all D6 s1] acc 1.0000 params 336012 FLOPs/seq 71.89M train 43.4s infer 0.055ms/seq
+[lvd loop_all D6 s2] step 1/2000 loss 2.5611 elapsed 0.0s
+[lvd loop_all D6 s2] step 600/2000 loss 0.8568 elapsed 12.0s
+[lvd loop_all D6 s2] step 1200/2000 loss 0.0522 elapsed 26.2s
+[lvd loop_all D6 s2] step 1800/2000 loss 0.0208 elapsed 38.9s
+[loop_all D6 s2] acc 1.0000 params 336012 FLOPs/seq 71.89M train 43.6s infer 0.035ms/seq
+saved arch_test\loop_vs_depth_curve_summary.json
+deep_D6: acc 1.0000±0.0000 params 1987616 FLOPs 71.89M train 41.7s infer 0.048ms
+loop_mid_D6: acc 1.0000±0.0000 params 996756 FLOPs 71.89M train 43.0s infer 0.054ms
+loop_all_D6: acc 1.0000±0.0000 params 336012 FLOPs 71.89M train 43.4s infer 0.047ms

@@ -1,0 +1,97 @@
+[fork adapter R6 s0] step 1/1000 loss 2.1924 elapsed 1.0s
+[fork adapter R6 s0] step 300/1000 loss 0.3351 elapsed 12.9s
+[fork adapter R6 s0] step 600/1000 loss 0.1258 elapsed 24.3s
+[fork adapter R6 s0] step 900/1000 loss 0.0255 elapsed 35.5s
+[adapter R6 s0] test {'speak': 1.0, 'think': 0.9390000104904175, 'act': 0.9539999961853027, 'macro': 0.9643333355585734} params 1409972
+[fork adapter R6 s1] step 1/1000 loss 2.3066 elapsed 0.0s
+[fork adapter R6 s1] step 300/1000 loss 0.3251 elapsed 10.9s
+[fork adapter R6 s1] step 600/1000 loss 0.0893 elapsed 23.4s
+[fork adapter R6 s1] step 900/1000 loss 0.0139 elapsed 35.5s
+[adapter R6 s1] test {'speak': 1.0, 'think': 0.9543333053588867, 'act': 0.972000002861023, 'macro': 0.9754444360733032} params 1409972
+[fork adapter R6 s2] step 1/1000 loss 2.1704 elapsed 0.0s
+[fork adapter R6 s2] step 300/1000 loss 0.3354 elapsed 11.6s
+[fork adapter R6 s2] step 600/1000 loss 0.0635 elapsed 23.0s
+[fork adapter R6 s2] step 900/1000 loss 0.0051 elapsed 35.3s
+[adapter R6 s2] test {'speak': 1.0, 'think': 0.984333336353302, 'act': 0.9890000224113464, 'macro': 0.9911111195882162} params 1409972
+[fork adapter R8 s0] step 1/1000 loss 1.9922 elapsed 0.1s
+[fork adapter R8 s0] step 300/1000 loss 0.3462 elapsed 14.7s
+[fork adapter R8 s0] step 600/1000 loss 0.0921 elapsed 28.8s
+[fork adapter R8 s0] step 900/1000 loss 0.0132 elapsed 43.5s
+[adapter R8 s0] test {'speak': 1.0, 'think': 0.9576666951179504, 'act': 0.9696666598320007, 'macro': 0.975777784983317} params 1701396
+[fork adapter R8 s1] step 1/1000 loss 2.1664 elapsed 0.1s
+[fork adapter R8 s1] step 300/1000 loss 0.3239 elapsed 14.2s
+[fork adapter R8 s1] step 600/1000 loss 0.0924 elapsed 28.3s
+[fork adapter R8 s1] step 900/1000 loss 0.0114 elapsed 42.9s
+[adapter R8 s1] test {'speak': 1.0, 'think': 0.9673333168029785, 'act': 0.9796666502952576, 'macro': 0.9823333223660787} params 1701396
+[fork adapter R8 s2] step 1/1000 loss 2.2335 elapsed 0.1s
+[fork adapter R8 s2] step 300/1000 loss 0.3410 elapsed 16.1s
+[fork adapter R8 s2] step 600/1000 loss 0.1572 elapsed 31.3s
+[fork adapter R8 s2] step 900/1000 loss 0.0366 elapsed 47.0s
+[adapter R8 s2] test {'speak': 1.0, 'think': 0.9266666769981384, 'act': 0.9546666741371155, 'macro': 0.960444450378418} params 1701396
+[fork lora R6 s0] step 1/1000 loss 2.0907 elapsed 0.0s
+[fork lora R6 s0] step 300/1000 loss 0.3453 elapsed 14.0s
+[fork lora R6 s0] step 600/1000 loss 0.0656 elapsed 28.4s
+[fork lora R6 s0] step 900/1000 loss 0.0015 elapsed 42.4s
+[lora R6 s0] test {'speak': 1.0, 'think': 0.9980000257492065, 'act': 0.9986666440963745, 'macro': 0.998888889948527} params 1771412
+[fork lora R6 s1] step 1/1000 loss 2.0173 elapsed 0.0s
+[fork lora R6 s1] step 300/1000 loss 0.3235 elapsed 13.2s
+[fork lora R6 s1] step 600/1000 loss 0.0229 elapsed 28.4s
+[fork lora R6 s1] step 900/1000 loss 0.0008 elapsed 42.4s
+[lora R6 s1] test {'speak': 1.0, 'think': 0.9983333349227905, 'act': 1.0, 'macro': 0.9994444449742635} params 1771412
+[fork lora R6 s2] step 1/1000 loss 2.1284 elapsed 0.1s
+[fork lora R6 s2] step 300/1000 loss 0.3331 elapsed 13.7s
+[fork lora R6 s2] step 600/1000 loss 0.0564 elapsed 29.6s
+[fork lora R6 s2] step 900/1000 loss 0.0021 elapsed 43.0s
+[lora R6 s2] test {'speak': 1.0, 'think': 0.9919999837875366, 'act': 0.996999979019165, 'macro': 0.9963333209355673} params 1771412
+[fork lora R8 s0] step 1/1000 loss 2.0127 elapsed 0.1s
+[fork lora R8 s0] step 300/1000 loss 0.3369 elapsed 18.4s
+[fork lora R8 s0] step 600/1000 loss 0.0175 elapsed 36.2s
+[fork lora R8 s0] step 900/1000 loss 0.0007 elapsed 54.9s
+[lora R8 s0] test {'speak': 1.0, 'think': 0.9986666440963745, 'act': 0.9990000128746033, 'macro': 0.9992222189903259} params 2183316
+[fork lora R8 s1] step 1/1000 loss 2.1135 elapsed 0.1s
+[fork lora R8 s1] step 300/1000 loss 0.3232 elapsed 18.1s
+[fork lora R8 s1] step 600/1000 loss 0.0194 elapsed 36.0s
+[fork lora R8 s1] step 900/1000 loss 0.0003 elapsed 55.2s
+[lora R8 s1] test {'speak': 1.0, 'think': 0.999666690826416, 'act': 1.0, 'macro': 0.9998888969421387} params 2183316
+[fork lora R8 s2] step 1/1000 loss 2.2832 elapsed 0.1s
+[fork lora R8 s2] step 300/1000 loss 0.3333 elapsed 17.7s
+[fork lora R8 s2] step 600/1000 loss 0.0803 elapsed 36.4s
+[fork lora R8 s2] step 900/1000 loss 0.0074 elapsed 54.9s
+[lora R8 s2] test {'speak': 1.0, 'think': 0.9766666889190674, 'act': 0.9886666536331177, 'macro': 0.988444447517395} params 2183316
+[fork full R6 s0] step 1/1000 loss 2.0402 elapsed 0.0s
+[fork full R6 s0] step 300/1000 loss 0.3297 elapsed 11.2s
+[fork full R6 s0] step 600/1000 loss 0.0808 elapsed 20.8s
+[fork full R6 s0] step 900/1000 loss 0.0063 elapsed 30.5s
+[full R6 s0] test {'speak': 1.0, 'think': 0.9860000014305115, 'act': 0.9726666808128357, 'macro': 0.9862222274144491} params 2915732
+[fork full R6 s1] step 1/1000 loss 2.1457 elapsed 0.0s
+[fork full R6 s1] step 300/1000 loss 0.2789 elapsed 9.5s
+[fork full R6 s1] step 600/1000 loss 0.0183 elapsed 18.7s
+[fork full R6 s1] step 900/1000 loss 0.0012 elapsed 29.6s
+[full R6 s1] test {'speak': 1.0, 'think': 0.9956666827201843, 'act': 0.9903333187103271, 'macro': 0.9953333338101705} params 2915732
+[fork full R6 s2] step 1/1000 loss 2.2468 elapsed 0.0s
+[fork full R6 s2] step 300/1000 loss 0.3230 elapsed 9.2s
+[fork full R6 s2] step 600/1000 loss 0.0878 elapsed 18.0s
+[fork full R6 s2] step 900/1000 loss 0.0104 elapsed 28.5s
+[full R6 s2] test {'speak': 1.0, 'think': 0.9743333458900452, 'act': 0.9589999914169312, 'macro': 0.9777777791023254} params 2915732
+[fork full R8 s0] step 1/1000 loss 2.3577 elapsed 0.1s
+[fork full R8 s0] step 300/1000 loss 0.3042 elapsed 11.0s
+[fork full R8 s0] step 600/1000 loss 0.0277 elapsed 23.3s
+[fork full R8 s0] step 900/1000 loss 0.0010 elapsed 33.7s
+[full R8 s0] test {'speak': 1.0, 'think': 0.9953333139419556, 'act': 0.9893333315849304, 'macro': 0.9948888818422953} params 3709076
+[fork full R8 s1] step 1/1000 loss 2.0054 elapsed 0.1s
+[fork full R8 s1] step 300/1000 loss 0.3184 elapsed 12.9s
+[fork full R8 s1] step 600/1000 loss 0.0357 elapsed 24.4s
+[fork full R8 s1] step 900/1000 loss 0.0022 elapsed 35.9s
+[full R8 s1] test {'speak': 1.0, 'think': 0.9976666569709778, 'act': 0.9916666746139526, 'macro': 0.9964444438616434} params 3709076
+[fork full R8 s2] step 1/1000 loss 2.0637 elapsed 0.0s
+[fork full R8 s2] step 300/1000 loss 0.3317 elapsed 11.7s
+[fork full R8 s2] step 600/1000 loss 0.0984 elapsed 24.9s
+[fork full R8 s2] step 900/1000 loss 0.0098 elapsed 36.1s
+[full R8 s2] test {'speak': 1.0, 'think': 0.9679999947547913, 'act': 0.9693333506584167, 'macro': 0.979111115137736} params 3709076
+saved arch_test\fork_act_summary.json
+adapter_R6: params 1409972, macro 0.9770±0.0135, speak 1.000, think 0.959, act 0.972
+adapter_R8: params 1701396, macro 0.9729±0.0112, speak 1.000, think 0.951, act 0.968
+lora_R6: params 1771412, macro 0.9982±0.0017, speak 1.000, think 0.996, act 0.999
+lora_R8: params 2183316, macro 0.9959±0.0064, speak 1.000, think 0.992, act 0.996
+full_R6: params 2915732, macro 0.9864±0.0088, speak 1.000, think 0.985, act 0.974
+full_R8: params 3709076, macro 0.9901±0.0096, speak 1.000, think 0.987, act 0.983

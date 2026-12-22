@@ -1,0 +1,45 @@
+[len rand s0] step 1/2200 loss 2.7797 elapsed 1.2s
+[len rand s0] step 300/2200 loss 2.2664 elapsed 13.3s
+[len rand s0] step 600/2200 loss 2.1975 elapsed 24.3s
+[len rand s0] step 900/2200 loss 2.2150 elapsed 36.4s
+[len rand s0] step 1200/2200 loss 2.2308 elapsed 47.3s
+[len rand s0] step 1500/2200 loss 2.1951 elapsed 58.6s
+[len rand s0] step 1800/2200 loss 2.1898 elapsed 71.2s
+[len rand s0] step 2100/2200 loss 2.1790 elapsed 81.5s
+[rand s0] acc by K: 0.051 0.153 0.238 0.303 0.084 0.398 0.063 0.315 0.234 0.173
+[len rand s1] step 1/2200 loss 2.8437 elapsed 0.0s
+[len rand s1] step 300/2200 loss 2.2250 elapsed 10.4s
+[len rand s1] step 600/2200 loss 2.2241 elapsed 21.8s
+[len rand s1] step 900/2200 loss 2.2315 elapsed 33.0s
+[len rand s1] step 1200/2200 loss 2.1753 elapsed 43.7s
+[len rand s1] step 1500/2200 loss 2.1565 elapsed 54.3s
+[len rand s1] step 1800/2200 loss 2.1427 elapsed 65.9s
+[len rand s1] step 2100/2200 loss 2.1287 elapsed 76.7s
+[rand s1] acc by K: 0.127 0.188 0.232 0.360 0.091 0.398 0.121 0.310 0.251 0.168
+[len fixed s0] step 1/2200 loss 2.8512 elapsed 0.0s
+[len fixed s0] step 300/2200 loss 1.4055 elapsed 10.6s
+[len fixed s0] step 600/2200 loss 1.3074 elapsed 20.9s
+[len fixed s0] step 900/2200 loss 1.1068 elapsed 31.7s
+[len fixed s0] step 1200/2200 loss 0.6747 elapsed 43.0s
+[len fixed s0] step 1500/2200 loss 0.3256 elapsed 54.4s
+[len fixed s0] step 1800/2200 loss 0.1341 elapsed 67.3s
+[len fixed s0] step 2100/2200 loss 0.0774 elapsed 81.1s
+[fixed s0] acc by K: 0.063 0.159 0.250 0.183 0.058 0.374 0.095 0.185 0.222 0.197
+[len fixed s1] step 1/2200 loss 2.8008 elapsed 0.1s
+[len fixed s1] step 300/2200 loss 1.4242 elapsed 12.6s
+[len fixed s1] step 600/2200 loss 1.3565 elapsed 25.2s
+[len fixed s1] step 900/2200 loss 1.1864 elapsed 36.4s
+[len fixed s1] step 1200/2200 loss 0.7499 elapsed 47.3s
+[len fixed s1] step 1500/2200 loss 0.2981 elapsed 57.6s
+[len fixed s1] step 1800/2200 loss 0.1071 elapsed 68.2s
+[len fixed s1] step 2100/2200 loss 0.0612 elapsed 79.4s
+[fixed s1] acc by K: 0.082 0.165 0.232 0.171 0.071 0.374 0.079 0.152 0.222 0.162
+saved arch_test\loop_length_gen_step_summary.json
+
+## fixed: acc_mean 0.073 0.162 0.241 0.177 0.065 0.374 0.087 0.168 0.222 0.179
+acc_sd 0.013 0.004 0.013 0.008 0.009 0.000 0.011 0.023 0.000 0.025
+best K per seed [6, 6]
+
+## rand: acc_mean 0.089 0.171 0.235 0.331 0.088 0.398 0.092 0.313 0.243 0.171
+acc_sd 0.054 0.025 0.004 0.040 0.005 0.000 0.041 0.004 0.012 0.004
+best K per seed [6, 6]

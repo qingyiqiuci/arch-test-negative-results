@@ -1,0 +1,65 @@
+{
+ "tag": "fork_pilot",
+ "config": {
+  "variants": "adapter,full",
+  "depths": "4",
+  "seeds": "0",
+  "steps": 800,
+  "bs": 256,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "Ltotal": 10,
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "adapter_r": 16,
+  "n_train": 24000,
+  "n_test": 3000,
+  "out": "arch_test\\fork_pilot_runs.json",
+  "tag": "fork_pilot"
+ },
+ "aggregate": {
+  "adapter_R4": {
+   "variant": "adapter",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 1382232,
+   "flops_est": 53004288.0,
+   "acc_macro": {
+    "mean": 0.16044444342454275,
+    "sd": 0.0
+   },
+   "acc_speak": 0.10166666656732559,
+   "acc_think": 0.10333333164453506,
+   "acc_act": 0.2763333320617676,
+   "sel_speak_0.8": 0.09875000268220901,
+   "sel_act_0.8": 0.27666667103767395,
+   "sel_speak_0.5": 0.10000000149011612,
+   "sel_act_0.5": 0.2773333191871643,
+   "act_cov_thr9": 0.0,
+   "act_err_thr9": null
+  },
+  "full_R4": {
+   "variant": "full",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 2386072,
+   "flops_est": 51922944.0,
+   "acc_macro": {
+    "mean": 0.1623333344856898,
+    "sd": 0.0
+   },
+   "acc_speak": 0.10100000351667404,
+   "acc_think": 0.10066666454076767,
+   "acc_act": 0.2853333353996277,
+   "sel_speak_0.8": 0.10208333283662796,
+   "sel_act_0.8": 0.2866666615009308,
+   "sel_speak_0.5": 0.1106666699051857,
+   "sel_act_0.5": 0.2906666696071625,
+   "act_cov_thr9": 0.0,
+   "act_err_thr9": null
+  }
+ }
+}

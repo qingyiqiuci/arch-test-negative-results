@@ -1,0 +1,43 @@
+files: ['arch_test\\tracking_seed0.json', 'arch_test\\tracking_seed1.json', 'arch_test\\tracking_seed2.json']
+wrote arch_test/latent_vs_cot_tracking_summary.json
+
+token: params=288007
+  answer_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+  chain_step_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+  exact_chain_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+
+latent_final: params=288007
+  answer_acc: 0.2117 ± 0.0135  [0.2253333330154419, 0.21133333444595337, 0.19833333790302277]
+  state_step_acc_mean: 0.1448 ± 0.0011  [0.14516666531562805, 0.1457500010728836, 0.14358332753181458]
+  answer_nll: 1.8045 ± 0.0044  [1.7997581958770752, 1.808330774307251, 1.8053715229034424]
+
+latent_distill: params=288007
+  answer_acc: 0.9996 ± 0.0005  [1.0, 0.999666690826416, 0.9990000128746033]
+  state_step_acc_mean: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+  answer_nll: 0.0010 ± 0.0013  [6.197520269779488e-05, 0.0004048322152812034, 0.002426191233098507]
+
+FLOPs: {
+ "tiny_actual": {
+  "token_cot": 10625792.0,
+  "latent_feedback": 11175680.0,
+  "latent_over_token": 1.0517503071771026,
+  "saving_pct": -5.175030717710261,
+  "head_share_token": 0.0010118775146360855,
+  "prompt_tokens": 16,
+  "chain_tokens": 5
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_cot_GFLOPs": 1.964146688,
+   "latent_feedback_GFLOPs": 0.906493952,
+   "latent_over_token": 0.4615204951535677,
+   "saving_pct": 53.847950484643235
+  },
+  "Lp=50": {
+   "token_cot_GFLOPs": 2.977988608,
+   "latent_feedback_GFLOPs": 1.920335872,
+   "latent_over_token": 0.6448432565662789,
+   "saving_pct": 35.515674343372105
+  }
+ }
+}

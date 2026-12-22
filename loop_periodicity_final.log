@@ -1,0 +1,79 @@
+=== train rand seed 0 ===
+[rand s0] step 1/1800 loss 2.6288 lr 1.50e-05 elapsed 1.3s
+[rand s0] step 250/1800 loss 0.2989 lr 1.47e-03 elapsed 12.0s
+[rand s0] step 500/1800 loss 0.0976 lr 1.32e-03 elapsed 22.5s
+[rand s0] step 750/1800 loss 0.0409 lr 1.05e-03 elapsed 33.5s
+[rand s0] step 1000/1800 loss 0.0364 lr 7.35e-04 elapsed 42.2s
+[rand s0] step 1250/1800 loss 0.0202 lr 4.31e-04 elapsed 49.9s
+[rand s0] step 1500/1800 loss 0.0201 lr 2.05e-04 elapsed 58.1s
+[rand s0] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 71.4s
+[rand s0] acc per K: 0.058 0.090 0.115 0.120 0.122 0.130 0.133 0.135 0.135 0.133
+[rand s0] best K=8 acc=0.1350 nll6=12.8919 nll10=13.3298 time=74.6s
+=== train rand seed 1 ===
+[rand s1] step 1/1800 loss 2.6309 lr 1.50e-05 elapsed 0.1s
+[rand s1] step 250/1800 loss 0.3131 lr 1.47e-03 elapsed 16.2s
+[rand s1] step 500/1800 loss 0.0885 lr 1.32e-03 elapsed 32.2s
+[rand s1] step 750/1800 loss 0.0794 lr 1.05e-03 elapsed 48.3s
+[rand s1] step 1000/1800 loss 0.0264 lr 7.35e-04 elapsed 64.4s
+[rand s1] step 1250/1800 loss 0.0201 lr 4.31e-04 elapsed 80.6s
+[rand s1] step 1500/1800 loss 0.0201 lr 2.05e-04 elapsed 96.5s
+[rand s1] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 109.0s
+[rand s1] acc per K: 0.058 0.133 0.140 0.133 0.130 0.133 0.133 0.135 0.135 0.135
+[rand s1] best K=3 acc=0.1400 nll6=12.5423 nll10=12.8987 time=111.2s
+=== train rand seed 2 ===
+[rand s2] step 1/1800 loss 2.6694 lr 1.50e-05 elapsed 0.1s
+[rand s2] step 250/1800 loss 0.3075 lr 1.47e-03 elapsed 12.5s
+[rand s2] step 500/1800 loss 0.0931 lr 1.32e-03 elapsed 24.2s
+[rand s2] step 750/1800 loss 0.0487 lr 1.05e-03 elapsed 36.1s
+[rand s2] step 1000/1800 loss 0.0248 lr 7.35e-04 elapsed 46.8s
+[rand s2] step 1250/1800 loss 0.0203 lr 4.31e-04 elapsed 58.9s
+[rand s2] step 1500/1800 loss 0.0202 lr 2.05e-04 elapsed 71.4s
+[rand s2] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 83.1s
+[rand s2] acc per K: 0.060 0.095 0.120 0.120 0.120 0.122 0.125 0.125 0.125 0.130
+[rand s2] best K=10 acc=0.1300 nll6=12.0767 nll10=12.2987 time=85.3s
+=== train fixed seed 0 ===
+[fixed s0] step 1/1800 loss 2.6001 lr 1.50e-05 elapsed 0.0s
+[fixed s0] step 250/1800 loss 0.2893 lr 1.47e-03 elapsed 13.7s
+[fixed s0] step 500/1800 loss 0.0933 lr 1.32e-03 elapsed 24.3s
+[fixed s0] step 750/1800 loss 0.0704 lr 1.05e-03 elapsed 36.6s
+[fixed s0] step 1000/1800 loss 0.0216 lr 7.35e-04 elapsed 49.3s
+[fixed s0] step 1250/1800 loss 0.0201 lr 4.31e-04 elapsed 60.0s
+[fixed s0] step 1500/1800 loss 0.0212 lr 2.05e-04 elapsed 72.3s
+[fixed s0] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 83.8s
+[fixed s0] acc per K: 0.062 0.102 0.122 0.125 0.130 0.128 0.122 0.122 0.122 0.125
+[fixed s0] best K=5 acc=0.1300 nll6=13.0532 nll10=12.6356 time=86.2s
+=== train fixed seed 1 ===
+[fixed s1] step 1/1800 loss 2.6450 lr 1.50e-05 elapsed 0.0s
+[fixed s1] step 250/1800 loss 0.2873 lr 1.47e-03 elapsed 12.2s
+[fixed s1] step 500/1800 loss 0.0866 lr 1.32e-03 elapsed 24.3s
+[fixed s1] step 750/1800 loss 0.0572 lr 1.05e-03 elapsed 36.4s
+[fixed s1] step 1000/1800 loss 0.0294 lr 7.35e-04 elapsed 47.5s
+[fixed s1] step 1250/1800 loss 0.0202 lr 4.31e-04 elapsed 58.9s
+[fixed s1] step 1500/1800 loss 0.0201 lr 2.05e-04 elapsed 70.8s
+[fixed s1] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 84.1s
+[fixed s1] acc per K: 0.077 0.087 0.122 0.135 0.133 0.138 0.142 0.138 0.138 0.145
+[fixed s1] best K=10 acc=0.1450 nll6=12.9599 nll10=12.8510 time=87.1s
+=== train fixed seed 2 ===
+[fixed s2] step 1/1800 loss 2.6569 lr 1.50e-05 elapsed 0.0s
+[fixed s2] step 250/1800 loss 0.2834 lr 1.47e-03 elapsed 10.8s
+[fixed s2] step 500/1800 loss 0.0833 lr 1.32e-03 elapsed 22.3s
+[fixed s2] step 750/1800 loss 0.0604 lr 1.05e-03 elapsed 35.2s
+[fixed s2] step 1000/1800 loss 0.0220 lr 7.35e-04 elapsed 46.2s
+[fixed s2] step 1250/1800 loss 0.0202 lr 4.31e-04 elapsed 58.4s
+[fixed s2] step 1500/1800 loss 0.0201 lr 2.05e-04 elapsed 70.1s
+[fixed s2] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 82.7s
+[fixed s2] acc per K: 0.087 0.095 0.122 0.128 0.130 0.133 0.133 0.130 0.140 0.142
+[fixed s2] best K=10 acc=0.1425 nll6=12.9191 nll10=12.4155 time=84.9s
+saved arch_test\loop_periodicity.json
+
+## fixed (seeds=3)
+acc_mean: 0.076 0.095 0.122 0.129 0.131 0.133 0.133 0.130 0.133 0.137
+acc_sd  : 0.013 0.007 0.000 0.005 0.001 0.005 0.010 0.008 0.009 0.011
+best per seed: [5, 10, 10] mean best acc: 0.1392
+post6 range mean: 0.0083 drop6->10: -0.005
+
+## rand (seeds=3)
+acc_mean: 0.058 0.106 0.125 0.124 0.124 0.128 0.130 0.132 0.132 0.133
+acc_sd  : 0.001 0.023 0.013 0.007 0.005 0.005 0.004 0.006 0.006 0.003
+best per seed: [8, 3, 10] mean best acc: 0.135
+post6 range mean: 0.005 drop6->10: -0.0042

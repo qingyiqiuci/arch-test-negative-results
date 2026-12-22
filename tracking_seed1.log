@@ -1,0 +1,59 @@
+task tracking m=7 n_ops=4: prompt_len=16 chain_len=5 vocab=10 train=120000 test=3000
+token params 288007
+[token s1] step 1/2500 loss 2.0886 elapsed 1.0s
+[token s1] step 300/2500 loss 1.1229 elapsed 2.6s
+[token s1] step 600/2500 loss 0.4444 elapsed 4.3s
+[token s1] step 900/2500 loss 0.2152 elapsed 6.0s
+[token s1] step 1200/2500 loss 0.0250 elapsed 7.6s
+[token s1] step 1500/2500 loss 0.0004 elapsed 9.4s
+[token s1] step 1800/2500 loss 0.0002 elapsed 11.1s
+[token s1] step 2100/2500 loss 0.0002 elapsed 12.6s
+[token s1] step 2400/2500 loss 0.0002 elapsed 14.2s
+TOKEN {'answer_acc': 1.0, 'chain_step_acc': 1.0, 'exact_chain_acc': 1.0, 'teacher_forced_token_acc': 1.0}
+latent params 288007
+[latent dw=0.0 s1] step 1/2500 loss 2.0743 elapsed 0.0s
+[latent dw=0.0 s1] step 300/2500 loss 1.9434 elapsed 6.9s
+[latent dw=0.0 s1] step 600/2500 loss 1.8286 elapsed 13.2s
+[latent dw=0.0 s1] step 900/2500 loss 1.8279 elapsed 19.8s
+[latent dw=0.0 s1] step 1200/2500 loss 1.8176 elapsed 26.1s
+[latent dw=0.0 s1] step 1500/2500 loss 1.8282 elapsed 32.1s
+[latent dw=0.0 s1] step 1800/2500 loss 1.8258 elapsed 38.5s
+[latent dw=0.0 s1] step 2100/2500 loss 1.8263 elapsed 45.5s
+[latent dw=0.0 s1] step 2400/2500 loss 1.8204 elapsed 52.6s
+LATENT_FINAL {'answer_acc': 0.21133333444595337, 'state_step_acc_mean': 0.1457500010728836, 'answer_nll': 1.808330774307251}
+[latent dw=1.0 s1] step 1/2500 loss 4.1262 elapsed 0.0s
+[latent dw=1.0 s1] step 300/2500 loss 3.7241 elapsed 6.8s
+[latent dw=1.0 s1] step 600/2500 loss 2.6244 elapsed 13.4s
+[latent dw=1.0 s1] step 900/2500 loss 1.6518 elapsed 20.0s
+[latent dw=1.0 s1] step 1200/2500 loss 0.3484 elapsed 26.5s
+[latent dw=1.0 s1] step 1500/2500 loss 0.0497 elapsed 32.8s
+[latent dw=1.0 s1] step 1800/2500 loss 0.0073 elapsed 40.1s
+[latent dw=1.0 s1] step 2100/2500 loss 0.0009 elapsed 47.6s
+[latent dw=1.0 s1] step 2400/2500 loss 0.0007 elapsed 54.1s
+LATENT_DISTILL {'answer_acc': 0.999666690826416, 'state_step_acc_mean': 1.0, 'answer_nll': 0.0004048322152812034}
+saved arch_test\tracking_seed1.json params_match True
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 10625792.0,
+  "latent_feedback": 11175680.0,
+  "latent_over_token": 1.0517503071771026,
+  "saving_pct": -5.175030717710261,
+  "head_share_token": 0.0010118775146360855,
+  "prompt_tokens": 16,
+  "chain_tokens": 5
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_cot_GFLOPs": 1.964146688,
+   "latent_feedback_GFLOPs": 0.906493952,
+   "latent_over_token": 0.4615204951535677,
+   "saving_pct": 53.847950484643235
+  },
+  "Lp=50": {
+   "token_cot_GFLOPs": 2.977988608,
+   "latent_feedback_GFLOPs": 1.920335872,
+   "latent_over_token": 0.6448432565662789,
+   "saving_pct": 35.515674343372105
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "tag": "exit_pilot",
+ "config": {
+  "seeds": "0",
+  "steps": 800,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "L": 6,
+  "d": 96,
+  "n_heads": 4,
+  "d_ff": 192,
+  "aux_w": 0.5,
+  "n_train": 30000,
+  "n_test": 2000,
+  "T": 20,
+  "thresholds": [
+   0.8,
+   0.9,
+   0.95
+  ],
+  "modes": "copy,proj,zero",
+  "out": "arch_test\\early_exit_pilot_runs.json",
+  "tag": "exit_pilot"
+ },
+ "aggregate": {
+  "n_seeds": 1,
+  "full_acc": 0.9092272520065308,
+  "full_easy": 1.0,
+  "full_hard": 0.8003000020980835,
+  "layer_easy_mean": [
+   1.0,
+   0.999916672706604,
+   0.9993333220481873,
+   0.9993333220481873,
+   0.999750018119812,
+   1.0
+  ],
+  "layer_hard_mean": [
+   0.09860000014305115,
+   0.6146000027656555,
+   0.7128000259399414,
+   0.7767999768257141,
+   0.7871999740600586,
+   0.8003000020980835
+  ],
+  "layer_all_mean": [
+   0.5902727246284485,
+   0.8247727155685425,
+   0.8690909147262573,
+   0.8981817960739136,
+   0.9031363725662231,
+   0.9092272520065308
+  ],
+  "sweep": {
+   "copy@0.8": {
+    "acc": 0.5984545350074768,
+    "easy_acc": 1.0,
+    "hard_acc": 0.11659999936819077,
+    "avg_layers_eval": 3.0656819343566895,
+    "avg_layers_all": 4.301184177398682,
+    "frac_exit_before_last": 0.3803684115409851,
+    "easy_avg_layers": 1.0639166831970215,
+    "hard_avg_layers": 5.467800140380859
+   },
+   "copy@0.9": {
+    "acc": 0.6010909080505371,
+    "easy_acc": 1.0,
+    "hard_acc": 0.12240000069141388,
+    "avg_layers_eval": 3.2098636627197266,
+    "avg_layers_all": 4.384657859802246,
+    "frac_exit_before_last": 0.34913158416748047,
+    "easy_avg_layers": 1.1331666707992554,
+    "hard_avg_layers": 5.701900005340576
+   },
+   "copy@0.95": {
+    "acc": 0.604272723197937,
+    "easy_acc": 1.0,
+    "hard_acc": 0.12939999997615814,
+    "avg_layers_eval": 3.2815001010894775,
+    "avg_layers_all": 4.426131725311279,
+    "frac_exit_before_last": 0.33278948068618774,
+    "easy_avg_layers": 1.184000015258789,
+    "hard_avg_layers": 5.798500061035156
+   },
+   "proj@0.8": {
+    "acc": 0.8765454292297363,
+    "easy_acc": 1.0,
+    "hard_acc": 0.7283999919891357,
+    "avg_layers_eval": 2.3529090881347656,
+    "avg_layers_all": 3.888526201248169,
+    "frac_exit_before_last": 0.47797366976737976,
+    "easy_avg_layers": 1.0635833740234375,
+    "hard_avg_layers": 3.900099992752075
+   },
+   "proj@0.9": {
+    "acc": 0.8779090642929077,
+    "easy_acc": 1.0,
+    "hard_acc": 0.7314000129699707,
+    "avg_layers_eval": 2.5347726345062256,
+    "avg_layers_all": 3.9938158988952637,
+    "frac_exit_before_last": 0.4603157937526703,
+    "easy_avg_layers": 1.1323332786560059,
+    "hard_avg_layers": 4.217700004577637
+   },
+   "proj@0.95": {
+    "acc": 0.8786818385124207,
+    "easy_acc": 1.0,
+    "hard_acc": 0.7330999970436096,
+    "avg_layers_eval": 2.7023637294769287,
+    "avg_layers_all": 4.090842247009277,
+    "frac_exit_before_last": 0.44336843490600586,
+    "easy_avg_layers": 1.183833360671997,
+    "hard_avg_layers": 4.524600028991699
+   },
+   "zero@0.8": {
+    "acc": 0.5948636531829834,
+    "easy_acc": 1.0,
+    "hard_acc": 0.10869999974966049,
+    "avg_layers_eval": 3.1936817169189453,
+    "avg_layers_all": 4.375289440155029,
+    "frac_exit_before_last": 0.3512105345726013,
+    "easy_avg_layers": 1.0638333559036255,
+    "hard_avg_layers": 5.749499797821045
+   },
+   "zero@0.9": {
+    "acc": 0.5975000262260437,
+    "easy_acc": 1.0,
+    "hard_acc": 0.1145000010728836,
+    "avg_layers_eval": 3.248500108718872,
+    "avg_layers_all": 4.407026290893555,
+    "frac_exit_before_last": 0.3382894694805145,
+    "easy_avg_layers": 1.1327500343322754,
+    "hard_avg_layers": 5.787399768829346
+   },
+   "zero@0.95": {
+    "acc": 0.6026363372802734,
+    "easy_acc": 1.0,
+    "hard_acc": 0.1257999986410141,
+    "avg_layers_eval": 3.29131817817688,
+    "avg_layers_all": 4.4318156242370605,
+    "frac_exit_before_last": 0.32802632451057434,
+    "easy_avg_layers": 1.1829166412353516,
+    "hard_avg_layers": 5.821400165557861
+   }
+  }
+ }
+}

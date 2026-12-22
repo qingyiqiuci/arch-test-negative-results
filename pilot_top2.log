@@ -1,0 +1,13 @@
+=== routing top2 seed 0 ===
+[routing s0] step 1/1200 loss 2.6347 lr 1.50e-05 elapsed 1.3s
+[routing s0] step 300/1200 loss 0.2071 lr 1.39e-03 elapsed 16.6s
+[routing s0] step 600/1200 loss 0.0548 lr 9.00e-04 elapsed 31.8s
+[routing s0] step 900/1200 loss 0.0217 lr 3.42e-04 elapsed 46.1s
+[routing s0] step 1200/1200 loss 0.0201 lr 1.00e-04 elapsed 60.7s
+[s0] natural acc: 0.168 0.566 0.907 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+[s0] forced  acc: 0.168 0.551 0.856 0.937 0.947 0.958 0.953 0.947 0.944 0.937
+[s0] train_s=60.7
+saved arch_test\pilot_top2_sum.json
+natural train acc mean: 0.168 0.566 0.907 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+forced  train acc mean: 0.168 0.551 0.856 0.937 0.947 0.958 0.953 0.947 0.944 0.937
+natural-forced train mean: +0.000 +0.015 +0.051 +0.063 +0.053 +0.042 +0.047 +0.053 +0.056 +0.063

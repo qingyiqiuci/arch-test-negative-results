@@ -1,0 +1,18 @@
+=== train fixed seed 0 ===
+[fixed s0] step 1/1800 loss 2.6001 lr 1.50e-05 elapsed 1.7s
+[fixed s0] step 250/1800 loss 0.2893 lr 1.47e-03 elapsed 13.7s
+[fixed s0] step 500/1800 loss 0.0933 lr 1.32e-03 elapsed 24.5s
+[fixed s0] step 750/1800 loss 0.0704 lr 1.05e-03 elapsed 35.4s
+[fixed s0] step 1000/1800 loss 0.0216 lr 7.35e-04 elapsed 47.7s
+[fixed s0] step 1250/1800 loss 0.0201 lr 4.31e-04 elapsed 58.6s
+[fixed s0] step 1500/1800 loss 0.0212 lr 2.05e-04 elapsed 71.2s
+[fixed s0] step 1750/1800 loss 0.0201 lr 1.03e-04 elapsed 82.8s
+[fixed s0] acc per K: 0.062 0.102 0.122 0.125 0.130 0.128 0.122 0.122 0.122 0.125
+[fixed s0] best K=5 acc=0.1300 nll6=13.0532 nll10=12.6356 time=85.4s
+saved arch_test\pilot_fixed6.json
+
+## fixed (seeds=1)
+acc_mean: 0.062 0.102 0.122 0.125 0.130 0.128 0.122 0.122 0.122 0.125
+acc_sd  : 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+best per seed: [5] mean best acc: 0.13
+post6 range mean: 0.005 drop6->10: 0.0025

@@ -1,0 +1,52 @@
+{
+ "tag": "exit_scaled",
+ "config": {
+  "seeds": "1,2",
+  "steps": 1600,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "T": 64,
+  "L": 10,
+  "d": 256,
+  "n_heads": 8,
+  "d_ff": 1024,
+  "aux_w": 0.5,
+  "n_train": 30000,
+  "n_test": 2000,
+  "eval_bs": 128,
+  "thresholds": "0.5,0.7,0.9",
+  "out": "arch_test\\early_exit_scaled_runs.json",
+  "tag": "exit_scaled"
+ },
+ "aggregate": {
+  "n_seeds": 3,
+  "full_acc": 1.0,
+  "full_hard": 1.0,
+  "thresholds": [
+   {
+    "threshold": 0.5,
+    "acc": 0.9998242457707723,
+    "hard_acc": 0.9996481339136759,
+    "avg_layers_eval": 1.1538878679275513,
+    "avg_layers_all": 2.139671881993612
+   },
+   {
+    "threshold": 0.7,
+    "acc": 0.9999697009722391,
+    "hard_acc": 0.9999382694562277,
+    "avg_layers_eval": 1.156469702720642,
+    "avg_layers_all": 2.1424946784973145
+   },
+   {
+    "threshold": 0.9,
+    "acc": 0.9999878803888956,
+    "hard_acc": 0.999975323677063,
+    "avg_layers_eval": 1.1633485158284504,
+    "avg_layers_all": 2.1502010822296143
+   }
+  ]
+ }
+}

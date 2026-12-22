@@ -1,0 +1,46 @@
+files: ['arch_test\\mul3x1_seed0.json', 'arch_test\\mul3x1_seed1.json', 'arch_test\\mul3x1_seed2.json']
+wrote arch_test/latent_vs_cot_mul_summary.json
+
+token: params=289162
+  answer_exact_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+  answer_digit_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+  intermediate_token_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+  full_chain_exact_acc: 1.0000 ± 0.0000  [1.0, 1.0, 1.0]
+
+latent_final: params=289162
+  answer_exact_acc: 0.9973 ± 0.0006  [0.9980000257492065, 0.996999979019165, 0.996999979019165]
+  answer_digit_acc: 0.9993 ± 0.0001  [0.9994999766349792, 0.9992499947547913, 0.9992499947547913]
+  intermediate_token_acc: 0.1747 ± 0.0193  [0.17483332753181458, 0.1940000057220459, 0.15533334016799927]
+  answer_nll: 0.0036 ± 0.0005  [0.004174073692411184, 0.003554681083187461, 0.0031763992737978697]
+
+latent_distill: params=289162
+  answer_exact_acc: 0.9997 ± 0.0006  [1.0, 0.9990000128746033, 1.0]
+  answer_digit_acc: 0.9999 ± 0.0001  [1.0, 0.999750018119812, 1.0]
+  intermediate_token_acc: 0.9999 ± 0.0001  [1.0, 1.0, 0.999833345413208]
+  answer_nll: 0.0001 ± 0.0001  [8.163570601027459e-05, 0.0002923266729339957, 7.363630720647052e-05]
+
+FLOPs: {
+ "tiny_actual": {
+  "token_cot": 7660544.0,
+  "latent_feedback": 8194560.0,
+  "latent_over_token": 1.0697099318272958,
+  "saving_pct": -6.970993182729579,
+  "head_share_token": 0.003675979147172838,
+  "prompt_tokens": 5,
+  "chain_tokens": 10
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_cot_GFLOPs": 3.482615808,
+   "latent_feedback_GFLOPs": 1.063616512,
+   "latent_over_token": 0.30540736349864983,
+   "saving_pct": 69.45926365013501
+  },
+  "Lp=50": {
+   "token_cot_GFLOPs": 4.496457728,
+   "latent_feedback_GFLOPs": 2.077458432,
+   "latent_over_token": 0.46202111921644645,
+   "saving_pct": 53.79788807835535
+  }
+ }
+}

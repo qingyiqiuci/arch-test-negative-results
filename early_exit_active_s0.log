@@ -1,0 +1,4 @@
+[s0] thr 0.5: full 0.9284; active 0.8991/0.8991 avgL 1.89/3.41; ms full 2.70, dense 7.61, active 9.50; token-layer ratio 0.569
+[s0] thr 0.7: full 0.9284; active 0.9099/0.9099 avgL 1.95/3.44; ms full 2.70, dense 8.59, active 10.06; token-layer ratio 0.574
+[s0] thr 0.9: full 0.9284; active 0.9132/0.9132 avgL 2.04/3.50; ms full 2.90, dense 7.54, active 11.14; token-layer ratio 0.582
+saved arch_test/early_exit_active.json

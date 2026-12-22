@@ -1,0 +1,10 @@
+[scaled s0] step 1/1600 loss 3.6325 elapsed 0.9s
+[scaled s0] step 400/1600 loss 0.6512 elapsed 11.4s
+[scaled s0] step 800/1600 loss 0.4250 elapsed 22.0s
+[scaled s0] step 1200/1600 loss 0.4228 elapsed 32.5s
+[scaled s0] step 1600/1600 loss 0.4212 elapsed 43.1s
+[s0] full 1.0000 easy 1.0000 hard 1.0000 layer_all 0.648 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+  proj@0.5: acc 0.9996 easy 1.0000 hard 0.9993 avgL eval 1.46 all 2.42 exit<last 0.889
+  proj@0.7: acc 0.9999 easy 1.0000 hard 0.9999 avgL eval 1.47 all 2.42 exit<last 0.889
+  proj@0.9: acc 1.0000 easy 1.0000 hard 1.0000 avgL eval 1.48 all 2.43 exit<last 0.889
+[scaled s1] step 1/1600 loss 3.6481 elapsed 2.2s

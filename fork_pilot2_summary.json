@@ -1,0 +1,65 @@
+{
+ "tag": "fork_pilot2",
+ "config": {
+  "variants": "adapter,full",
+  "depths": "4",
+  "seeds": "0",
+  "steps": 1200,
+  "bs": 256,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "Ltotal": 10,
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "adapter_r": 16,
+  "n_train": 24000,
+  "n_test": 3000,
+  "out": "arch_test\\fork_pilot2_runs.json",
+  "tag": "fork_pilot2"
+ },
+ "aggregate": {
+  "adapter_R4": {
+   "variant": "adapter",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 1382996,
+   "flops_est": 86709248.0,
+   "acc_macro": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 1.0,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  },
+  "full_R4": {
+   "variant": "full",
+   "R": 4,
+   "n_seeds": 1,
+   "params": 2386836,
+   "flops_est": 84939776.0,
+   "acc_macro": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "acc_speak": 1.0,
+   "acc_think": 1.0,
+   "acc_act": 1.0,
+   "sel_speak_0.8": 1.0,
+   "sel_act_0.8": 1.0,
+   "sel_speak_0.5": 1.0,
+   "sel_act_0.5": 1.0,
+   "act_cov_thr9": 1.0,
+   "act_err_thr9": 0.0
+  }
+ }
+}

@@ -1,0 +1,23 @@
+[fork adapter R6 s0] step 1/1000 loss 2.1349 elapsed 1.0s
+[fork adapter R6 s0] step 300/1000 loss 0.1991 elapsed 13.1s
+[fork adapter R6 s0] step 600/1000 loss 0.0580 elapsed 23.9s
+[fork adapter R6 s0] step 900/1000 loss 0.0044 elapsed 35.6s
+[adapter R6 s0] test {'speak': 1.0, 'think': 0.9833333492279053, 'act': 1.0, 'macro': 0.9944444497426351} params 1928084
+[fork adapter R6 s1] step 1/1000 loss 2.1445 elapsed 0.1s
+[fork adapter R6 s1] step 300/1000 loss 0.1908 elapsed 10.8s
+[fork adapter R6 s1] step 600/1000 loss 0.0923 elapsed 23.0s
+[fork adapter R6 s1] step 900/1000 loss 0.0181 elapsed 34.4s
+[adapter R6 s1] test {'speak': 1.0, 'think': 0.9306666851043701, 'act': 1.0, 'macro': 0.97688889503479} params 1928084
+[fork adapter R8 s0] step 1/1000 loss 1.9496 elapsed 0.1s
+[fork adapter R8 s0] step 300/1000 loss 0.1910 elapsed 15.0s
+[fork adapter R8 s0] step 600/1000 loss 0.0735 elapsed 28.3s
+[fork adapter R8 s0] step 900/1000 loss 0.0152 elapsed 43.6s
+[adapter R8 s0] test {'speak': 1.0, 'think': 0.9296666383743286, 'act': 1.0, 'macro': 0.9765555461247762} params 2392212
+[fork adapter R8 s1] step 1/1000 loss 2.0806 elapsed 0.1s
+[fork adapter R8 s1] step 300/1000 loss 0.1897 elapsed 13.9s
+[fork adapter R8 s1] step 600/1000 loss 0.0199 elapsed 28.9s
+[fork adapter R8 s1] step 900/1000 loss 0.0010 elapsed 44.0s
+[adapter R8 s1] test {'speak': 1.0, 'think': 0.9976666569709778, 'act': 1.0, 'macro': 0.9992222189903259} params 2392212
+saved arch_test\fork_rank128_summary.json
+adapter_R6: params 1928084, macro 0.9857��0.0124, speak 1.000, think 0.957, act 1.000
+adapter_R8: params 2392212, macro 0.9879��0.0160, speak 1.000, think 0.964, act 1.000

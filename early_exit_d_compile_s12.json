@@ -1,0 +1,85 @@
+{
+ "config": {
+  "models": "arch_test/exit_scaled_s1.pt,arch_test/exit_scaled_s2.pt",
+  "seed_labels": "1,2",
+  "threshold": 0.5,
+  "n_test": 1000,
+  "n_time": 1024,
+  "bs": "64,128",
+  "out": "arch_test\\early_exit_d_compile_s12.json"
+ },
+ "models": {
+  "1": {
+   "quality_v2": {
+    "acc": 0.9998727440834045,
+    "easy": 1.0,
+    "hard": 0.999740719795227,
+    "avg_layers_eval": 1.000036358833313
+   },
+   "variants": {
+    "compiled_full_compile_seconds": 4.1561126708984375,
+    "compiled_active_compile_seconds": 1.1770448684692383,
+    "B64": {
+     "ms_per_seq": {
+      "eager_full": 0.07026875000004651,
+      "eager_active": 0.20937519531205595,
+      "eager_active_v2": 0.20788017578166063,
+      "compiled_full": 0.05745351562502776,
+      "compiled_active": 0.22865429687524141
+     },
+     "best_full_ms": 0.05745351562502776,
+     "best_active_ms": 0.20788017578166063,
+     "best_speedup_vs_best_full": 0.27637804042157427
+    },
+    "B128": {
+     "ms_per_seq": {
+      "eager_full": 0.05016240234390068,
+      "eager_active": 0.14558916015694479,
+      "eager_active_v2": 0.14409804687431915,
+      "compiled_full": 0.04252734374965428,
+      "compiled_active": 0.1574329101554639
+     },
+     "best_full_ms": 0.04252734374965428,
+     "best_active_ms": 0.14409804687431915,
+     "best_speedup_vs_best_full": 0.29512782908672036
+    }
+   }
+  },
+  "2": {
+   "quality_v2": {
+    "acc": 1.0,
+    "easy": 1.0,
+    "hard": 1.0,
+    "avg_layers_eval": 1.0
+   },
+   "variants": {
+    "compiled_full_compile_seconds": 0.00699615478515625,
+    "compiled_active_compile_seconds": 0.021500349044799805,
+    "B64": {
+     "ms_per_seq": {
+      "eager_full": 0.07069990234409573,
+      "eager_active": 0.24987802734433018,
+      "eager_active_v2": 0.24402285156277514,
+      "compiled_full": 0.05673984375054175,
+      "compiled_active": 0.2774019531246452
+     },
+     "best_full_ms": 0.05673984375054175,
+     "best_active_ms": 0.24402285156277514,
+     "best_speedup_vs_best_full": 0.23251856695865783
+    },
+    "B128": {
+     "ms_per_seq": {
+      "eager_full": 0.05015097656269063,
+      "eager_active": 0.1476219726566086,
+      "eager_active_v2": 0.15601601562487133,
+      "compiled_full": 0.0423861328124886,
+      "compiled_active": 0.15561328125013318
+     },
+     "best_full_ms": 0.0423861328124886,
+     "best_active_ms": 0.1476219726566086,
+     "best_speedup_vs_best_full": 0.28712617810009394
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+=== train rand seed 0 ===
+[rand s0] step 1/1800 loss 2.6231 lr 1.50e-05 elapsed 1.2s
+[rand s0] step 250/1800 loss 2.0542 lr 1.47e-03 elapsed 12.1s
+[rand s0] step 500/1800 loss 2.0566 lr 1.32e-03 elapsed 21.2s
+[rand s0] step 750/1800 loss 2.0190 lr 1.05e-03 elapsed 28.7s
+[rand s0] step 1000/1800 loss 1.9838 lr 7.35e-04 elapsed 40.0s
+[rand s0] step 1250/1800 loss 1.9730 lr 4.31e-04 elapsed 49.0s
+[rand s0] step 1500/1800 loss 1.9216 lr 2.05e-04 elapsed 59.0s
+[rand s0] step 1750/1800 loss 1.8475 lr 1.03e-04 elapsed 69.7s
+[rand s0] acc per K: 0.163 0.217 0.210 0.205 0.207 0.195 0.200 0.195 0.200 0.200
+[rand s0] best K=2 acc=0.2175 nll6=2.3178 nll10=2.3651 time=72.0s
+saved arch_test\pilot_randn36.json
+
+## rand (seeds=1)
+acc_mean: 0.163 0.217 0.210 0.205 0.207 0.195 0.200 0.195 0.200 0.200
+acc_sd  : 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+best per seed: [2] mean best acc: 0.2175
+post6 range mean: 0.005 drop6->10: -0.005

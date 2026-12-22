@@ -1,0 +1,29 @@
+[fork adapter R4 s0] step 1/1200 loss 1.9888 elapsed 1.0s
+[fork adapter R4 s0] step 300/1200 loss 0.2005 elapsed 11.1s
+[fork adapter R4 s0] step 600/1200 loss 0.0873 elapsed 19.7s
+[fork adapter R4 s0] step 900/1200 loss 0.0213 elapsed 28.6s
+[fork adapter R4 s0] step 1200/1200 loss 0.0062 elapsed 37.9s
+[adapter R4 s0] test {'speak': 1.0, 'think': 0.9703333377838135, 'act': 1.0, 'macro': 0.9901111125946045} params 1118548
+[fork adapter R8 s0] step 1/1200 loss 2.0356 elapsed 0.1s
+[fork adapter R8 s0] step 300/1200 loss 0.1982 elapsed 14.5s
+[fork adapter R8 s0] step 600/1200 loss 0.1079 elapsed 31.1s
+[fork adapter R8 s0] step 900/1200 loss 0.0239 elapsed 46.1s
+[fork adapter R8 s0] step 1200/1200 loss 0.0062 elapsed 60.4s
+[adapter R8 s0] test {'speak': 1.0, 'think': 0.9459999799728394, 'act': 1.0, 'macro': 0.9819999933242798} params 1701396
+[fork full R4 s0] step 1/1200 loss 2.0958 elapsed 0.0s
+[fork full R4 s0] step 300/1200 loss 0.1974 elapsed 6.1s
+[fork full R4 s0] step 600/1200 loss 0.0732 elapsed 12.5s
+[fork full R4 s0] step 900/1200 loss 0.0079 elapsed 20.4s
+[fork full R4 s0] step 1200/1200 loss 0.0026 elapsed 26.8s
+[full R4 s0] test {'speak': 1.0, 'think': 0.9819999933242798, 'act': 1.0, 'macro': 0.9939999977747599} params 2122388
+[fork full R8 s0] step 1/1200 loss 2.3197 elapsed 0.0s
+[fork full R8 s0] step 300/1200 loss 0.1829 elapsed 11.6s
+[fork full R8 s0] step 600/1200 loss 0.0275 elapsed 23.4s
+[fork full R8 s0] step 900/1200 loss 0.0003 elapsed 34.4s
+[fork full R8 s0] step 1200/1200 loss 0.0001 elapsed 46.8s
+[full R8 s0] test {'speak': 1.0, 'think': 0.999666690826416, 'act': 1.0, 'macro': 0.9998888969421387} params 3709076
+saved arch_test\fork_pilot4_summary.json
+adapter_R4: params 1118548, macro 0.9901��0.0000, speak 1.000, think 0.970, act 1.000
+adapter_R8: params 1701396, macro 0.9820��0.0000, speak 1.000, think 0.946, act 1.000
+full_R4: params 2122388, macro 0.9940��0.0000, speak 1.000, think 0.982, act 1.000
+full_R8: params 3709076, macro 0.9999��0.0000, speak 1.000, think 1.000, act 1.000

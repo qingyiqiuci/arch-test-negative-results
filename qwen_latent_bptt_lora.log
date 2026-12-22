@@ -1,0 +1,15 @@
+test selected 30; train rows 1074
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 64469.61it/s]
+train_lora ON: 336 LoRA tensors unfrozen
+START eval {'correct': 17, 'n': 30, 'accuracy': 0.5666666666666667} in 27.1s
+[bptt] step 1/40 ce 0.0000 mse 0.000003 elapsed 28.9s
+[bptt] step 10/40 ce 0.0000 mse 0.000003 elapsed 41.8s
+[bptt] step 20/40 ce 0.0025 mse 0.000009 elapsed 56.0s
+EVAL step 20: {'correct': 16, 'n': 30, 'accuracy': 0.5333333333333333} in 35.1s
+[bptt] step 30/40 ce 0.0000 mse 0.000015 elapsed 103.9s
+[bptt] step 40/40 ce 0.0000 mse 0.000005 elapsed 116.0s
+EVAL step 40: {'correct': 14, 'n': 30, 'accuracy': 0.4666666666666667} in 33.7s
+saved arch_test\qwen_latent_bptt_lora.json final {'correct': 14, 'n': 30, 'accuracy': 0.4666666666666667} best 17 at 0

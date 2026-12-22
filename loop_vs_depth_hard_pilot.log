@@ -1,0 +1,13 @@
+[hard deep s0] step 1/800 loss 2.7218 elapsed 1.0s
+[hard deep s0] step 600/800 loss 2.3549 elapsed 17.8s
+[deep s0] acc 0.1150 curve [(300, 0.096), (600, 0.102), (800, 0.115)] params 2650668 FLOPs 139.30M peak 462.4MB train 22.7s
+[hard loop_mid s0] step 1/800 loss 2.6529 elapsed 0.1s
+[hard loop_mid s0] step 600/800 loss 2.2954 elapsed 18.9s
+[loop_mid s0] acc 0.1435 curve [(300, 0.087), (600, 0.109), (800, 0.144)] params 999064 FLOPs 139.30M peak 435.9MB train 24.3s
+[hard loop_all s0] step 1/800 loss 2.6696 elapsed 0.0s
+[hard loop_all s0] step 600/800 loss 2.3947 elapsed 16.0s
+[loop_all s0] acc 0.1030 curve [(300, 0.093), (600, 0.104), (800, 0.103)] params 338320 FLOPs 139.30M peak 426.0MB train 22.7s
+saved arch_test\loop_vs_depth_hard_pilot_summary.json
+deep: final 0.1150±0.0000 means 0.096 0.102 0.115 params 2650668 FLOPs 139.30M peak 462.4MB train 22.7s
+loop_mid: final 0.1435±0.0000 means 0.087 0.109 0.144 params 999064 FLOPs 139.30M peak 435.9MB train 24.3s
+loop_all: final 0.1030±0.0000 means 0.093 0.104 0.103 params 338320 FLOPs 139.30M peak 426.0MB train 22.7s

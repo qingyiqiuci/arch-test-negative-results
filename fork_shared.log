@@ -1,0 +1,13 @@
+[fork shared R6 s0] step 1/1000 loss 2.0307 elapsed 0.9s
+[fork shared R6 s0] step 300/1000 loss 0.1996 elapsed 5.9s
+[fork shared R6 s0] step 600/1000 loss 0.0893 elapsed 10.4s
+[fork shared R6 s0] step 900/1000 loss 0.0192 elapsed 15.1s
+[shared R6 s0] test {'speak': 1.0, 'think': 0.9106666445732117, 'act': 1.0, 'macro': 0.9702222148577372} params 1329044
+[fork shared R8 s0] step 1/1000 loss 2.0508 elapsed 0.0s
+[fork shared R8 s0] step 300/1000 loss 0.2018 elapsed 5.6s
+[fork shared R8 s0] step 600/1000 loss 0.0825 elapsed 11.1s
+[fork shared R8 s0] step 900/1000 loss 0.0165 elapsed 16.5s
+[shared R8 s0] test {'speak': 1.0, 'think': 0.893666684627533, 'act': 1.0, 'macro': 0.964555561542511} params 1593492
+saved arch_test\fork_shared_summary.json
+shared_R6: params 1329044, macro 0.9702��0.0000, speak 1.000, think 0.911, act 1.000
+shared_R8: params 1593492, macro 0.9646��0.0000, speak 1.000, think 0.894, act 1.000

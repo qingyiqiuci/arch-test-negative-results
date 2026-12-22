@@ -1,0 +1,38 @@
+test selected 30; train rows 1074
+rollout rows 400 (target len 10..28); len quantiles [16.0, 18.0, 20.0]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 72475.01it/s]
+extract 200/1074 rows, pairs=3616
+extract 400/1074 rows, pairs=7159
+extract 600/1074 rows, pairs=10807
+extract 800/1074 rows, pairs=14482
+extract 1000/1074 rows, pairs=18014
+teacher pairs (19430, 896) extracted in 44.3s
+ROUND0 eval {'correct': 17, 'n': 30, 'accuracy': 0.5666666666666667} in 25.4s
+=== DAgger round 1/2 ===
+  dagger collect 100/400 rows, pairs=1750
+  dagger collect 200/400 rows, pairs=3454
+  dagger collect 300/400 rows, pairs=5206
+  dagger collect 400/400 rows, pairs=6945
+  on-policy pairs (6945, 896) in 288.8s
+  [P mix] step 1/800 mse 0.000005 elapsed 0.5s
+  [P mix] step 200/800 mse 0.000003 elapsed 0.8s
+  [P mix] step 400/800 mse 0.000002 elapsed 1.1s
+  [P mix] step 600/800 mse 0.000002 elapsed 1.5s
+  [P mix] step 800/800 mse 0.000001 elapsed 1.7s
+ROUND1 eval {'correct': 17, 'n': 30, 'accuracy': 0.5666666666666667} val {'mse': 2.397412799837184e-06, 'cos': 0.9959515929222107} in 32.2s
+=== DAgger round 2/2 ===
+  dagger collect 100/400 rows, pairs=1750
+  dagger collect 200/400 rows, pairs=3454
+  dagger collect 300/400 rows, pairs=5206
+  dagger collect 400/400 rows, pairs=6945
+  on-policy pairs (6945, 896) in 313.2s
+  [P mix] step 1/800 mse 0.000001 elapsed 0.0s
+  [P mix] step 200/800 mse 0.000001 elapsed 0.4s
+  [P mix] step 400/800 mse 0.000001 elapsed 0.9s
+  [P mix] step 600/800 mse 0.000001 elapsed 1.3s
+  [P mix] step 800/800 mse 0.000001 elapsed 1.9s
+ROUND2 eval {'correct': 16, 'n': 30, 'accuracy': 0.5333333333333333} val {'mse': 1.6901711887840065e-06, 'cos': 0.9971527457237244} in 33.6s
+saved arch_test\qwen_latent_dagger.json best_correct 17

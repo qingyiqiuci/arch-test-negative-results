@@ -1,0 +1,19 @@
+[lvd deep D6 s0] step 1/1800 loss 2.2059 elapsed 1.0s
+[lvd deep D6 s0] step 600/1800 loss 0.2256 elapsed 14.2s
+[lvd deep D6 s0] step 1200/1800 loss 0.0244 elapsed 25.9s
+[lvd deep D6 s0] step 1800/1800 loss 0.0201 elapsed 38.5s
+[deep D6 s0] acc 1.0000 params 1987616 FLOPs/seq 71.89M train 38.5s infer 0.031ms/seq
+[lvd loop_mid D6 s0] step 1/1800 loss 2.3501 elapsed 0.1s
+[lvd loop_mid D6 s0] step 600/1800 loss 0.3231 elapsed 13.1s
+[lvd loop_mid D6 s0] step 1200/1800 loss 0.0281 elapsed 24.4s
+[lvd loop_mid D6 s0] step 1800/1800 loss 0.0200 elapsed 37.7s
+[loop_mid D6 s0] acc 1.0000 params 996756 FLOPs/seq 71.89M train 37.7s infer 0.034ms/seq
+[lvd loop_all D6 s0] step 1/1800 loss 2.3270 elapsed 0.0s
+[lvd loop_all D6 s0] step 600/1800 loss 0.5571 elapsed 12.3s
+[lvd loop_all D6 s0] step 1200/1800 loss 0.0295 elapsed 24.9s
+[lvd loop_all D6 s0] step 1800/1800 loss 0.0202 elapsed 37.5s
+[loop_all D6 s0] acc 1.0000 params 336012 FLOPs/seq 71.89M train 37.5s infer 0.080ms/seq
+saved arch_test\loop_vs_depth_pilot_summary.json
+deep_D6: acc 1.0000±0.0000 params 1987616 FLOPs 71.89M train 38.5s infer 0.031ms
+loop_mid_D6: acc 1.0000±0.0000 params 996756 FLOPs 71.89M train 37.7s infer 0.034ms
+loop_all_D6: acc 1.0000±0.0000 params 336012 FLOPs 71.89M train 37.5s infer 0.080ms

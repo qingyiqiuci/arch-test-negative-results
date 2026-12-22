@@ -1,0 +1,40 @@
+[18:44:16] torch 2.9.1+cu128 transformers 5.27.1 cuda NVIDIA GeForce RTX 5080
+[18:44:16] selected 30 rows (indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516])
+[18:44:17] adapter loaded: 336 tensors, bad=0, lora params=336, 1.08s
+[18:44:18] vocab embed L2: mean=0.4526 median=0.4506 min=0.2849 max=0.7798
+[18:44:18] RUN token_feedback                   (1/11) ...
+[18:45:08] baseline: correct=25/30 exact_report=30/30 target_L2=0.52192 vocab_mean_L2=0.45263 (49.82s)
+[18:45:08]   done token_feedback                    49.8s | acc=25/30 distinct_ratio=0.0316 top_tok=' ' frac=0.196 top1=0.9787 ent=0.061 eq_rows=30 parse_lines=20
+[18:45:08] RUN raw_postnorm_h                   (2/11) ...
+[18:46:51]   done raw_postnorm_h                   103.2s | acc=0/30 distinct_ratio=0.0375 top_tok='＼' frac=0.343 top1=0.2442 ent=4.387 eq_rows=6 parse_lines=0
+[18:46:51] RUN raw_prenorm_h                    (3/11) ...
+[18:48:07]   done raw_prenorm_h                     76.1s | acc=0/30 distinct_ratio=0.0202 top_tok=' ch' frac=0.485 top1=0.2786 ent=5.188 eq_rows=0 parse_lines=0
+[18:48:07] RUN normmatched_h_x0.25              (4/11) ...
+[18:49:15]   done normmatched_h_x0.25               67.7s | acc=0/30 distinct_ratio=0.0165 top_tok='\n' frac=0.501 top1=0.3294 ent=4.804 eq_rows=25 parse_lines=0
+[18:49:15] RUN normmatched_h_x0.5               (5/11) ...
+[18:50:25]   done normmatched_h_x0.5                70.3s | acc=0/30 distinct_ratio=0.0195 top_tok='\n' frac=0.654 top1=0.3325 ent=4.650 eq_rows=15 parse_lines=0
+[18:50:25] RUN normmatched_h_x1.0               (6/11) ...
+[18:51:42]   done normmatched_h_x1.0                76.4s | acc=0/30 distinct_ratio=0.0185 top_tok='\n' frac=0.574 top1=0.3658 ent=4.280 eq_rows=6 parse_lines=0
+[18:51:42] RUN normmatched_h_x2.0               (7/11) ...
+[18:52:43]   done normmatched_h_x2.0                61.8s | acc=0/30 distinct_ratio=0.0268 top_tok=' ' frac=0.352 top1=0.2270 ent=4.913 eq_rows=0 parse_lines=0
+[18:52:43] RUN prenorm_matched_h_x1.0           (8/11) ...
+[18:53:46]   done prenorm_matched_h_x1.0            62.3s | acc=0/30 distinct_ratio=0.0259 top_tok='\n' frac=0.502 top1=0.3581 ent=4.350 eq_rows=18 parse_lines=0
+[18:53:46] RUN vocabmean_matched_h_x1.0         (9/11) ...
+[18:54:57]   done vocabmean_matched_h_x1.0          71.1s | acc=0/30 distinct_ratio=0.0179 top_tok='\n' frac=0.570 top1=0.3461 ent=4.402 eq_rows=6 parse_lines=0
+[18:54:57] RUN soft_embed_full                  (10/11) ...
+[18:55:26]   done soft_embed_full                   28.8s | acc=25/30 distinct_ratio=0.0316 top_tok=' ' frac=0.196 top1=0.9744 ent=0.073 eq_rows=30 parse_lines=20
+[18:55:26] RUN soft_embed_topk64                (11/11) ...
+[18:55:56]   done soft_embed_topk64                 30.2s | acc=25/30 distinct_ratio=0.0316 top_tok=' ' frac=0.196 top1=0.9734 ent=0.075 eq_rows=30 parse_lines=20
+[18:55:56] all conditions done in 700.2s; saving E:\file\ai\survive\arch_test\latent_feedback.json
+[18:55:57] saved E:\file\ai\survive\arch_test\latent_feedback.json (4899.6 KB)
+[18:55:57] SUMMARY token_feedback                   acc=25/30 tok=664 distinct=0.0316 top_tok=' '(0.20) top1=0.979 H=0.061 runmax=4 rep=0.02 arith=20 eqrows=30
+[18:55:57] SUMMARY raw_postnorm_h                   acc=0/30 tok=1680 distinct=0.0375 top_tok='＼'(0.34) top1=0.244 H=4.387 runmax=42 rep=0.86 arith=0 eqrows=6
+[18:55:57] SUMMARY raw_prenorm_h                    acc=0/30 tok=1680 distinct=0.0202 top_tok=' ch'(0.48) top1=0.279 H=5.188 runmax=56 rep=0.94 arith=0 eqrows=0
+[18:55:57] SUMMARY normmatched_h_x0.25              acc=0/30 tok=1457 distinct=0.0165 top_tok='\n'(0.50) top1=0.329 H=4.804 runmax=48 rep=0.86 arith=0 eqrows=25
+[18:55:57] SUMMARY normmatched_h_x0.5               acc=0/30 tok=1541 distinct=0.0195 top_tok='\n'(0.65) top1=0.333 H=4.650 runmax=50 rep=0.90 arith=0 eqrows=15
+[18:55:57] SUMMARY normmatched_h_x1.0               acc=0/30 tok=1680 distinct=0.0185 top_tok='\n'(0.57) top1=0.366 H=4.280 runmax=49 rep=0.88 arith=0 eqrows=6
+[18:55:57] SUMMARY normmatched_h_x2.0               acc=0/30 tok=1680 distinct=0.0268 top_tok=' '(0.35) top1=0.227 H=4.913 runmax=51 rep=0.65 arith=0 eqrows=0
+[18:55:57] SUMMARY prenorm_matched_h_x1.0           acc=0/30 tok=1585 distinct=0.0259 top_tok='\n'(0.50) top1=0.358 H=4.350 runmax=49 rep=0.84 arith=0 eqrows=18
+[18:55:57] SUMMARY vocabmean_matched_h_x1.0         acc=0/30 tok=1680 distinct=0.0179 top_tok='\n'(0.57) top1=0.346 H=4.402 runmax=49 rep=0.89 arith=0 eqrows=6
+[18:55:57] SUMMARY soft_embed_full                  acc=25/30 tok=664 distinct=0.0316 top_tok=' '(0.20) top1=0.974 H=0.073 runmax=4 rep=0.03 arith=20 eqrows=30
+[18:55:57] SUMMARY soft_embed_topk64                acc=25/30 tok=664 distinct=0.0316 top_tok=' '(0.20) top1=0.973 H=0.075 runmax=4 rep=0.03 arith=20 eqrows=30

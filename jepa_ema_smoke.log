@@ -1,0 +1,5 @@
+  [ema pre] step 1/150 mse 1.0331 elapsed 0.8s
+  [sup] step 1/200 loss 2.1202 elapsed 0.3s
+[perceiver c6 ema_ft s0] acc 0.3200 loss 1.6762 pre_mse 0.0656
+saved arch_test\jepa_ema_smoke_summary.json
+perceiver_c6_ema_ft: acc 0.3200±0.0000 loss 1.6762

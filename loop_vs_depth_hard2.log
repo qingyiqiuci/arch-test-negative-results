@@ -1,0 +1,40 @@
+[hard deep s0] step 1/1500 loss 2.4344 elapsed 1.0s
+[hard deep s0] step 600/1500 loss 0.0640 elapsed 18.0s
+[hard deep s0] step 1200/1500 loss 0.0200 elapsed 34.0s
+[deep s0] acc 1.0000 curve [(200, 0.309), (300, 0.76), (450, 0.98), (600, 0.984), (900, 1.0), (1200, 1.0), (1500, 1.0)] params 2648616 FLOPs 95.85M peak 342.9MB train 43.6s
+[hard deep s1] step 1/1500 loss 2.3083 elapsed 0.0s
+[hard deep s1] step 600/1500 loss 0.0657 elapsed 15.3s
+[hard deep s1] step 1200/1500 loss 0.0202 elapsed 32.3s
+[deep s1] acc 1.0000 curve [(200, 0.286), (300, 0.696), (450, 0.976), (600, 0.986), (900, 0.995), (1200, 1.0), (1500, 1.0)] params 2648616 FLOPs 95.85M peak 342.9MB train 40.0s
+[hard deep s2] step 1/1500 loss 2.1763 elapsed 0.0s
+[hard deep s2] step 600/1500 loss 0.0643 elapsed 15.3s
+[hard deep s2] step 1200/1500 loss 0.0202 elapsed 32.7s
+[deep s2] acc 1.0000 curve [(200, 0.302), (300, 0.696), (450, 0.968), (600, 0.987), (900, 1.0), (1200, 1.0), (1500, 1.0)] params 2648616 FLOPs 95.85M peak 342.9MB train 41.3s
+[hard loop_mid s0] step 1/1500 loss 2.2655 elapsed 0.1s
+[hard loop_mid s0] step 600/1500 loss 0.0429 elapsed 16.9s
+[hard loop_mid s0] step 1200/1500 loss 0.0201 elapsed 34.2s
+[loop_mid s0] acc 1.0000 curve [(200, 0.314), (300, 0.732), (450, 0.985), (600, 0.994), (900, 1.0), (1200, 1.0), (1500, 1.0)] params 997012 FLOPs 95.85M peak 316.4MB train 42.1s
+[hard loop_mid s1] step 1/1500 loss 2.3398 elapsed 0.0s
+[hard loop_mid s1] step 600/1500 loss 0.0531 elapsed 16.8s
+[hard loop_mid s1] step 1200/1500 loss 0.0201 elapsed 34.1s
+[loop_mid s1] acc 1.0000 curve [(200, 0.321), (300, 0.488), (450, 0.967), (600, 0.982), (900, 0.999), (1200, 1.0), (1500, 1.0)] params 997012 FLOPs 95.85M peak 316.4MB train 43.7s
+[hard loop_mid s2] step 1/1500 loss 2.2413 elapsed 0.0s
+[hard loop_mid s2] step 600/1500 loss 0.0418 elapsed 15.3s
+[hard loop_mid s2] step 1200/1500 loss 0.0200 elapsed 33.3s
+[loop_mid s2] acc 1.0000 curve [(200, 0.29), (300, 0.56), (450, 0.982), (600, 0.992), (900, 1.0), (1200, 1.0), (1500, 1.0)] params 997012 FLOPs 95.85M peak 316.4MB train 42.3s
+[hard loop_all s0] step 1/1500 loss 2.2765 elapsed 0.0s
+[hard loop_all s0] step 600/1500 loss 0.1000 elapsed 17.3s
+[hard loop_all s0] step 1200/1500 loss 0.0224 elapsed 35.4s
+[loop_all s0] acc 1.0000 curve [(200, 0.302), (300, 0.499), (450, 0.93), (600, 0.979), (900, 0.996), (1200, 1.0), (1500, 1.0)] params 336268 FLOPs 95.85M peak 308.3MB train 43.7s
+[hard loop_all s1] step 1/1500 loss 2.1482 elapsed 0.0s
+[hard loop_all s1] step 600/1500 loss 0.1187 elapsed 17.0s
+[hard loop_all s1] step 1200/1500 loss 0.0237 elapsed 34.6s
+[loop_all s1] acc 1.0000 curve [(200, 0.339), (300, 0.504), (450, 0.882), (600, 0.98), (900, 1.0), (1200, 1.0), (1500, 1.0)] params 336268 FLOPs 95.85M peak 308.3MB train 42.6s
+[hard loop_all s2] step 1/1500 loss 2.5702 elapsed 0.0s
+[hard loop_all s2] step 600/1500 loss 0.1159 elapsed 17.1s
+[hard loop_all s2] step 1200/1500 loss 0.0202 elapsed 34.5s
+[loop_all s2] acc 1.0000 curve [(200, 0.201), (300, 0.446), (450, 0.892), (600, 0.976), (900, 0.995), (1200, 1.0), (1500, 1.0)] params 336268 FLOPs 95.85M peak 308.3MB train 43.0s
+saved arch_test\loop_vs_depth_hard2_summary.json
+deep: final 1.0000±0.0000 means 0.299 0.717 0.974 0.986 0.998 1.000 1.000 params 2648616 FLOPs 95.85M peak 342.9MB train 41.6s
+loop_mid: final 1.0000±0.0000 means 0.308 0.593 0.978 0.989 0.999 1.000 1.000 params 997012 FLOPs 95.85M peak 316.4MB train 42.7s
+loop_all: final 1.0000±0.0000 means 0.281 0.483 0.901 0.978 0.997 1.000 1.000 params 336268 FLOPs 95.85M peak 308.3MB train 43.1s

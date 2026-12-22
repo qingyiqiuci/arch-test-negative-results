@@ -1,0 +1,47 @@
+cond | acc | top1 | H | rep | runmax | dist | top_tok | nonascii | eqrows | parse | schar | tailTop10 | tailDist
+token_feedback | 25/30 | 0.979 | 0.061 | 0.024 | 4 | 0.0316 | ' ' 0.196 | 0.000 | 30 | 20 | 0 | 0.220 | 7.10
+raw_postnorm_h | 0/30 | 0.244 | 4.387 | 0.857 | 42 | 0.0375 | '＼' 0.343 | 0.603 | 6 | 0 | 0 | 0.977 | 1.07
+raw_prenorm_h | 0/30 | 0.279 | 5.188 | 0.944 | 56 | 0.0202 | ' ch' 0.485 | 0.057 | 0 | 0 | 2 | 0.970 | 1.07
+normmatched_h_x0.25 | 0/30 | 0.329 | 4.804 | 0.865 | 48 | 0.0165 | '\n' 0.501 | 0.021 | 25 | 0 | 0 | 0.863 | 1.70
+normmatched_h_x0.5 | 0/30 | 0.333 | 4.650 | 0.897 | 50 | 0.0195 | '\n' 0.654 | 0.002 | 15 | 0 | 1 | 0.970 | 1.23
+normmatched_h_x1.0 | 0/30 | 0.366 | 4.280 | 0.881 | 49 | 0.0185 | '\n' 0.574 | 0.000 | 6 | 0 | 0 | 0.923 | 1.37
+normmatched_h_x2.0 | 0/30 | 0.227 | 4.913 | 0.648 | 51 | 0.0268 | ' ' 0.352 | 0.003 | 0 | 0 | 0 | 0.693 | 2.37
+prenorm_matched_h_x1.0 | 0/30 | 0.358 | 4.350 | 0.842 | 49 | 0.0259 | '\n' 0.502 | 0.018 | 18 | 0 | 0 | 0.868 | 1.57
+vocabmean_matched_h_x1.0 | 0/30 | 0.346 | 4.402 | 0.890 | 49 | 0.0179 | '\n' 0.570 | 0.001 | 6 | 0 | 0 | 0.970 | 1.20
+soft_embed_full | 25/30 | 0.974 | 0.073 | 0.025 | 4 | 0.0316 | ' ' 0.196 | 0.000 | 30 | 20 | 0 | 0.223 | 7.13
+soft_embed_topk64 | 25/30 | 0.973 | 0.075 | 0.025 | 4 | 0.0316 | ' ' 0.196 | 0.000 | 30 | 20 | 0 | 0.223 | 7.17
+
+norms / ratios for selected conditions:
+token_feedback inputL2 0.5219 ratio_target 1.0 frac_out 0.0 postH 220.5 ratio 422.5 cos 0.267
+raw_postnorm_h inputL2 402.3603 ratio_target 770.93 frac_out 1.0 postH 405.71 ratio 777.4 cos 0.093
+raw_prenorm_h inputL2 6840.991 ratio_target 13107.48 frac_out 1.0 postH 207.91 ratio 398.4 cos 0.129
+normmatched_h_x0.25 inputL2 0.1305 ratio_target 0.25 frac_out 1.0 postH 257.06 ratio 492.5 cos 0.093
+normmatched_h_x0.5 inputL2 0.261 ratio_target 0.5 frac_out 1.0 postH 262.8 ratio 503.5 cos 0.09
+normmatched_h_x1.0 inputL2 0.5219 ratio_target 1.0 frac_out 0.0 postH 268.79 ratio 515.0 cos 0.095
+normmatched_h_x2.0 inputL2 1.0438 ratio_target 2.0 frac_out 1.0 postH 257.12 ratio 492.6 cos 0.11
+prenorm_matched_h_x1.0 inputL2 0.5219 ratio_target 1.0 frac_out 0.0 postH 264.04 ratio 505.9 cos 0.093
+vocabmean_matched_h_x1.0 inputL2 0.4526 ratio_target 0.87 frac_out 0.0 postH 269.46 ratio 516.3 cos 0.092
+soft_embed_full inputL2 0.5189 ratio_target 0.99 frac_out 0.023 postH 220.51 ratio 422.5 cos 0.266
+soft_embed_topk64 inputL2 0.519 ratio_target 0.99 frac_out 0.023 postH 220.4 ratio 422.3 cos 0.266
+
+examples:
+
+== raw_postnorm_h
+ idx 41 ok False top {'id': 144496, 'piece': 'ï¼¼', 'decoded': '＼', 'count': 42, 'frac': 0.75} text '    Present,DB,DB,DB,DB,DB,DB,DB,DB,DB,DB＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼'
+ idx 63 ok False top {'id': 144496, 'piece': 'ï¼¼', 'decoded': '＼', 'count': 36, 'frac': 0.6428571428571429} text '  ",__=Value,DB,DB,DB,DB,DB,DB,DB,DB,DB,DB,DB,DBmöglichmöglich＼＼≒≒＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼＼'
+ idx 75 ok False top {'id': 135023, 'piece': 'ĠsuÃ§', 'decoded': ' suç', 'count': 37, 'frac': 0.6607142857142857} text '   Convert Payment Switch Switch Switch Switch Text Text Text All All Metodo MetodoOccurredOccurredOccurred suç suç suçSimpleName suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç suç su'
+ idx 97 ok False top {'id': 220, 'piece': 'Ġ', 'decoded': ' ', 'count': 29, 'frac': 0.5178571428571429} text '   CASE CASE\')."\')."\')."\')."\')." Custom INPUT INPUT INPUT/UI/UI/UI/UI                           ,,,,,,,,,,,,'
+
+== normmatched_h_x1.0
+ idx 41 ok False top {'id': 198, 'piece': 'Ċ', 'decoded': '\n', 'count': 43, 'frac': 0.7678571428571429} text '             \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+ idx 63 ok False top {'id': 198, 'piece': 'Ċ', 'decoded': '\n', 'count': 46, 'frac': 0.8214285714285714} text '          \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+ idx 75 ok False top {'id': 198, 'piece': 'Ċ', 'decoded': '\n', 'count': 47, 'frac': 0.8392857142857143} text '       =  \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+ idx 97 ok False top {'id': 198, 'piece': 'Ċ', 'decoded': '\n', 'count': 44, 'frac': 0.7857142857142857} text '           \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nS\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+
+== token_feedback
+ idx 41 ok True top {'id': 220, 'piece': 'Ġ', 'decoded': ' ', 'count': 4, 'frac': 0.21052631578947367} text ' 78 + 157 = 235\n#### 235'
+ idx 63 ok False top {'id': 220, 'piece': 'Ġ', 'decoded': ' ', 'count': 4, 'frac': 0.25} text ' 295 / 3 = 91\n#### 91'
+ idx 75 ok True top {'id': 220, 'piece': 'Ġ', 'decoded': ' ', 'count': 4, 'frac': 0.2222222222222222} text ' 22 * 16 = 352\n#### 352'
+ idx 97 ok True top {'id': 16, 'piece': '1', 'decoded': '1', 'count': 7, 'frac': 0.1891891891891892} text ' 177 / 12 = 177/12 = around 16.083333\n#### 177/12'
+
+meta {'script': 'latent_feedback.py', 'created_utc': '2026-12-21T10:55:56.874295+00:00', 'elapsed_seconds_so_far': 700.19, 'python': '3.12.9', 'torch': '2.9.1+cu128', 'transformers': '5.27.1', 'device': 'NVIDIA GeForce RTX 5080'}

@@ -1,0 +1,345 @@
+{
+ "config": {
+  "steps": 1600,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "L": 6,
+  "d": 96,
+  "n_heads": 4,
+  "d_ff": 192,
+  "aux_w": 0.5,
+  "n_train": 30000,
+  "n_test": 2000,
+  "T": 20
+ },
+ "models": {
+  "0": {
+   "path": "arch_test\\exit_active_s0.pt",
+   "full_acc": 0.9283636212348938,
+   "full_easy": 0.999916672706604,
+   "full_hard": 0.8424999713897705,
+   "sweeps": [
+    {
+     "threshold": 0.5,
+     "batched_active_quality": {
+      "acc": 0.8991363644599915,
+      "easy": 1.0,
+      "hard": 0.7781000137329102,
+      "avg_layers_all": 1.8898181915283203
+     },
+     "dense_quality": {
+      "acc": 0.8991363644599915,
+      "easy": 1.0,
+      "hard": 0.7781000137329102,
+      "avg_layers_all": 3.4098947048187256
+     },
+     "benches": [
+      {
+       "B": 32,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.5,
+       "full_ms_per_seq": 0.07207001953209631,
+       "dense_sim_ms_per_seq": 0.2060142252607496,
+       "active_ms_per_seq": 0.24656279296901099,
+       "speedup_active_vs_full": 0.2922988447050661,
+       "speedup_active_vs_dense_sim": 0.8355446609766556
+      },
+      {
+       "B": 64,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.5,
+       "full_ms_per_seq": 0.03212154947955052,
+       "dense_sim_ms_per_seq": 0.10245514322922607,
+       "active_ms_per_seq": 0.12353844401028861,
+       "speedup_active_vs_full": 0.2600125793787345,
+       "speedup_active_vs_dense_sim": 0.8293381388282123
+      },
+      {
+       "B": 128,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.5,
+       "full_ms_per_seq": 0.014932779948869287,
+       "dense_sim_ms_per_seq": 0.0514984700525171,
+       "active_ms_per_seq": 0.06239332682274797,
+       "speedup_active_vs_full": 0.23933296570787996,
+       "speedup_active_vs_dense_sim": 0.8253842626282476
+      }
+     ]
+    },
+    {
+     "threshold": 0.7,
+     "batched_active_quality": {
+      "acc": 0.9099090695381165,
+      "easy": 1.0,
+      "hard": 0.801800012588501,
+      "avg_layers_all": 1.9465454816818237
+     },
+     "dense_quality": {
+      "acc": 0.9099090695381165,
+      "easy": 1.0,
+      "hard": 0.801800012588501,
+      "avg_layers_all": 3.4429473876953125
+     },
+     "benches": [
+      {
+       "B": 32,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.7,
+       "full_ms_per_seq": 0.08246979166652106,
+       "dense_sim_ms_per_seq": 0.20650146484276397,
+       "active_ms_per_seq": 0.42313434244789505,
+       "speedup_active_vs_full": 0.19490214665493957,
+       "speedup_active_vs_dense_sim": 0.4880281369933773
+      },
+      {
+       "B": 64,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.7,
+       "full_ms_per_seq": 0.0724698567703778,
+       "dense_sim_ms_per_seq": 0.26034036458237136,
+       "active_ms_per_seq": 0.16268811848973996,
+       "speedup_active_vs_full": 0.4454526700728189,
+       "speedup_active_vs_dense_sim": 1.6002420275011657
+      },
+      {
+       "B": 128,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.7,
+       "full_ms_per_seq": 0.015093131510231691,
+       "dense_sim_ms_per_seq": 0.051898177083842256,
+       "active_ms_per_seq": 0.06298238932345157,
+       "speedup_active_vs_full": 0.23964050383543872,
+       "speedup_active_vs_dense_sim": 0.8240109281550851
+      }
+     ]
+    },
+    {
+     "threshold": 0.9,
+     "batched_active_quality": {
+      "acc": 0.9131818413734436,
+      "easy": 1.0,
+      "hard": 0.8090000152587891,
+      "avg_layers_all": 2.036045551300049
+     },
+     "dense_quality": {
+      "acc": 0.9131818413734436,
+      "easy": 1.0,
+      "hard": 0.8090000152587891,
+      "avg_layers_all": 3.500894784927368
+     },
+     "benches": [
+      {
+       "B": 32,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.9,
+       "full_ms_per_seq": 0.06364781901050758,
+       "dense_sim_ms_per_seq": 0.28554488932286404,
+       "active_ms_per_seq": 0.2918959960934349,
+       "speedup_active_vs_full": 0.21804964734814014,
+       "speedup_active_vs_dense_sim": 0.9782418845905035
+      },
+      {
+       "B": 64,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.9,
+       "full_ms_per_seq": 0.03216682942763782,
+       "dense_sim_ms_per_seq": 0.10372431640703894,
+       "active_ms_per_seq": 0.12684388020763512,
+       "speedup_active_vs_full": 0.2535938618006862,
+       "speedup_active_vs_dense_sim": 0.8177321305312407
+      },
+      {
+       "B": 128,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.9,
+       "full_ms_per_seq": 0.015140006510705462,
+       "dense_sim_ms_per_seq": 0.051597493489670875,
+       "active_ms_per_seq": 0.06322021484332178,
+       "speedup_active_vs_full": 0.23948046599061446,
+       "speedup_active_vs_dense_sim": 0.8161549848817278
+      }
+     ]
+    }
+   ]
+  },
+  "1": {
+   "path": "arch_test\\exit_active_s1.pt",
+   "full_acc": 1.0,
+   "full_easy": 1.0,
+   "full_hard": 1.0,
+   "sweeps": [
+    {
+     "threshold": 0.5,
+     "batched_active_quality": {
+      "acc": 0.9990000128746033,
+      "easy": 1.0,
+      "hard": 0.9977999925613403,
+      "avg_layers_all": 1.1154545545578003
+     },
+     "dense_quality": {
+      "acc": 0.9990000128746033,
+      "easy": 1.0,
+      "hard": 0.9977999925613403,
+      "avg_layers_all": 2.910842180252075
+     },
+     "benches": [
+      {
+       "B": 32,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.5,
+       "full_ms_per_seq": 0.06437210286473298,
+       "dense_sim_ms_per_seq": 0.19638261718786984,
+       "active_ms_per_seq": 0.22675530599040408,
+       "speedup_active_vs_full": 0.2838835571391529,
+       "speedup_active_vs_dense_sim": 0.8660552234053586
+      },
+      {
+       "B": 64,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.5,
+       "full_ms_per_seq": 0.03269938151007068,
+       "dense_sim_ms_per_seq": 0.10146263020871515,
+       "active_ms_per_seq": 0.11329225260444294,
+       "speedup_active_vs_full": 0.2886285757265305,
+       "speedup_active_vs_dense_sim": 0.8955831301454424
+      },
+      {
+       "B": 128,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.5,
+       "full_ms_per_seq": 0.015093880209112362,
+       "dense_sim_ms_per_seq": 0.04861246744762108,
+       "active_ms_per_seq": 0.07322363281285031,
+       "speedup_active_vs_full": 0.2061339984003563,
+       "speedup_active_vs_dense_sim": 0.6638904077849833
+      }
+     ]
+    },
+    {
+     "threshold": 0.7,
+     "batched_active_quality": {
+      "acc": 0.9998636245727539,
+      "easy": 1.0,
+      "hard": 0.9997000098228455,
+      "avg_layers_all": 1.1979091167449951
+     },
+     "dense_quality": {
+      "acc": 0.9998636245727539,
+      "easy": 1.0,
+      "hard": 0.9997000098228455,
+      "avg_layers_all": 2.9647104740142822
+     },
+     "benches": [
+      {
+       "B": 32,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.7,
+       "full_ms_per_seq": 0.07201578776043031,
+       "dense_sim_ms_per_seq": 0.27030273437489427,
+       "active_ms_per_seq": 0.24559609374937472,
+       "speedup_active_vs_full": 0.29322855531212483,
+       "speedup_active_vs_dense_sim": 1.1005986709655575
+      },
+      {
+       "B": 64,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.7,
+       "full_ms_per_seq": 0.031611881509500485,
+       "dense_sim_ms_per_seq": 0.10169879557272073,
+       "active_ms_per_seq": 0.11694788411394559,
+       "speedup_active_vs_full": 0.2703074258162734,
+       "speedup_active_vs_dense_sim": 0.8696078286771973
+      },
+      {
+       "B": 128,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.7,
+       "full_ms_per_seq": 0.014878710937675047,
+       "dense_sim_ms_per_seq": 0.049307421875255386,
+       "active_ms_per_seq": 0.05730703125076767,
+       "speedup_active_vs_full": 0.2596315079133633,
+       "speedup_active_vs_dense_sim": 0.860407890604085
+      }
+     ]
+    },
+    {
+     "threshold": 0.9,
+     "batched_active_quality": {
+      "acc": 0.9998636245727539,
+      "easy": 1.0,
+      "hard": 0.9997000098228455,
+      "avg_layers_all": 1.406181812286377
+     },
+     "dense_quality": {
+      "acc": 0.9998636245727539,
+      "easy": 1.0,
+      "hard": 0.9997000098228455,
+      "avg_layers_all": 3.117473602294922
+     },
+     "benches": [
+      {
+       "B": 32,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.9,
+       "full_ms_per_seq": 0.07908125000000155,
+       "dense_sim_ms_per_seq": 0.21512063802002027,
+       "active_ms_per_seq": 0.24113212890597424,
+       "speedup_active_vs_full": 0.32795816284953905,
+       "speedup_active_vs_dense_sim": 0.8921276438607783
+      },
+      {
+       "B": 64,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.9,
+       "full_ms_per_seq": 0.031830013021760806,
+       "dense_sim_ms_per_seq": 0.10317470703095448,
+       "active_ms_per_seq": 0.1215148763016316,
+       "speedup_active_vs_full": 0.261943343815373,
+       "speedup_active_vs_dense_sim": 0.8490705843690114
+      },
+      {
+       "B": 128,
+       "n": 1024,
+       "mode": "proj",
+       "threshold": 0.9,
+       "full_ms_per_seq": 0.01494957682268705,
+       "dense_sim_ms_per_seq": 0.05023196614573067,
+       "active_ms_per_seq": 0.0605100260410533,
+       "speedup_active_vs_full": 0.24705950072710994,
+       "speedup_active_vs_dense_sim": 0.830142861145863
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "args": {
+  "models": "arch_test\\exit_active_s0.pt,arch_test\\exit_active_s1.pt",
+  "seed_labels": "0,1",
+  "thresholds": "0.5,0.7,0.9",
+  "batches": "32,64,128",
+  "n_test": 2000,
+  "n_time": 1024,
+  "out": "arch_test/early_exit_batched.json"
+ }
+}

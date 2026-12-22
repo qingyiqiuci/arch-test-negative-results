@@ -1,0 +1,57 @@
+[len rand s0] step 1/2000 loss 2.7792 elapsed 1.6s
+[len rand s0] step 300/2000 loss 2.3290 elapsed 16.8s
+[len rand s0] step 600/2000 loss 2.1896 elapsed 33.4s
+[len rand s0] step 900/2000 loss 2.2348 elapsed 49.5s
+[len rand s0] step 1200/2000 loss 2.2217 elapsed 65.6s
+[len rand s0] step 1500/2000 loss 2.2011 elapsed 81.0s
+[len rand s0] step 1800/2000 loss 2.1900 elapsed 97.1s
+[rand s0] acc by K: 0.051 0.153 0.232 0.337 0.045 0.404 0.068 0.283 0.216 0.156
+[len rand s1] step 1/2000 loss 2.8423 elapsed 0.1s
+[len rand s1] step 300/2000 loss 2.2438 elapsed 15.9s
+[len rand s1] step 600/2000 loss 2.2133 elapsed 32.1s
+[len rand s1] step 900/2000 loss 2.2091 elapsed 49.7s
+[len rand s1] step 1200/2000 loss 2.1636 elapsed 65.8s
+[len rand s1] step 1500/2000 loss 2.1479 elapsed 82.7s
+[len rand s1] step 1800/2000 loss 2.1396 elapsed 99.3s
+[rand s1] acc by K: 0.127 0.200 0.220 0.331 0.084 0.409 0.095 0.288 0.257 0.156
+[len rand s2] step 1/2000 loss 2.7681 elapsed 0.1s
+[len rand s2] step 300/2000 loss 2.2609 elapsed 15.3s
+[len rand s2] step 600/2000 loss 2.2093 elapsed 32.7s
+[len rand s2] step 900/2000 loss 2.2097 elapsed 49.4s
+[len rand s2] step 1200/2000 loss 2.1926 elapsed 66.0s
+[len rand s2] step 1500/2000 loss 2.2055 elapsed 82.4s
+[len rand s2] step 1800/2000 loss 2.1738 elapsed 97.5s
+[rand s2] acc by K: 0.038 0.171 0.232 0.337 0.084 0.404 0.095 0.283 0.251 0.139
+[len fixed s0] step 1/2000 loss 2.8496 elapsed 0.0s
+[len fixed s0] step 300/2000 loss 1.4072 elapsed 16.6s
+[len fixed s0] step 600/2000 loss 1.3515 elapsed 31.5s
+[len fixed s0] step 900/2000 loss 1.0038 elapsed 47.8s
+[len fixed s0] step 1200/2000 loss 0.3799 elapsed 61.9s
+[len fixed s0] step 1500/2000 loss 0.1273 elapsed 73.5s
+[len fixed s0] step 1800/2000 loss 0.0344 elapsed 83.7s
+[fixed s0] acc by K: 0.101 0.153 0.207 0.143 0.045 0.497 0.095 0.163 0.263 0.208
+[len fixed s1] step 1/2000 loss 2.8008 elapsed 0.0s
+[len fixed s1] step 300/2000 loss 1.4209 elapsed 11.1s
+[len fixed s1] step 600/2000 loss 1.3975 elapsed 21.8s
+[len fixed s1] step 900/2000 loss 1.3369 elapsed 31.4s
+[len fixed s1] step 1200/2000 loss 1.3078 elapsed 42.4s
+[len fixed s1] step 1500/2000 loss 1.1367 elapsed 52.3s
+[len fixed s1] step 1800/2000 loss 0.8463 elapsed 62.4s
+[fixed s1] acc by K: 0.044 0.124 0.159 0.194 0.058 0.374 0.116 0.179 0.211 0.139
+[len fixed s2] step 1/2000 loss 2.8653 elapsed 0.0s
+[len fixed s2] step 300/2000 loss 1.4679 elapsed 9.7s
+[len fixed s2] step 600/2000 loss 1.3837 elapsed 21.4s
+[len fixed s2] step 900/2000 loss 1.3339 elapsed 31.6s
+[len fixed s2] step 1200/2000 loss 1.0853 elapsed 41.9s
+[len fixed s2] step 1500/2000 loss 0.7049 elapsed 53.2s
+[len fixed s2] step 1800/2000 loss 0.4079 elapsed 64.0s
+[fixed s2] acc by K: 0.051 0.159 0.146 0.183 0.039 0.374 0.079 0.185 0.175 0.168
+saved arch_test\loop_length_gen_summary.json
+
+## fixed: acc_mean 0.065 0.145 0.171 0.173 0.048 0.415 0.096 0.176 0.216 0.171
+acc_sd 0.031 0.019 0.032 0.027 0.010 0.071 0.018 0.011 0.044 0.035
+best K per seed [6, 6, 6]
+
+## rand: acc_mean 0.072 0.175 0.228 0.335 0.071 0.405 0.086 0.284 0.242 0.150
+acc_sd 0.048 0.024 0.007 0.003 0.022 0.003 0.015 0.003 0.022 0.010
+best K per seed [6, 6, 6]

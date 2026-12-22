@@ -1,0 +1,4 @@
+[fork lora R6 s0] step 1/250 loss 2.0687 elapsed 1.0s
+[lora R6 s0] test {'speak': 1.0, 'think': 0.7160000205039978, 'act': 0.753000020980835, 'macro': 0.8230000138282776} params 1771412
+saved arch_test\fork_lora_smoke_summary.json
+lora_R6: params 1771412, macro 0.8230±0.0000, speak 1.000, think 0.716, act 0.753

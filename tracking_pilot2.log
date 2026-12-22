@@ -1,0 +1,54 @@
+task tracking m=7 n_ops=4: prompt_len=16 chain_len=5 vocab=10 train=120000 test=2000
+token params 288007
+[token s0] step 1/2500 loss 2.0447 elapsed 1.0s
+[token s0] step 300/2500 loss 1.1238 elapsed 2.8s
+[token s0] step 600/2500 loss 0.2919 elapsed 4.4s
+[token s0] step 900/2500 loss 0.0057 elapsed 5.8s
+[token s0] step 1200/2500 loss 0.0003 elapsed 7.4s
+[token s0] step 1500/2500 loss 0.0002 elapsed 9.1s
+[token s0] step 1800/2500 loss 0.0002 elapsed 10.9s
+[token s0] step 2100/2500 loss 0.0001 elapsed 12.6s
+[token s0] step 2400/2500 loss 0.0001 elapsed 14.2s
+TOKEN {'answer_acc': 1.0, 'chain_step_acc': 1.0, 'exact_chain_acc': 1.0, 'teacher_forced_token_acc': 1.0}
+latent params 288007
+[latent dw=0.0 s0] step 1/2500 loss 2.0822 elapsed 0.0s
+[latent dw=0.0 s0] step 300/2500 loss 1.9466 elapsed 8.8s
+[latent dw=0.0 s0] step 600/2500 loss 1.8357 elapsed 16.6s
+[latent dw=0.0 s0] step 900/2500 loss 1.8312 elapsed 24.9s
+[latent dw=0.0 s0] step 1200/2500 loss 1.8268 elapsed 33.4s
+[latent dw=0.0 s0] step 1500/2500 loss 1.8263 elapsed 40.4s
+[latent dw=0.0 s0] step 1800/2500 loss 1.8185 elapsed 48.4s
+[latent dw=0.0 s0] step 2100/2500 loss 1.8078 elapsed 55.8s
+[latent dw=0.0 s0] step 2400/2500 loss 1.8085 elapsed 62.8s
+LATENT_FINAL {'answer_acc': 0.23149999976158142, 'state_step_acc_mean': 0.14749999344348907, 'answer_nll': 1.8172396421432495}
+[latent dw=1.0 s0] step 1/2500 loss 4.2408 elapsed 0.0s
+[latent dw=1.0 s0] step 300/2500 loss 3.6327 elapsed 6.4s
+[latent dw=1.0 s0] step 600/2500 loss 2.5929 elapsed 13.7s
+[latent dw=1.0 s0] step 900/2500 loss 0.6683 elapsed 20.3s
+[latent dw=1.0 s0] step 1200/2500 loss 0.0360 elapsed 26.7s
+[latent dw=1.0 s0] step 1500/2500 loss 0.0007 elapsed 33.8s
+[latent dw=1.0 s0] step 1800/2500 loss 0.0004 elapsed 40.4s
+[latent dw=1.0 s0] step 2100/2500 loss 0.0003 elapsed 47.3s
+[latent dw=1.0 s0] step 2400/2500 loss 0.0003 elapsed 53.9s
+LATENT_DISTILL {'answer_acc': 1.0, 'state_step_acc_mean': 1.0, 'answer_nll': 5.790470095234923e-05}
+saved arch_test\tracking_pilot2.json params_match True
+FLOPs {
+ "tiny_vocab": {
+  "token_cot": 10625792.0,
+  "latent_feedback": 11175680.0,
+  "latent_over_token": 1.0517503071771026,
+  "saving_pct": -5.175030717710261,
+  "head_share_token": 0.0010118775146360855,
+  "prompt_tokens": 16,
+  "chain_tokens": 5
+ },
+ "qwen_vocab": {
+  "token_cot": 205094912.0,
+  "latent_feedback": 50069504.0,
+  "latent_over_token": 0.24412845502476435,
+  "saving_pct": 75.58715449752357,
+  "head_share_token": 1.1378814507109762,
+  "prompt_tokens": 16,
+  "chain_tokens": 5
+ }
+}

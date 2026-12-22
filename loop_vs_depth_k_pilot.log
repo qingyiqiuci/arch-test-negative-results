@@ -1,0 +1,13 @@
+[lvdK deep s0] step 1/1000 K10 loss 2.1963 elapsed 1.0s
+[lvdK deep s0] step 600/1000 K8 loss 1.2929 elapsed 15.4s
+[deep s0] acc_by_k 0.344 0.386 0.361 0.444 0.366 0.304 0.457 0.344 mean 0.376 params 3318904 FLOPs6 71.89M train 23.9s infer6 0.035ms
+[lvdK loop_mid s0] step 1/1000 K10 loss 2.2166 elapsed 0.1s
+[lvdK loop_mid s0] step 600/1000 K8 loss 1.2256 elapsed 14.1s
+[loop_mid s0] acc_by_k 0.363 0.398 0.423 0.370 0.337 0.422 0.415 0.286 mean 0.377 params 997268 FLOPs6 71.89M train 23.8s infer6 0.035ms
+[lvdK loop_all s0] step 1/1000 K10 loss 2.3806 elapsed 0.0s
+[lvdK loop_all s0] step 600/1000 K8 loss 1.2621 elapsed 12.3s
+[loop_all s0] acc_by_k 0.267 0.297 0.266 0.456 0.305 0.383 0.423 0.330 mean 0.341 params 336524 FLOPs6 71.89M train 21.3s infer6 0.047ms
+saved arch_test\loop_vs_depth_k_pilot_summary.json
+deep: mean 0.3759±0.0000 byK 0.344 0.386 0.361 0.444 0.366 0.304 0.457 0.344 params 3318904 FLOPs6 71.89M infer6 0.035ms
+loop_mid: mean 0.3768±0.0000 byK 0.363 0.398 0.423 0.370 0.337 0.422 0.415 0.286 params 997268 FLOPs6 71.89M infer6 0.035ms
+loop_all: mean 0.3408±0.0000 byK 0.267 0.297 0.266 0.456 0.305 0.383 0.423 0.330 params 336524 FLOPs6 71.89M infer6 0.047ms

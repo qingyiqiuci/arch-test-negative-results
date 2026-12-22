@@ -1,0 +1,8 @@
+  [sup] step 1/200 loss 2.1139 elapsed 1.0s
+[perceiver c6 sup_short s0] acc 0.3220 loss 1.6820 secs 3.1
+  [pre] step 1/150 mse 1.3059 elapsed 0.2s
+  [sup] step 1/200 loss 2.1258 elapsed 0.0s
+[perceiver c6 jepa_ft s0] acc 0.3180 loss 1.6885 secs 2.8
+saved arch_test\jepa_smoke_summary.json
+perceiver_c6_sup_short: acc 0.3220±0.0000 loss 1.6820
+perceiver_c6_jepa_ft: acc 0.3180±0.0000 loss 1.6885

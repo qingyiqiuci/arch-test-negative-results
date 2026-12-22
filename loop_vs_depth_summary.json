@@ -1,0 +1,59 @@
+{
+ "tag": "lvd_main",
+ "config": {
+  "depths": "6",
+  "variants": "deep,loop_mid,loop_all",
+  "seeds": "0,1,2",
+  "steps": 2000,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "experts": 4,
+  "aux_w": 0.02,
+  "step_mode": "learned",
+  "n_rows": 40000,
+  "n_test": 2000,
+  "data_seed": 0,
+  "out": "arch_test\\loop_vs_depth_runs.json",
+  "tag": "lvd_main"
+ },
+ "aggregate": {
+  "deep_D6": {
+   "variant": "deep",
+   "D": 6,
+   "n_seeds": 3,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0,
+   "params": 1987616,
+   "flops_per_seq": 71886848.0,
+   "train_seconds_mean": 41.84870060284933,
+   "infer_ms_per_seq_mean": 0.0619316948784723
+  },
+  "loop_mid_D6": {
+   "variant": "loop_mid",
+   "D": 6,
+   "n_seeds": 3,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0,
+   "params": 996756,
+   "flops_per_seq": 71886848.0,
+   "train_seconds_mean": 42.044893662134804,
+   "infer_ms_per_seq_mean": 0.06599478081599959
+  },
+  "loop_all_D6": {
+   "variant": "loop_all",
+   "D": 6,
+   "n_seeds": 3,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0,
+   "params": 336012,
+   "flops_per_seq": 71886848.0,
+   "train_seconds_mean": 43.514044523239136,
+   "infer_ms_per_seq_mean": 0.06711050347223906
+  }
+ }
+}

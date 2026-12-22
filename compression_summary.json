@@ -1,0 +1,188 @@
+{
+ "tag": "comp_main",
+ "config": {
+  "settings": "none:1,avgpool:2,avgpool:3,avgpool:6,avgpool:9,avgpool:18,learned:2,learned:3,learned:6,learned:9,learned:18,perceiver:2,perceiver:3,perceiver:6,perceiver:9",
+  "seeds": "0,1,2",
+  "steps": 1800,
+  "bs": 128,
+  "lr": 0.0012,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "d": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "d_ff": 256,
+  "n_train": 30000,
+  "n_test": 3000,
+  "out": "arch_test\\compression_runs.json",
+  "tag": "comp_main"
+ },
+ "aggregate": {
+  "none_c1": {
+   "mode": "none",
+   "c": 1,
+   "M": 18,
+   "n_seeds": 3,
+   "params": 536072,
+   "loss_mean": 0.00010830277218095337,
+   "loss_sd": 7.101866828780323e-06,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0
+  },
+  "avgpool_c2": {
+   "mode": "avgpool",
+   "c": 2,
+   "M": 9,
+   "n_seeds": 3,
+   "params": 534920,
+   "loss_mean": 0.00010963284633665656,
+   "loss_sd": 9.041495437099666e-06,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0
+  },
+  "avgpool_c3": {
+   "mode": "avgpool",
+   "c": 3,
+   "M": 6,
+   "n_seeds": 3,
+   "params": 534536,
+   "loss_mean": 0.9202907085418701,
+   "loss_sd": 0.0025045253814637417,
+   "acc_mean": 0.5608888864517212,
+   "acc_sd": 0.002457017862782254
+  },
+  "avgpool_c6": {
+   "mode": "avgpool",
+   "c": 6,
+   "M": 3,
+   "n_seeds": 3,
+   "params": 534152,
+   "loss_mean": 1.4541879892349243,
+   "loss_sd": 0.0018170063043591758,
+   "acc_mean": 0.394777774810791,
+   "acc_sd": 0.004501030208460378
+  },
+  "avgpool_c9": {
+   "mode": "avgpool",
+   "c": 9,
+   "M": 2,
+   "n_seeds": 3,
+   "params": 534024,
+   "loss_mean": 1.5312184890111287,
+   "loss_sd": 0.0030948993529967936,
+   "acc_mean": 0.379111111164093,
+   "acc_sd": 0.00411410820924503
+  },
+  "avgpool_c18": {
+   "mode": "avgpool",
+   "c": 18,
+   "M": 1,
+   "n_seeds": 3,
+   "params": 533896,
+   "loss_mean": 1.5661215384801228,
+   "loss_sd": 0.0016055360320851213,
+   "acc_mean": 0.35511110226313275,
+   "acc_sd": 0.0021688093061186377
+  },
+  "learned_c2": {
+   "mode": "learned",
+   "c": 2,
+   "M": 9,
+   "n_seeds": 3,
+   "params": 567816,
+   "loss_mean": 9.636532437677185e-05,
+   "loss_sd": 7.36165382876174e-06,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0
+  },
+  "learned_c3": {
+   "mode": "learned",
+   "c": 3,
+   "M": 6,
+   "n_seeds": 3,
+   "params": 583816,
+   "loss_mean": 0.00015078629561079046,
+   "loss_sd": 1.1746943337607018e-05,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0
+  },
+  "learned_c6": {
+   "mode": "learned",
+   "c": 6,
+   "M": 3,
+   "n_seeds": 3,
+   "params": 632584,
+   "loss_mean": 0.002901027793996036,
+   "loss_sd": 0.0029702443834256145,
+   "acc_mean": 0.9993333419164022,
+   "acc_sd": 0.0005773772487916673
+  },
+  "learned_c9": {
+   "mode": "learned",
+   "c": 9,
+   "M": 2,
+   "n_seeds": 3,
+   "params": 681608,
+   "loss_mean": 0.9173383911450704,
+   "loss_sd": 0.03153387697857088,
+   "acc_mean": 0.6045555472373962,
+   "acc_sd": 0.0151523025499216
+  },
+  "learned_c18": {
+   "mode": "learned",
+   "c": 18,
+   "M": 1,
+   "n_seeds": 3,
+   "params": 828936,
+   "loss_mean": 1.4517114559809368,
+   "loss_sd": 0.0013850732431332391,
+   "acc_mean": 0.39844444394111633,
+   "acc_sd": 0.0037466049532102162
+  },
+  "perceiver_c2": {
+   "mode": "perceiver",
+   "c": 2,
+   "M": 9,
+   "n_seeds": 3,
+   "params": 602376,
+   "loss_mean": 0.0011356817364382248,
+   "loss_sd": 0.0009428027397002134,
+   "acc_mean": 0.9997777740160624,
+   "acc_sd": 0.00038490669494187614
+  },
+  "perceiver_c3": {
+   "mode": "perceiver",
+   "c": 3,
+   "M": 6,
+   "n_seeds": 3,
+   "params": 601608,
+   "loss_mean": 0.004390315695976217,
+   "loss_sd": 0.0011937085866889408,
+   "acc_mean": 1.0,
+   "acc_sd": 0.0
+  },
+  "perceiver_c6": {
+   "mode": "perceiver",
+   "c": 6,
+   "M": 3,
+   "n_seeds": 3,
+   "params": 600840,
+   "loss_mean": 1.312062382698059,
+   "loss_sd": 0.10257691511084985,
+   "acc_mean": 0.46555553873380023,
+   "acc_sd": 0.04376747435221005
+  },
+  "perceiver_c9": {
+   "mode": "perceiver",
+   "c": 9,
+   "M": 2,
+   "n_seeds": 3,
+   "params": 600584,
+   "loss_mean": 1.4335250854492188,
+   "loss_sd": 0.022217369967764685,
+   "acc_mean": 0.4050000111262004,
+   "acc_sd": 0.020899227345911514
+  }
+ }
+}

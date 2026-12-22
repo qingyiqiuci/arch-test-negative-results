@@ -1,0 +1,17 @@
+test selected 30; train rows 1074
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 72531.20it/s]
+START eval {'correct': 17, 'n': 30, 'accuracy': 0.5666666666666667} in 23.8s
+[bptt] step 1/60 ce 0.0000 mse 0.000003 elapsed 26.7s
+[bptt] step 10/60 ce 0.0000 mse 0.000005 elapsed 57.2s
+[bptt] step 20/60 ce 0.0000 mse 0.000007 elapsed 94.4s
+EVAL step 20: {'correct': 15, 'n': 30, 'accuracy': 0.5} in 24.7s
+[bptt] step 30/60 ce 0.0000 mse 0.000008 elapsed 154.6s
+[bptt] step 40/60 ce 0.0000 mse 0.000009 elapsed 186.5s
+EVAL step 40: {'correct': 15, 'n': 30, 'accuracy': 0.5} in 27.5s
+[bptt] step 50/60 ce 0.0000 mse 0.000011 elapsed 248.0s
+[bptt] step 60/60 ce 0.0001 mse 0.000008 elapsed 281.2s
+EVAL step 60: {'correct': 15, 'n': 30, 'accuracy': 0.5} in 26.9s
+saved arch_test\qwen_latent_fullbptt.json final {'correct': 15, 'n': 30, 'accuracy': 0.5} best 17 at 0

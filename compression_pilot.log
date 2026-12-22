@@ -1,0 +1,43 @@
+[comp none c1 s0] step 1/1000 loss 2.3460 elapsed 0.9s
+[comp none c1 s0] step 300/1000 loss 0.0011 elapsed 3.1s
+[comp none c1 s0] step 600/1000 loss 0.0004 elapsed 5.5s
+[comp none c1 s0] step 900/1000 loss 0.0003 elapsed 7.9s
+[none c1 s0] loss 0.0003 acc 1.0000 params 536072
+[comp avgpool c3 s0] step 1/1000 loss 2.3062 elapsed 0.1s
+[comp avgpool c3 s0] step 300/1000 loss 1.2424 elapsed 2.2s
+[comp avgpool c3 s0] step 600/1000 loss 0.9910 elapsed 4.6s
+[comp avgpool c3 s0] step 900/1000 loss 0.8837 elapsed 6.9s
+[avgpool c3 s0] loss 0.9458 acc 0.5610 params 534536
+[comp avgpool c6 s0] step 1/1000 loss 2.3609 elapsed 0.0s
+[comp avgpool c6 s0] step 300/1000 loss 1.6041 elapsed 2.1s
+[comp avgpool c6 s0] step 600/1000 loss 1.4979 elapsed 4.3s
+[comp avgpool c6 s0] step 900/1000 loss 1.4258 elapsed 6.6s
+[avgpool c6 s0] loss 1.4676 acc 0.3963 params 534152
+[comp learned c3 s0] step 1/1000 loss 2.1229 elapsed 0.0s
+[comp learned c3 s0] step 300/1000 loss 0.2785 elapsed 2.2s
+[comp learned c3 s0] step 600/1000 loss 0.0007 elapsed 4.2s
+[comp learned c3 s0] step 900/1000 loss 0.0005 elapsed 6.4s
+[learned c3 s0] loss 0.0005 acc 1.0000 params 583816
+[comp learned c6 s0] step 1/1000 loss 2.1491 elapsed 0.0s
+[comp learned c6 s0] step 300/1000 loss 1.4964 elapsed 2.0s
+[comp learned c6 s0] step 600/1000 loss 0.8998 elapsed 4.4s
+[comp learned c6 s0] step 900/1000 loss 0.2164 elapsed 6.7s
+[learned c6 s0] loss 0.1315 acc 0.9613 params 632584
+[comp perceiver c3 s0] step 1/1000 loss 2.1101 elapsed 0.0s
+[comp perceiver c3 s0] step 300/1000 loss 1.6251 elapsed 2.7s
+[comp perceiver c3 s0] step 600/1000 loss 1.4246 elapsed 5.2s
+[comp perceiver c3 s0] step 900/1000 loss 0.7755 elapsed 7.9s
+[perceiver c3 s0] loss 0.6976 acc 0.7293 params 601608
+[comp perceiver c6 s0] step 1/1000 loss 2.1238 elapsed 0.0s
+[comp perceiver c6 s0] step 300/1000 loss 1.6189 elapsed 2.8s
+[comp perceiver c6 s0] step 600/1000 loss 1.5214 elapsed 5.9s
+[comp perceiver c6 s0] step 900/1000 loss 1.4551 elapsed 9.1s
+[perceiver c6 s0] loss 1.4680 acc 0.3847 params 600840
+saved arch_test\compression_pilot_summary.json
+none_c1: M 18 loss 0.0003 acc 1.0000 params 536072
+avgpool_c3: M 6 loss 0.9458 acc 0.5610 params 534536
+avgpool_c6: M 3 loss 1.4676 acc 0.3963 params 534152
+learned_c3: M 6 loss 0.0005 acc 1.0000 params 583816
+learned_c6: M 3 loss 0.1315 acc 0.9613 params 632584
+perceiver_c3: M 6 loss 0.6976 acc 0.7293 params 601608
+perceiver_c6: M 3 loss 1.4680 acc 0.3847 params 600840

@@ -1,0 +1,238 @@
+  [sup] step 1/1800 loss 2.1275 elapsed 1.0s
+  [sup] step 600/1800 loss 1.5321 elapsed 7.0s
+  [sup] step 1200/1800 loss 1.4138 elapsed 12.8s
+  [sup] step 1800/1800 loss 1.3091 elapsed 17.8s
+[perceiver c6 sup_short s0] acc 0.4320 loss 1.4006 secs 17.8
+  [sup] step 1/1800 loss 2.2472 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5056 elapsed 4.3s
+  [sup] step 1200/1800 loss 1.4043 elapsed 9.6s
+  [sup] step 1800/1800 loss 1.2478 elapsed 14.5s
+[perceiver c6 sup_short s1] acc 0.4513 loss 1.3591 secs 14.5
+  [sup] step 1/1800 loss 2.1139 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5327 elapsed 5.3s
+  [sup] step 1200/1800 loss 1.3292 elapsed 11.6s
+  [sup] step 1800/1800 loss 0.9610 elapsed 16.7s
+[perceiver c6 sup_short s2] acc 0.5777 loss 1.0669 secs 16.7
+  [sup] step 1/3600 loss 2.1275 elapsed 0.0s
+  [sup] step 600/3600 loss 1.5458 elapsed 5.2s
+  [sup] step 1200/3600 loss 1.4645 elapsed 10.8s
+  [sup] step 1800/3600 loss 1.3657 elapsed 15.8s
+  [sup] step 2400/3600 loss 1.1833 elapsed 20.1s
+  [sup] step 3000/3600 loss 0.8728 elapsed 26.1s
+  [sup] step 3600/3600 loss 0.7279 elapsed 32.3s
+[perceiver c6 sup_long s0] acc 0.6383 loss 0.9608 secs 32.3
+  [sup] step 1/3600 loss 2.2472 elapsed 0.0s
+  [sup] step 600/3600 loss 1.5129 elapsed 4.3s
+  [sup] step 1200/3600 loss 1.4591 elapsed 9.6s
+  [sup] step 1800/3600 loss 1.0883 elapsed 15.4s
+  [sup] step 2400/3600 loss 0.2177 elapsed 20.3s
+  [sup] step 3000/3600 loss 0.0100 elapsed 24.6s
+  [sup] step 3600/3600 loss 0.0027 elapsed 30.1s
+[perceiver c6 sup_long s1] acc 0.9957 loss 0.0136 secs 30.1
+  [sup] step 1/3600 loss 2.1139 elapsed 0.0s
+  [sup] step 600/3600 loss 1.5370 elapsed 5.5s
+  [sup] step 1200/3600 loss 1.4279 elapsed 9.9s
+  [sup] step 1800/3600 loss 0.8412 elapsed 15.8s
+  [sup] step 2400/3600 loss 0.3324 elapsed 21.4s
+  [sup] step 3000/3600 loss 0.1418 elapsed 26.9s
+  [sup] step 3600/3600 loss 0.0567 elapsed 32.4s
+[perceiver c6 sup_long s2] acc 0.9487 loss 0.1615 secs 32.4
+  [pre] step 1/1500 mse 1.2963 elapsed 0.2s
+  [pre] step 300/1500 mse 0.8179 elapsed 1.5s
+  [pre] step 600/1500 mse 0.8191 elapsed 2.9s
+  [pre] step 900/1500 mse 0.8193 elapsed 4.2s
+  [pre] step 1200/1500 mse 0.8168 elapsed 5.7s
+  [pre] step 1500/1500 mse 0.8175 elapsed 7.2s
+  [sup] step 1/1800 loss 2.1946 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5395 elapsed 4.5s
+  [sup] step 1200/1800 loss 1.4041 elapsed 9.7s
+  [sup] step 1800/1800 loss 1.2904 elapsed 15.3s
+[perceiver c6 jepa_ft s0] acc 0.4197 loss 1.3898 secs 22.5
+  [pre] step 1/1500 mse 1.4092 elapsed 0.0s
+  [pre] step 300/1500 mse 0.9210 elapsed 1.4s
+  [pre] step 600/1500 mse 0.9204 elapsed 2.6s
+  [pre] step 900/1500 mse 0.9200 elapsed 4.0s
+  [pre] step 1200/1500 mse 0.9198 elapsed 5.5s
+  [pre] step 1500/1500 mse 0.9190 elapsed 7.0s
+  [sup] step 1/1800 loss 2.3634 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5108 elapsed 4.9s
+  [sup] step 1200/1800 loss 1.3892 elapsed 9.8s
+  [sup] step 1800/1800 loss 1.2104 elapsed 14.8s
+[perceiver c6 jepa_ft s1] acc 0.4590 loss 1.3214 secs 21.8
+  [pre] step 1/1500 mse 1.4079 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8551 elapsed 1.2s
+  [pre] step 600/1500 mse 0.8558 elapsed 2.4s
+  [pre] step 900/1500 mse 0.8545 elapsed 3.5s
+  [pre] step 1200/1500 mse 0.8538 elapsed 4.7s
+  [pre] step 1500/1500 mse 0.8538 elapsed 5.9s
+  [sup] step 1/1800 loss 2.0863 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5402 elapsed 5.1s
+  [sup] step 1200/1800 loss 1.3951 elapsed 10.9s
+  [sup] step 1800/1800 loss 1.2194 elapsed 16.3s
+[perceiver c6 jepa_ft s2] acc 0.4550 loss 1.3646 secs 22.2
+  [pre] step 1/1500 mse 1.2963 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8179 elapsed 1.4s
+  [pre] step 600/1500 mse 0.8191 elapsed 2.8s
+  [pre] step 900/1500 mse 0.8193 elapsed 4.0s
+  [pre] step 1200/1500 mse 0.8168 elapsed 5.3s
+  [pre] step 1500/1500 mse 0.8175 elapsed 6.6s
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\jepa_compress.py", line 245, in <module>
+    main()
+  File "E:\file\ai\survive\arch_test\jepa_compress.py", line 219, in main
+    r = run_one(cfg, mode, c, cond, seed); r["tag"] = args.tag
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\file\ai\survive\arch_test\jepa_compress.py", line 175, in run_one
+    sup = train_supervised(cfg, model, cfg["sup_short"], freeze_compressor=(cond == "jepa_frozen"), seed=seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\file\ai\survive\arch_test\jepa_compress.py", line 124, in train_supervised
+    for p in mod.parameters():
+             ^^^^^^^^^^^^^^
+AttributeError: 'Parameter' object has no attribute 'parameters'
+  [pre] step 1/1500 mse 1.2963 elapsed 1.0s
+  [pre] step 300/1500 mse 0.8179 elapsed 2.5s
+  [pre] step 600/1500 mse 0.8191 elapsed 4.1s
+  [pre] step 900/1500 mse 0.8193 elapsed 5.6s
+  [pre] step 1200/1500 mse 0.8168 elapsed 7.1s
+  [pre] step 1500/1500 mse 0.8175 elapsed 8.6s
+  [sup] step 1/1800 loss 2.1946 elapsed 0.2s
+  [sup] step 600/1800 loss 1.6662 elapsed 5.1s
+  [sup] step 1200/1800 loss 1.5887 elapsed 8.9s
+  [sup] step 1800/1800 loss 1.5631 elapsed 13.0s
+[perceiver c6 jepa_frozen s0] acc 0.3593 loss 1.5674 secs 21.6
+  [pre] step 1/1500 mse 1.4092 elapsed 0.0s
+  [pre] step 300/1500 mse 0.9210 elapsed 1.5s
+  [pre] step 600/1500 mse 0.9204 elapsed 3.0s
+  [pre] step 900/1500 mse 0.9200 elapsed 4.5s
+  [pre] step 1200/1500 mse 0.9198 elapsed 6.1s
+  [pre] step 1500/1500 mse 0.9190 elapsed 7.6s
+  [sup] step 1/1800 loss 2.3634 elapsed 0.0s
+  [sup] step 600/1800 loss 1.6341 elapsed 4.5s
+  [sup] step 1200/1800 loss 1.5914 elapsed 8.2s
+  [sup] step 1800/1800 loss 1.5549 elapsed 13.3s
+[perceiver c6 jepa_frozen s1] acc 0.3567 loss 1.5677 secs 20.9
+  [pre] step 1/1500 mse 1.4079 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8551 elapsed 1.5s
+  [pre] step 600/1500 mse 0.8558 elapsed 3.0s
+  [pre] step 900/1500 mse 0.8545 elapsed 4.5s
+  [pre] step 1200/1500 mse 0.8538 elapsed 5.9s
+  [pre] step 1500/1500 mse 0.8538 elapsed 7.1s
+  [sup] step 1/1800 loss 2.0863 elapsed 0.0s
+  [sup] step 600/1800 loss 1.6516 elapsed 4.0s
+  [sup] step 1200/1800 loss 1.5800 elapsed 7.9s
+  [sup] step 1800/1800 loss 1.5581 elapsed 13.3s
+[perceiver c6 jepa_frozen s2] acc 0.3557 loss 1.5723 secs 20.4
+  [sup] step 1/1800 loss 2.1960 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5714 elapsed 5.8s
+  [sup] step 1200/1800 loss 1.4419 elapsed 10.1s
+  [sup] step 1800/1800 loss 1.3634 elapsed 15.7s
+[perceiver c9 sup_short s0] acc 0.3983 loss 1.4419 secs 15.7
+  [sup] step 1/1800 loss 2.3115 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5514 elapsed 5.9s
+  [sup] step 1200/1800 loss 1.4249 elapsed 10.6s
+  [sup] step 1800/1800 loss 1.2987 elapsed 14.8s
+[perceiver c9 sup_short s1] acc 0.4250 loss 1.3843 secs 14.8
+  [sup] step 1/1800 loss 2.3921 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5710 elapsed 5.7s
+  [sup] step 1200/1800 loss 1.4456 elapsed 11.1s
+  [sup] step 1800/1800 loss 1.3444 elapsed 15.6s
+[perceiver c9 sup_short s2] acc 0.3980 loss 1.4569 secs 15.6
+  [sup] step 1/3600 loss 2.1960 elapsed 0.0s
+  [sup] step 600/3600 loss 1.5770 elapsed 6.2s
+  [sup] step 1200/3600 loss 1.4966 elapsed 11.8s
+  [sup] step 1800/3600 loss 1.4172 elapsed 16.6s
+  [sup] step 2400/3600 loss 1.2960 elapsed 21.7s
+  [sup] step 3000/3600 loss 1.1246 elapsed 26.2s
+  [sup] step 3600/3600 loss 1.0419 elapsed 30.8s
+[perceiver c9 sup_long s0] acc 0.4683 loss 1.3474 secs 30.8
+  [sup] step 1/3600 loss 2.3115 elapsed 0.0s
+  [sup] step 600/3600 loss 1.5620 elapsed 5.1s
+  [sup] step 1200/3600 loss 1.4919 elapsed 9.7s
+  [sup] step 1800/3600 loss 1.3599 elapsed 13.9s
+  [sup] step 2400/3600 loss 1.2415 elapsed 18.2s
+  [sup] step 3000/3600 loss 1.1106 elapsed 23.0s
+  [sup] step 3600/3600 loss 1.0333 elapsed 27.2s
+[perceiver c9 sup_long s1] acc 0.4900 loss 1.2681 secs 27.2
+  [sup] step 1/3600 loss 2.3921 elapsed 0.0s
+  [sup] step 600/3600 loss 1.5770 elapsed 4.1s
+  [sup] step 1200/3600 loss 1.5002 elapsed 8.6s
+  [sup] step 1800/3600 loss 1.4066 elapsed 13.7s
+  [sup] step 2400/3600 loss 1.2469 elapsed 17.8s
+  [sup] step 3000/3600 loss 1.1189 elapsed 22.1s
+  [sup] step 3600/3600 loss 0.9717 elapsed 26.3s
+[perceiver c9 sup_long s2] acc 0.4737 loss 1.3359 secs 26.3
+  [pre] step 1/1500 mse 1.2929 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8180 elapsed 1.3s
+  [pre] step 600/1500 mse 0.8192 elapsed 2.5s
+  [pre] step 900/1500 mse 0.8193 elapsed 3.8s
+  [pre] step 1200/1500 mse 0.8168 elapsed 5.0s
+  [pre] step 1500/1500 mse 0.8175 elapsed 6.1s
+  [sup] step 1/1800 loss 2.2286 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5692 elapsed 4.1s
+  [sup] step 1200/1800 loss 1.4505 elapsed 8.9s
+  [sup] step 1800/1800 loss 1.3642 elapsed 13.3s
+[perceiver c9 jepa_ft s0] acc 0.4063 loss 1.4326 secs 19.4
+  [pre] step 1/1500 mse 1.3223 elapsed 0.0s
+  [pre] step 300/1500 mse 0.9211 elapsed 1.3s
+  [pre] step 600/1500 mse 0.9204 elapsed 2.4s
+  [pre] step 900/1500 mse 0.9200 elapsed 3.5s
+  [pre] step 1200/1500 mse 0.9198 elapsed 4.6s
+  [pre] step 1500/1500 mse 0.9190 elapsed 5.8s
+  [sup] step 1/1800 loss 2.2971 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5467 elapsed 4.4s
+  [sup] step 1200/1800 loss 1.4670 elapsed 9.2s
+  [sup] step 1800/1800 loss 1.3523 elapsed 13.3s
+[perceiver c9 jepa_ft s1] acc 0.3973 loss 1.4306 secs 19.1
+  [pre] step 1/1500 mse 1.3119 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8550 elapsed 1.2s
+  [pre] step 600/1500 mse 0.8558 elapsed 2.3s
+  [pre] step 900/1500 mse 0.8545 elapsed 3.5s
+  [pre] step 1200/1500 mse 0.8538 elapsed 4.6s
+  [pre] step 1500/1500 mse 0.8538 elapsed 6.0s
+  [sup] step 1/1800 loss 2.3630 elapsed 0.0s
+  [sup] step 600/1800 loss 1.5732 elapsed 4.5s
+  [sup] step 1200/1800 loss 1.4567 elapsed 9.4s
+  [sup] step 1800/1800 loss 1.3648 elapsed 13.4s
+[perceiver c9 jepa_ft s2] acc 0.3943 loss 1.4605 secs 19.4
+  [pre] step 1/1500 mse 1.2929 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8180 elapsed 1.2s
+  [pre] step 600/1500 mse 0.8192 elapsed 2.4s
+  [pre] step 900/1500 mse 0.8193 elapsed 3.7s
+  [pre] step 1200/1500 mse 0.8168 elapsed 5.1s
+  [pre] step 1500/1500 mse 0.8175 elapsed 6.4s
+  [sup] step 1/1800 loss 2.2286 elapsed 0.0s
+  [sup] step 600/1800 loss 1.6532 elapsed 3.9s
+  [sup] step 1200/1800 loss 1.5831 elapsed 7.9s
+  [sup] step 1800/1800 loss 1.5599 elapsed 11.4s
+[perceiver c9 jepa_frozen s0] acc 0.3563 loss 1.5652 secs 17.8
+  [pre] step 1/1500 mse 1.3223 elapsed 0.0s
+  [pre] step 300/1500 mse 0.9211 elapsed 1.3s
+  [pre] step 600/1500 mse 0.9204 elapsed 2.5s
+  [pre] step 900/1500 mse 0.9200 elapsed 3.7s
+  [pre] step 1200/1500 mse 0.9198 elapsed 4.9s
+  [pre] step 1500/1500 mse 0.9190 elapsed 6.0s
+  [sup] step 1/1800 loss 2.2971 elapsed 0.0s
+  [sup] step 600/1800 loss 1.6550 elapsed 3.9s
+  [sup] step 1200/1800 loss 1.5999 elapsed 8.1s
+  [sup] step 1800/1800 loss 1.5595 elapsed 11.9s
+[perceiver c9 jepa_frozen s1] acc 0.3563 loss 1.5664 secs 17.9
+  [pre] step 1/1500 mse 1.3119 elapsed 0.0s
+  [pre] step 300/1500 mse 0.8550 elapsed 1.4s
+  [pre] step 600/1500 mse 0.8558 elapsed 2.7s
+  [pre] step 900/1500 mse 0.8545 elapsed 3.8s
+  [pre] step 1200/1500 mse 0.8538 elapsed 5.0s
+  [pre] step 1500/1500 mse 0.8538 elapsed 6.1s
+  [sup] step 1/1800 loss 2.3630 elapsed 0.0s
+  [sup] step 600/1800 loss 1.6590 elapsed 3.8s
+  [sup] step 1200/1800 loss 1.5817 elapsed 8.2s
+  [sup] step 1800/1800 loss 1.5567 elapsed 11.7s
+[perceiver c9 jepa_frozen s2] acc 0.3503 loss 1.5720 secs 17.8
+saved arch_test\jepa_compress_summary.json
+perceiver_c6_sup_short: acc 0.4870±0.0791 loss 1.2755
+perceiver_c6_sup_long: acc 0.8609±0.1942 loss 0.3786
+perceiver_c6_jepa_ft: acc 0.4446±0.0216 loss 1.3586
+perceiver_c6_jepa_frozen: acc 0.3572±0.0019 loss 1.5691
+perceiver_c9_sup_short: acc 0.4071±0.0155 loss 1.4277
+perceiver_c9_sup_long: acc 0.4773±0.0113 loss 1.3171
+perceiver_c9_jepa_ft: acc 0.3993±0.0062 loss 1.4413
+perceiver_c9_jepa_frozen: acc 0.3543±0.0035 loss 1.5679

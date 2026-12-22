@@ -1,0 +1,36 @@
+[s0] active_v2 quality {'acc': 0.9997090697288513, 'easy': 1.0, 'hard': 0.9994074106216431, 'avg_layers_eval': 1.462145447731018}
+D:\python1123\Lib\site-packages\torch\_inductor\compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+[s0] compile compiled_full failed: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[s0] compile compiled_active failed: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[s0] B64 eager_full=0.071 eager_active=0.270 eager_active_v2=0.270 | best speedup 0.26x
+[s0] B128 eager_full=0.050 eager_active=0.171 eager_active_v2=0.174 | best speedup 0.29x
+[s1] active_v2 quality {'acc': 0.9998727440834045, 'easy': 1.0, 'hard': 0.999740719795227, 'avg_layers_eval': 1.000036358833313}
+[s1] compile compiled_full failed: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[s1] compile compiled_active failed: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[s1] B64 eager_full=0.071 eager_active=0.220 eager_active_v2=0.214 | best speedup 0.33x
+[s1] B128 eager_full=0.050 eager_active=0.146 eager_active_v2=0.146 | best speedup 0.34x
+[s2] active_v2 quality {'acc': 1.0, 'easy': 1.0, 'hard': 1.0, 'avg_layers_eval': 1.0}
+[s2] compile compiled_full failed: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[s2] compile compiled_active failed: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+[s2] B64 eager_full=0.073 eager_active=0.215 eager_active_v2=0.222 | best speedup 0.34x
+[s2] B128 eager_full=0.050 eager_active=0.151 eager_active_v2=0.147 | best speedup 0.34x
+saved arch_test\early_exit_d_compile.json

@@ -1,0 +1,8 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 12338.69it/s]
+[P seed 0] 120: 67/120 = 0.5583 (117.2s)
+[P seed 1] 120: 67/120 = 0.5583 (109.9s)
+[P seed 2] 120: 67/120 = 0.5583 (100.2s)
+AGG {'0': 67, '1': 67, '2': 67}

@@ -1,0 +1,9 @@
+test selected 30; train rows 1074
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4203.13it/s]
+loaded E:\file\ai\survive\arch_test\qwen_latent_proj.pt
+proj eval 30 rows in 32.7s
+SUMMARY {"n_rows": 30, "correct": 17, "accuracy": 0.5666666666666667, "answered": 29, "total_content_tokens": 633, "distinct_token_ratio": 0.03317535545023697, "top_token": {"id": 220, "piece": "\u0120", "decoded": " ", "count": 127, "frac": 0.20063191153238547}, "longest_identical_token_run": 5, "mean_row_longest_run": 1.6666666666666667, "immediate_repeat_fraction": 0.04975124378109453, "mean_top1_prob": 0.9631080668033992, "mean_entropy_nats": 0.11455258436185096, "rows_with_equals": 30, "rows_with_hash4": 30, "total_parseable_arith_lines": 22, "rows_with_parseable_arith_line": 22, "rows_single_unique_char_text": 0, "rows_top_char_ge_0.5": 1, "mean_top_token_frac_first10": 0.30000000000000004, "mean_top_token_frac_last10": 0.23333333333333336, "mean_distinct_tokens_last10": 6.966666666666667, "non_ascii_token_frac": 0.0, "train_seconds": null, "eval_seconds": 32.65300631523132}
+saved arch_test\qwen_latent_proj.json

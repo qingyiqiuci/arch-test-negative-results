@@ -1,0 +1,19 @@
+train rows 1074; test 30
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 58015.27it/s]
+LoRA tensors 336, params 17596416
+mixed_groups mine: 5 mixed / 4 all-wrong / 71 all-right among 80 longest train rows (group=4)
+train_pool = 5 mixed prompts; adv_mode=group
+BASELINE greedy: pass@1 0.8333 (25.4s)
+BASELINE pass@8: [('1', 0.742), ('2', 0.825), ('4', 0.873), ('8', 0.9)] (25.9s)
+[rl] step 1/20 trainR 0.583 mixed 1.00 loss -0.0324 elapsed 7.4s
+[rl] step 5/20 trainR 1.000 mixed 0.00 loss -0.0000 elapsed 31.8s
+[rl] step 10/20 trainR 1.000 mixed 0.00 loss -0.0000 elapsed 62.9s
+  EVAL step 10 greedy 26/30 (0.8667)
+[rl] step 15/20 trainR 1.000 mixed 0.00 loss -0.0000 elapsed 119.7s
+[rl] step 20/20 trainR 1.000 mixed 0.00 loss -0.0000 elapsed 150.5s
+  EVAL step 20 greedy 26/30 (0.8667)
+FINAL pass@8: [('1', 0.804), ('2', 0.873), ('4', 0.9), ('8', 0.933)] (27.3s)
+saved arch_test\qwen_rl_g.json total 204.1956126689911
