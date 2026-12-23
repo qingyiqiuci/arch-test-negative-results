@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 13:10:08",
+ "created": "2026-12-23 13:11:48",
  "note": "CPU-only verification of D4 (loop_extrap) + D2 (p12/D8 6000) JSONs and report text; no GPU/training.",
  "checks": [
   {

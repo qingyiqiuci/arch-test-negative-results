@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 12:57:01",
+ "created": "2026-12-23 13:11:56",
  "note": "CPU-only post-hoc verification; reads saved JSON; no model rerun.",
  "checks": [
   {

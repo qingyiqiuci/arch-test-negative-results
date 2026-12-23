@@ -47,9 +47,27 @@ PASS  D5 verdict.robust_direction[e8_top2] recomputed
 PASS  D5 verdict.robust_direction[aux0_e4] recomputed
 PASS  D5 verdict.robust_direction[aux10_e4] recomputed
 
+=== D4 (K>10 extrapolation + k_emb OOD control) ===
+PASS  D4 18 runs complete (6 configs x 3 seeds)
+PASS  D4 fixed3: acc_std mean matches
+PASS  D4 fixed3: acc_kembctrl mean matches
+PASS  D4 fixed3: peak std == 3 | peak_std=3, best_per_seed=[3, 3, 3]
+PASS  D4 fixed3: peak under kembctrl == 3 (moves=False)
+PASS  D4 fixed6: acc_std mean matches
+PASS  D4 fixed6: acc_kembctrl mean matches
+PASS  D4 fixed6: peak std == 6 | peak_std=6, best_per_seed=[6, 6, 6]
+PASS  D4 fixed6: peak under kembctrl == 6 (moves=False)
+PASS  D4 fixed9: acc_std mean matches
+PASS  D4 fixed9: acc_kembctrl mean matches
+PASS  D4 fixed9: peak std == 9 | peak_std=9, best_per_seed=[9, 9, 9]
+PASS  D4 fixed9: peak under kembctrl == 9 (moves=False)
+PASS  D4 fixed3/6/9 at trainK reproduce Round-22 loop_more (<=1e-6) | {'fixed3': 0.0, 'fixed6': 0.0, 'fixed9': 0.0}
+PASS  D4 random_learned at K=1..10 reproduces Round-22 random-K per seed (<=1e-6) | maxdiff=0.0
+
 === D2 p=12/D8 pilots ===
   loop_vs_depth_p12_pilot_summary.json: {'steps': 3000, 'd': 128, 'acc_final': 0.238, 'params': 2650668}
   loop_vs_depth_p12_d192_summary.json: {'steps': 3000, 'd': 192, 'acc_final': 0.133, 'params': 4365100}
+  loop_vs_depth_p12_6000_summary.json: {'steps': 6000, 'd': 128, 'acc_final': 0.8582, 'params': 2650668}
 
-VERIFY: 42/42 checks passed; all_checks_pass=True
+VERIFY: 57/57 checks passed; all_checks_pass=True
 saved loop_more2_verify.json
