@@ -1,0 +1,6395 @@
+{
+ "experiment": "async_dual",
+ "role": "independent verifier (dual-auditor)",
+ "generated_at": "2026-12-23T21:32:54+08:00",
+ "inputs": {
+  "async_dual_prereg.md": {
+   "exists": true,
+   "size": 21707,
+   "sha256": "807f64ea63787692755efc6f7dbfb76b8335209dce6e4a741d2287641d1b1f64",
+   "mtime": "2026-12-23T21:19:55"
+  },
+  "async_dual.py": {
+   "exists": true,
+   "size": 100735,
+   "sha256": "fb2ec244d6c2c66d6683ffab11969da03c3d54d0def38dac36afb01d51b917a8",
+   "mtime": "2026-12-23T21:11:45"
+  },
+  "async_dual_runs.json": {
+   "exists": true,
+   "size": 1630194,
+   "sha256": "317234d0373f72c736d4755eea867fb130d6aa279e48ef71bec67c1c73062f24",
+   "mtime": "2026-12-23T21:14:52"
+  },
+  "async_dual_bench.json": {
+   "exists": true,
+   "size": 2494902,
+   "sha256": "817871eeb5eb3fed9eada38bf98bce5b097034543b94af2c43fce09522cda846",
+   "mtime": "2026-12-23T21:16:54"
+  },
+  "async_dual_bench_realtime.json": {
+   "exists": true,
+   "size": 8320805,
+   "sha256": "b2d646e8cbea9bc97f5d8a3faacbdc136aa16cfdc2a25517575dc4720e018a5e",
+   "mtime": "2026-12-23T21:26:51"
+  },
+  "async_dual_bench_compute_only.json": {
+   "exists": true,
+   "size": 2494902,
+   "sha256": "817871eeb5eb3fed9eada38bf98bce5b097034543b94af2c43fce09522cda846",
+   "mtime": "2026-12-23T21:16:54"
+  },
+  "async_dual_flops.json": {
+   "exists": true,
+   "size": 12824,
+   "sha256": "af6566b9dbb3cf728ee15f26f04b386d28b2c36db7b94ead3554836823de227c",
+   "mtime": "2026-12-23T21:11:54"
+  },
+  "async_dual_summary.md": {
+   "exists": true,
+   "size": 18960,
+   "sha256": "5e6c9a58b3f2b70d6169b72227255d3688f80c2b914f43feec8ff28c1586538c",
+   "mtime": "2026-12-23T21:32:22"
+  },
+  "async_dual_pilot.json": {
+   "exists": true,
+   "size": 545561,
+   "sha256": "b655823e8f0e401cefb58839d98aa37625a0533f8d9e7ccc2c609b80c915b76c",
+   "mtime": "2026-12-23T21:09:44"
+  },
+  "async_dual_bench.py": {
+   "exists": true,
+   "size": 98186,
+   "sha256": "422263fa54d299fb01336e53e6036d9a752837c42752e5dce578a932911ebfdc",
+   "mtime": "2026-12-23T21:18:15"
+  },
+  "async_dual_bench_realtime.py": {
+   "exists": true,
+   "size": 78525,
+   "sha256": "aaec31e81eca419d041896867cbe8ca3967190acc46524b63df55146d2252a0d",
+   "mtime": "2026-12-23T21:26:06"
+  },
+  "async_dual_analytic.json": {
+   "exists": true,
+   "size": 1752,
+   "sha256": "be6624b871eb5db2bb494fbcc4846981bc078ddc72b08148ed9a716054d55b7d",
+   "mtime": "2026-12-23T21:08:14"
+  }
+ },
+ "verdict": {
+  "all_checks_pass": false,
+  "gating_pass": 85,
+  "gating_fail": 2,
+  "gating_warn": 0,
+  "failed_checks": [
+   "h3_b1_trigger_p50_ge_4x_b0",
+   "h3_per_seed_criteria"
+  ],
+  "warning_checks": [],
+  "h1_pass": true,
+  "h2_pass": true,
+  "H3_preregistered_compute_only": "FAIL",
+  "H3_realtime_posthoc_exploratory": "PASS",
+  "all_checks_pass_note": "all_checks_pass=True only if every gating check PASS; preregistered H3 FAIL keeps it False"
+ },
+ "analytic": {
+  "T": 128,
+  "K": 24,
+  "D": 8,
+  "w_fast": 0.3,
+  "w_slow": 0.7,
+  "b0": {
+   "bruteforce_over_all_deterministic_reactive_policies": 0.6500000000000001,
+   "best_policy": {
+    "fast_map": [
+     0,
+     1
+    ],
+    "slow_map": [
+     0,
+     0,
+     1,
+     2
+    ]
+   },
+   "slow_posterior_P(g|y)": {
+    "0": {
+     "0": 0.5,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.5
+    },
+    "1": {
+     "0": 0.5,
+     "1": 0.5,
+     "2": 0.0,
+     "3": 0.0
+    },
+    "2": {
+     "0": 0.0,
+     "1": 0.5,
+     "2": 0.5,
+     "3": 0.0
+    },
+    "3": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.5,
+     "3": 0.5
+    }
+   },
+   "slow_best_conditional": 0.5,
+   "closed_form": 0.6499999999999999,
+   "prereg_value": 0.65,
+   "below_0.70": true
+  },
+  "oracle": {
+   "value": 1.0,
+   "prereg_value": 1.0,
+   "above_0.95": true
+  },
+  "b1": {
+   "triggers": [
+    24,
+    48,
+    72,
+    96,
+    120
+   ],
+   "paused_ticks_per_episode": 40,
+   "paused_fraction": 0.3125,
+   "exact_upper_bound_T128_5_triggers": 0.6875,
+   "prereg_per_segment_formula_1_minus_D_over_K": 0.6666666666666667,
+   "prereg_value": 0.6666666666666666,
+   "below_0.70": true
+  },
+  "t1": {
+   "coarse_ub_exact_schedule": 0.78125,
+   "coarse_ub_per_segment_formula": 0.7666666666666667
+  }
+ },
+ "results": {
+  "runs": {
+   "variants_mean_sd": {
+    "B0_reactive": {
+     "per_seed": {
+      "0": {
+       "score": 0.65164059,
+       "fast_acc": 1.0,
+       "slow_acc": 0.5023437359999999,
+       "both_acc": 0.5023437359999999,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 0.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 0.0,
+       "score_sd_episodes": 0.07085943681993485,
+       "n_episodes": 1000
+      },
+      "1": {
+       "score": 0.6475171350000001,
+       "fast_acc": 1.0,
+       "slow_acc": 0.496453135,
+       "both_acc": 0.496453135,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 0.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 0.0,
+       "score_sd_episodes": 0.04824654068744287,
+       "n_episodes": 1000
+      },
+      "2": {
+       "score": 0.651268707,
+       "fast_acc": 1.0,
+       "slow_acc": 0.501812505,
+       "both_acc": 0.501812505,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 0.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 0.0,
+       "score_sd_episodes": 0.06091610251158845,
+       "n_episodes": 1000
+      }
+     },
+     "mean_sd": {
+      "score": {
+       "mean": 0.650142144,
+       "sd": 0.002280916138086336,
+       "per_seed": [
+        0.65164059,
+        0.6475171350000001,
+        0.651268707
+       ]
+      },
+      "fast_acc": {
+       "mean": 1.0,
+       "sd": 0.0,
+       "per_seed": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "slow_acc": {
+       "mean": 0.5002031253333333,
+       "sd": 0.0032584309443212333,
+       "per_seed": [
+        0.5023437359999999,
+        0.496453135,
+        0.501812505
+       ]
+      },
+      "both_acc": {
+       "mean": 0.5002031253333333,
+       "sd": 0.0032584309443212333,
+       "per_seed": [
+        0.5023437359999999,
+        0.496453135,
+        0.501812505
+       ]
+      },
+      "missed_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "noguide_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "outdated_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "stale_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "score_sd_episodes": {
+       "mean": 0.06000736000632206,
+       "sd": 0.011333804638354063,
+       "per_seed": [
+        0.07085943681993485,
+        0.04824654068744287,
+        0.06091610251158845
+       ]
+      },
+      "belief_acc": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "B1_sync_think": {
+     "per_seed": {
+      "0": {
+       "score": 0.623466467,
+       "fast_acc": 0.6875,
+       "slow_acc": 0.596023429,
+       "both_acc": 0.596023429,
+       "missed_ticks": 40.0,
+       "noguide_ticks": 24.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 24.0,
+       "score_sd_episodes": 0.034922613254529465,
+       "n_episodes": 1000
+      },
+      "1": {
+       "score": 0.6209179659999999,
+       "fast_acc": 0.6875,
+       "slow_acc": 0.5923828109999999,
+       "both_acc": 0.5923828109999999,
+       "missed_ticks": 40.0,
+       "noguide_ticks": 24.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 24.0,
+       "score_sd_episodes": 0.04158273754122335,
+       "n_episodes": 1000
+      },
+      "2": {
+       "score": 0.620217946,
+       "fast_acc": 0.6875,
+       "slow_acc": 0.5913827979999999,
+       "both_acc": 0.5913827979999999,
+       "missed_ticks": 40.0,
+       "noguide_ticks": 24.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 24.0,
+       "score_sd_episodes": 0.02600723916628092,
+       "n_episodes": 1000
+      }
+     },
+     "mean_sd": {
+      "score": {
+       "mean": 0.6215341263333333,
+       "sd": 0.0017096673182640792,
+       "per_seed": [
+        0.623466467,
+        0.6209179659999999,
+        0.620217946
+       ]
+      },
+      "fast_acc": {
+       "mean": 0.6875,
+       "sd": 0.0,
+       "per_seed": [
+        0.6875,
+        0.6875,
+        0.6875
+       ]
+      },
+      "slow_acc": {
+       "mean": 0.5932630126666666,
+       "sd": 0.0024423206689627567,
+       "per_seed": [
+        0.596023429,
+        0.5923828109999999,
+        0.5913827979999999
+       ]
+      },
+      "both_acc": {
+       "mean": 0.5932630126666666,
+       "sd": 0.0024423206689627567,
+       "per_seed": [
+        0.596023429,
+        0.5923828109999999,
+        0.5913827979999999
+       ]
+      },
+      "missed_ticks": {
+       "mean": 40.0,
+       "sd": 0.0,
+       "per_seed": [
+        40.0,
+        40.0,
+        40.0
+       ]
+      },
+      "noguide_ticks": {
+       "mean": 24.0,
+       "sd": 0.0,
+       "per_seed": [
+        24.0,
+        24.0,
+        24.0
+       ]
+      },
+      "outdated_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "stale_ticks": {
+       "mean": 24.0,
+       "sd": 0.0,
+       "per_seed": [
+        24.0,
+        24.0,
+        24.0
+       ]
+      },
+      "score_sd_episodes": {
+       "mean": 0.03417086332067791,
+       "sd": 0.007814914163267754,
+       "per_seed": [
+        0.034922613254529465,
+        0.04158273754122335,
+        0.02600723916628092
+       ]
+      },
+      "belief_acc": {
+       "mean": 0.9976666666666667,
+       "sd": 0.00030550504633040416,
+       "per_seed": [
+        0.998,
+        0.9974,
+        0.9976
+       ]
+      }
+     }
+    },
+    "B2a_think2act_only": {
+     "per_seed": {
+      "0": {
+       "score": 0.6909445559999999,
+       "fast_acc": 1.0,
+       "slow_acc": 0.5584922079999999,
+       "both_acc": 0.5584922079999999,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 16.0,
+       "outdated_ticks": 72.0,
+       "stale_ticks": 88.0,
+       "score_sd_episodes": 0.05254441536983185,
+       "n_episodes": 1000
+      },
+      "1": {
+       "score": 0.6902390709999999,
+       "fast_acc": 1.0,
+       "slow_acc": 0.557484392,
+       "both_acc": 0.557484392,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 16.0,
+       "outdated_ticks": 72.0,
+       "stale_ticks": 88.0,
+       "score_sd_episodes": 0.05039108890525205,
+       "n_episodes": 1000
+      },
+      "2": {
+       "score": 0.693153911,
+       "fast_acc": 1.0,
+       "slow_acc": 0.5616484239999999,
+       "both_acc": 0.5616484239999999,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 16.0,
+       "outdated_ticks": 72.0,
+       "stale_ticks": 88.0,
+       "score_sd_episodes": 0.04133527305127308,
+       "n_episodes": 1000
+      }
+     },
+     "mean_sd": {
+      "score": {
+       "mean": 0.6914458459999999,
+       "sd": 0.0015207043777391918,
+       "per_seed": [
+        0.6909445559999999,
+        0.6902390709999999,
+        0.693153911
+       ]
+      },
+      "fast_acc": {
+       "mean": 1.0,
+       "sd": 0.0,
+       "per_seed": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "slow_acc": {
+       "mean": 0.5592083413333333,
+       "sd": 0.0021724239543858014,
+       "per_seed": [
+        0.5584922079999999,
+        0.557484392,
+        0.5616484239999999
+       ]
+      },
+      "both_acc": {
+       "mean": 0.5592083413333333,
+       "sd": 0.0021724239543858014,
+       "per_seed": [
+        0.5584922079999999,
+        0.557484392,
+        0.5616484239999999
+       ]
+      },
+      "missed_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "noguide_ticks": {
+       "mean": 16.0,
+       "sd": 0.0,
+       "per_seed": [
+        16.0,
+        16.0,
+        16.0
+       ]
+      },
+      "outdated_ticks": {
+       "mean": 72.0,
+       "sd": 0.0,
+       "per_seed": [
+        72.0,
+        72.0,
+        72.0
+       ]
+      },
+      "stale_ticks": {
+       "mean": 88.0,
+       "sd": 0.0,
+       "per_seed": [
+        88.0,
+        88.0,
+        88.0
+       ]
+      },
+      "score_sd_episodes": {
+       "mean": 0.04809025910878566,
+       "sd": 0.005948241857360621,
+       "per_seed": [
+        0.05254441536983185,
+        0.05039108890525205,
+        0.04133527305127308
+       ]
+      },
+      "belief_acc": {
+       "mean": 0.9986223333333333,
+       "sd": 0.0001385111307199933,
+       "per_seed": [
+        0.998467,
+        0.998733,
+        0.998667
+       ]
+      }
+     }
+    },
+    "B2b_act2think_only": {
+     "per_seed": {
+      "0": {
+       "score": 0.6510335690000001,
+       "fast_acc": 1.0,
+       "slow_acc": 0.501476547,
+       "both_acc": 0.501476547,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 128.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 128.0,
+       "score_sd_episodes": 0.04887149553745319,
+       "n_episodes": 1000
+      },
+      "1": {
+       "score": 0.6490210590000001,
+       "fast_acc": 1.0,
+       "slow_acc": 0.49860157400000005,
+       "both_acc": 0.49860157400000005,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 128.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 128.0,
+       "score_sd_episodes": 0.04926798448724033,
+       "n_episodes": 1000
+      },
+      "2": {
+       "score": 0.648774963,
+       "fast_acc": 1.0,
+       "slow_acc": 0.49825001499999994,
+       "both_acc": 0.49825001499999994,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 128.0,
+       "outdated_ticks": 0.0,
+       "stale_ticks": 128.0,
+       "score_sd_episodes": 0.03056684637002384,
+       "n_episodes": 1000
+      }
+     },
+     "mean_sd": {
+      "score": {
+       "mean": 0.6496098636666667,
+       "sd": 0.0012390897737554734,
+       "per_seed": [
+        0.6510335690000001,
+        0.6490210590000001,
+        0.648774963
+       ]
+      },
+      "fast_acc": {
+       "mean": 1.0,
+       "sd": 0.0,
+       "per_seed": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "slow_acc": {
+       "mean": 0.499442712,
+       "sd": 0.0017701022676780646,
+       "per_seed": [
+        0.501476547,
+        0.49860157400000005,
+        0.49825001499999994
+       ]
+      },
+      "both_acc": {
+       "mean": 0.499442712,
+       "sd": 0.0017701022676780646,
+       "per_seed": [
+        0.501476547,
+        0.49860157400000005,
+        0.49825001499999994
+       ]
+      },
+      "missed_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "noguide_ticks": {
+       "mean": 128.0,
+       "sd": 0.0,
+       "per_seed": [
+        128.0,
+        128.0,
+        128.0
+       ]
+      },
+      "outdated_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "stale_ticks": {
+       "mean": 128.0,
+       "sd": 0.0,
+       "per_seed": [
+        128.0,
+        128.0,
+        128.0
+       ]
+      },
+      "score_sd_episodes": {
+       "mean": 0.04290210879823912,
+       "sd": 0.010684489938763126,
+       "per_seed": [
+        0.04887149553745319,
+        0.04926798448724033,
+        0.03056684637002384
+       ]
+      },
+      "belief_acc": {
+       "mean": 0.9984586666666667,
+       "sd": 0.0001300243566926307,
+       "per_seed": [
+        0.9985,
+        0.998563,
+        0.998313
+       ]
+      }
+     }
+    },
+    "T1_async_bidir": {
+     "per_seed": {
+      "0": {
+       "score": 0.833449259,
+       "fast_acc": 1.0,
+       "slow_acc": 0.7620703080000001,
+       "both_acc": 0.7620703080000001,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 8.0,
+       "outdated_ticks": 40.0,
+       "stale_ticks": 48.0,
+       "score_sd_episodes": 0.03149408601623354,
+       "n_episodes": 1000
+      },
+      "1": {
+       "score": 0.832388323,
+       "fast_acc": 1.0,
+       "slow_acc": 0.7605546810000001,
+       "both_acc": 0.7605546810000001,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 8.0,
+       "outdated_ticks": 40.0,
+       "stale_ticks": 48.0,
+       "score_sd_episodes": 0.0325292556316098,
+       "n_episodes": 1000
+      },
+      "2": {
+       "score": 0.8312781789999999,
+       "fast_acc": 1.0,
+       "slow_acc": 0.7589687199999999,
+       "both_acc": 0.7589687199999999,
+       "missed_ticks": 0.0,
+       "noguide_ticks": 8.0,
+       "outdated_ticks": 40.0,
+       "stale_ticks": 48.0,
+       "score_sd_episodes": 0.026627689220587416,
+       "n_episodes": 1000
+      }
+     },
+     "mean_sd": {
+      "score": {
+       "mean": 0.8323719203333333,
+       "sd": 0.0010856329385227062,
+       "per_seed": [
+        0.833449259,
+        0.832388323,
+        0.8312781789999999
+       ]
+      },
+      "fast_acc": {
+       "mean": 1.0,
+       "sd": 0.0,
+       "per_seed": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "slow_acc": {
+       "mean": 0.7605312363333334,
+       "sd": 0.0015509269066376328,
+       "per_seed": [
+        0.7620703080000001,
+        0.7605546810000001,
+        0.7589687199999999
+       ]
+      },
+      "both_acc": {
+       "mean": 0.7605312363333334,
+       "sd": 0.0015509269066376328,
+       "per_seed": [
+        0.7620703080000001,
+        0.7605546810000001,
+        0.7589687199999999
+       ]
+      },
+      "missed_ticks": {
+       "mean": 0.0,
+       "sd": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "noguide_ticks": {
+       "mean": 8.0,
+       "sd": 0.0,
+       "per_seed": [
+        8.0,
+        8.0,
+        8.0
+       ]
+      },
+      "outdated_ticks": {
+       "mean": 40.0,
+       "sd": 0.0,
+       "per_seed": [
+        40.0,
+        40.0,
+        40.0
+       ]
+      },
+      "stale_ticks": {
+       "mean": 48.0,
+       "sd": 0.0,
+       "per_seed": [
+        48.0,
+        48.0,
+        48.0
+       ]
+      },
+      "score_sd_episodes": {
+       "mean": 0.030217010289476917,
+       "sd": 0.0031512399678269693,
+       "per_seed": [
+        0.03149408601623354,
+        0.0325292556316098,
+        0.026627689220587416
+       ]
+      },
+      "belief_acc": {
+       "mean": 0.9984793333333334,
+       "sd": 9.568873148564229e-05,
+       "per_seed": [
+        0.9985,
+        0.998375,
+        0.998563
+       ]
+      }
+     }
+    }
+   },
+   "h1": {
+    "per_seed": {
+     "0": {
+      "T1": 0.833449,
+      "B0": 0.651641,
+      "B1": 0.623466,
+      "T1_minus_B0": 0.181809,
+      "T1_minus_B1": 0.209983,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     },
+     "1": {
+      "T1": 0.832388,
+      "B0": 0.647517,
+      "B1": 0.620918,
+      "T1_minus_B0": 0.184871,
+      "T1_minus_B1": 0.21147,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     },
+     "2": {
+      "T1": 0.831278,
+      "B0": 0.651269,
+      "B1": 0.620218,
+      "T1_minus_B0": 0.180009,
+      "T1_minus_B1": 0.21106,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     }
+    },
+    "mean_T1_minus_B0": 0.1822297763333333,
+    "sd_T1_minus_B0": 0.002458062073220323,
+    "mean_T1_minus_B1": 0.210837794,
+    "sd_T1_minus_B1": 0.0007683239803930246,
+    "t1_gt_b0_3of3": true,
+    "t1_gt_b1_3of3": true,
+    "mean_gap_b0_ge_5pp": true,
+    "mean_gap_b1_ge_5pp": true,
+    "pass": true
+   },
+   "h2": {
+    "per_seed": {
+     "0": {
+      "T1": 0.833449,
+      "B2a": 0.690945,
+      "B2b": 0.651034,
+      "T1_minus_B2a": 0.142505,
+      "T1_minus_B2b": 0.182416,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     },
+     "1": {
+      "T1": 0.832388,
+      "B2a": 0.690239,
+      "B2b": 0.649021,
+      "T1_minus_B2a": 0.142149,
+      "T1_minus_B2b": 0.183367,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     },
+     "2": {
+      "T1": 0.831278,
+      "B2a": 0.693154,
+      "B2b": 0.648775,
+      "T1_minus_B2a": 0.138124,
+      "T1_minus_B2b": 0.182503,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     }
+    },
+    "mean_T1_minus_B2a": 0.14092607433333335,
+    "sd_T1_minus_B2a": 0.0024329355520606864,
+    "mean_T1_minus_B2b": 0.18276205666666656,
+    "sd_T1_minus_B2b": 0.0005259487973266532,
+    "pass": true
+   },
+   "b1_bounds": {
+    "scores": [
+     0.623466467,
+     0.6209179659999999,
+     0.620217946
+    ],
+    "exact_cap": 0.6875,
+    "prereg_formula": 0.6666666666666666,
+    "schedule_aware_ideal": 0.621875
+   },
+   "empirical_test_baselines": {
+    "episodes": 1000,
+    "seed_base": 700000,
+    "ticks": 128000,
+    "generator_device": "cuda",
+    "oracle": {
+     "fast_acc": 1.0,
+     "slow_acc": 1.0,
+     "both_acc": 1.0,
+     "score": 1.0,
+     "rule": "a_fast=f_t, a_slow=g_t -> r_t=1 every tick"
+    },
+    "b0_bayes": {
+     "fast_acc": 1.0,
+     "slow_acc": 0.5001171875,
+     "both_acc": 0.5001171875,
+     "score": 0.65008203125,
+     "slow_y_minus1_acc": 0.4998828125,
+     "rule": "a_fast=f_t, a_slow=y_t (or y-1); P(g=y|y)=P(g=y-1|y)=1/2 -> slow .5"
+    }
+   },
+   "flops_recomputed": {
+    "B0_reactive": {
+     "flops_actor_per_tick": 4371.0,
+     "flops_thinker_per_round_avg": 0.0,
+     "flops_per_episode": 559488.0,
+     "flops_per_tick_avg": 4371.0,
+     "gate": 65,
+     "one_expert": 4306,
+     "n_experts": 5,
+     "actor_calls": 128,
+     "thinker_rounds": 0
+    },
+    "T1_async_bidir": {
+     "flops_actor_per_tick": 1590.0,
+     "flops_thinker_per_round_avg": 23876.0,
+     "flops_per_episode": 585536.0,
+     "flops_per_tick_avg": 4574.5,
+     "fixed_per_round": 22916,
+     "per_key": 128,
+     "actor_calls": 128,
+     "thinker_rounds": 16,
+     "keys": 120
+    },
+    "B2a_think2act_only": {
+     "flops_actor_per_tick": 1590.0,
+     "flops_thinker_per_round_avg": 23876.0,
+     "flops_per_episode": 585536.0,
+     "flops_per_tick_avg": 4574.5,
+     "fixed_per_round": 22916,
+     "per_key": 128,
+     "actor_calls": 128,
+     "thinker_rounds": 16,
+     "keys": 120
+    },
+    "B2b_act2think_only": {
+     "flops_actor_per_tick": 1590.0,
+     "flops_thinker_per_round_avg": 23876.0,
+     "flops_per_episode": 585536.0,
+     "flops_per_tick_avg": 4574.5,
+     "fixed_per_round": 22916,
+     "per_key": 128,
+     "actor_calls": 128,
+     "thinker_rounds": 16,
+     "keys": 120
+    },
+    "B1_sync_think": {
+     "flops_actor_per_tick": 1590.0,
+     "flops_thinker_per_round_avg": 23172.0,
+     "flops_per_episode": 255780.0,
+     "flops_per_tick_avg": 1998.28125,
+     "fixed_per_round": 22916,
+     "per_key": 128,
+     "actor_calls": 88,
+     "thinker_rounds": 5,
+     "keys": 10
+    }
+   },
+   "prereg_P_requirements": {
+    "has_section_len>=300": true,
+    "T=128": true,
+    "K=24": true,
+    "D=8": true,
+    "steps=400": true,
+    "lr_recorded": true,
+    "lambda=0.5": true,
+    "seeds 0/1/2": true,
+    "E=5": true,
+    "H0=172": true,
+    "param_pad=1165": true,
+    "3 seeds mentioned": true,
+    "pilot adjustment/decision recorded": true
+   }
+  },
+  "h3": {
+   "n_runs": 9,
+   "variants": [
+    "B0_reactive",
+    "B1_sync_think",
+    "T1_async_bidir"
+   ],
+   "pooled": {
+    "B0_reactive": {
+     "n": 3840,
+     "p50": 0.9712000100989826,
+     "p95": 2.0118549953622273,
+     "p99": 3.1868740051868376,
+     "mean": 1.0816594271432223,
+     "min": 0.5501000123331323,
+     "max": 3.9991000085137784
+    },
+    "T1_async_bidir": {
+     "n": 3840,
+     "p50": 0.349150002875831,
+     "p95": 0.7727899901510678,
+     "p99": 1.011278999212664,
+     "mean": 0.4016294532410332,
+     "min": 0.16909999249037355,
+     "max": 1.395799990859814
+    },
+    "B1_sync_think": {
+     "n": 2640,
+     "p50": 0.203800002054777,
+     "p95": 0.5435999919427559,
+     "p99": 0.6641719957406174,
+     "mean": 0.26160882587811846,
+     "min": 0.1635000080568716,
+     "max": 0.9617000032449141
+    }
+   },
+   "pooled_trigger": {
+    "B0_reactive": {
+     "n": 0
+    },
+    "T1_async_bidir": {
+     "n": 935,
+     "p50": 0.4600000102072954,
+     "p95": 0.9767300027306189,
+     "p99": 1.1681199990562159,
+     "mean": 0.5214611767638067,
+     "min": 0.2027000009547919,
+     "max": 1.395799990859814
+    },
+    "B1_sync_think": {
+     "n": 150,
+     "p50": 0.6736499999533407,
+     "p95": 1.5800350003701167,
+     "p99": 1.7964670005312646,
+     "mean": 0.8031499996044053,
+     "min": 0.47759999870322645,
+     "max": 2.028800008702092
+    }
+   },
+   "per_seed": {
+    "B0_reactive": {
+     "0": {
+      "actor": {
+       "n": 1280,
+       "p50": 0.6553499988513067,
+       "p95": 1.1001350081642156,
+       "p99": 1.3525139891135045,
+       "mean": 0.7325931251671136,
+       "min": 0.5501000123331323,
+       "max": 1.893799999379553
+      },
+      "trigger": {
+       "n": 0
+      },
+      "nontrigger": {
+       "n": 1280,
+       "p50": 0.6553499988513067,
+       "p95": 1.1001350081642156,
+       "p99": 1.3525139891135045,
+       "mean": 0.7325931251671136,
+       "min": 0.5501000123331323,
+       "max": 1.893799999379553
+      },
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "trigger_tick_indices": [],
+      "paused_tick_indices": [],
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     },
+     "1": {
+      "actor": {
+       "n": 1280,
+       "p50": 1.1592999944696203,
+       "p95": 2.9982149972056504,
+       "p99": 3.4156040007655974,
+       "mean": 1.4906891406667455,
+       "min": 0.9449000062886626,
+       "max": 3.9991000085137784
+      },
+      "trigger": {
+       "n": 0
+      },
+      "nontrigger": {
+       "n": 1280,
+       "p50": 1.1592999944696203,
+       "p95": 2.9982149972056504,
+       "p99": 3.4156040007655974,
+       "mean": 1.4906891406667455,
+       "min": 0.9449000062886626,
+       "max": 3.9991000085137784
+      },
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "trigger_tick_indices": [],
+      "paused_tick_indices": [],
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     },
+     "2": {
+      "actor": {
+       "n": 1280,
+       "p50": 0.8854999978211708,
+       "p95": 1.5602649902575647,
+       "p99": 1.751473003969295,
+       "mean": 1.0216960155958077,
+       "min": 0.5944000004092231,
+       "max": 2.1247000113362446
+      },
+      "trigger": {
+       "n": 0
+      },
+      "nontrigger": {
+       "n": 1280,
+       "p50": 0.8854999978211708,
+       "p95": 1.5602649902575647,
+       "p99": 1.751473003969295,
+       "mean": 1.0216960155958077,
+       "min": 0.5944000004092231,
+       "max": 2.1247000113362446
+      },
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "trigger_tick_indices": [],
+      "paused_tick_indices": [],
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     }
+    },
+    "T1_async_bidir": {
+     "0": {
+      "actor": {
+       "n": 1280,
+       "p50": 0.28759999258909374,
+       "p95": 0.6376899946189949,
+       "p99": 0.9258730038709473,
+       "mean": 0.3397761719497794,
+       "min": 0.16909999249037355,
+       "max": 1.244400002178736
+      },
+      "trigger": {
+       "n": 435,
+       "p50": 0.39790000300854445,
+       "p95": 0.8287599965115074,
+       "p99": 0.9844580022036096,
+       "mean": 0.444283678488078,
+       "min": 0.20470000163186342,
+       "max": 1.244400002178736
+      },
+      "nontrigger": {
+       "n": 845,
+       "p50": 0.21739999647252262,
+       "p95": 0.5529599962756037,
+       "p99": 0.7208720047492511,
+       "mean": 0.28597644964899843,
+       "min": 0.16909999249037355,
+       "max": 0.9616999886929989
+      },
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "trigger_tick_indices": {
+       "_list_len": 435,
+       "_head": [
+        8,
+        9,
+        16
+       ]
+      },
+      "paused_tick_indices": [],
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     },
+     "1": {
+      "actor": {
+       "n": 1280,
+       "p50": 0.5297000025166199,
+       "p95": 0.9211549993779045,
+       "p99": 1.107620002294425,
+       "mean": 0.5401178905913184,
+       "min": 0.17500000831205398,
+       "max": 1.395799990859814
+      },
+      "trigger": {
+       "n": 183,
+       "p50": 0.8267000084742904,
+       "p95": 1.1362000019289553,
+       "p99": 1.2241139955585827,
+       "mean": 0.7776644811971887,
+       "min": 0.21520000882446766,
+       "max": 1.395799990859814
+      },
+      "nontrigger": {
+       "n": 1097,
+       "p50": 0.5238000012468547,
+       "p95": 0.7087799982400611,
+       "p99": 0.9101560001727189,
+       "mean": 0.5004907018211505,
+       "min": 0.17500000831205398,
+       "max": 1.1314000003039837
+      },
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "trigger_tick_indices": {
+       "_list_len": 183,
+       "_head": [
+        8,
+        9,
+        10
+       ]
+      },
+      "paused_tick_indices": [],
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     },
+     "2": {
+      "actor": {
+       "n": 1280,
+       "p50": 0.28620000375667587,
+       "p95": 0.5956650093139614,
+       "p99": 0.8303069938847335,
+       "mean": 0.3249942971820019,
+       "min": 0.1765000051818788,
+       "max": 1.3435000000754371
+      },
+      "trigger": {
+       "n": 317,
+       "p50": 0.45590000809170306,
+       "p95": 0.7914400077424941,
+       "p99": 1.031056003994308,
+       "mean": 0.4794643535418289,
+       "min": 0.2027000009547919,
+       "max": 1.3435000000754371
+      },
+      "nontrigger": {
+       "n": 963,
+       "p50": 0.27210000553168356,
+       "p95": 0.47364999918499956,
+       "p99": 0.5873219991917722,
+       "mean": 0.27414589856718863,
+       "min": 0.1765000051818788,
+       "max": 0.7521000079577789
+      },
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "trigger_tick_indices": {
+       "_list_len": 317,
+       "_head": [
+        8,
+        16,
+        17
+       ]
+      },
+      "paused_tick_indices": [],
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     }
+    },
+    "B1_sync_think": {
+     "0": {
+      "actor": {
+       "n": 880,
+       "p50": 0.20205000328132883,
+       "p95": 0.5747399954998399,
+       "p99": 0.72142899807659,
+       "mean": 0.285541704645518,
+       "min": 0.16929999401327223,
+       "max": 0.9520999883534387
+      },
+      "trigger": {
+       "n": 50,
+       "p50": 0.6710000016028062,
+       "p95": 1.640504997340031,
+       "p99": 1.8844950079801486,
+       "mean": 0.8615300001110882,
+       "min": 0.48349999997299165,
+       "max": 2.028800008702092
+      },
+      "nontrigger": {
+       "n": 880,
+       "p50": 0.20205000328132883,
+       "p95": 0.5747399954998399,
+       "p99": 0.72142899807659,
+       "mean": 0.285541704645518,
+       "min": 0.16929999401327223,
+       "max": 0.9520999883534387
+      },
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "trigger_tick_indices": {
+       "_list_len": 50,
+       "_head": [
+        24,
+        48,
+        72
+       ]
+      },
+      "paused_tick_indices": {
+       "_list_len": 400,
+       "_head": [
+        {
+         "episode": 0,
+         "t": 24
+        },
+        {
+         "episode": 0,
+         "t": 25
+        },
+        {
+         "episode": 0,
+         "t": 26
+        }
+       ]
+      },
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     },
+     "1": {
+      "actor": {
+       "n": 880,
+       "p50": 0.2456500005791895,
+       "p95": 0.53548000214505,
+       "p99": 0.6539379934838511,
+       "mean": 0.27120965943057934,
+       "min": 0.16799999866634607,
+       "max": 0.9617000032449141
+      },
+      "trigger": {
+       "n": 50,
+       "p50": 0.8567499971832149,
+       "p95": 1.4455750046181484,
+       "p99": 1.7964670005312653,
+       "mean": 0.856301998719573,
+       "min": 0.4830999969271943,
+       "max": 1.8413999932818115
+      },
+      "nontrigger": {
+       "n": 880,
+       "p50": 0.2456500005791895,
+       "p95": 0.53548000214505,
+       "p99": 0.6539379934838511,
+       "mean": 0.27120965943057934,
+       "min": 0.16799999866634607,
+       "max": 0.9617000032449141
+      },
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "trigger_tick_indices": {
+       "_list_len": 50,
+       "_head": [
+        24,
+        48,
+        72
+       ]
+      },
+      "paused_tick_indices": {
+       "_list_len": 400,
+       "_head": [
+        {
+         "episode": 0,
+         "t": 24
+        },
+        {
+         "episode": 0,
+         "t": 25
+        },
+        {
+         "episode": 0,
+         "t": 26
+        }
+       ]
+      },
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     },
+     "2": {
+      "actor": {
+       "n": 880,
+       "p50": 0.19854999845847487,
+       "p95": 0.4049199975270311,
+       "p99": 0.5940359945816455,
+       "mean": 0.22807511355825805,
+       "min": 0.1635000080568716,
+       "max": 0.8680000028107315
+      },
+      "trigger": {
+       "n": 50,
+       "p50": 0.654800001939293,
+       "p95": 1.039590004074853,
+       "p99": 1.1294939984509254,
+       "mean": 0.6916179999825545,
+       "min": 0.47759999870322645,
+       "max": 1.1879999947268516
+      },
+      "nontrigger": {
+       "n": 880,
+       "p50": 0.19854999845847487,
+       "p95": 0.4049199975270311,
+       "p99": 0.5940359945816455,
+       "mean": 0.22807511355825805,
+       "min": 0.1635000080568716,
+       "max": 0.8680000028107315
+      },
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "trigger_tick_indices": {
+       "_list_len": 50,
+       "_head": [
+        24,
+        48,
+        72
+       ]
+      },
+      "paused_tick_indices": {
+       "_list_len": 400,
+       "_head": [
+        {
+         "episode": 0,
+         "t": 24
+        },
+        {
+         "episode": 0,
+         "t": 25
+        },
+        {
+         "episode": 0,
+         "t": 26
+        }
+       ]
+      },
+      "n_measured_ticks": 1280,
+      "n_warmup_ticks": 128,
+      "ticks_total": null
+     }
+    }
+   },
+   "pooled_ratios": {
+    "t1_p50_over_b0_p50": 0.3595037059773572,
+    "t1_p95_over_b0_p95": 0.38411813571679887,
+    "t1_p99_over_b0_p50": 1.041267492480356,
+    "t1_max_over_b0_p50": 1.437191079433326,
+    "b1_trigger_p50_over_b0_p50": 0.6936264342549624,
+    "b1_trigger_p50_over_t1_p50": 1.9293999553335603,
+    "t1_trigger_p50_over_b0_p50": 0.47364086225700636,
+    "t1_trigger_p95_over_b0_p95": 0.4854872766587048
+   },
+   "per_seed_ratios": {
+    "0": {
+     "t1_p50_over_b0_p50": 0.4388494592098835,
+     "t1_p95_over_b0_p95": 0.579647034124568,
+     "b1_trigger_p50_over_b0_p50": 1.0238803735087063
+    },
+    "1": {
+     "t1_p50_over_b0_p50": 0.4569136591421771,
+     "t1_p95_over_b0_p95": 0.3072344712558722,
+     "b1_trigger_p50_over_b0_p50": 0.7390235497889207
+    },
+    "2": {
+     "t1_p50_over_b0_p50": 0.32320723259276024,
+     "t1_p95_over_b0_p95": 0.38177169457325993,
+     "b1_trigger_p50_over_b0_p50": 0.7394692304353135
+    }
+   },
+   "bench_reported_verdict": {
+    "formal": true,
+    "shared_gpu": false,
+    "H3": "FAIL",
+    "pooled": "FAIL",
+    "per_seed": {
+     "0": "FAIL",
+     "1": "FAIL",
+     "2": "FAIL"
+    },
+    "all_seeds_pass": false,
+    "criteria_pooled": {
+     "t1_p50_le_1.5x_b0": true,
+     "t1_p95_le_2.0x_b0": true,
+     "t1_no_Dx_stall": true,
+     "b1_trigger_p50_ge_4x_b0": false,
+     "t1_ticks_ge_4x_b0_p50": 0,
+     "t1_ticks_ge_D_x_b0_p50": 0,
+     "t1_max_over_b0_p50": 1.437191079433326,
+     "decision_rule": "H3_overall=PASS iff pooled criteria AND every seed pass: T1 p50<=1.5x B0 p50; T1 p95<=2.0x B0 p95; no D x stall (max T1 < D*p50(B0), 0 ticks >=D*p50(B0)); B1 trigger p50>=4x p50(B0)."
+    }
+   },
+   "our_h3_pass": false,
+   "reported_aggregate": {
+    "per_seed": {
+     "B0_reactive": {
+      "0": {
+       "actor": {
+        "n": 1280,
+        "p50": 0.6553499988513067,
+        "p95": 1.1001350081642156,
+        "p99": 1.3525139891135045,
+        "mean": 0.7325931251671136,
+        "sd": 0.17376860483671933,
+        "min": 0.5501000123331323,
+        "max": 1.893799999379553
+       },
+       "actor_cuda": {
+        "n": 1280,
+        "p50": 0.6382080018520355,
+        "p95": 1.082473599910736,
+        "p99": 1.3365887701511385,
+        "mean": 0.7080039752181619,
+        "sd": 0.17103160749239232,
+        "min": 0.43244799971580505,
+        "max": 1.8770560026168823
+       },
+       "trigger": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null
+       },
+       "nontrigger": {
+        "n": 1280,
+        "p50": 0.6553499988513067,
+        "p95": 1.1001350081642156,
+        "p99": 1.3525139891135045,
+        "mean": 0.7325931251671136,
+        "sd": 0.17376860483671933,
+        "min": 0.5501000123331323,
+        "max": 1.893799999379553
+       },
+       "n_paused_ticks": 0,
+       "n_thinker_rounds": 0,
+       "thinker_overlap": {}
+      },
+      "1": {
+       "actor": {
+        "n": 1280,
+        "p50": 1.1592999944696203,
+        "p95": 2.9982149972056504,
+        "p99": 3.4156040007655974,
+        "mean": 1.4906891406667455,
+        "sd": 0.6315669423228267,
+        "min": 0.9449000062886626,
+        "max": 3.9991000085137784
+       },
+       "actor_cuda": {
+        "n": 1280,
+        "p50": 1.1271840333938599,
+        "p95": 2.9592944622039794,
+        "p99": 3.3731938791275025,
+        "mean": 1.4609458266291768,
+        "sd": 0.6219852139573654,
+        "min": 0.8462719917297363,
+        "max": 3.9627199172973633
+       },
+       "trigger": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null
+       },
+       "nontrigger": {
+        "n": 1280,
+        "p50": 1.1592999944696203,
+        "p95": 2.9982149972056504,
+        "p99": 3.4156040007655974,
+        "mean": 1.4906891406667455,
+        "sd": 0.6315669423228267,
+        "min": 0.9449000062886626,
+        "max": 3.9991000085137784
+       },
+       "n_paused_ticks": 0,
+       "n_thinker_rounds": 0,
+       "thinker_overlap": {}
+      },
+      "2": {
+       "actor": {
+        "n": 1280,
+        "p50": 0.8854999978211708,
+        "p95": 1.5602649902575647,
+        "p99": 1.751473003969295,
+        "mean": 1.0216960155958077,
+        "sd": 0.2518372256480922,
+        "min": 0.5944000004092231,
+        "max": 2.1247000113362446
+       },
+       "actor_cuda": {
+        "n": 1280,
+        "p50": 0.8671360015869141,
+        "p95": 1.5102351665496825,
+        "p99": 1.7353260731697082,
+        "mean": 0.9995914749335497,
+        "sd": 0.2483953244369203,
+        "min": 0.5003520250320435,
+        "max": 2.1091198921203613
+       },
+       "trigger": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null
+       },
+       "nontrigger": {
+        "n": 1280,
+        "p50": 0.8854999978211708,
+        "p95": 1.5602649902575647,
+        "p99": 1.751473003969295,
+        "mean": 1.0216960155958077,
+        "sd": 0.2518372256480922,
+        "min": 0.5944000004092231,
+        "max": 2.1247000113362446
+       },
+       "n_paused_ticks": 0,
+       "n_thinker_rounds": 0,
+       "thinker_overlap": {}
+      }
+     },
+     "T1_async_bidir": {
+      "0": {
+       "actor": {
+        "n": 1280,
+        "p50": 0.28759999258909374,
+        "p95": 0.6376899946189949,
+        "p99": 0.9258730038709473,
+        "mean": 0.3397761719497794,
+        "sd": 0.16475822381051763,
+        "min": 0.16909999249037355,
+        "max": 1.244400002178736
+       },
+       "actor_cuda": {
+        "n": 1280,
+        "p50": 0.25519999861717224,
+        "p95": 0.5765615940093992,
+        "p99": 0.8574886339902877,
+        "mean": 0.30226857506204396,
+        "sd": 0.15237148493702873,
+        "min": 0.05686400085687637,
+        "max": 1.1554559469223022
+       },
+       "trigger": {
+        "n": 435,
+        "p50": 0.39790000300854445,
+        "p95": 0.8287599965115074,
+        "p99": 0.9844580022036096,
+        "mean": 0.444283678488078,
+        "sd": 0.1714955357203235,
+        "min": 0.20470000163186342,
+        "max": 1.244400002178736
+       },
+       "nontrigger": {
+        "n": 845,
+        "p50": 0.21739999647252262,
+        "p95": 0.5529599962756037,
+        "p99": 0.7208720047492511,
+        "mean": 0.28597644964899843,
+        "sd": 0.1322328459340947,
+        "min": 0.16909999249037355,
+        "max": 0.9616999886929989
+       },
+       "n_paused_ticks": 0,
+       "n_thinker_rounds": 160,
+       "thinker_overlap": {
+        "realization": "dedicated Python thread (ThinkerWorker, daemon) + dedicated non-blocking CUDA stream; Thinker round per D=8-tick block, enqueued at block end; belief published to mailbox after worker's own stream completes; Actor runs on default stream and never waits for Thinker",
+        "actor_waits_for_thinker": false,
+        "actor_path_sync": "none on Thinker: no join(), no .item()/cpu() on Thinker outputs, no event wait on Thinker stream; the only synchronize in the Actor tick is the Actor end-event sync used to observe action-ready time",
+        "n_rounds": 160,
+        "thinker_wall_ms_total": 310.4155000037281,
+        "thinker_gpu_ms_total": 305.3927991390228,
+        "actor_gpu_ms_total": 386.9037760794163,
+        "gpu_overlap_ms_total": 149.35511779785156,
+        "overlap_ratio_of_thinker_gpu": 0.48905906825216655,
+        "overlap_ratio_of_actor_gpu": 0.38602651881897054,
+        "n_rounds_with_gpu_overlap": 150,
+        "n_ticks_flagged_thinker_inflight": 435,
+        "actor_ticks_started_while_thinker_in_flight": 343,
+        "actor_ticks_completed_while_thinker_in_flight": 340,
+        "mean_round_wall_ms": 1.9400968750233005,
+        "mean_round_gpu_ms": 1.9087049946188928,
+        "mean_actor_ticks_started_during_round": 2.14375,
+        "mean_actor_ticks_completed_during_round": 2.125,
+        "frac_actor_ticks_flagged_inflight": 0.33984375,
+        "gpu_serialized": false
+       }
+      },
+      "1": {
+       "actor": {
+        "n": 1280,
+        "p50": 0.5297000025166199,
+        "p95": 0.9211549993779045,
+        "p99": 1.107620002294425,
+        "mean": 0.5401178905913184,
+        "sd": 0.19227345557485637,
+        "min": 0.17500000831205398,
+        "max": 1.395799990859814
+       },
+       "actor_cuda": {
+        "n": 1280,
+        "p50": 0.48555199801921844,
+        "p95": 0.8569184273481368,
+        "p99": 1.038227469921112,
+        "mean": 0.480246675160015,
+        "sd": 0.19045095588207434,
+        "min": 0.07516799867153168,
+        "max": 1.3565759658813477
+       },
+       "trigger": {
+        "n": 183,
+        "p50": 0.8267000084742904,
+        "p95": 1.1362000019289553,
+        "p99": 1.2241139955585827,
+        "mean": 0.7776644811971887,
+        "sd": 0.23997769124957866,
+        "min": 0.21520000882446766,
+        "max": 1.395799990859814
+       },
+       "nontrigger": {
+        "n": 1097,
+        "p50": 0.5238000012468547,
+        "p95": 0.7087799982400611,
+        "p99": 0.9101560001727189,
+        "mean": 0.5004907018211505,
+        "sd": 0.15028311398908606,
+        "min": 0.17500000831205398,
+        "max": 1.1314000003039837
+       },
+       "n_paused_ticks": 0,
+       "n_thinker_rounds": 160,
+       "thinker_overlap": {
+        "realization": "dedicated Python thread (ThinkerWorker, daemon) + dedicated non-blocking CUDA stream; Thinker round per D=8-tick block, enqueued at block end; belief published to mailbox after worker's own stream completes; Actor runs on default stream and never waits for Thinker",
+        "actor_waits_for_thinker": false,
+        "actor_path_sync": "none on Thinker: no join(), no .item()/cpu() on Thinker outputs, no event wait on Thinker stream; the only synchronize in the Actor tick is the Actor end-event sync used to observe action-ready time",
+        "n_rounds": 160,
+        "thinker_wall_ms_total": 182.99159994057845,
+        "thinker_gpu_ms_total": 179.88550314307213,
+        "actor_gpu_ms_total": 614.7157442048192,
+        "gpu_overlap_ms_total": 105.43470001220703,
+        "overlap_ratio_of_thinker_gpu": 0.5861211613497805,
+        "overlap_ratio_of_actor_gpu": 0.17151781291789542,
+        "n_rounds_with_gpu_overlap": 150,
+        "n_ticks_flagged_thinker_inflight": 183,
+        "actor_ticks_started_while_thinker_in_flight": 168,
+        "actor_ticks_completed_while_thinker_in_flight": 76,
+        "mean_round_wall_ms": 1.1436974996286153,
+        "mean_round_gpu_ms": 1.1242843946442007,
+        "mean_actor_ticks_started_during_round": 1.05,
+        "mean_actor_ticks_completed_during_round": 0.475,
+        "frac_actor_ticks_flagged_inflight": 0.14296875,
+        "gpu_serialized": false
+       }
+      },
+      "2": {
+       "actor": {
+        "n": 1280,
+        "p50": 0.28620000375667587,
+        "p95": 0.5956650093139614,
+        "p99": 0.8303069938847335,
+        "mean": 0.3249942971820019,
+        "sd": 0.14342200110922712,
+        "min": 0.1765000051818788,
+        "max": 1.3435000000754371
+       },
+       "actor_cuda": {
+        "n": 1280,
+        "p50": 0.26180800795555115,
+        "p95": 0.5413167744874954,
+        "p99": 0.7695219266414655,
+        "mean": 0.2893575495254481,
+        "sd": 0.13428116761337586,
+        "min": 0.05920000001788139,
+        "max": 1.2899839878082275
+       },
+       "trigger": {
+        "n": 317,
+        "p50": 0.45590000809170306,
+        "p95": 0.7914400077424941,
+        "p99": 1.031056003994308,
+        "mean": 0.4794643535418289,
+        "sd": 0.16629397287966666,
+        "min": 0.2027000009547919,
+        "max": 1.3435000000754371
+       },
+       "nontrigger": {
+        "n": 963,
+        "p50": 0.27210000553168356,
+        "p95": 0.47364999918499956,
+        "p99": 0.5873219991917722,
+        "mean": 0.27414589856718863,
+        "sd": 0.08839331197538045,
+        "min": 0.1765000051818788,
+        "max": 0.7521000079577789
+       },
+       "n_paused_ticks": 0,
+       "n_thinker_rounds": 160,
+       "thinker_overlap": {
+        "realization": "dedicated Python thread (ThinkerWorker, daemon) + dedicated non-blocking CUDA stream; Thinker round per D=8-tick block, enqueued at block end; belief published to mailbox after worker's own stream completes; Actor runs on default stream and never waits for Thinker",
+        "actor_waits_for_thinker": false,
+        "actor_path_sync": "none on Thinker: no join(), no .item()/cpu() on Thinker outputs, no event wait on Thinker stream; the only synchronize in the Actor tick is the Actor end-event sync used to observe action-ready time",
+        "n_rounds": 160,
+        "thinker_wall_ms_total": 240.43910000182223,
+        "thinker_gpu_ms_total": 235.390560567379,
+        "actor_gpu_ms_total": 370.3776633925736,
+        "gpu_overlap_ms_total": 115.72056579589844,
+        "overlap_ratio_of_thinker_gpu": 0.4916109019706174,
+        "overlap_ratio_of_actor_gpu": 0.3124393753552114,
+        "n_rounds_with_gpu_overlap": 150,
+        "n_ticks_flagged_thinker_inflight": 317,
+        "actor_ticks_started_while_thinker_in_flight": 267,
+        "actor_ticks_completed_while_thinker_in_flight": 233,
+        "mean_round_wall_ms": 1.502744375011389,
+        "mean_round_gpu_ms": 1.4711910035461186,
+        "mean_actor_ticks_started_during_round": 1.66875,
+        "mean_actor_ticks_completed_during_round": 1.45625,
+        "frac_actor_ticks_flagged_inflight": 0.24765625,
+        "gpu_serialized": false
+       }
+      }
+     },
+     "B1_sync_think": {
+      "0": {
+       "actor": {
+        "n": 880,
+        "p50": 0.20205000328132883,
+        "p95": 0.5747399954998399,
+        "p99": 0.72142899807659,
+        "mean": 0.285541704645518,
+        "sd": 0.15464647580041455,
+        "min": 0.16929999401327223,
+        "max": 0.9520999883534387
+       },
+       "actor_cuda": {
+        "n": 880,
+        "p50": 0.18727999925613403,
+        "p95": 0.5236512213945389,
+        "p99": 0.6651718413829809,
+        "mean": 0.2552923266225579,
+        "sd": 0.1412265846381316,
+        "min": 0.05552000179886818,
+        "max": 0.906495988368988
+       },
+       "trigger": {
+        "n": 50,
+        "p50": 0.6710000016028062,
+        "p95": 1.640504997340031,
+        "p99": 1.8844950079801486,
+        "mean": 0.8615300001110882,
+        "sd": 0.38954826905894613,
+        "min": 0.48349999997299165,
+        "max": 2.028800008702092
+       },
+       "nontrigger": {
+        "n": 880,
+        "p50": 0.20205000328132883,
+        "p95": 0.5747399954998399,
+        "p99": 0.72142899807659,
+        "mean": 0.285541704645518,
+        "sd": 0.15464647580041455,
+        "min": 0.16929999401327223,
+        "max": 0.9520999883534387
+       },
+       "n_paused_ticks": 400,
+       "n_thinker_rounds": 0,
+       "thinker_overlap": {
+        "realization": "synchronous stop-the-world: Thinker round runs on the Actor (default) stream inside the pause block, Actor does not act for D ticks",
+        "actor_waits_for_thinker": true,
+        "gpu_serialized": true
+       }
+      },
+      "1": {
+       "actor": {
+        "n": 880,
+        "p50": 0.2456500005791895,
+        "p95": 0.53548000214505,
+        "p99": 0.6539379934838511,
+        "mean": 0.27120965943057934,
+        "sd": 0.11487946357146796,
+        "min": 0.16799999866634607,
+        "max": 0.9617000032449141
+       },
+       "actor_cuda": {
+        "n": 880,
+        "p50": 0.2056960016489029,
+        "p95": 0.4884639948606491,
+        "p99": 0.6227756977081302,
+        "mean": 0.245081781426614,
+        "sd": 0.10507609895117362,
+        "min": 0.06614399701356888,
+        "max": 0.9327359795570374
+       },
+       "trigger": {
+        "n": 50,
+        "p50": 0.8567499971832149,
+        "p95": 1.4455750046181484,
+        "p99": 1.7964670005312653,
+        "mean": 0.856301998719573,
+        "sd": 0.28417455027223776,
+        "min": 0.4830999969271943,
+        "max": 1.8413999932818115
+       },
+       "nontrigger": {
+        "n": 880,
+        "p50": 0.2456500005791895,
+        "p95": 0.53548000214505,
+        "p99": 0.6539379934838511,
+        "mean": 0.27120965943057934,
+        "sd": 0.11487946357146796,
+        "min": 0.16799999866634607,
+        "max": 0.9617000032449141
+       },
+       "n_paused_ticks": 400,
+       "n_thinker_rounds": 0,
+       "thinker_overlap": {
+        "realization": "synchronous stop-the-world: Thinker round runs on the Actor (default) stream inside the pause block, Actor does not act for D ticks",
+        "actor_waits_for_thinker": true,
+        "gpu_serialized": true
+       }
+      },
+      "2": {
+       "actor": {
+        "n": 880,
+        "p50": 0.19854999845847487,
+        "p95": 0.4049199975270311,
+        "p99": 0.5940359945816455,
+        "mean": 0.22807511355825805,
+        "sd": 0.08253875830938417,
+        "min": 0.1635000080568716,
+        "max": 0.8680000028107315
+       },
+       "actor_cuda": {
+        "n": 880,
+        "p50": 0.18438400328159332,
+        "p95": 0.33794879466295236,
+        "p99": 0.5605126655101776,
+        "mean": 0.20517276381565766,
+        "sd": 0.07477542684915187,
+        "min": 0.0634239986538887,
+        "max": 0.8261439800262451
+       },
+       "trigger": {
+        "n": 50,
+        "p50": 0.654800001939293,
+        "p95": 1.039590004074853,
+        "p99": 1.1294939984509254,
+        "mean": 0.6916179999825545,
+        "sd": 0.16000166350404987,
+        "min": 0.47759999870322645,
+        "max": 1.1879999947268516
+       },
+       "nontrigger": {
+        "n": 880,
+        "p50": 0.19854999845847487,
+        "p95": 0.4049199975270311,
+        "p99": 0.5940359945816455,
+        "mean": 0.22807511355825805,
+        "sd": 0.08253875830938417,
+        "min": 0.1635000080568716,
+        "max": 0.8680000028107315
+       },
+       "n_paused_ticks": 400,
+       "n_thinker_rounds": 0,
+       "thinker_overlap": {
+        "realization": "synchronous stop-the-world: Thinker round runs on the Actor (default) stream inside the pause block, Actor does not act for D ticks",
+        "actor_waits_for_thinker": true,
+        "gpu_serialized": true
+       }
+      }
+     }
+    },
+    "pooled": {
+     "B0_reactive": {
+      "actor": {
+       "n": 3840,
+       "p50": 0.9712000100989826,
+       "p95": 2.0118549953622273,
+       "p99": 3.1868740051868376,
+       "mean": 1.0816594271432223,
+       "sd": 0.5115539076916663,
+       "min": 0.5501000123331323,
+       "max": 3.9991000085137784
+      },
+      "actor_cuda": {
+       "n": 3840,
+       "p50": 0.927264004945755,
+       "p95": 1.9916271507740007,
+       "p99": 3.160184304714203,
+       "mean": 1.0561804255936296,
+       "sd": 0.5052748408268769,
+       "min": 0.43244799971580505,
+       "max": 3.9627199172973633
+      },
+      "trigger": {
+       "n": 0,
+       "p50": null,
+       "p95": null,
+       "p99": null,
+       "mean": null,
+       "sd": null,
+       "min": null,
+       "max": null
+      },
+      "nontrigger": {
+       "n": 3840,
+       "p50": 0.9712000100989826,
+       "p95": 2.0118549953622273,
+       "p99": 3.1868740051868376,
+       "mean": 1.0816594271432223,
+       "sd": 0.5115539076916663,
+       "min": 0.5501000123331323,
+       "max": 3.9991000085137784
+      },
+      "n_paused_ticks": 0,
+      "n_thinker_rounds": 0
+     },
+     "T1_async_bidir": {
+      "actor": {
+       "n": 3840,
+       "p50": 0.349150002875831,
+       "p95": 0.7727899901510678,
+       "p99": 1.011278999212664,
+       "mean": 0.4016294532410332,
+       "sd": 0.1945297334889418,
+       "min": 0.16909999249037355,
+       "max": 1.395799990859814
+      },
+      "actor_cuda": {
+       "n": 3840,
+       "p50": 0.294064000248909,
+       "p95": 0.7103423833847035,
+       "p99": 0.937757433056832,
+       "mean": 0.35729093324916905,
+       "sd": 0.18279873285241677,
+       "min": 0.05686400085687637,
+       "max": 1.3565759658813477
+      },
+      "trigger": {
+       "n": 935,
+       "p50": 0.4600000102072954,
+       "p95": 0.9767300027306189,
+       "p99": 1.1681199990562159,
+       "mean": 0.5214611767638067,
+       "sd": 0.22467281669155276,
+       "min": 0.2027000009547919,
+       "max": 1.395799990859814
+      },
+      "nontrigger": {
+       "n": 2905,
+       "p50": 0.2931000053649768,
+       "p95": 0.6245399970794095,
+       "p99": 0.8001159958075733,
+       "mean": 0.3630605508335313,
+       "sd": 0.1663710605681557,
+       "min": 0.16909999249037355,
+       "max": 1.1314000003039837
+      },
+      "n_paused_ticks": 0,
+      "n_thinker_rounds": 480
+     },
+     "B1_sync_think": {
+      "actor": {
+       "n": 2640,
+       "p50": 0.203800002054777,
+       "p95": 0.5435999919427559,
+       "p99": 0.6641719957406174,
+       "mean": 0.26160882587811846,
+       "sd": 0.12339952378210826,
+       "min": 0.1635000080568716,
+       "max": 0.9617000032449141
+      },
+      "actor_cuda": {
+       "n": 2640,
+       "p50": 0.18836800009012222,
+       "p95": 0.4981151938438415,
+       "p99": 0.6265571296215062,
+       "mean": 0.23518229062160986,
+       "sd": 0.11247680570506974,
+       "min": 0.05552000179886818,
+       "max": 0.9327359795570374
+      },
+      "trigger": {
+       "n": 150,
+       "p50": 0.6736499999533407,
+       "p95": 1.5800350003701167,
+       "p99": 1.7964670005312646,
+       "mean": 0.8031499996044053,
+       "sd": 0.30190348943287,
+       "min": 0.47759999870322645,
+       "max": 2.028800008702092
+      },
+      "nontrigger": {
+       "n": 2640,
+       "p50": 0.203800002054777,
+       "p95": 0.5435999919427559,
+       "p99": 0.6641719957406174,
+       "mean": 0.26160882587811846,
+       "sd": 0.12339952378210826,
+       "min": 0.1635000080568716,
+       "max": 0.9617000032449141
+      },
+      "n_paused_ticks": 1200,
+      "n_thinker_rounds": 0
+     }
+    },
+    "ratios": {
+     "per_seed": {
+      "0": {
+       "t1_p50_over_b0_p50": 0.4388494592098835,
+       "t1_p95_over_b0_p95": 0.579647034124568,
+       "t1_p99_over_b0_p99": 0.684557062864691,
+       "t1_mean_over_b0_mean": 0.4637992908714127,
+       "t1_max_over_b0_p50": 1.8988326914777025,
+       "t1_trigger_p50_over_b0_p50": 0.6071564869245152,
+       "b1_actor_p50_over_b0_p50": 0.30830854297013927,
+       "b1_actor_p95_over_b0_p95": 0.5224267851078594,
+       "b1_trigger_p50_over_b0_p50": 1.0238803735087063,
+       "b1_trigger_p95_over_b0_p95": 1.4911851592447052,
+       "b1_trigger_p50_over_t1_p50": 2.333101595595283,
+       "b1_trigger_p50_over_t1_trigger_p50": 1.6863533463919003
+      },
+      "1": {
+       "t1_p50_over_b0_p50": 0.4569136591421771,
+       "t1_p95_over_b0_p95": 0.3072344712558722,
+       "t1_p99_over_b0_p99": 0.32428232372551247,
+       "t1_mean_over_b0_mean": 0.3623276482377393,
+       "t1_max_over_b0_p50": 1.204002413109984,
+       "t1_trigger_p50_over_b0_p50": 0.7131027451203479,
+       "b1_actor_p50_over_b0_p50": 0.21189511062800823,
+       "b1_actor_p95_over_b0_p95": 0.17859960097728805,
+       "b1_trigger_p50_over_b0_p50": 0.7390235497889207,
+       "b1_trigger_p95_over_b0_p95": 0.48214521172278524,
+       "b1_trigger_p50_over_t1_p50": 1.6174249445209952,
+       "b1_trigger_p50_over_t1_trigger_p50": 1.036349326721773
+      },
+      "2": {
+       "t1_p50_over_b0_p50": 0.32320723259276024,
+       "t1_p95_over_b0_p95": 0.38177169457325993,
+       "t1_p99_over_b0_p99": 0.4740621134342586,
+       "t1_mean_over_b0_mean": 0.3180929476293197,
+       "t1_max_over_b0_p50": 1.517221912344669,
+       "t1_trigger_p50_over_b0_p50": 0.5148503774291068,
+       "b1_actor_p50_over_b0_p50": 0.22422360129533575,
+       "b1_actor_p95_over_b0_p95": 0.2595200174684352,
+       "b1_trigger_p50_over_b0_p50": 0.7394692304353135,
+       "b1_trigger_p95_over_b0_p95": 0.6662906689351787,
+       "b1_trigger_p50_over_t1_p50": 2.287910528806271,
+       "b1_trigger_p50_over_t1_trigger_p50": 1.4362798647013442
+      }
+     },
+     "pooled": {
+      "t1_p50_over_b0_p50": 0.3595037059773572,
+      "t1_p95_over_b0_p95": 0.38411813571679887,
+      "t1_p99_over_b0_p99": 0.3173263196369684,
+      "t1_mean_over_b0_mean": 0.3713086052435001,
+      "t1_max_over_b0_p50": 1.437191079433326,
+      "t1_trigger_p50_over_b0_p50": 0.47364086225700636,
+      "b1_actor_p50_over_b0_p50": 0.20984349252015158,
+      "b1_actor_p95_over_b0_p95": 0.27019839560797104,
+      "b1_trigger_p50_over_b0_p50": 0.6936264342549624,
+      "b1_trigger_p95_over_b0_p95": 0.7853622671675883,
+      "b1_trigger_p50_over_t1_p50": 1.9293999553335603,
+      "b1_trigger_p50_over_t1_trigger_p50": 1.4644564891417406
+     }
+    },
+    "criteria": {
+     "per_seed": {
+      "0": {
+       "t1_p50_le_1.5x_b0": true,
+       "t1_p95_le_2.0x_b0": true,
+       "b1_trigger_p50_ge_4x_b0": false,
+       "t1_no_Dx_stall": true,
+       "t1_ticks_ge_D_x_b0_p50": 0,
+       "t1_ticks_ge_4x_b0_p50": 0,
+       "t1_max_over_b0_p50": 1.8988326914777025,
+       "H3_seed": "FAIL"
+      },
+      "1": {
+       "t1_p50_le_1.5x_b0": true,
+       "t1_p95_le_2.0x_b0": true,
+       "b1_trigger_p50_ge_4x_b0": false,
+       "t1_no_Dx_stall": true,
+       "t1_ticks_ge_D_x_b0_p50": 0,
+       "t1_ticks_ge_4x_b0_p50": 0,
+       "t1_max_over_b0_p50": 1.204002413109984,
+       "H3_seed": "FAIL"
+      },
+      "2": {
+       "t1_p50_le_1.5x_b0": true,
+       "t1_p95_le_2.0x_b0": true,
+       "b1_trigger_p50_ge_4x_b0": false,
+       "t1_no_Dx_stall": true,
+       "t1_ticks_ge_D_x_b0_p50": 0,
+       "t1_ticks_ge_4x_b0_p50": 0,
+       "t1_max_over_b0_p50": 1.517221912344669,
+       "H3_seed": "FAIL"
+      }
+     },
+     "pooled": {
+      "t1_p50_le_1.5x_b0": true,
+      "t1_p95_le_2.0x_b0": true,
+      "b1_trigger_p50_ge_4x_b0": false,
+      "t1_no_Dx_stall": true,
+      "t1_ticks_ge_D_x_b0_p50": 0,
+      "t1_ticks_ge_4x_b0_p50": 0,
+      "t1_max_over_b0_p50": 1.437191079433326,
+      "t1_p50_le_1.5x_b0_pooled": true,
+      "t1_p95_le_2.0x_b0_pooled": true,
+      "b1_trigger_p50_ge_4x_b0_pooled": false,
+      "t1_no_Dx_stall_pooled": true,
+      "H3_pooled": "FAIL",
+      "H3_per_seed": {
+       "0": "FAIL",
+       "1": "FAIL",
+       "2": "FAIL"
+      },
+      "H3_all_seeds_pass": false,
+      "H3_overall": "FAIL",
+      "decision_rule": "H3_overall=PASS iff pooled criteria AND every seed pass: T1 p50<=1.5x B0 p50; T1 p95<=2.0x B0 p95; no D x stall (max T1 < D*p50(B0), 0 ticks >=D*p50(B0)); B1 trigger p50>=4x p50(B0)."
+     }
+    },
+    "thresholds": {
+     "t1_p50_ratio_max": 1.5,
+     "t1_p95_ratio_max": 2.0,
+     "b1_trigger_p50_ratio_min": 4.0
+    },
+    "D": 8,
+    "percentile_method": "numpy.percentile(..., method='linear')"
+   }
+  },
+  "h3_realtime_posthoc": {
+   "checks": {},
+   "path": "E:\\file\\ai\\survive\\async_dual\\async_dual_bench_realtime.json",
+   "tick_ms": 2.5,
+   "n_runs": 9,
+   "prereg_ref": {
+    "ref_H3": "FAIL",
+    "orig_H3": "FAIL",
+    "ref_ratios": {
+     "t1_p50_over_b0_p50": 0.3595037059773572,
+     "t1_p95_over_b0_p95": 0.38411813571679887,
+     "b1_trigger_p50_over_b0_p50": 0.6936264342549624
+    },
+    "orig_ratios": {
+     "t1_p50_over_b0_p50": 0.3595037059773572,
+     "t1_p95_over_b0_p95": 0.38411813571679887,
+     "b1_trigger_p50_over_b0_p50": 0.6936264342549624
+    }
+   },
+   "exclusive": {
+    "shared_gpu": false,
+    "enforced": true,
+    "other_python_seen": [],
+    "gpu_competitors_seen": [],
+    "cpu_cotenancy_seen": [],
+    "n_snapshots": 11,
+    "scan_other_python": 0,
+    "scan_other_compute_apps": 0,
+    "scan_gpu_busy": 0
+   },
+   "timestamp_identities": {
+    "bad": [],
+    "n_ticks": 10320,
+    "slip": {
+     "n": 10320,
+     "p50": 0.000700005330145359,
+     "p95": 0.0032999960239976645,
+     "p99": 2.2165830034646183,
+     "max": 12.491000015870668,
+     "frac_le_0.1ms": 0.9827519379844961,
+     "frac_le_1.0ms": 0.9864341085271318,
+     "n_gt_1.0ms": 140
+    },
+    "slip_by_variant": {
+     "B0_reactive": {
+      "n": 3840,
+      "p50": 0.000500003807246685,
+      "p95": 0.004525005351751907,
+      "p99": 4.9170380142459456,
+      "mean": 0.155795891331915,
+      "min": 0.000300002284348011,
+      "max": 12.491000015870668
+     },
+     "T1_async_bidir": {
+      "n": 3840,
+      "p50": 0.001700012944638729,
+      "p95": 0.003700013621710241,
+      "p99": 0.009200011845678091,
+      "mean": 0.0022839108472301937,
+      "min": 0.00100000761449337,
+      "max": 0.09350001346319914
+     },
+     "B1_sync_think": {
+      "n": 2640,
+      "p50": 0.000600004568696022,
+      "p95": 0.0012999953469261527,
+      "p99": 0.002461004187352968,
+      "mean": 0.001045648412290382,
+      "min": 0.00039998849388211966,
+      "max": 0.4498000052990392
+     }
+    }
+   },
+   "b1_trigger": {
+    "n": 150,
+    "n_t120_buggy_recorded": 0,
+    "n_t120_correct": 30,
+    "n_issues": 0,
+    "issues": [],
+    "recorded_vs_true_p50": [
+     20.25375000812346,
+     20.25375000812346
+    ]
+   },
+   "pooled": {
+    "B0_reactive": {
+     "actor": {
+      "n": 3840,
+      "p50": 1.0285,
+      "p95": 2.22082,
+      "p99": 7.146371,
+      "mean": 1.269175,
+      "min": 0.5681,
+      "max": 14.6503
+     },
+     "trigger": {
+      "n": 0
+     },
+     "nontrigger": {
+      "n": 3840,
+      "p50": 1.0285,
+      "p95": 2.22082,
+      "p99": 7.146371,
+      "mean": 1.269175,
+      "min": 0.5681,
+      "max": 14.6503
+     }
+    },
+    "T1_async_bidir": {
+     "actor": {
+      "n": 3840,
+      "p50": 0.3646,
+      "p95": 0.802415,
+      "p99": 1.020566,
+      "mean": 0.420131,
+      "min": 0.1804,
+      "max": 1.2839
+     },
+     "trigger": {
+      "n": 939,
+      "p50": 0.5109,
+      "p95": 0.98276,
+      "p99": 1.161078,
+      "mean": 0.556888,
+      "min": 0.2131,
+      "max": 1.2839
+     },
+     "nontrigger": {
+      "n": 2901,
+      "p50": 0.3238,
+      "p95": 0.6638,
+      "p99": 0.9129,
+      "mean": 0.375865,
+      "min": 0.1804,
+      "max": 1.1798
+     }
+    },
+    "B1_sync_think": {
+     "actor": {
+      "n": 2640,
+      "p50": 0.22535,
+      "p95": 0.566545,
+      "p99": 0.689791,
+      "mean": 0.290703,
+      "min": 0.1733,
+      "max": 0.954
+     },
+     "trigger": {
+      "n": 150,
+      "p50": 20.25375,
+      "p95": 20.557995,
+      "p99": 20.645039,
+      "mean": 20.317587,
+      "min": 20.2107,
+      "max": 20.6963
+     },
+     "nontrigger": {
+      "n": 2640,
+      "p50": 0.22535,
+      "p95": 0.566545,
+      "p99": 0.689791,
+      "mean": 0.290703,
+      "min": 0.1733,
+      "max": 0.954
+     }
+    }
+   },
+   "stats_mismatches": [],
+   "ratios": {
+    "t1_p50_over_b0_p50": 0.35449685023548066,
+    "t1_p95_over_b0_p95": 0.36131473916729884,
+    "b1_trigger_p50_over_b0_p50": 19.692513327559354,
+    "t1_max_over_b0_p50": 1.248322794501971,
+    "t1_ticks_ge_4x_b0_p50": 0,
+    "t1_ticks_ge_D_x_b0_p50": 0,
+    "b0_p50_ms": 1.0285000025760382,
+    "t1_p50_ms": 0.36460001138038933,
+    "b1_trigger_p50_ms": 20.25375000812346,
+    "b0_p95_ms": 2.220819999638478,
+    "t1_p95_ms": 0.8024149989068973,
+    "b1_trigger_p50_over_t1_p50": 55.55060168934719,
+    "t1_trigger_phase_p50_over_b0_p50": 0.4967428328669599,
+    "t1_trigger_phase_p50_ms": 0.5109000048832968,
+    "b1_normal_p50_ms": 0.2253500060760416,
+    "b1_trigger_p50_over_b1_normal_p50": 89.87685583327244,
+    "b0_compute_p50_ms": 1.0252000065520406,
+    "t1_p50_over_b0_compute_p50": 0.35563793313522746,
+    "t1_p95_over_b0_compute_p95": 0.41278508885619764,
+    "b1_trigger_p50_over_b0_compute_p50": 19.755901169217708,
+    "t1_max_over_b0_compute_p50": 1.2523409960550287
+   },
+   "per_seed_ratios": {
+    "0": {
+     "t1_p50_over_b0_p50": 0.7787180903295591,
+     "t1_p95_over_b0_p95": 0.5441018253646418,
+     "b1_trigger_p50_over_b0_p50": 29.78269155879056,
+     "t1_max_over_b0_p50": 1.8896165762600343
+    },
+    "1": {
+     "t1_p50_over_b0_p50": 0.28149239982609336,
+     "t1_p95_over_b0_p95": 0.11307743684140432,
+     "b1_trigger_p50_over_b0_p50": 17.553581438705233,
+     "t1_max_over_b0_p50": 1.038523189142416
+    },
+    "2": {
+     "t1_p50_over_b0_p50": 0.343161213797489,
+     "t1_p95_over_b0_p95": 0.45001587608419,
+     "b1_trigger_p50_over_b0_p50": 20.66310206001781,
+     "t1_max_over_b0_p50": 1.2235461902781544
+    }
+   },
+   "pass": true,
+   "b1_trigger_ratio_reported_vs_recomputed": {
+    "reported": 19.692513327559354,
+    "recomputed_from_true_abs": 19.692513327559354,
+    "recomputed_from_recorded": 19.692513327559354
+   },
+   "compute_only_view": {
+    "recomputed": {
+     "t1_p50_over_b0_p50": 0.35344322981658455,
+     "t1_p95_over_b0_p95": 0.411648207590233,
+     "b1_trigger_p50_over_b0_p50": 0.7955033148615422,
+     "b0_compute_p50_ms": 1.0252000065520406,
+     "b1_trigger_compute_p50_ms": 0.815550003608223
+    },
+    "pass": true,
+    "reported_verdict": "FAIL",
+    "per_tick_mismatches": []
+   },
+   "ckpt_bad": []
+  },
+  "hygiene": {
+   "trace_summary": {
+    "T1_async_bidir": {
+     "variant": "T1_async_bidir",
+     "n_actor": 16,
+     "n_rounds": 16,
+     "actors_match_env_blocks": true,
+     "ticks_covered_exactly": true,
+     "n_ticks_covered": 128,
+     "events_ok": true,
+     "events": [
+      "actor0",
+      "thinker0",
+      "actor1",
+      "thinker1",
+      "actor2",
+      "thinker2",
+      "actor3",
+      "thinker3",
+      "actor4",
+      "thinker4",
+      "actor5",
+      "thinker5",
+      "actor6",
+      "thinker6",
+      "actor7",
+      "thinker7",
+      "actor8",
+      "thinker8",
+      "actor9",
+      "thinker9",
+      "actor10",
+      "thinker10",
+      "actor11",
+      "thinker11",
+      "actor12",
+      "thinker12",
+      "actor13",
+      "thinker13",
+      "actor14",
+      "thinker14",
+      "actor15",
+      "thinker15"
+     ],
+     "window_matches_expected_message": true,
+     "window_max_diff": 0.0,
+     "guidance_ok": true,
+     "history_keys_in": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "history_keys_increment_by_1": true,
+     "history_out_grows": true,
+     "history_in_shapes_ok": true,
+     "state_k_shapes_ok": true,
+     "ok": true
+    },
+    "B2a_think2act_only": {
+     "variant": "B2a_think2act_only",
+     "n_actor": 16,
+     "n_rounds": 16,
+     "actors_match_env_blocks": true,
+     "ticks_covered_exactly": true,
+     "n_ticks_covered": 128,
+     "events_ok": true,
+     "events": [
+      "actor0",
+      "thinker0",
+      "actor1",
+      "thinker1",
+      "actor2",
+      "thinker2",
+      "actor3",
+      "thinker3",
+      "actor4",
+      "thinker4",
+      "actor5",
+      "thinker5",
+      "actor6",
+      "thinker6",
+      "actor7",
+      "thinker7",
+      "actor8",
+      "thinker8",
+      "actor9",
+      "thinker9",
+      "actor10",
+      "thinker10",
+      "actor11",
+      "thinker11",
+      "actor12",
+      "thinker12",
+      "actor13",
+      "thinker13",
+      "actor14",
+      "thinker14",
+      "actor15",
+      "thinker15"
+     ],
+     "window_matches_expected_message": true,
+     "window_max_diff": 0.0,
+     "guidance_ok": true,
+     "history_keys_in": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "history_keys_increment_by_1": true,
+     "history_out_grows": true,
+     "history_in_shapes_ok": true,
+     "state_k_shapes_ok": true,
+     "ok": true
+    },
+    "B2b_act2think_only": {
+     "variant": "B2b_act2think_only",
+     "n_actor": 16,
+     "n_rounds": 16,
+     "actors_match_env_blocks": true,
+     "ticks_covered_exactly": true,
+     "n_ticks_covered": 128,
+     "events_ok": true,
+     "events": [
+      "actor0",
+      "thinker0",
+      "actor1",
+      "thinker1",
+      "actor2",
+      "thinker2",
+      "actor3",
+      "thinker3",
+      "actor4",
+      "thinker4",
+      "actor5",
+      "thinker5",
+      "actor6",
+      "thinker6",
+      "actor7",
+      "thinker7",
+      "actor8",
+      "thinker8",
+      "actor9",
+      "thinker9",
+      "actor10",
+      "thinker10",
+      "actor11",
+      "thinker11",
+      "actor12",
+      "thinker12",
+      "actor13",
+      "thinker13",
+      "actor14",
+      "thinker14",
+      "actor15",
+      "thinker15"
+     ],
+     "window_matches_expected_message": true,
+     "window_max_diff": 0.0,
+     "guidance_ok": true,
+     "history_keys_in": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "history_keys_increment_by_1": true,
+     "history_out_grows": true,
+     "history_in_shapes_ok": true,
+     "state_k_shapes_ok": true,
+     "ok": true
+    },
+    "B1_sync_think": {
+     "variant": "B1_sync_think",
+     "n_actor": 11,
+     "n_rounds": 5,
+     "actors_match_env_blocks": true,
+     "ticks_covered_exactly": true,
+     "n_ticks_covered": 88,
+     "events_ok": true,
+     "events": [
+      "actor0",
+      "actor1",
+      "actor2",
+      "thinker0",
+      "actor3",
+      "actor4",
+      "thinker1",
+      "actor5",
+      "actor6",
+      "thinker2",
+      "actor7",
+      "actor8",
+      "thinker3",
+      "actor9",
+      "actor10",
+      "thinker4"
+     ],
+     "window_matches_expected_message": true,
+     "window_max_diff": 0.0,
+     "guidance_ok": true,
+     "history_keys_in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "history_keys_increment_by_1": true,
+     "history_out_grows": true,
+     "history_in_shapes_ok": true,
+     "state_k_shapes_ok": true,
+     "ok": true
+    }
+   },
+   "b0_probe": {
+    "param_keys": [
+     "moe.param_pad",
+     "moe.gate.weight",
+     "moe.gate.bias",
+     "moe.experts.0.0.weight",
+     "moe.experts.0.0.bias",
+     "moe.experts.0.2.weight",
+     "moe.experts.0.2.bias",
+     "moe.experts.1.0.weight",
+     "moe.experts.1.0.bias",
+     "moe.experts.1.2.weight",
+     "moe.experts.1.2.bias",
+     "moe.experts.2.0.weight",
+     "moe.experts.2.0.bias",
+     "moe.experts.2.2.weight",
+     "moe.experts.2.2.bias",
+     "moe.experts.3.0.weight",
+     "moe.experts.3.0.bias",
+     "moe.experts.3.2.weight",
+     "moe.experts.3.2.bias",
+     "moe.experts.4.0.weight",
+     "moe.experts.4.0.bias",
+     "moe.experts.4.2.weight",
+     "moe.experts.4.2.bias"
+    ],
+    "has_actor": false,
+    "has_thinker": false,
+    "has_moe": true,
+    "only_moe_params": true,
+    "grad_at_tick37_nonzero": 5.7706708908081055,
+    "grad_at_other_ticks_abs": 0.0,
+    "guidance_ignored_max_diff": 0.0,
+    "thinker_round_raises": true,
+    "row_independent_max_diff": 0.0,
+    "only_current_obs": true
+   },
+   "bptt_probe": {
+    "h1_requires_grad": true,
+    "s1_requires_grad": true,
+    "h2_requires_grad": true,
+    "s2_requires_grad": true,
+    "h1_shape": [
+     4,
+     1,
+     32
+    ],
+    "h2_shape": [
+     4,
+     2,
+     32
+    ],
+    "h3_shape": [
+     4,
+     3,
+     32
+    ],
+    "round1_loss_to_w1": 0.5219375491142273,
+    "round1_loss_to_s1": 0.3898063898086548,
+    "round2_loss_to_w1": null,
+    "round2_loss_to_h1": null,
+    "round2_loss_to_s1": null,
+    "round2_loss_to_w2": 0.46732449531555176,
+    "round3_loss_to_w1": null,
+    "round3_loss_to_h1": null,
+    "round3_loss_to_s1": null,
+    "round3_loss_to_w2": null,
+    "round3_loss_to_h2": null,
+    "round3_loss_to_s2": null,
+    "round3_loss_to_w3": 0.8866833448410034,
+    "round3_grad_norms": {
+     "thinker.wq.weight": 0.11541721224784851,
+     "thinker.wk.weight": 0.09482551366090775,
+     "thinker.wv.weight": 3.0283515453338623,
+     "thinker.wo.weight": 2.4104220867156982,
+     "thinker.ws.weight": 13.034069061279297,
+     "thinker.wb.weight": 22.89342498779297,
+     "thinker.enc1.weight": 18.30493927001953,
+     "thinker.enc2.weight": 14.320868492126465
+    },
+    "no_cross_round_bptt": true
+   },
+   "thinker_grads": {
+    "grad_norms": {
+     "actor": 0.18160853179314806,
+     "thinker_encoder": 0.03919553561509902,
+     "thinker_attn_wq": 1.5587439955962983e-05,
+     "thinker_attn_wk": 1.5650465508281046e-05,
+     "thinker_attn_wv": 0.00684961665024696,
+     "thinker_attn_wo": 0.0034166778261748155,
+     "thinker_ln": 0.0020499195878382302,
+     "thinker_state_ws": 0.00670853339946199,
+     "thinker_belief_wb": 0.011148643270227975
+    },
+    "loss": 0.5774961113929749,
+    "actor_loss": 0.5714564323425293,
+    "belief_loss": 0.012079354375600815,
+    "all_thinker_groups_nonzero": true
+   },
+   "attention_probe": {
+    "history_in_keys": 5,
+    "attn_keys": 5,
+    "attn_shape": [
+     8,
+     1,
+     5
+    ],
+    "attn_row_sum_min": 0.9999998807907104,
+    "attn_row_sum_max": 1.0000001192092896,
+    "attn_min": 0.1224716529250145,
+    "attn_max": 0.3580529987812042,
+    "attn_max_abs_dev_from_uniform": 0.15805299580097198,
+    "attn_entropy_mean": 1.5783737897872925,
+    "attn_entropy_max_possible": 1.6094379124341003,
+    "belief_max_abs_diff_history_vs_none": 0.8173551559448242,
+    "belief_max_abs_diff_history_vs_permuted": 4.76837158203125e-07,
+    "history_shape_before": [
+     8,
+     5,
+     32
+    ],
+    "history_shape_after": [
+     8,
+     6,
+     32
+    ],
+    "state_shape": [
+     8,
+     32
+    ],
+    "attn_well_formed": true,
+    "history_affects_belief": true,
+    "attention_nontrivial": true
+   },
+   "history_ablation": {
+    "T1_async_bidir": {
+     "episodes": 128,
+     "seed": 800900,
+     "device": "cuda",
+     "with_history": {
+      "belief_acc": 0.99853515625,
+      "belief_loss": 0.011379294097423553,
+      "score": 0.8313659429550171,
+      "slow_acc": 0.75909423828125
+     },
+     "no_history": {
+      "belief_acc": 0.99609375,
+      "belief_loss": 0.013901149854063988,
+      "score": 0.830767810344696,
+      "slow_acc": 0.75823974609375
+     },
+     "diff_belief_acc": 0.00244140625,
+     "diff_belief_loss": -0.0025218557566404343,
+     "diff_score": 0.0005981326103210449
+    },
+    "B1_sync_think": {
+     "episodes": 128,
+     "seed": 800900,
+     "device": "cuda",
+     "with_history": {
+      "belief_acc": 0.996875,
+      "belief_loss": 0.013529360294342041,
+      "score": 0.626190185546875,
+      "slow_acc": 0.59991455078125
+     },
+     "no_history": {
+      "belief_acc": 0.996875,
+      "belief_loss": 0.012906776741147041,
+      "score": 0.626190185546875,
+      "slow_acc": 0.59991455078125
+     },
+     "diff_belief_acc": 0.0,
+     "diff_belief_loss": 0.0006225835531949997,
+     "diff_score": 0.0
+    },
+    "B2a_think2act_only": {
+     "episodes": 128,
+     "seed": 800900,
+     "device": "cuda",
+     "with_history": {
+      "belief_acc": 0.9989583333333333,
+      "belief_loss": 0.010189931839704514,
+      "score": 0.693878173828125,
+      "slow_acc": 0.56268310546875
+     },
+     "no_history": {
+      "belief_acc": 0.9979166666666667,
+      "belief_loss": 0.013598046265542507,
+      "score": 0.6955444812774658,
+      "slow_acc": 0.5650634765625
+     },
+     "diff_belief_acc": 0.0010416666666666075,
+     "diff_belief_loss": -0.0034081144258379936,
+     "diff_score": -0.0016663074493408203
+    },
+    "B2b_act2think_only": {
+     "episodes": 128,
+     "seed": 800900,
+     "device": "cuda",
+     "with_history": {
+      "belief_acc": 0.99853515625,
+      "belief_loss": 0.01234153937548399,
+      "score": 0.6527770757675171,
+      "slow_acc": 0.50396728515625
+     },
+     "no_history": {
+      "belief_acc": 0.998046875,
+      "belief_loss": 0.014744916930794716,
+      "score": 0.6527770757675171,
+      "slow_acc": 0.50396728515625
+     },
+     "diff_belief_acc": 0.00048828125,
+     "diff_belief_loss": -0.002403377555310726,
+     "diff_score": 0.0
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "id": "prereg_original_thresholds_intact",
+   "group": "prereg",
+   "status": "PASS",
+   "gating": true,
+   "detail": "prereg body before §P still contains every original threshold/bound token: {'T = 128': True, 'K = 24': True, 'D=8': True, 'score weights 0.30/0.70': True, 'B0* .65 <.70': True, 'Oracle 1.00 >.95': True, 'B1* 16/24=.667': True, 'H1 3/3 seeds': True, 'H1 mean gaps >=5pp': True, 'H2 3/3 seeds T1>B2a/T1>B2b': True, 'H3 p50 T1<=1.5x B0': True, 'H3 p95 T1<=2.0x B0': True, 'H3 B1 trigger p50>=4x B0': True, 'params B0 <=0.5%': True, 'no threshold relaxation clause': True}",
+   "evidence": {
+    "tokens": {
+     "T = 128": true,
+     "K = 24": true,
+     "D=8": true,
+     "score weights 0.30/0.70": true,
+     "B0* .65 <.70": true,
+     "Oracle 1.00 >.95": true,
+     "B1* 16/24=.667": true,
+     "H1 3/3 seeds": true,
+     "H1 mean gaps >=5pp": true,
+     "H2 3/3 seeds T1>B2a/T1>B2b": true,
+     "H3 p50 T1<=1.5x B0": true,
+     "H3 p95 T1<=2.0x B0": true,
+     "H3 B1 trigger p50>=4x B0": true,
+     "params B0 <=0.5%": true,
+     "no threshold relaxation clause": true
+    },
+    "body_chars": 7759,
+    "section_P_heading": true
+   }
+  },
+  {
+   "id": "prereg_H3_amendment_is_posthoc_only",
+   "group": "prereg",
+   "status": "PASS",
+   "gating": true,
+   "detail": "post-hoc H3 real-time amendment (§P) keeps preregistered H3=FAIL / not primary: {'states prereg H3 = FAIL': True, 'real-time labelled post-hoc/exploratory': True, 'does NOT designate real-time as 主判据': True, 'explicitly does not replace/alter prereg verdict': True, 'TICK_MS post-hoc choice disclosed': True, 'not preregistered primary disclosed': True}",
+   "evidence": {
+    "checks": {
+     "states prereg H3 = FAIL": true,
+     "real-time labelled post-hoc/exploratory": true,
+     "does NOT designate real-time as 主判据": true,
+     "explicitly does not replace/alter prereg verdict": true,
+     "TICK_MS post-hoc choice disclosed": true,
+     "not preregistered primary disclosed": true
+    },
+    "P_section_chars": 5927
+   }
+  },
+  {
+   "id": "h3_shared_gpu_false",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "bench meta.shared_gpu=False (must be False); exclusive.enforced=True",
+   "evidence": {
+    "shared_gpu": false,
+    "exclusive": {
+     "enforced": true,
+     "allow_shared": false,
+     "policy": "formal run requires shared_gpu=False: no other python* process (Win32_Process) and no other GPU compute app / busy GPU (nvidia-smi); snapshots before, after every (variant, seed), after",
+     "waited_sec": 0,
+     "pre_run_quiet": true
+    }
+   }
+  },
+  {
+   "id": "h3_no_other_python_or_gpu_evidence",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "shared-GPU evidence: other_python_seen=[], cpu_cotenancy_seen=[], gpu_competitors_seen=[], snapshots=11, independently scanned other-python=0, other-compute-apps=0, busy-GPU snapshots=0",
+   "evidence": {
+    "other_python_seen": [],
+    "cpu_cotenancy_seen": [],
+    "gpu_competitors_seen": [],
+    "n_snapshots": 11,
+    "scan_other_python": 0,
+    "scan_other_compute_apps": 0,
+    "scan_gpu_busy": 0,
+    "snapshot_scans": [
+     {
+      "time": "2026-12-23T21:16:40+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2133.0,
+      "util_pct": 6.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:43+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2450.0,
+      "util_pct": 23.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:44+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2493.0,
+      "util_pct": 13.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:45+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2493.0,
+      "util_pct": 20.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:47+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2495.0,
+      "util_pct": 23.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:49+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2517.0,
+      "util_pct": 15.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:50+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2517.0,
+      "util_pct": 17.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:52+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2517.0,
+      "util_pct": 19.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:53+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2539.0,
+      "util_pct": 19.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:54+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2539.0,
+      "util_pct": 23.0,
+      "gpu_rc": 0
+     },
+     {
+      "time": "2026-12-23T21:16:54+08:00",
+      "pid": 18804,
+      "other_python": [],
+      "other_compute_apps": [],
+      "gpu_busy": [],
+      "mem_mib": 2539.0,
+      "util_pct": 6.0,
+      "gpu_rc": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "h3_three_seeds_three_variants",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "bench seeds=[0, 1, 2] (need {0,1,2}); variants=['B0_reactive', 'B1_sync_think', 'T1_async_bidir']; runs per variant={'B0_reactive': 3, 'T1_async_bidir': 3, 'B1_sync_think': 3}",
+   "evidence": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "counts": {
+     "B0_reactive": 3,
+     "T1_async_bidir": 3,
+     "B1_sync_think": 3
+    }
+   }
+  },
+  {
+   "id": "h3_bench_config_TKD",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "bench config ticks/T=128 (need 128), D=8 (need 8), K=24 (need 24)",
+   "evidence": {
+    "ticks": 128,
+    "D": 8,
+    "K": 24
+   }
+  },
+  {
+   "id": "h3_latency_definition_present",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "latency_definition recorded=True; percentile_method=\"numpy.percentile(a, q, method='linear')\"",
+   "evidence": {
+    "latency_definition": {
+     "actor_response_latency_ms": "wall-clock ms from immediately before the tick's Actor forward call to the moment the tick's action (argmax of fast/slow logits) is observable: t0=perf_counter(); start CUDA event on Actor stream; model.actor_forward(...); argmax; end CUDA event on Actor stream; end_event.synchronize(); t1=perf_counter(); latency=(t1-t0)*1000. Includes Python/driver launch overhead, Actor kernels, any queueing of Actor work behind Thinker kernels, argmax, and the measurement sync. Excludes env/scoring/message construction (tick_total_ms) and Thinker host time (except GPU contention).",
+     "actor_cuda_ms": "CUDA-event elapsed between the tick's start/end events on the Actor stream (Actor kernels + argmax only; excludes queueing before the start event; excludes host overhead).",
+     "tick_total_ms": "wall-clock of the whole tick (Actor call + reward/message bookkeeping + at block end window stack/enqueue for T1).",
+     "b1_trigger_latency_ms": "wall-clock from the start of the trigger tick (t in {24,48,72,96,120}; pause begins) to the action available after the D=8-tick pause (Thinker round runs synchronously at pause-block end on the Actor stream, then the resume Actor tick at t+8 produces the next action). For t=120 (pause block ends at episode end) the resume Actor forward is measured on held-out obs with the fresh belief and is not scored (resume_synthetic=True). Includes Thinker round, message window build, resume Actor tick and host overhead.",
+     "t1_trigger_phase": "ticks whose tick_thinker_inflight flag was True at tick start (a Thinker round was enqueued and not yet completed). Informational; H3 T1 criteria use all actor_samples_ms.",
+     "b1_paused_ticks": "ticks t in B1_PAUSE_TICKS (24..31,48..55,72..79,96..103,120..127): no Actor forward, no action, no score; not in actor_samples_ms; listed in paused_tick_indices. n_paused_ticks counts (episode,tick) positions; missed_action_ticks = n_paused_ticks * batch_episodes.",
+     "actor_waits_for_thinker": "T1: False. Actor tick path never joins the Thinker thread, never waits on the Thinker stream/event, never calls .item()/cpu() on Thinker outputs. The only synchronize in the Actor tick is the Actor end-event sync used to observe action-ready time. Between episodes (not inside any tick) the bench drains Thinker and resets its state."
+    },
+    "percentile_method": "numpy.percentile(a, q, method='linear')"
+   }
+  },
+  {
+   "id": "h3_raw_latency_recompute_matches_reported",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "recomputed per-run p50/p95/p99/mean/max from raw actor_samples_ms for 9 runs; mismatches vs reported stats: 0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "h3_raw_arrays_present",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "raw actor/trigger sample arrays present for every (variant, seed): missing=0",
+   "evidence": {
+    "missing": []
+   }
+  },
+  {
+   "id": "h3_pooled_stats_recomputed_from_raw_samples",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "pooled actor/trigger/nontrigger n,p50,p95,p99,mean,min,max recomputed from raw arrays and compared with reported aggregate.pooled for B0/T1/B1: mismatches=0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "h3_t1_p50_le_1.5x_b0",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "pooled p50(T1)/p50(B0) = 0.3595 (0.3492/0.9712 ms); need <= 1.5",
+   "evidence": {
+    "ratio": 0.3595037059773572,
+    "T1_p50_ms": 0.349150002875831,
+    "B0_p50_ms": 0.9712000100989826,
+    "threshold": 1.5
+   }
+  },
+  {
+   "id": "h3_t1_p95_le_2.0x_b0",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "pooled p95(T1)/p95(B0) = 0.3841 (0.7728/2.0119 ms); need <= 2.0",
+   "evidence": {
+    "ratio": 0.38411813571679887,
+    "T1_p95_ms": 0.7727899901510678,
+    "B0_p95_ms": 2.0118549953622273,
+    "threshold": 2.0
+   }
+  },
+  {
+   "id": "h3_b1_trigger_p50_ge_4x_b0",
+   "group": "H3",
+   "status": "FAIL",
+   "gating": true,
+   "detail": "pooled p50(B1_trigger)/p50(B0) = 0.6936 (0.6736/0.9712 ms); need >= 4.0",
+   "evidence": {
+    "ratio": 0.6936264342549624,
+    "B1_trigger_p50_ms": 0.6736499999533407,
+    "B0_p50_ms": 0.9712000100989826,
+    "threshold": 4.0
+   }
+  },
+  {
+   "id": "h3_per_seed_criteria",
+   "group": "H3",
+   "status": "FAIL",
+   "gating": true,
+   "detail": "same three H3 criteria recomputed within each seed: failures=[{\"seed\": 0, \"criterion\": \"b1_trigger_p50\", \"value\": 1.0238803735087063}, {\"seed\": 1, \"criterion\": \"b1_trigger_p50\", \"value\": 0.7390235497889207}, {\"seed\": 2, \"criterion\": \"b1_trigger_p50\", \"value\": 0.7394692304353135}]",
+   "evidence": {
+    "per_seed_ratios": {
+     "0": {
+      "t1_p50_over_b0_p50": 0.4388494592098835,
+      "t1_p95_over_b0_p95": 0.579647034124568,
+      "b1_trigger_p50_over_b0_p50": 1.0238803735087063
+     },
+     "1": {
+      "t1_p50_over_b0_p50": 0.4569136591421771,
+      "t1_p95_over_b0_p95": 0.3072344712558722,
+      "b1_trigger_p50_over_b0_p50": 0.7390235497889207
+     },
+     "2": {
+      "t1_p50_over_b0_p50": 0.32320723259276024,
+      "t1_p95_over_b0_p95": 0.38177169457325993,
+      "b1_trigger_p50_over_b0_p50": 0.7394692304353135
+     }
+    },
+    "failures": [
+     {
+      "seed": 0,
+      "criterion": "b1_trigger_p50",
+      "value": 1.0238803735087063
+     },
+     {
+      "seed": 1,
+      "criterion": "b1_trigger_p50",
+      "value": 0.7390235497889207
+     },
+     {
+      "seed": 2,
+      "criterion": "b1_trigger_p50",
+      "value": 0.7394692304353135
+     }
+    ]
+   }
+  },
+  {
+   "id": "h3_t1_no_Dx_level_stall",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 tail/trigger-phase: p95(T1)/p95(B0)=0.3841 (<=2.0), p99(T1)/p50(B0)=1.0413 (<4.0), trigger-phase p50(T1)/p50(B0)=0.4736 (<=1.5), max(T1)/p50(B0)=1.4372",
+   "evidence": {
+    "t1_trigger_stats": {
+     "n": 935,
+     "p50": 0.4600000102072954,
+     "p95": 0.9767300027306189,
+     "p99": 1.1681199990562159,
+     "mean": 0.5214611767638067,
+     "min": 0.2027000009547919,
+     "max": 1.395799990859814
+    },
+    "pooled_ratios": {
+     "t1_p50_over_b0_p50": 0.3595037059773572,
+     "t1_p95_over_b0_p95": 0.38411813571679887,
+     "t1_p99_over_b0_p50": 1.041267492480356,
+     "t1_max_over_b0_p50": 1.437191079433326,
+     "b1_trigger_p50_over_b0_p50": 0.6936264342549624,
+     "b1_trigger_p50_over_t1_p50": 1.9293999553335603,
+     "t1_trigger_p50_over_b0_p50": 0.47364086225700636,
+     "t1_trigger_p95_over_b0_p95": 0.4854872766587048
+    }
+   }
+  },
+  {
+   "id": "h3_b1_pause_semantics",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B1 trigger ticks == {episode*128 + 24/48/72/96/120} (50 for 10 eps) and paused ticks == 8 per trigger (400 for 10 eps; missed_action_ticks = 400*batch=12800) for each seed: PASS",
+   "evidence": {
+    "runs": [
+     {
+      "seed": 0,
+      "measured_episodes": 10,
+      "batch_episodes": 32,
+      "trigger_pairs_n": 50,
+      "trigger_pairs_ok": true,
+      "paused_pairs_n": 400,
+      "paused_pairs_ok": true,
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "trigger_samples_n": 50,
+      "actor_samples_n": 880,
+      "nontrigger_samples_n": 880
+     },
+     {
+      "seed": 1,
+      "measured_episodes": 10,
+      "batch_episodes": 32,
+      "trigger_pairs_n": 50,
+      "trigger_pairs_ok": true,
+      "paused_pairs_n": 400,
+      "paused_pairs_ok": true,
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "trigger_samples_n": 50,
+      "actor_samples_n": 880,
+      "nontrigger_samples_n": 880
+     },
+     {
+      "seed": 2,
+      "measured_episodes": 10,
+      "batch_episodes": 32,
+      "trigger_pairs_n": 50,
+      "trigger_pairs_ok": true,
+      "paused_pairs_n": 400,
+      "paused_pairs_ok": true,
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "trigger_samples_n": 50,
+      "actor_samples_n": 880,
+      "nontrigger_samples_n": 880
+     }
+    ]
+   }
+  },
+  {
+   "id": "h3_actor_covers_all_nonpaused_ticks",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B0/T1: one actor sample per measured tick, n_paused_ticks=0, missed_action_ticks=0; B1: actor samples == n_measured_ticks - n_paused_ticks (880 of 1280 per seed), n_paused_ticks=400, missed_action_ticks=12800: PASS",
+   "evidence": {
+    "runs": [
+     {
+      "variant": "B0_reactive",
+      "seed": 0,
+      "actor_samples": 1280,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "ok": true
+     },
+     {
+      "variant": "B0_reactive",
+      "seed": 1,
+      "actor_samples": 1280,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "ok": true
+     },
+     {
+      "variant": "B0_reactive",
+      "seed": 2,
+      "actor_samples": 1280,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "ok": true
+     },
+     {
+      "variant": "T1_async_bidir",
+      "seed": 0,
+      "actor_samples": 1280,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "ok": true
+     },
+     {
+      "variant": "T1_async_bidir",
+      "seed": 1,
+      "actor_samples": 1280,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "ok": true
+     },
+     {
+      "variant": "T1_async_bidir",
+      "seed": 2,
+      "actor_samples": 1280,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 0,
+      "missed_action_ticks": 0,
+      "ok": true
+     },
+     {
+      "variant": "B1_sync_think",
+      "seed": 0,
+      "actor_samples": 880,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "ok": true
+     },
+     {
+      "variant": "B1_sync_think",
+      "seed": 1,
+      "actor_samples": 880,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "ok": true
+     },
+     {
+      "variant": "B1_sync_think",
+      "seed": 2,
+      "actor_samples": 880,
+      "n_measured_ticks": 1280,
+      "n_paused_ticks": 400,
+      "missed_action_ticks": 12800,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "h3_bench_verdict_matches_recompute",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "bench-reported H3 verdict='FAIL'; our independent recompute=FAIL (from raw samples)",
+   "evidence": {
+    "reported": {
+     "formal": true,
+     "shared_gpu": false,
+     "H3": "FAIL",
+     "pooled": "FAIL",
+     "per_seed": {
+      "0": "FAIL",
+      "1": "FAIL",
+      "2": "FAIL"
+     },
+     "all_seeds_pass": false,
+     "criteria_pooled": {
+      "t1_p50_le_1.5x_b0": true,
+      "t1_p95_le_2.0x_b0": true,
+      "t1_no_Dx_stall": true,
+      "b1_trigger_p50_ge_4x_b0": false,
+      "t1_ticks_ge_4x_b0_p50": 0,
+      "t1_ticks_ge_D_x_b0_p50": 0,
+      "t1_max_over_b0_p50": 1.437191079433326,
+      "decision_rule": "H3_overall=PASS iff pooled criteria AND every seed pass: T1 p50<=1.5x B0 p50; T1 p95<=2.0x B0 p95; no D x stall (max T1 < D*p50(B0), 0 ticks >=D*p50(B0)); B1 trigger p50>=4x p50(B0)."
+     }
+    },
+    "recomputed_pass": false
+   }
+  },
+  {
+   "id": "h3_bench_ckpts_exist",
+   "group": "H3",
+   "status": "PASS",
+   "gating": false,
+   "detail": "checkpoints referenced by bench runs exist: all",
+   "evidence": {
+    "missing": []
+   }
+  },
+  {
+   "id": "rt_framed_posthoc_not_primary",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time bench framing: post_hoc=True, preregistered_primary=False, TICK_MS=2.5, verdict.kind='post_hoc_exploratory', verdict.preregistered_H3='FAIL', verdict.H3_realtime_posthoc='PASS' (must be explicitly post-hoc & not primary)",
+   "evidence": {
+    "post_hoc": true,
+    "preregistered_primary": false,
+    "TICK_MS": 2.5,
+    "verdict": {
+     "kind": "post_hoc_exploratory",
+     "H3_realtime_posthoc": "PASS",
+     "preregistered_H3": "FAIL",
+     "preregistered_source": "async_dual_bench.json (compute-only formal run, 21:16; untouched)",
+     "note": "real-time tick-slot latency is POST-HOC exploratory (requested 21:20 after compute-only H3=FAIL was seen); it does NOT replace or relax the preregistered H3=FAIL."
+    }
+   }
+  },
+  {
+   "id": "rt_preregistered_reference_matches_original_compute_only_bench",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "preregistered_reference in the real-time file reproduces the untouched 21:16 compute-only bench (H3=FAIL; pooled ratios identical): {'ref_H3': 'FAIL', 'orig_H3': 'FAIL', 'ref_ratios': {'t1_p50_over_b0_p50': 0.3595037059773572, 't1_p95_over_b0_p95': 0.38411813571679887, 'b1_trigger_p50_over_b0_p50': 0.6936264342549624}, 'orig_ratios': {'t1_p50_over_b0_p50': 0.3595037059773572, 't1_p95_over_b0_p95': 0.38411813571679887, 'b1_trigger_p50_over_b0_p50': 0.6936264342549624}}",
+   "evidence": {
+    "ref_H3": "FAIL",
+    "orig_H3": "FAIL",
+    "ref_ratios": {
+     "t1_p50_over_b0_p50": 0.3595037059773572,
+     "t1_p95_over_b0_p95": 0.38411813571679887,
+     "b1_trigger_p50_over_b0_p50": 0.6936264342549624
+    },
+    "orig_ratios": {
+     "t1_p50_over_b0_p50": 0.3595037059773572,
+     "t1_p95_over_b0_p95": 0.38411813571679887,
+     "b1_trigger_p50_over_b0_p50": 0.6936264342549624
+    }
+   }
+  },
+  {
+   "id": "rt_shared_gpu_false_and_exclusive",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time run exclusivity: shared_gpu=False, enforced=True, other_python_seen=[], gpu_competitors_seen=[], cpu_cotenancy_seen=[], snapshots=11, scan(other python=0, compute apps=0, busy=0)",
+   "evidence": {
+    "shared_gpu": false,
+    "enforced": true,
+    "other_python_seen": [],
+    "gpu_competitors_seen": [],
+    "cpu_cotenancy_seen": [],
+    "n_snapshots": 11,
+    "scan_other_python": 0,
+    "scan_other_compute_apps": 0,
+    "scan_gpu_busy": 0
+   }
+  },
+  {
+   "id": "rt_three_seeds_three_variants",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time runs=9 seeds=[0, 1, 2] variants=['B0_reactive', 'B1_sync_think', 'T1_async_bidir']",
+   "evidence": {
+    "counts": {
+     "B0_reactive": [
+      0,
+      1,
+      2
+     ],
+     "T1_async_bidir": [
+      0,
+      1,
+      2
+     ],
+     "B1_sync_think": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "rt_config_TKD_tick",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time config T=128 K=24 D=8 tick_ms=2.5 (need 128/24/8/2.5)",
+   "evidence": {
+    "config": {
+     "T": 128,
+     "K": 24,
+     "D": 8,
+     "tick_ms": 2.5,
+     "batch_episodes": 32,
+     "measured_episodes": 10,
+     "warmup_episodes": 1
+    }
+   }
+  },
+  {
+   "id": "rt_raw_wall_timestamp_identities",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "per-tick raw wall timestamps for all 10320 actor ticks: slot=idx*TICK; slip=actual_start-slot>=0; compute=action_available-actual_start; response=action_available-slot; actor_response_ms alias; violations=0",
+   "evidence": {
+    "violations": []
+   }
+  },
+  {
+   "id": "rt_clock_pacing_real",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time pacing from raw timestamps: 10320 ticks; slip=actual_start-scheduled_slot (ms): p50=0.0007 p95=0.0033 p99=2.2166 max=12.4910; frac(slip<=0.1ms)=0.9828, frac(slip<=1.0ms)=0.9864, n(slip>1ms)=140 => ticks are really busy-wait aligned to the 2.500 ms slot clock. Per-variant slip: T1 p99=0.0092ms max=0.0935; B1 p99=0.0025ms max=0.4498; B0 p50=0.0005 p95=0.0045 p99=4.9170 max=12.4910 n>1ms=140 (B0's own top-1 MoE compute sometimes exceeds the 2.5ms slot, pushing the NEXT B0 tick start late; response includes that slip, which is conservative against T1/B1)",
+   "evidence": {
+    "overall": {
+     "n": 10320,
+     "p50": 0.000700005330145359,
+     "p95": 0.0032999960239976645,
+     "p99": 2.2165830034646183,
+     "max": 12.491000015870668,
+     "frac_le_0.1ms": 0.9827519379844961,
+     "frac_le_1.0ms": 0.9864341085271318,
+     "n_gt_1.0ms": 140
+    },
+    "by_variant": {
+     "B0_reactive": {
+      "n": 3840,
+      "p50": 0.000500003807246685,
+      "p95": 0.004525005351751907,
+      "p99": 4.9170380142459456,
+      "mean": 0.155795891331915,
+      "min": 0.000300002284348011,
+      "max": 12.491000015870668
+     },
+     "T1_async_bidir": {
+      "n": 3840,
+      "p50": 0.001700012944638729,
+      "p95": 0.003700013621710241,
+      "p99": 0.009200011845678091,
+      "mean": 0.0022839108472301937,
+      "min": 0.00100000761449337,
+      "max": 0.09350001346319914
+     },
+     "B1_sync_think": {
+      "n": 2640,
+      "p50": 0.000600004568696022,
+      "p95": 0.0012999953469261527,
+      "p99": 0.002461004187352968,
+      "mean": 0.001045648412290382,
+      "min": 0.00039998849388211966,
+      "max": 0.4498000052990392
+     }
+    }
+   }
+  },
+  {
+   "id": "rt_t1_trigger_samples_are_inflight_actor_ticks",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "T1: trigger_samples_ms == actor_samples_ms at tick_thinker_inflight=True; nontrigger == complement (exact, 3 seeds): True"
+  },
+  {
+   "id": "rt_b1_trigger_absolute_wall_timestamps",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "B1 triggers from raw absolute perf_counter timestamps: action_available_abs − trigger_slot_start_abs; geometry pause_slots=20ms, resume=trigger+8 slots, slip_resume, actor_resume, true_response=20+slip+compute, compute_only=thinker+actor_resume all consistent; bad=0; t=120 recorded-response uses old wrong slot: 0/30, correct: 30/30",
+   "evidence": {
+    "n": 150,
+    "n_t120_buggy_recorded": 0,
+    "n_t120_correct": 30,
+    "n_issues": 0,
+    "issues": [],
+    "recorded_vs_true_p50": [
+     20.25375000812346,
+     20.25375000812346
+    ]
+   }
+  },
+  {
+   "id": "rt_t120_recorded_response_not_undercounted",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "episode-end trigger t=120: recorded response_ms == true wall diff (action_available_abs − trigger_slot_start_abs) for all 30 triggers: PASS (buggy old-code recordings: 0; corrected in this audit by recomputing from absolute timestamps, so H3 ratios below use the TRUE wall diff)",
+   "evidence": {
+    "n_bug": 0,
+    "n_correct": 30
+   }
+  },
+  {
+   "id": "rt_pooled_and_perseed_stats_recomputed_from_raw",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "recomputed actor/trigger/nontrigger n,p50,p95,p99,mean,min,max from raw samples (B1 trigger corrected to absolute wall diff) and compared with aggregate.pooled/per_seed: mismatches=0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "rt_t1_p50_le_1.5x_b0",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time p50(T1)/p50(B0) = 0.3545 (0.3646 / 1.0285 ms); need <= 1.5",
+   "evidence": {
+    "ratio": 0.35449685023548066,
+    "T1_p50_ms": 0.36460001138038933,
+    "B0_p50_ms": 1.0285000025760382
+   }
+  },
+  {
+   "id": "rt_t1_p95_le_2.0x_b0",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time p95(T1)/p95(B0) = 0.3613 (0.8024 / 2.2208 ms); need <= 2.0",
+   "evidence": {
+    "ratio": 0.36131473916729884,
+    "T1_p95_ms": 0.8024149989068973,
+    "B0_p95_ms": 2.220819999638478
+   }
+  },
+  {
+   "id": "rt_b1_trigger_p50_ge_4x_b0",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time p50(B1 trigger response)/p50(B0 response) = 19.6925 (20.2538 / 1.0285 ms; B1 trigger from TRUE absolute wall timestamps); need >= 4.0",
+   "evidence": {
+    "ratio": 19.692513327559354,
+    "B1_trigger_p50_ms": 20.25375000812346,
+    "B0_p50_ms": 1.0285000025760382,
+    "T1_p50_ms": 0.36460001138038933,
+    "B1_trigger_over_T1_p50": 55.55060168934719
+   }
+  },
+  {
+   "id": "rt_t1_no_Dx_level_stall",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "T1 real-time response: max=1.2839 ms = 1.2483x p50(B0); ticks >=4×p50(B0): 0; ticks >=D×p50(B0): 0; trigger-phase p50=0.5109 ms (0.4967x B0 p50)",
+   "evidence": {
+    "t1_max_ms": 1.2838999973610044,
+    "t1_max_over_b0_p50": 1.248322794501971,
+    "n_ge_4x": 0,
+    "n_ge_Dx": 0
+   }
+  },
+  {
+   "id": "rt_per_seed_criteria",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time criteria recomputed within each seed: all 3 seeds PASS",
+   "evidence": {
+    "per_seed_ratios": {
+     "0": {
+      "t1_p50_over_b0_p50": 0.7787180903295591,
+      "t1_p95_over_b0_p95": 0.5441018253646418,
+      "b1_trigger_p50_over_b0_p50": 29.78269155879056,
+      "t1_max_over_b0_p50": 1.8896165762600343
+     },
+     "1": {
+      "t1_p50_over_b0_p50": 0.28149239982609336,
+      "t1_p95_over_b0_p95": 0.11307743684140432,
+      "b1_trigger_p50_over_b0_p50": 17.553581438705233,
+      "t1_max_over_b0_p50": 1.038523189142416
+     },
+     "2": {
+      "t1_p50_over_b0_p50": 0.343161213797489,
+      "t1_p95_over_b0_p95": 0.45001587608419,
+      "b1_trigger_p50_over_b0_p50": 20.66310206001781,
+      "t1_max_over_b0_p50": 1.2235461902781544
+     }
+    },
+    "failures": []
+   }
+  },
+  {
+   "id": "rt_H3_realtime_posthoc_overall",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "POST-HOC exploratory real-time H3: T1 p50<=1.5x (PASS 0.3545), T1 p95<=2.0x (PASS 0.3613), no D× stall (PASS max 1.2483x), B1 trigger p50>=4x (PASS 19.6925), per-seed 3/3 (PASS) => PASS (preregistered H3 remains FAIL)"
+  },
+  {
+   "id": "rt_reported_verdict_matches_independent_recompute",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "reported verdict H3_realtime_posthoc='PASS', per-seed={'0': 'PASS', '1': 'PASS', '2': 'PASS'}; independent recompute=PASS, per-seed failures=[]",
+   "evidence": {
+    "reported": "PASS",
+    "recomputed_pass": true,
+    "per_seed_failures": []
+   }
+  },
+  {
+   "id": "rt_reported_ratios_match_recompute",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "aggregate.ratios.pooled: T1 ratios match recompute (mismatches=[]); B1 trigger ratio reported=19.6925, recomputed from recorded trigger samples=19.6925, from TRUE absolute timestamps=19.6925",
+   "evidence": {
+    "T1_ratio_mismatches": [],
+    "b1": {
+     "reported": 19.692513327559354,
+     "recomputed_from_true_abs": 19.692513327559354,
+     "recomputed_from_recorded": 19.692513327559354
+    }
+   }
+  },
+  {
+   "id": "rt_compute_only_view_from_same_run_is_FAIL",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "compute-only decomposition from the same real-time run (actor_compute_ms; B1 trigger = thinker+resume compute): T1 p50/p95 = 0.3534/0.4116 x B0; B1 trigger p50 = 0.8156 ms vs B0 p50 1.0252 ms = 0.7955 x (<4 => FAIL); reported H3_compute_only='FAIL'; per-tick compute-only-vs-actor_compute_ms mismatches=0",
+   "evidence": {
+    "recomputed": {
+     "t1_p50_over_b0_p50": 0.35344322981658455,
+     "t1_p95_over_b0_p95": 0.411648207590233,
+     "b1_trigger_p50_over_b0_p50": 0.7955033148615422,
+     "b0_compute_p50_ms": 1.0252000065520406,
+     "b1_trigger_compute_p50_ms": 0.815550003608223
+    },
+    "pass": true,
+    "reported_verdict": "FAIL",
+    "per_tick_mismatches": []
+   }
+  },
+  {
+   "id": "rt_ckpts_real_and_hashes_match",
+   "group": "H3-realtime-posthoc",
+   "status": "PASS",
+   "gating": false,
+   "detail": "real-time bench references the 9 final Phase-1 checkpoints; files exist and ckpt_info.sha256 matches: problems=0",
+   "evidence": {
+    "problems": []
+   }
+  },
+  {
+   "id": "runs_file_present",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "async_dual_runs.json loaded: 15 runs, partial=False, generated_at='2026-12-23T21:14:52+08:00'",
+   "evidence": {
+    "path": "E:\\file\\ai\\survive\\async_dual\\async_dual_runs.json",
+    "sha256": "317234d0373f72c736d4755eea867fb130d6aa279e48ef71bec67c1c73062f24"
+   }
+  },
+  {
+   "id": "runs_15_unique_5x3",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "runs=15 unique cells=15; variants=['B0_reactive', 'B1_sync_think', 'B2a_think2act_only', 'B2b_act2think_only', 'T1_async_bidir']; seeds=[0, 1, 2]; per_episode present=True",
+   "evidence": {
+    "cells": [
+     [
+      "B0_reactive",
+      0
+     ],
+     [
+      "B0_reactive",
+      1
+     ],
+     [
+      "B0_reactive",
+      2
+     ],
+     [
+      "B1_sync_think",
+      0
+     ],
+     [
+      "B1_sync_think",
+      1
+     ],
+     [
+      "B1_sync_think",
+      2
+     ],
+     [
+      "B2a_think2act_only",
+      0
+     ],
+     [
+      "B2a_think2act_only",
+      1
+     ],
+     [
+      "B2a_think2act_only",
+      2
+     ],
+     [
+      "B2b_act2think_only",
+      0
+     ],
+     [
+      "B2b_act2think_only",
+      1
+     ],
+     [
+      "B2b_act2think_only",
+      2
+     ],
+     [
+      "T1_async_bidir",
+      0
+     ],
+     [
+      "T1_async_bidir",
+      1
+     ],
+     [
+      "T1_async_bidir",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "runs_final_not_partial",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "meta.partial=False (must be False for the final frozen file)"
+  },
+  {
+   "id": "config_prereg_TKD_dims",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "model_cfg T=128 K=24 D=8 N_MODES=4 N_FAST=2 ACTOR_IN=10 B0_IN=6 MSG_DIM=6 WINDOW_DIM=48 (prereg: T=128,K=24,D=8; actor in 10; msg 6; window 48)",
+   "evidence": {
+    "model_cfg": {
+     "T": 128,
+     "K": 24,
+     "D": 8,
+     "N_MODES": 4,
+     "N_FAST": 2,
+     "H_A": 48,
+     "H_T": 64,
+     "H_S": 32,
+     "E_EXPERTS": 5,
+     "H0": 172,
+     "ACTOR_IN": 10,
+     "B0_IN": 6,
+     "MSG_DIM": 6,
+     "WINDOW_DIM": 48,
+     "GUIDE_DIM": 4,
+     "B1_PAUSE_BLOCKS": [
+      3,
+      6,
+      9,
+      12,
+      15
+     ],
+     "param_pad_policy": "B0 = top-1 MoE E=5,H0=172,gate + param_pad=1165 unused zeros; total params == T1 exactly; active FLOPs aligned (see flops)",
+     "message": "m_A2T = [onehot(y,4), r_slow, surprise] (6); T2A guidance = belief logits (4)"
+    }
+   }
+  },
+  {
+   "id": "metrics_recomputed_from_per_episode_arrays",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "recomputed score/fast/slow/both/missed/noguide/outdated/stale(+score_sd_episodes) for 15 runs from 1000 per-episode values each; mismatches vs reported fields (>1.2e-6; arrays are stored rounded to 6 decimals): 0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "per_episode_metric_identities",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "per-episode identities over 15x1000 episodes: score=0.30*fast+0.70*slow (max abs err), both<=min(fast,slow), stale=noguide+outdated; problems=0",
+   "evidence": {
+    "problems": []
+   }
+  },
+  {
+   "id": "h1_t1_gt_b0_3of3",
+   "group": "H1",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 score > B0 score strictly on 3/3 seeds: s0 +0.1818, s1 +0.1849, s2 +0.1800",
+   "evidence": {
+    "per_seed": {
+     "0": {
+      "T1": 0.833449,
+      "B0": 0.651641,
+      "B1": 0.623466,
+      "T1_minus_B0": 0.181809,
+      "T1_minus_B1": 0.209983,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     },
+     "1": {
+      "T1": 0.832388,
+      "B0": 0.647517,
+      "B1": 0.620918,
+      "T1_minus_B0": 0.184871,
+      "T1_minus_B1": 0.21147,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     },
+     "2": {
+      "T1": 0.831278,
+      "B0": 0.651269,
+      "B1": 0.620218,
+      "T1_minus_B0": 0.180009,
+      "T1_minus_B1": 0.21106,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     }
+    }
+   }
+  },
+  {
+   "id": "h1_t1_gt_b1_3of3",
+   "group": "H1",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 score > B1 score strictly on 3/3 seeds: s0 +0.2100, s1 +0.2115, s2 +0.2111",
+   "evidence": {
+    "per_seed": {
+     "0": {
+      "T1": 0.833449,
+      "B0": 0.651641,
+      "B1": 0.623466,
+      "T1_minus_B0": 0.181809,
+      "T1_minus_B1": 0.209983,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     },
+     "1": {
+      "T1": 0.832388,
+      "B0": 0.647517,
+      "B1": 0.620918,
+      "T1_minus_B0": 0.184871,
+      "T1_minus_B1": 0.21147,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     },
+     "2": {
+      "T1": 0.831278,
+      "B0": 0.651269,
+      "B1": 0.620218,
+      "T1_minus_B0": 0.180009,
+      "T1_minus_B1": 0.21106,
+      "T1_gt_B0": true,
+      "T1_gt_B1": true
+     }
+    }
+   }
+  },
+  {
+   "id": "h1_mean_T1_minus_B0_ge_5pp",
+   "group": "H1",
+   "status": "PASS",
+   "gating": true,
+   "detail": "mean(T1-B0) = +0.1822 = +18.22pp (sd across seeds 0.25pp); need >= +5.00pp",
+   "evidence": {
+    "mean": 0.1822297763333333,
+    "sd": 0.002458062073220323
+   }
+  },
+  {
+   "id": "h1_mean_T1_minus_B1_ge_5pp",
+   "group": "H1",
+   "status": "PASS",
+   "gating": true,
+   "detail": "mean(T1-B1) = +0.2108 = +21.08pp (sd across seeds 0.08pp); need >= +5.00pp",
+   "evidence": {
+    "mean": 0.210837794,
+    "sd": 0.0007683239803930246
+   }
+  },
+  {
+   "id": "H1_overall",
+   "group": "H1",
+   "status": "PASS",
+   "gating": true,
+   "detail": "H1 closed-loop win: 3/3 seeds T1>B0 & T1>B1 AND mean(T1-B0)>=5pp AND mean(T1-B1)>=5pp => PASS"
+  },
+  {
+   "id": "h2_t1_gt_b2a_3of3",
+   "group": "H2",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 score > B2a score strictly on 3/3 seeds: s0 +0.1425, s1 +0.1421, s2 +0.1381 (mean gap +14.09pp)",
+   "evidence": {
+    "per_seed": {
+     "0": {
+      "T1": 0.833449,
+      "B2a": 0.690945,
+      "B2b": 0.651034,
+      "T1_minus_B2a": 0.142505,
+      "T1_minus_B2b": 0.182416,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     },
+     "1": {
+      "T1": 0.832388,
+      "B2a": 0.690239,
+      "B2b": 0.649021,
+      "T1_minus_B2a": 0.142149,
+      "T1_minus_B2b": 0.183367,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     },
+     "2": {
+      "T1": 0.831278,
+      "B2a": 0.693154,
+      "B2b": 0.648775,
+      "T1_minus_B2a": 0.138124,
+      "T1_minus_B2b": 0.182503,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     }
+    }
+   }
+  },
+  {
+   "id": "h2_t1_gt_b2b_3of3",
+   "group": "H2",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 score > B2b score strictly on 3/3 seeds: s0 +0.1824, s1 +0.1834, s2 +0.1825 (mean gap +18.28pp)",
+   "evidence": {
+    "per_seed": {
+     "0": {
+      "T1": 0.833449,
+      "B2a": 0.690945,
+      "B2b": 0.651034,
+      "T1_minus_B2a": 0.142505,
+      "T1_minus_B2b": 0.182416,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     },
+     "1": {
+      "T1": 0.832388,
+      "B2a": 0.690239,
+      "B2b": 0.649021,
+      "T1_minus_B2a": 0.142149,
+      "T1_minus_B2b": 0.183367,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     },
+     "2": {
+      "T1": 0.831278,
+      "B2a": 0.693154,
+      "B2b": 0.648775,
+      "T1_minus_B2a": 0.138124,
+      "T1_minus_B2b": 0.182503,
+      "T1_gt_B2a": true,
+      "T1_gt_B2b": true
+     }
+    }
+   }
+  },
+  {
+   "id": "H2_overall",
+   "group": "H2",
+   "status": "PASS",
+   "gating": true,
+   "detail": "H2 bidirectional necessity: 3/3 seeds T1>B2a and T1>B2b => PASS"
+  },
+  {
+   "id": "schedule_diagnostics_per_episode_structure",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "per-episode tick-accounting recomputed from arrays: B1 missed=40,noguide=24,outdated=0,stale=24; T1 0/8/40/48; B2a 0/16/72/88; B2b 0/128/0/128; B0 0; mismatches=0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "config_train_budget_identical",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "all 15 runs carry the same train_cfg as meta: optimizer='AdamW' steps=400 batch=128 lr=0.0015 wd=0.01 warmup=20 schedule='cosine' lambda=0.5; per-run deviations=0",
+   "evidence": {
+    "train_cfg": {
+     "optimizer": "AdamW",
+     "steps": 400,
+     "batch_size": 128,
+     "lr": 0.0015,
+     "weight_decay": 0.01,
+     "grad_clip": 1.0,
+     "warmup": 20,
+     "schedule": "cosine",
+     "min_lr_ratio": 0.05,
+     "lambda_belief": 0.5,
+     "loss": "CE_fast + CE_slow + lambda*CE_belief (mean over ticks / rounds; lambda=0.5)",
+     "data_seed_base": 20261223,
+     "data_seed_stride": 10000
+    },
+    "deviations": []
+   }
+  },
+  {
+   "id": "config_test_fixed",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "test_cfg episodes=1000 seed_base=700000 batch_size=250 on all runs; per-run deviations=0",
+   "evidence": {
+    "test_cfg": {
+     "episodes": 1000,
+     "seed_base": 700000,
+     "batch_size": 250
+    },
+    "deviations": []
+   }
+  },
+  {
+   "id": "seeds_train_test_dev_disjoint",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "training generator seeds [(20261223, 20261622), (20271223, 20271622), (20281223, 20281622)]; test (700000, 700003); dev (800000, 800000); overlaps=[]; per-run data_seeds deviations=0",
+   "evidence": {
+    "train_ranges": [
+     [
+      20261223,
+      20261622
+     ],
+     [
+      20271223,
+      20271622
+     ],
+     [
+      20281223,
+      20281622
+     ]
+    ],
+    "test_range": [
+     700000,
+     700003
+    ],
+    "dev_range": [
+     800000,
+     800000
+    ],
+    "overlaps": [],
+    "data_seed_deviations": []
+   }
+  },
+  {
+   "id": "prereg_P_recorded_and_consistent",
+   "group": "runs",
+   "status": "PASS",
+   "gating": true,
+   "detail": "§P record found (4835 chars); frozen-config tokens: {'has_section_len>=300': True, 'T=128': True, 'K=24': True, 'D=8': True, 'steps=400': True, 'lr_recorded': True, 'lambda=0.5': True, 'seeds 0/1/2': True, 'E=5': True, 'H0=172': True, 'param_pad=1165': True, '3 seeds mentioned': True, 'pilot adjustment/decision recorded': True}",
+   "evidence": {
+    "requirements": {
+     "has_section_len>=300": true,
+     "T=128": true,
+     "K=24": true,
+     "D=8": true,
+     "steps=400": true,
+     "lr_recorded": true,
+     "lambda=0.5": true,
+     "seeds 0/1/2": true,
+     "E=5": true,
+     "H0=172": true,
+     "param_pad=1165": true,
+     "3 seeds mentioned": true,
+     "pilot adjustment/decision recorded": true
+    },
+    "section_head": "## §P Phase 0 Sanity Gate 与冻结记录（2026-12-23 21:10，post-fix）\n\n> 本节为 Phase 0 运行后回填；预注册正文 §0–§6 未因结果修改。运行时间线：20:47 写定 prereg；20:55–21:05 实现 `async_dual.py`；21:07 首轮 pilot（pre-detach）完成；21:08–21:09 修 BPTT detach / gate 符号 / flops 注释；21:09–21:10 重跑正式 pilot（post-fix，PASS 8/8）；21:10 起 Phase 1。旧 pre-detach pilot 留档 `async_dual_pilot_pre_detach.*`（旧 ckpt 名带 `_pre_detach`），**不作正式 Phase 0/1 证据**。\n\n### P.1 解析/理想参考（`async_dual_analytic.py/.json`；Bayes ideal 为 5000 episodes 模拟）\n- **B0_reactive 解析上限**：`0.30·1 + 0.70·0.5 = 0.65 < 0.70`（单 tick `y∈{y,y−1}` 各半；B0 严格只看当前 `o_t`）。\n- **Oracle**：`1.00 > 0.95`（test 1000 实测 1.0000）。\n- **B1_sync_think**：周期公式 `(K−D)/K = 16/24 = 0.6667`（仅 per-segment 公式）；**T=128 实际 5 个 trigger → 40 paused ticks → 绝对 fast cap `88/128 = 0.6875`**；再计入 blocks 0–2 无 guidance（slow 先验/单 tick）与 pause 后 Bayesian slow≈.9963，**schedule-aware ideal ≈ .6219**；实测 .6235，吻合。\n- **T1 参考**：仅用 belief（stale 时不用当前 y）的 Bayes 模拟 T1≈.7462；**Actor 同时用当前 y + stale guidance 的最优上界**（dual-runner 解析）T1≈.8688、B2a≈.7594、B2b≈.65；T1 实测 .8334；B2b 实测 .6510≈B0 .6516（T→A=0 后回到 reactive）。\n- 说明：以上理想值为参考/上界，**不是达标线**；H1/H2/H3 判据以 §3 为准。\n\n### P.2 首轮 pilot（pre-detach）与修正\n- 21:07 首轮 5 变体 seed0（400 步）：T1 .8328 / B0 .6516 / B1 .6234 / B2a .6929 / B2b .6510；gate 仅因 `T1−B1` 符号写反显示 FAIL。\n- 独立审计（dual-auditor）发现：`Thinker.forward`/`forward_episodes` 未 detach `history`/`state_k` → **跨轮 BPTT，违反 §2.1**（docstring 声称 detached 但代码未 detach；各 Thinker 变体同受，比较仍内部公平，但不能带病进 Phase1）。\n- 修正：`Thinker.forward` 内 `hist = history.detach()`、`prev_in = state_k.detach()`；返回的 `history_new` 仍由当前轮 `s_k` 组成（`s_k` 对当前轮参数可导，供当前轮梯度；下一轮再 detach）→ 每轮只对当前轮参数反传，无跨轮 BPTT；state 仍跨轮递推/历史仍增长。gate 改 `T1−B1 ≥ +3pp`；flops 旧注释更新为 E=5/H0=172/pad=1165；旧 pilot 留档。\n- 修正后正式 pilot（post-fix）与 pre-detach 几乎一致（≤0.2pp），说明 BPTT 不是本任务结果来源；正式结果只用 post-fix。\n\n### P.3 正式 Phase 0（post-fix；seed0，400 步，test 1000 episodes）\n| variant | score | fast_acc | slow_acc | both_acc | missed | stale | noguide | outdated | belief_acc |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| B0_reactive | 0.6516 | 1.0000 | 0.5023 | 0.5023 | 0 | 0 | 0 | 0 | — |\n| B1_sync_think | 0.6235 | 0.6875 | 0.5960 | 0.5960 | 40 | 24 | 24 | 0 | 0.9980 |\n| B2a_think2act_only | 0.6909 | 1.0000 | 0.5585 | 0.5585 | 0 | 88 | 16 | 72 | 0.9985 |\n| B2b_act2think_only | 0.6510 | 1.0000 | 0.5015 | 0.5015 | 0 | 128 | 128 | 0 | 0.9985 |\n| **T1_async_bidir** | **0.8334** | 1.0000 | 0.7621 | 0.7621 | 0 | 48 | 8 | 40 | 0.9985 |\n\n- **Gate 8/8 PASS**：B0 .6516<.70；Oracle 1.0>.95；B1 .6235≤.70 且 missed=40；T1 missed=0；T1>B0（+18.18pp）；T1−B1=+20.99pp≥3pp；所有指标 finite。\n- **分方向余量（pilot，仅 sanity）**：T1−B2a=+14.25pp；T1−B2b=+18.24pp。\n- 结论：任务难度与信号均落在 target 区间；**不调环境参数、不调超参迭代**。\n\n### P.4 冻结配置（Phase 1 与 formal pilot 相同；不做 per-variant 调参）\n- 环境：`T=128,K=24,D=8`；`g∈{0..3}` 段内恒定、5 次切换；`f_t∈{0,1}`；`y_t=(g_t+n_t) mod 4, n_t∈{0,1}`；`score=0.30·fast+0.70·slow`；B1 pause blocks `{3,6,9,12,15}`（40 ticks）。\n- 模型：Actor `H_A=48`；Thinker `H_T=64,H_S=32`；B0 reactive top-1 MoE `E=5,H0=172,param_pad=1165`（raw 11245 + pad 1165 = **1"
+   }
+  },
+  {
+   "id": "analytic_bounds_match_prereg",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "independent enumeration: B0* = 0.650000 (prereg .65; < .70), Oracle = 1.000000 (> .95), B1 per-segment formula (K-D)/K = 0.666667; B1 exact T=128 5-trigger cap = 0.687500; T1 coarse UB exact schedule = 0.781250 vs per-segment formula 0.766667; runs.meta.baselines.analytic matches prereg=True",
+   "evidence": {
+    "our_enumeration": {
+     "T": 128,
+     "K": 24,
+     "D": 8,
+     "w_fast": 0.3,
+     "w_slow": 0.7,
+     "b0": {
+      "bruteforce_over_all_deterministic_reactive_policies": 0.6500000000000001,
+      "best_policy": {
+       "fast_map": [
+        0,
+        1
+       ],
+       "slow_map": [
+        0,
+        0,
+        1,
+        2
+       ]
+      },
+      "slow_posterior_P(g|y)": {
+       "0": {
+        "0": 0.5,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.5
+       },
+       "1": {
+        "0": 0.5,
+        "1": 0.5,
+        "2": 0.0,
+        "3": 0.0
+       },
+       "2": {
+        "0": 0.0,
+        "1": 0.5,
+        "2": 0.5,
+        "3": 0.0
+       },
+       "3": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5,
+        "3": 0.5
+       }
+      },
+      "slow_best_conditional": 0.5,
+      "closed_form": 0.6499999999999999,
+      "prereg_value": 0.65,
+      "below_0.70": true
+     },
+     "oracle": {
+      "value": 1.0,
+      "prereg_value": 1.0,
+      "above_0.95": true
+     },
+     "b1": {
+      "triggers": [
+       24,
+       48,
+       72,
+       96,
+       120
+      ],
+      "paused_ticks_per_episode": 40,
+      "paused_fraction": 0.3125,
+      "exact_upper_bound_T128_5_triggers": 0.6875,
+      "prereg_per_segment_formula_1_minus_D_over_K": 0.6666666666666667,
+      "prereg_value": 0.6666666666666666,
+      "below_0.70": true
+     },
+     "t1": {
+      "coarse_ub_exact_schedule": 0.78125,
+      "coarse_ub_per_segment_formula": 0.7666666666666667
+     }
+    }
+   }
+  },
+  {
+   "id": "oracle_empirical_per_tick_rule",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "per-tick Oracle rule a_fast=f_t, a_slow=g_t over 1000 test episodes: independent recompute score=1.000000 fast=1.000000 slow=1.000000 both=1.000000 (need > .95; prereg analytic 1.0); runs.meta reported score=1.000000 fast=1.000000 slow=1.000000 both=1.000000",
+   "evidence": {
+    "independent": {
+     "fast_acc": 1.0,
+     "slow_acc": 1.0,
+     "both_acc": 1.0,
+     "score": 1.0,
+     "rule": "a_fast=f_t, a_slow=g_t -> r_t=1 every tick"
+    },
+    "reported": {
+     "fast_acc": 1.0,
+     "slow_acc": 1.0,
+     "both_acc": 1.0,
+     "score": 1.0
+    },
+    "rule": "Oracle counts every tick as correct on both heads: a_fast=f_t, a_slow=g_t (analytic_baselines L1015-1018 increment bs*T for fast/slow/both); no model involved."
+   }
+  },
+  {
+   "id": "b0_bayes_reference_recomputed",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "independent Bayes-reactive policy (a_fast=f_t, a_slow=y_t) on the same 1000 test episodes: score=0.650082 fast=1.000000 slow=0.500117 (generator device=cuda; torch.Generator is device-specific, so exact episodes match only on the same device); runs.meta reported score=0.650082 slow=0.500117; theory 0.30+0.70*0.5=0.65",
+   "evidence": {
+    "independent": {
+     "fast_acc": 1.0,
+     "slow_acc": 0.5001171875,
+     "both_acc": 0.5001171875,
+     "score": 0.65008203125,
+     "slow_y_minus1_acc": 0.4998828125,
+     "rule": "a_fast=f_t, a_slow=y_t (or y-1); P(g=y|y)=P(g=y-1|y)=1/2 -> slow .5"
+    },
+    "reported": {
+     "fast_acc": 1.0,
+     "slow_acc": 0.5001171875,
+     "both_acc": 0.5001171875,
+     "score": 0.65008203125
+    }
+   }
+  },
+  {
+   "id": "b0_trained_below_0.70",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "trained B0 closed-loop test score per seed = ['0.6516', '0.6475', '0.6513']; all < 0.70: True",
+   "evidence": {
+    "scores": [
+     0.65164059,
+     0.6475171350000001,
+     0.651268707
+    ]
+   }
+  },
+  {
+   "id": "b0_trained_consistent_with_reactive_cap",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B0 trained score ['0.6516', '0.6475', '0.6513'] vs analytic cap 0.65 (+<=0.006 sampling tolerance) and test Bayes-reactive 0.6501; fast_acc ['1.0000', '1.0000', '1.0000'] (reactive fast cue ~1.0); slow_acc ['0.5023', '0.4965', '0.5018'] (~0.5 = single-tick y posterior)",
+   "evidence": {
+    "scores": [
+     0.65164059,
+     0.6475171350000001,
+     0.651268707
+    ],
+    "fast": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slow": [
+     0.5023437359999999,
+     0.496453135,
+     0.501812505
+    ]
+   }
+  },
+  {
+   "id": "b1_trained_le_0.70",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "trained B1 closed-loop test score per seed = ['0.6235', '0.6209', '0.6202']; all <= 0.70: True (prereg says B1 empirical <= 0.70)",
+   "evidence": {
+    "scores": [
+     0.623466467,
+     0.6209179659999999,
+     0.620217946
+    ]
+   }
+  },
+  {
+   "id": "b1_trained_consistent_with_bounds",
+   "group": "baselines",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B1 per-seed score ['0.6235', '0.6209', '0.6202']: exact T=128 cap 88/128=0.687500 (miss 40 ticks), prereg per-segment formula 16/24=0.666667; schedule-aware ideal (64 current->1.0, 24 zero-guidance->0.65, 40 missed->0) = 0.621875; B1 fast_acc ['0.6875', '0.6875', '0.6875'] (<=88/128=0.687500), slow_acc ['0.5960', '0.5924', '0.5914']; missed/episode ['40.0', '40.0', '40.0']",
+   "evidence": {
+    "scores": [
+     0.623466467,
+     0.6209179659999999,
+     0.620217946
+    ],
+    "missed": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "fast": [
+     0.6875,
+     0.6875,
+     0.6875
+    ],
+    "slow": [
+     0.596023429,
+     0.5923828109999999,
+     0.5913827979999999
+    ],
+    "exact_cap_88_over_128": 0.6875,
+    "prereg_formula_16_over_24": 0.6666666666666666,
+    "schedule_aware_ideal": 0.621875
+   }
+  },
+  {
+   "id": "ckpts_present_and_identify_run",
+   "group": "params",
+   "status": "PASS",
+   "gating": true,
+   "detail": "loaded 15 checkpoints; missing/mismatched=0",
+   "evidence": {
+    "missing": [],
+    "files": {
+     "B0_reactive_s0": "async_dual_ckpt_B0_reactive_s0.pt",
+     "B0_reactive_s1": "async_dual_ckpt_B0_reactive_s1.pt",
+     "B0_reactive_s2": "async_dual_ckpt_B0_reactive_s2.pt",
+     "B1_sync_think_s0": "async_dual_ckpt_B1_sync_think_s0.pt",
+     "B1_sync_think_s1": "async_dual_ckpt_B1_sync_think_s1.pt",
+     "B1_sync_think_s2": "async_dual_ckpt_B1_sync_think_s2.pt",
+     "B2a_think2act_only_s0": "async_dual_ckpt_B2a_think2act_only_s0.pt",
+     "B2a_think2act_only_s1": "async_dual_ckpt_B2a_think2act_only_s1.pt",
+     "B2a_think2act_only_s2": "async_dual_ckpt_B2a_think2act_only_s2.pt",
+     "B2b_act2think_only_s0": "async_dual_ckpt_B2b_act2think_only_s0.pt",
+     "B2b_act2think_only_s1": "async_dual_ckpt_B2b_act2think_only_s1.pt",
+     "B2b_act2think_only_s2": "async_dual_ckpt_B2b_act2think_only_s2.pt",
+     "T1_async_bidir_s0": "async_dual_ckpt_T1_async_bidir_s0.pt",
+     "T1_async_bidir_s1": "async_dual_ckpt_T1_async_bidir_s1.pt",
+     "T1_async_bidir_s2": "async_dual_ckpt_T1_async_bidir_s2.pt"
+    }
+   }
+  },
+  {
+   "id": "param_counts_from_ckpts_match_runs",
+   "group": "params",
+   "status": "PASS",
+   "gating": true,
+   "detail": "state_dict numel summed from the 15 .pt files equals runs params_total/params_actor/params_thinker/params_param_pad; mismatches=0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "param_shapes_identical_T1_B1_B2a_B2b",
+   "group": "params",
+   "status": "PASS",
+   "gating": true,
+   "detail": "named-parameter shape maps (from ckpt state_dicts) identical for T1/B1/B2a/B2b across all 3 seeds: differing maps=0; T1 param groups: actor=822 thinker=11588 total=12410",
+   "evidence": {
+    "shape_bad": [],
+    "T1_shapes": {
+     "actor.fc1.weight": [
+      48,
+      10
+     ],
+     "actor.fc1.bias": [
+      48
+     ],
+     "actor.fc2.weight": [
+      6,
+      48
+     ],
+     "actor.fc2.bias": [
+      6
+     ],
+     "thinker.enc1.weight": [
+      64,
+      48
+     ],
+     "thinker.enc1.bias": [
+      64
+     ],
+     "thinker.enc2.weight": [
+      32,
+      64
+     ],
+     "thinker.enc2.bias": [
+      32
+     ],
+     "thinker.wq.weight": [
+      32,
+      32
+     ],
+     "thinker.wk.weight": [
+      32,
+      32
+     ],
+     "thinker.wv.weight": [
+      32,
+      32
+     ],
+     "thinker.wo.weight": [
+      32,
+      32
+     ],
+     "thinker.ln.weight": [
+      32
+     ],
+     "thinker.ln.bias": [
+      32
+     ],
+     "thinker.ws.weight": [
+      32,
+      64
+     ],
+     "thinker.ws.bias": [
+      32
+     ],
+     "thinker.wb.weight": [
+      4,
+      32
+     ],
+     "thinker.wb.bias": [
+      4
+     ]
+    },
+    "actor_param_names": [
+     "actor.fc1.bias",
+     "actor.fc1.weight",
+     "actor.fc2.bias",
+     "actor.fc2.weight"
+    ],
+    "thinker_param_names": [
+     "thinker.enc1.bias",
+     "thinker.enc1.weight",
+     "thinker.enc2.bias",
+     "thinker.enc2.weight",
+     "thinker.ln.bias",
+     "thinker.ln.weight",
+     "thinker.wb.bias",
+     "thinker.wb.weight",
+     "thinker.wk.weight",
+     "thinker.wo.weight",
+     "thinker.wq.weight",
+     "thinker.ws.bias",
+     "thinker.ws.weight",
+     "thinker.wv.weight"
+    ]
+   }
+  },
+  {
+   "id": "param_shapes_same_across_seeds_per_variant",
+   "group": "params",
+   "status": "PASS",
+   "gating": true,
+   "detail": "for each variant the state_dict shape map is identical across seeds 0/1/2: PASS",
+   "evidence": {
+    "bad": []
+   }
+  },
+  {
+   "id": "param_b0_within_0.5pct_of_T1",
+   "group": "params",
+   "status": "PASS",
+   "gating": true,
+   "detail": "per-seed |params(B0)-params(T1)|/params(T1): ['0.0000%', '0.0000%', '0.0000%'] (need <= 0.5%); B0 = raw 11245 + param_pad 1165",
+   "evidence": {
+    "per_seed": [
+     {
+      "seed": 0,
+      "B0": 12410,
+      "T1": 12410,
+      "rel_diff": 0.0
+     },
+     {
+      "seed": 1,
+      "B0": 12410,
+      "T1": 12410,
+      "rel_diff": 0.0
+     },
+     {
+      "seed": 2,
+      "B0": 12410,
+      "T1": 12410,
+      "rel_diff": 0.0
+     }
+    ],
+    "raw_params": 11245,
+    "pad_params": 1165
+   }
+  },
+  {
+   "id": "b0_param_pad_unused",
+   "group": "params",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B0 ckpt s0: param_pad shape=[1165], all_zero=True, requires_grad=False; actor logits on 65536 test inputs unchanged after replacing param_pad with random values (max abs diff=0) => truly unused",
+   "evidence": {
+    "shape": [
+     1165
+    ],
+    "all_zero": true,
+    "requires_grad": false,
+    "n_inputs": 65536,
+    "max_abs_diff": 0.0,
+    "unused": true
+   }
+  },
+  {
+   "id": "flops_recomputed_from_param_shapes",
+   "group": "flops",
+   "status": "PASS",
+   "gating": true,
+   "detail": "independent FLOPs from ckpt weight shapes (Linear: 2*in*out+out; attn per key: 2*H_S dot + 2*H_S V-sum; MoE: gate + 1 expert; pad 0): T1/B2a/B2b per-tick=4574.5 per-ep=585536.0; B1 per-tick=1998.3 per-ep=255780.0; B0 per-tick=4371.0 per-ep=559488.0; runs-field mismatches=0, flops.json mismatches=0",
+   "evidence": {
+    "recomputed": {
+     "B0_reactive": {
+      "flops_actor_per_tick": 4371.0,
+      "flops_thinker_per_round_avg": 0.0,
+      "flops_per_episode": 559488.0,
+      "flops_per_tick_avg": 4371.0,
+      "gate": 65,
+      "one_expert": 4306,
+      "n_experts": 5,
+      "actor_calls": 128,
+      "thinker_rounds": 0
+     },
+     "T1_async_bidir": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23876.0,
+      "flops_per_episode": 585536.0,
+      "flops_per_tick_avg": 4574.5,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 128,
+      "thinker_rounds": 16,
+      "keys": 120
+     },
+     "B2a_think2act_only": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23876.0,
+      "flops_per_episode": 585536.0,
+      "flops_per_tick_avg": 4574.5,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 128,
+      "thinker_rounds": 16,
+      "keys": 120
+     },
+     "B2b_act2think_only": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23876.0,
+      "flops_per_episode": 585536.0,
+      "flops_per_tick_avg": 4574.5,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 128,
+      "thinker_rounds": 16,
+      "keys": 120
+     },
+     "B1_sync_think": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23172.0,
+      "flops_per_episode": 255780.0,
+      "flops_per_tick_avg": 1998.28125,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 88,
+      "thinker_rounds": 5,
+      "keys": 10
+     }
+    },
+    "run_mismatches": [],
+    "flops_json_mismatches": []
+   }
+  },
+  {
+   "id": "flops_b0_aligned_within_10pct_of_T1",
+   "group": "flops",
+   "status": "PASS",
+   "gating": true,
+   "detail": "active FLOPs/tick B0=4371.0 vs T1=4574.5 (Actor 1590.0 + Thinker/round 23876.00 / D=8): B0/T1=0.9555, deviation=4.45% (target <=10%; B0 is LOWER (favourable to B0)); B1=1998.3 (lower: 88 Actor ticks + 5 Thinker rounds); B2a/B2b=4574.5; B0/T1 params diff=0.0000%",
+   "evidence": {
+    "B0": 4371.0,
+    "T1": 4574.5,
+    "B1": 1998.28125,
+    "rel_dev": 0.04448573614602689,
+    "recomputed": {
+     "B0_reactive": {
+      "flops_actor_per_tick": 4371.0,
+      "flops_thinker_per_round_avg": 0.0,
+      "flops_per_episode": 559488.0,
+      "flops_per_tick_avg": 4371.0,
+      "gate": 65,
+      "one_expert": 4306,
+      "n_experts": 5,
+      "actor_calls": 128,
+      "thinker_rounds": 0
+     },
+     "T1_async_bidir": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23876.0,
+      "flops_per_episode": 585536.0,
+      "flops_per_tick_avg": 4574.5,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 128,
+      "thinker_rounds": 16,
+      "keys": 120
+     },
+     "B2a_think2act_only": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23876.0,
+      "flops_per_episode": 585536.0,
+      "flops_per_tick_avg": 4574.5,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 128,
+      "thinker_rounds": 16,
+      "keys": 120
+     },
+     "B2b_act2think_only": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23876.0,
+      "flops_per_episode": 585536.0,
+      "flops_per_tick_avg": 4574.5,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 128,
+      "thinker_rounds": 16,
+      "keys": 120
+     },
+     "B1_sync_think": {
+      "flops_actor_per_tick": 1590.0,
+      "flops_thinker_per_round_avg": 23172.0,
+      "flops_per_episode": 255780.0,
+      "flops_per_tick_avg": 1998.28125,
+      "fixed_per_round": 22916,
+      "per_key": 128,
+      "actor_calls": 88,
+      "thinker_rounds": 5,
+      "keys": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "flops_json_notes_factually_consistent",
+   "group": "flops",
+   "status": "PASS",
+   "gating": true,
+   "detail": "flops.json notes: stale '34 unused param_pad'/'8 experts' text present=False; correct '1165' and 'E=5/5 experts' present=True",
+   "evidence": {
+    "notes": "B0 = reactive top-1 MoE: E=5 experts, H0=172, gate Linear(6,5), + param_pad=1165 unused zero vector (requires_grad=False, 0 FLOPs). Raw B0 params 11245 + pad 1165 = 12410 == T1 params exactly (0.0% diff). B0 active FLOPs/tick = 4371 (gate 65 + one expert 4306) vs T1 = 4574.5 (Actor 1590 + Thinker 23876/8). B0/T1 = 95.6% (-4.4%), within +-10%: active FLOPs aligned with exact param alignment. (Pure 2*MACs without bias: 4188 vs 4508 = 92.9%, -7.1%, also within +-10%.) B1 has lower average FLOPs/tick (1998.3) because 40/128 ticks are paused (no Actor compute; the Thinker runs 5 rounds during pauses). flops_per_tick_avg = flops_per_episode / 128 (schedule-averaged over all ticks incl. missed for B1). param_pad is an unused zero vector, counted in params_total, 0 FLOPs. FlopCounterMode cross-check matches the analytical count exactly for Actor and the zero-history Thinker dense part; see flop_counter_crosscheck for the per-op caveat on attention over history."
+   }
+  },
+  {
+   "id": "flops_json_params_match_runs_and_ckpts",
+   "group": "flops",
+   "status": "PASS",
+   "gating": true,
+   "detail": "flops.json param_shapes/param_counts match ckpt state_dict shapes and runs param fields: problems=0",
+   "evidence": {
+    "problems": []
+   }
+  },
+  {
+   "id": "pilot_postfix_gate_passed_8of8",
+   "group": "provenance",
+   "status": "PASS",
+   "gating": true,
+   "detail": "async_dual_pilot.json phase0_gate.passed=True; checks=8; all pass=True (B0_score_lt_0.70=True, Oracle_gt_0.95=True, B1_score_le_0.70=True, B1_missed_structure=True, T1_missed_zero=True, T1_gt_B0=True, T1_minus_B1_ge_0.03=True, no_nan=True)",
+   "evidence": {
+    "checks": {
+     "B0_score_lt_0.70": {
+      "pass": true,
+      "detail": "B0 score=0.6516"
+     },
+     "Oracle_gt_0.95": {
+      "pass": true,
+      "detail": "oracle=1.0000 (analytic 1.0)"
+     },
+     "B1_score_le_0.70": {
+      "pass": true,
+      "detail": "B1 score=0.6235 (prereg upper 0.6667)"
+     },
+     "B1_missed_structure": {
+      "pass": true,
+      "detail": "B1 missed_ticks=40.0 (expected 40)"
+     },
+     "T1_missed_zero": {
+      "pass": true,
+      "detail": "T1 missed_ticks=0.0"
+     },
+     "T1_gt_B0": {
+      "pass": true,
+      "detail": "T1=0.8334 vs B0=0.6516"
+     },
+     "T1_minus_B1_ge_0.03": {
+      "pass": true,
+      "detail": "T1-B1=+0.2100 (B1<=T1-3pp)"
+     },
+     "no_nan": {
+      "pass": true,
+      "detail": "all finite"
+     }
+    }
+   }
+  },
+  {
+   "id": "prereg_P_pilot_table_matches_pilot_json",
+   "group": "provenance",
+   "status": "PASS",
+   "gating": true,
+   "detail": "post-fix pilot scores in async_dual_pilot.json: {'B0_reactive': '0.6516', 'B1_sync_think': '0.6235', 'B2a_think2act_only': '0.6909', 'B2b_act2think_only': '0.6510', 'T1_async_bidir': '0.8334'}; all appear in §P text: True",
+   "evidence": {
+    "missing_in_P": {}
+   }
+  },
+  {
+   "id": "predetach_pilot_archived_not_formal",
+   "group": "provenance",
+   "status": "PASS",
+   "gating": true,
+   "detail": "async_dual_pilot_pre_detach.json exists=True with gate_passed=False; §P marks it archived / not formal evidence=True",
+   "evidence": {
+    "old": {
+     "exists": true,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "id": "final_runs_use_phase1_ckpts_not_pilot_ckpts",
+   "group": "provenance",
+   "status": "PASS",
+   "gating": true,
+   "detail": "final runs reference 15 distinct ckpt files, none of them pilot ckpts: True",
+   "evidence": {
+    "final_ckpts": [
+     "async_dual_ckpt_B0_reactive_s0.pt",
+     "async_dual_ckpt_B0_reactive_s1.pt",
+     "async_dual_ckpt_B0_reactive_s2.pt",
+     "async_dual_ckpt_B1_sync_think_s0.pt",
+     "async_dual_ckpt_B1_sync_think_s1.pt",
+     "async_dual_ckpt_B1_sync_think_s2.pt",
+     "async_dual_ckpt_B2a_think2act_only_s0.pt",
+     "async_dual_ckpt_B2a_think2act_only_s1.pt",
+     "async_dual_ckpt_B2a_think2act_only_s2.pt",
+     "async_dual_ckpt_B2b_act2think_only_s0.pt",
+     "async_dual_ckpt_B2b_act2think_only_s1.pt",
+     "async_dual_ckpt_B2b_act2think_only_s2.pt",
+     "async_dual_ckpt_T1_async_bidir_s0.pt",
+     "async_dual_ckpt_T1_async_bidir_s1.pt",
+     "async_dual_ckpt_T1_async_bidir_s2.pt"
+    ],
+    "pilot_ckpts": [
+     "async_dual_pilot_ckpt_B0_reactive_s0.pt",
+     "async_dual_pilot_ckpt_B1_sync_think_s0.pt",
+     "async_dual_pilot_ckpt_B2a_think2act_only_s0.pt",
+     "async_dual_pilot_ckpt_B2b_act2think_only_s0.pt",
+     "async_dual_pilot_ckpt_T1_async_bidir_s0.pt"
+    ],
+    "bad": []
+   }
+  },
+  {
+   "id": "final_runs_do_not_use_predetach_ckpts",
+   "group": "provenance",
+   "status": "PASS",
+   "gating": true,
+   "detail": "final runs reference no pre-detach pilot ckpt: True",
+   "evidence": {
+    "bad": []
+   }
+  },
+  {
+   "id": "audited_code_hash_recorded",
+   "group": "provenance",
+   "status": "PASS",
+   "gating": true,
+   "detail": "async_dual.py sha256=fb2ec244d6c2c66d6683ffab11969da03c3d54d0def38dac36afb01d51b917a8 (mtime=2026-12-23T21:11:45); all dynamic probes and eval reproduction used this file",
+   "evidence": {
+    "sha256": "fb2ec244d6c2c66d6683ffab11969da03c3d54d0def38dac36afb01d51b917a8",
+    "path": "E:\\file\\ai\\survive\\async_dual\\async_dual.py"
+   }
+  },
+  {
+   "id": "h3_bench_uses_final_phase1_ckpts",
+   "group": "H3",
+   "status": "PASS",
+   "gating": true,
+   "detail": "bench entries map to the same (variant, seed) ckpt files as the final runs JSON: problems=0",
+   "evidence": {
+    "problems": []
+   }
+  },
+  {
+   "id": "b0_strictly_reactive_current_obs_only",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B0: params only moe.*=True; no actor=True no thinker=True; gradient of tick-37 output w.r.t. other ticks' inputs=0 (zero => per-tick MLP, no temporal mixing); random guidance x100 ignored (max diff 0); same o_t in different batch context -> identical logits (diff 0); thinker_round raises=True",
+   "evidence": {
+    "only_moe_params": true,
+    "has_actor": false,
+    "has_thinker": false,
+    "grad_at_tick37_nonzero": 5.7706708908081055,
+    "grad_at_other_ticks_abs": 0.0,
+    "guidance_ignored_max_diff": 0.0,
+    "row_independent_max_diff": 0.0,
+    "thinker_round_raises": true
+   }
+  },
+  {
+   "id": "t1_actor_every_tick_not_blocked",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 trace on real forward_episodes + ckpt: Actor called 16 times (16 blocks), covers 128/128 ticks, f/y inputs match all env ticks (True); order is actor_b -> thinker_b each block (Actor never waits for the current round; guidance at block b is the belief completed at block b-1): events_ok=True",
+   "evidence": {
+    "events": [
+     "actor0",
+     "thinker0",
+     "actor1",
+     "thinker1",
+     "actor2",
+     "thinker2",
+     "actor3",
+     "thinker3",
+     "actor4",
+     "thinker4",
+     "actor5",
+     "thinker5",
+     "actor6",
+     "thinker6",
+     "actor7",
+     "thinker7",
+     "actor8",
+     "thinker8",
+     "actor9",
+     "thinker9",
+     "actor10",
+     "thinker10",
+     "actor11",
+     "thinker11",
+     "actor12",
+     "thinker12",
+     "actor13",
+     "thinker13",
+     "actor14",
+     "thinker14",
+     "actor15",
+     "thinker15"
+    ],
+    "actor_input_max_diff": 0.0
+   }
+  },
+  {
+   "id": "t1_guidance_from_previous_round_only",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 Actor guidance: block0 None/zero; block b>=1 exactly equals belief from round b-1 (max abs diff <=1e-6); all T->A messages non-zero: PASS",
+   "evidence": {
+    "guidance": [
+     {
+      "block": 0,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 1,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.9484429359436035
+     },
+     {
+      "block": 2,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.065675735473633
+     },
+     {
+      "block": 3,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.041381359100342
+     },
+     {
+      "block": 4,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.997644901275635
+     },
+     {
+      "block": 5,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.069685459136963
+     },
+     {
+      "block": 6,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.074136257171631
+     },
+     {
+      "block": 7,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.007930278778076
+     },
+     {
+      "block": 8,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.983092784881592
+     },
+     {
+      "block": 9,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.98406457901001
+     },
+     {
+      "block": 10,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.998842239379883
+     },
+     {
+      "block": 11,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.09202241897583
+     },
+     {
+      "block": 12,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.089404582977295
+     },
+     {
+      "block": 13,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.746555328369141
+     },
+     {
+      "block": 14,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.98508882522583
+     },
+     {
+      "block": 15,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.0090484619140625
+     }
+    ]
+   }
+  },
+  {
+   "id": "t1_a2t_window_is_current_block_actual_feedback",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 Thinker round b window == messages of block b built from [onehot(y), r_slow=1[argmax(slow)==g], surprise=1-r] using the Actor's ACTUAL predicted slow logits on that block (not teacher-forced): max abs diff=0",
+   "evidence": {
+    "window_max_diff": 0.0
+   }
+  },
+  {
+   "id": "b2a_thinker_sees_D8_lagged_messages",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B2a trace: Actor called 16 times (all ticks); round 0 window=zeros; round b>=1 window == messages of block b-1 (from Actor's actual predictions), i.e. exactly one 8-tick block older than T1's round b (window block b). At round end t=8(b+1) this is m_{t-2D:t-D} = prereg m_{t-L-D:t-L} with L=D=8; newest message is D=8 ticks old at round start and 2D..3D ticks old when used on the following block. max abs diff=0",
+   "evidence": {
+    "window_max_diff": 0.0,
+    "events": [
+     "actor0",
+     "thinker0",
+     "actor1",
+     "thinker1",
+     "actor2",
+     "thinker2",
+     "actor3",
+     "thinker3",
+     "actor4",
+     "thinker4",
+     "actor5",
+     "thinker5",
+     "actor6",
+     "thinker6",
+     "actor7",
+     "thinker7",
+     "actor8",
+     "thinker8",
+     "actor9",
+     "thinker9",
+     "actor10",
+     "thinker10",
+     "actor11",
+     "thinker11",
+     "actor12",
+     "thinker12",
+     "actor13",
+     "thinker13",
+     "actor14",
+     "thinker14",
+     "actor15",
+     "thinker15"
+    ],
+    "round_blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "guidance": [
+     {
+      "block": 0,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 1,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 3.149160385131836
+     },
+     {
+      "block": 2,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.921197414398193
+     },
+     {
+      "block": 3,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.093722343444824
+     },
+     {
+      "block": 4,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.076579570770264
+     },
+     {
+      "block": 5,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.99415397644043
+     },
+     {
+      "block": 6,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.072278022766113
+     },
+     {
+      "block": 7,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.090840816497803
+     },
+     {
+      "block": 8,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.998236179351807
+     },
+     {
+      "block": 9,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.012368679046631
+     },
+     {
+      "block": 10,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.001248359680176
+     },
+     {
+      "block": 11,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.005910873413086
+     },
+     {
+      "block": 12,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.103530406951904
+     },
+     {
+      "block": 13,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.101799488067627
+     },
+     {
+      "block": 14,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.738368034362793
+     },
+     {
+      "block": 15,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.0291361808776855
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2a_T2A_guidance_present",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B2a T->A kept: Actor block b>=1 receives belief from round b-1 exactly; block0 zero; all non-zero: PASS",
+   "evidence": {
+    "guidance": [
+     {
+      "block": 0,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 1,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 3.149160385131836
+     },
+     {
+      "block": 2,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.921197414398193
+     },
+     {
+      "block": 3,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.093722343444824
+     },
+     {
+      "block": 4,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.076579570770264
+     },
+     {
+      "block": 5,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.99415397644043
+     },
+     {
+      "block": 6,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.072278022766113
+     },
+     {
+      "block": 7,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.090840816497803
+     },
+     {
+      "block": 8,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.998236179351807
+     },
+     {
+      "block": 9,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.012368679046631
+     },
+     {
+      "block": 10,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.001248359680176
+     },
+     {
+      "block": 11,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.005910873413086
+     },
+     {
+      "block": 12,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.103530406951904
+     },
+     {
+      "block": 13,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.101799488067627
+     },
+     {
+      "block": 14,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.738368034362793
+     },
+     {
+      "block": 15,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 6.0291361808776855
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2b_guidance_forced_zero_T2A_cut",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B2b trace: Actor called 16 times (all ticks); guidance is None/zero on ALL 16 calls (T->A cut): PASS; A->T complete: round b window == messages of block b from actual predictions (max abs diff=0)",
+   "evidence": {
+    "guidance": [
+     {
+      "block": 0,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 1,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 2,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 3,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 4,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 5,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 6,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 7,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 8,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 9,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 10,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 11,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 12,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 13,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 14,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 15,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     }
+    ],
+    "window_max_diff": 0.0
+   }
+  },
+  {
+   "id": "b2b_A2T_feedback_complete",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B2b Thinker round b window == current-block messages with actual feedback: max abs diff=0",
+   "evidence": {
+    "window_max_diff": 0.0
+   }
+  },
+  {
+   "id": "b1_pauses_D8_on_each_trigger",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B1 trace: Actor called only 11 times for active blocks [0, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14] = 88 ticks (all non-paused ticks; no actor call on pause blocks [3, 6, 9, 12, 15]); 5 Thinker rounds; order=['actor0', 'actor1', 'actor2', 'thinker0', 'actor3', 'actor4', 'thinker1', 'actor5', 'actor6', 'thinker2', 'actor7', 'actor8', 'thinker3', 'actor9', 'actor10', 'thinker4']",
+   "evidence": {
+    "events": [
+     "actor0",
+     "actor1",
+     "actor2",
+     "thinker0",
+     "actor3",
+     "actor4",
+     "thinker1",
+     "actor5",
+     "actor6",
+     "thinker2",
+     "actor7",
+     "actor8",
+     "thinker3",
+     "actor9",
+     "actor10",
+     "thinker4"
+    ],
+    "n_ticks_covered": 88
+   }
+  },
+  {
+   "id": "b1_thinker_reads_pause_observations_then_writes_guidance",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B1 pause rounds read the pause-period observations only: window == [onehot(y_t),0,0] for blocks 3,6,9,12,15 (max abs diff=0; no r/surprise since no action was taken); belief is then used by active blocks: blocks 0-2 zero guidance, blocks 4-5 <- round@block3, 7-8 <- round@block6, 10-11 <- round@block9, 13-14 <- round@block12; round@block15 unused (episode ends). guidance_ok=True",
+   "evidence": {
+    "window_max_diff": 0.0,
+    "guidance": [
+     {
+      "block": 0,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 1,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 2,
+      "kind": "zero/None",
+      "ok": true,
+      "max_abs": null,
+      "is_none": true
+     },
+     {
+      "block": 4,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.673989772796631
+     },
+     {
+      "block": 5,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.673989772796631
+     },
+     {
+      "block": 7,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.658987045288086
+     },
+     {
+      "block": 8,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.658987045288086
+     },
+     {
+      "block": 10,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.706510543823242
+     },
+     {
+      "block": 11,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.706510543823242
+     },
+     {
+      "block": 13,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.53118371963501
+     },
+     {
+      "block": 14,
+      "kind": "prev_round_belief",
+      "ok": true,
+      "max_abs_diff": 0.0,
+      "max_abs": 5.53118371963501
+     }
+    ]
+   }
+  },
+  {
+   "id": "thinker_state_sequence_grows_per_round",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "growing state sequence verified by hooks on real forward: T1/B2a/B2b history keys per round=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (16 states, shape [B,k,32]->[B,k+1,32]); B1 keys=[0, 1, 2, 3, 4] (5 states); state_k [B,32] every round; reset per episode (fresh history=None at each forward_episodes call)",
+   "evidence": {
+    "T1_keys": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "B2a_keys": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "B2b_keys": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "B1_keys": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "thinker_depth_attention_receives_gradient",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 trained ckpt s0, train-mode forward_episodes(batch=64)+loss.backward(): gradient L2 norms actor=0.1816, encoder=0.0392, LN=0.00205, W_s=0.006709, W_b=0.01115, attn wq=1.559e-05, wk=1.565e-05, wv=0.00685, wo=0.003417 (all > 0)",
+   "evidence": {
+    "grad_norms": {
+     "actor": 0.18160853179314806,
+     "thinker_encoder": 0.03919553561509902,
+     "thinker_attn_wq": 1.5587439955962983e-05,
+     "thinker_attn_wk": 1.5650465508281046e-05,
+     "thinker_attn_wv": 0.00684961665024696,
+     "thinker_attn_wo": 0.0034166778261748155,
+     "thinker_ln": 0.0020499195878382302,
+     "thinker_state_ws": 0.00670853339946199,
+     "thinker_belief_wb": 0.011148643270227975
+    },
+    "loss": 0.5774961113929749
+   }
+  },
+  {
+   "id": "depth_attention_uses_history_in_forward",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "T1 trained ckpt s0, 5 prior rounds -> round 6 overwrites 4 history keys: attn shape [8, 1, 5], rows sum to 1 (1.000000..1.000000), weights min=0.1225 max=0.3581 (uniform=0.2000; max abs dev=0.1581; entropy 1.57837 vs ln k=1.60944); belief with history vs no history max|Δlogit|=0.8174; with permuted history=4.768e-07 (permutation reported only) => history/attention context materially feeds belief: True",
+   "evidence": {
+    "attention_nontrivial": true,
+    "attn_keys": 5,
+    "attn_min": 0.1224716529250145,
+    "attn_max": 0.3580529987812042,
+    "attn_max_abs_dev_from_uniform": 0.15805299580097198,
+    "attn_entropy_mean": 1.5783737897872925,
+    "belief_max_abs_diff_history_vs_none": 0.8173551559448242,
+    "belief_max_abs_diff_history_vs_permuted": 4.76837158203125e-07
+   }
+  },
+  {
+   "id": "history_ablation_recomputed_matches_runs_diag",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "independent re-run of with-history vs no-history (128 probe episodes, seed 800900) reproduces every runs.diag.history_ablation value (6 fields x 4 Thinker variants): mismatches=0",
+   "evidence": {
+    "mismatches": []
+   }
+  },
+  {
+   "id": "depth_attention_behavioral_effect_honest",
+   "group": "hygiene",
+   "status": "INFO",
+   "gating": false,
+   "detail": "magnitude of history/Depth-Attention contribution on the probe set (recomputed): T1_async_bidir: Δbelief_acc=+0.0024, Δscore=+0.0006, Δbelief_loss=-0.0025; B1_sync_think: Δbelief_acc=+0.0000, Δscore=+0.0000, Δbelief_loss=+0.0006; B2a_think2act_only: Δbelief_acc=+0.0010, Δscore=-0.0017, Δbelief_loss=-0.0034; B2b_act2think_only: Δbelief_acc=+0.0005, Δscore=+0.0000, Δbelief_loss=-0.0024. It participates in forward and gradients, but its behavioural contribution is SMALL (T1 +0.24pp belief / +0.06pp score; B1 0.0000/0.0000 — B1's belief is already ~perfect from the pause window alone).",
+   "evidence": {
+    "ablation": {
+     "T1_async_bidir": {
+      "episodes": 128,
+      "seed": 800900,
+      "device": "cuda",
+      "with_history": {
+       "belief_acc": 0.99853515625,
+       "belief_loss": 0.011379294097423553,
+       "score": 0.8313659429550171,
+       "slow_acc": 0.75909423828125
+      },
+      "no_history": {
+       "belief_acc": 0.99609375,
+       "belief_loss": 0.013901149854063988,
+       "score": 0.830767810344696,
+       "slow_acc": 0.75823974609375
+      },
+      "diff_belief_acc": 0.00244140625,
+      "diff_belief_loss": -0.0025218557566404343,
+      "diff_score": 0.0005981326103210449
+     },
+     "B1_sync_think": {
+      "episodes": 128,
+      "seed": 800900,
+      "device": "cuda",
+      "with_history": {
+       "belief_acc": 0.996875,
+       "belief_loss": 0.013529360294342041,
+       "score": 0.626190185546875,
+       "slow_acc": 0.59991455078125
+      },
+      "no_history": {
+       "belief_acc": 0.996875,
+       "belief_loss": 0.012906776741147041,
+       "score": 0.626190185546875,
+       "slow_acc": 0.59991455078125
+      },
+      "diff_belief_acc": 0.0,
+      "diff_belief_loss": 0.0006225835531949997,
+      "diff_score": 0.0
+     },
+     "B2a_think2act_only": {
+      "episodes": 128,
+      "seed": 800900,
+      "device": "cuda",
+      "with_history": {
+       "belief_acc": 0.9989583333333333,
+       "belief_loss": 0.010189931839704514,
+       "score": 0.693878173828125,
+       "slow_acc": 0.56268310546875
+      },
+      "no_history": {
+       "belief_acc": 0.9979166666666667,
+       "belief_loss": 0.013598046265542507,
+       "score": 0.6955444812774658,
+       "slow_acc": 0.5650634765625
+      },
+      "diff_belief_acc": 0.0010416666666666075,
+      "diff_belief_loss": -0.0034081144258379936,
+      "diff_score": -0.0016663074493408203
+     },
+     "B2b_act2think_only": {
+      "episodes": 128,
+      "seed": 800900,
+      "device": "cuda",
+      "with_history": {
+       "belief_acc": 0.99853515625,
+       "belief_loss": 0.01234153937548399,
+       "score": 0.6527770757675171,
+       "slow_acc": 0.50396728515625
+      },
+      "no_history": {
+       "belief_acc": 0.998046875,
+       "belief_loss": 0.014744916930794716,
+       "score": 0.6527770757675171,
+       "slow_acc": 0.50396728515625
+      },
+      "diff_belief_acc": 0.00048828125,
+      "diff_belief_loss": -0.002403377555310726,
+      "diff_score": 0.0
+     }
+    },
+    "diag": {
+     "T1_async_bidir": {
+      "episodes": 128,
+      "seed": 800900,
+      "belief_acc_with_history": 0.998535,
+      "belief_acc_no_history": 0.996094,
+      "belief_loss_with_history": 0.011379,
+      "belief_loss_no_history": 0.013901,
+      "score_with_history": 0.831366,
+      "score_no_history": 0.830768,
+      "note": "no_history: history=None, state_k=None every round (attention context 0, no recurrence)"
+     },
+     "B1_sync_think": {
+      "episodes": 128,
+      "seed": 800900,
+      "belief_acc_with_history": 0.996875,
+      "belief_acc_no_history": 0.996875,
+      "belief_loss_with_history": 0.013529,
+      "belief_loss_no_history": 0.012907,
+      "score_with_history": 0.62619,
+      "score_no_history": 0.62619,
+      "note": "no_history: history=None, state_k=None every round (attention context 0, no recurrence)"
+     },
+     "B2a_think2act_only": {
+      "episodes": 128,
+      "seed": 800900,
+      "belief_acc_with_history": 0.998958,
+      "belief_acc_no_history": 0.997917,
+      "belief_loss_with_history": 0.01019,
+      "belief_loss_no_history": 0.013598,
+      "score_with_history": 0.693878,
+      "score_no_history": 0.695544,
+      "note": "no_history: history=None, state_k=None every round (attention context 0, no recurrence)"
+     },
+     "B2b_act2think_only": {
+      "episodes": 128,
+      "seed": 800900,
+      "belief_acc_with_history": 0.998535,
+      "belief_acc_no_history": 0.998047,
+      "belief_loss_with_history": 0.012342,
+      "belief_loss_no_history": 0.014745,
+      "score_with_history": 0.652777,
+      "score_no_history": 0.652777,
+      "note": "no_history: history=None, state_k=None every round (attention context 0, no recurrence)"
+     }
+    }
+   }
+  },
+  {
+   "id": "no_bptt_across_thinker_rounds",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "empirical autograd probe on trained T1 ckpt (3 sequential rounds through the real thinker_round): round-3 belief gradient wrt round-1 window/history/state = None/None/None and wrt round-2 window/history/state = None/None/None (all None => no cross-round path); round-2 belief gradient wrt round-1 window/history/state = None/None/None (None); own-round paths intact: round-1->w1 0.5219, round-2->w2 0.4673, round-3->w3 0.8867; round-3 (k=2 keys) gradients reach q/k/v/o + W_s/W_b + encoder (norms {'wq.weight': '0.115', 'wk.weight': '0.0948', 'wv.weight': '3.03', 'wo.weight': '2.41', 'ws.weight': '13', 'wb.weight': '22.9', 'enc1.weight': '18.3', 'enc2.weight': '14.3'})",
+   "evidence": {
+    "h1_requires_grad": true,
+    "s1_requires_grad": true,
+    "h2_requires_grad": true,
+    "s2_requires_grad": true,
+    "h1_shape": [
+     4,
+     1,
+     32
+    ],
+    "h2_shape": [
+     4,
+     2,
+     32
+    ],
+    "h3_shape": [
+     4,
+     3,
+     32
+    ],
+    "round1_loss_to_w1": 0.5219375491142273,
+    "round1_loss_to_s1": 0.3898063898086548,
+    "round2_loss_to_w1": null,
+    "round2_loss_to_h1": null,
+    "round2_loss_to_s1": null,
+    "round2_loss_to_w2": 0.46732449531555176,
+    "round3_loss_to_w1": null,
+    "round3_loss_to_h1": null,
+    "round3_loss_to_s1": null,
+    "round3_loss_to_w2": null,
+    "round3_loss_to_h2": null,
+    "round3_loss_to_s2": null,
+    "round3_loss_to_w3": 0.8866833448410034,
+    "round3_grad_norms": {
+     "thinker.wq.weight": 0.11541721224784851,
+     "thinker.wk.weight": 0.09482551366090775,
+     "thinker.wv.weight": 3.0283515453338623,
+     "thinker.wo.weight": 2.4104220867156982,
+     "thinker.ws.weight": 13.034069061279297,
+     "thinker.wb.weight": 22.89342498779297,
+     "thinker.enc1.weight": 18.30493927001953,
+     "thinker.enc2.weight": 14.320868492126465
+    },
+    "no_cross_round_bptt": true
+   }
+  },
+  {
+   "id": "feedback_uses_actual_predictions_not_teacher_forcing",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "A->T feedback messages are built from slow.detach() = Actor's actual predicted slow logits (not f/g teacher forcing), with r_slow/surprise from compare-to-g: found 3 make_message(y_b, slow.detach(), g_b) sites (T1/B2a/B2b; B1 paused uses paused=True zeros) and no teacher-forced slow-logit site.",
+   "evidence": {
+    "a2t_message_sites": [
+     {
+      "line": 876,
+      "text": "msg = model.make_message(y_b, slow.detach(), g_b)  # feedback from actual prediction"
+     },
+     {
+      "line": 894,
+      "text": "msg = model.make_message(y_b, slow.detach(), g_b)"
+     },
+     {
+      "line": 917,
+      "text": "msg = model.make_message(y_b, slow.detach(), g_b)"
+     }
+    ],
+    "actor_forward_sites": [
+     {
+      "line": 847,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, guidance)"
+     },
+     {
+      "line": 865,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, guidance)"
+     },
+     {
+      "line": 886,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, None)  # T->A cut: guidance = 0"
+     },
+     {
+      "line": 906,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, guidance)  # T->A kept (belief from round b-1)"
+     }
+    ],
+    "b2b_none_guidance_site": [
+     {
+      "line": 886,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, None)  # T->A cut: guidance = 0"
+     }
+    ],
+    "b0_input_site": []
+   }
+  },
+  {
+   "id": "actor_input_has_no_label_or_feedback_channel",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "Actor input is exactly 10 dims = [onehot(f,2), onehot(y,4), guidance(4)] (ACTOR_IN=10; B0 6 dims = [onehot(f,2), onehot(y,4)]); r_slow/surprise/g exist only in the Thinker mailbox built AFTER the Actor acts; no g/r/surprise tensor is passed to actor_forward at any call site. B2b guidance=None -> zeros.",
+   "evidence": {
+    "actor_forward_sites": [
+     {
+      "line": 847,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, guidance)"
+     },
+     {
+      "line": 865,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, guidance)"
+     },
+     {
+      "line": 886,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, None)  # T->A cut: guidance = 0"
+     },
+     {
+      "line": 906,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, guidance)  # T->A kept (belief from round b-1)"
+     }
+    ],
+    "b2b_none_guidance_site": [
+     {
+      "line": 886,
+      "text": "fast, slow = model.actor_forward(f_b, y_b, None)  # T->A cut: guidance = 0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_test_seed_leak_into_training_static",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "static data-flow audit of train_run/run_single/evaluate: {'train_run does not mention TEST_CFG': True, 'train_run does not mention 700000': True, 'train_run.sample_env uses data generator seeded data_seed_base+seed*stride+step': True, 'train_run only evaluates dev (seed_base=dev_seed_base)': True, 'run_single trains first, then evaluates test': True, 'evaluate() uses seed_base argument for sample_env': True, 'evaluate() is @torch.no_grad (no test-time adaptation)': True, 'no optimizer step in evaluate': True}",
+   "evidence": {
+    "checks": {
+     "train_run does not mention TEST_CFG": true,
+     "train_run does not mention 700000": true,
+     "train_run.sample_env uses data generator seeded data_seed_base+seed*stride+step": true,
+     "train_run only evaluates dev (seed_base=dev_seed_base)": true,
+     "run_single trains first, then evaluates test": true,
+     "evaluate() uses seed_base argument for sample_env": true,
+     "evaluate() is @torch.no_grad (no test-time adaptation)": true,
+     "no optimizer step in evaluate": true
+    },
+    "train_run_lines": [
+     {
+      "line": 3,
+      "text": "dev_seed_base=DEV_CFG[\"seed_base\"], dev_batch_size=DEV_CFG[\"batch_size\"],"
+     },
+     {
+      "line": 10,
+      "text": "data_seed_base + seed*data_seed_stride + s  (fixed independent of variant)."
+     },
+     {
+      "line": 32,
+      "text": "seed_base = int(cfg[\"data_seed_base\"])"
+     },
+     {
+      "line": 33,
+      "text": "stride = int(cfg[\"data_seed_stride\"])"
+     },
+     {
+      "line": 34,
+      "text": "data_seeds = [seed_base + int(seed) * stride + s for s in range(steps)]"
+     },
+     {
+      "line": 38,
+      "text": "f\"params={n_total} trainable={n_trainable} data_seeds=[{data_seeds[0]}..{data_seeds[-1]}]\")"
+     },
+     {
+      "line": 47,
+      "text": "data_gen.manual_seed(data_seeds[step])"
+     },
+     {
+      "line": 48,
+      "text": "env = sample_env(batch_size, device=device, gen=data_gen)"
+     }
+    ],
+    "run_single_order": [
+     {
+      "line": 7,
+      "text": "model, tr = train_run(variant, seed, cfg=cfg, device=device, ckpt_path=ckpt_path, log=log,"
+     },
+     {
+      "line": 11,
+      "text": "ev = evaluate(model, variant, episodes=test_cfg[\"episodes\"], seed_base=test_cfg[\"seed_base\"],"
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_guidance_means_no_gain_empirical_corrob",
+   "group": "hygiene",
+   "status": "PASS",
+   "gating": true,
+   "detail": "B2b (A->T intact, T->A guidance=0) mean score 0.6496 vs B0 reactive 0.6501: |diff|=0.0005 <= .01; T1 mean 0.8324. This corroborates that Actor gets no g information except through guidance.",
+   "evidence": {
+    "B2b": 0.6496098636666667,
+    "B0": 0.650142144
+   }
+  },
+  {
+   "id": "summary_variant_metrics_match_runs",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "async_dual_summary.md contains each variant's independently recomputed 3-seed mean (±sd) for score/fast/slow/both and tick diagnostics at 4-decimal precision: missing=[]",
+   "evidence": {
+    "missing": []
+   }
+  },
+  {
+   "id": "summary_h1_h2_gaps_match_recompute",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "summary contains the recomputed H1/H2 mean gaps: mean(T1-B0)=+18.22pp(found), mean(T1-B1)=+21.08pp(found), mean(T1-B2a)=+14.09pp(found), mean(T1-B2b)=+18.28pp(found)",
+   "evidence": {
+    "gaps": [
+     {
+      "name": "mean(T1-B0)",
+      "pp": 18.22,
+      "found": true
+     },
+     {
+      "name": "mean(T1-B1)",
+      "pp": 21.08,
+      "found": true
+     },
+     {
+      "name": "mean(T1-B2a)",
+      "pp": 14.09,
+      "found": true
+     },
+     {
+      "name": "mean(T1-B2b)",
+      "pp": 18.28,
+      "found": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "summary_h1_h2_verdicts_present_and_consistent",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "summary states H1=PASS, H2=PASS consistent with independent recompute: True",
+   "evidence": {
+    "hits": {
+     "H1": "- **H1（闭环胜出）—— PASS（3/3 seeds）**：T1 > B0（逐 seed +18.18/+18.49/+18.00pp；**mean +18.22pp**，sd .25pp）；T1 > B1（+20.99/+21.15/+21.11pp；**mean +21.08pp**，sd .08pp）；两者均 ≥5pp。逐 seed：`.8334/.8324/.8313` vs B0 `.6516/.6475/.6513`、",
+     "H2": "- **H2（双向必要）—— PASS（3/3 seeds）**：T1 > B2a（逐 seed +14.25/+14.21/+13.81pp；**mean +14.09pp**）；T1 > B2b（+18.24/+18.33/+18.25pp；**mean +18.28pp**）。",
+     "H3": "- **H3（预注册，compute-only 延迟）—— FAIL**："
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "summary_h3_preregistered_fail_and_realtime_posthoc",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "summary H3 handling: preregistered H3=FAIL stated=True; no 'H3=PASS' primary claim=True; real-time post-hoc (expected exploratory PASS) mentioned with consistent PASS/FAIL=True; H3-related lines: ['> 2026-12-23 20:47–21:35（Asia/Shanghai）。**新预注册** `async_dual_prereg.md`（20:47 写定，先于任何 pilot/训练；§P 回填 Phase 0 / 偏差 / H3 口径）。工作目录 `E:\\\\file\\\\ai\\\\survive\\\\async_dual\\\\`；未改 `arch_test` 旧结果/ckpt。', '> 性质：toy 8-key/18-token 级在线环境 + 极小 MLP（Actor 822 + Thinker 11588 参数）；**不是真实 LLM/AGI**。**H1/H2 均 PASS；H3 按预注册判定为 FAIL**（详见 §0/§4），不粉饰。', '- **H3（预注册，compute-only 延迟）—— FAIL**：', '- **B1 触发项 FAIL**：trigger compute-only p50 **.674ms vs B0 .971ms = 0.69× < 4×**（B1 trigger/T1 p50=1.93×）。原因：B1 的逻辑代价是**暂停 D=8 ticks、漏 40 ticks**；compute-only 只量 Thinker round+resume Actor 的计算，**不包含 D 个暂停 tick 的实时时隙**。按 p', '- **post-hoc 探索（不改变预注册判定）**：独立 `async_dual_bench_realtime.*`（固定 `TICK_MS=2.5ms`、真实 busy-wait 对齐、从 wall 时间戳实测；`post_hoc=True, preregistered_primary=False`）：T1 response p50 **.365 vs B0 1.029ms = 0.35×**、p95 **.802 vs 2.22', '**一句话**：**CONCURRENT 核心机制在本受控 toy 上得到强正证据：真正同时运行、双向通信的双流 T1 以 +21.1pp 超过“停下思考”的 B1、+18.2pp 超过纯反应 B0；A→T 或 T→A 去掉任一方向都显著退化（−14.1/−18.3pp），且 B2b 证明光有 Thinker 知识不够、必须回传调制 Actor。T1 的 Actor 不被 Thinker 阻塞（p50/p95 仅 0.36×/0.38×', '## 4. H3：预注册 FAIL + post-hoc real-time 探索', '### 4.1 预注册 H3（正式证据：`async_dual_bench.json/.md`，21:16；`shared_gpu=False`，3 seeds，batch 32，10 episodes/seed，独占快照 11 次/other python=none）']",
+   "evidence": {
+    "h3_lines": [
+     "> 2026-12-23 20:47–21:35（Asia/Shanghai）。**新预注册** `async_dual_prereg.md`（20:47 写定，先于任何 pilot/训练；§P 回填 Phase 0 / 偏差 / H3 口径）。工作目录 `E:\\file\\ai\\survive\\async_dual\\`；未改 `arch_test` 旧结果/ckpt。",
+     "> 性质：toy 8-key/18-token 级在线环境 + 极小 MLP（Actor 822 + Thinker 11588 参数）；**不是真实 LLM/AGI**。**H1/H2 均 PASS；H3 按预注册判定为 FAIL**（详见 §0/§4），不粉饰。",
+     "- **H3（预注册，compute-only 延迟）—— FAIL**：",
+     "- **B1 触发项 FAIL**：trigger compute-only p50 **.674ms vs B0 .971ms = 0.69× < 4×**（B1 trigger/T1 p50=1.93×）。原因：B1 的逻辑代价是**暂停 D=8 ticks、漏 40 ticks**；compute-only 只量 Thinker round+resume Actor 的计算，**不包含 D 个暂停 tick 的实时时隙**。按 prereg“全部子判据满足才 PASS” → **H3 = FAIL**。",
+     "- **post-hoc 探索（不改变预注册判定）**：独立 `async_dual_bench_realtime.*`（固定 `TICK_MS=2.5ms`、真实 busy-wait 对齐、从 wall 时间戳实测；`post_hoc=True, preregistered_primary=False`）：T1 response p50 **.365 vs B0 1.029ms = 0.35×**、p95 **.802 vs 2.221ms = 0.36×**、max 1.284ms；B1 trigger response p50 **20.254 vs 1.029ms = 19.69×**",
+     "**一句话**：**CONCURRENT 核心机制在本受控 toy 上得到强正证据：真正同时运行、双向通信的双流 T1 以 +21.1pp 超过“停下思考”的 B1、+18.2pp 超过纯反应 B0；A→T 或 T→A 去掉任一方向都显著退化（−14.1/−18.3pp），且 B2b 证明光有 Thinker 知识不够、必须回传调制 Actor。T1 的 Actor 不被 Thinker 阻塞（p50/p95 仅 0.36×/0.38× B0，无 D× 停顿）；但预注册 H3 的 B1 compute-only 子判据 FAIL（B1 的 D× 尖峰是漏 tick 时隙而非算力；post-ho",
+     "## 4. H3：预注册 FAIL + post-hoc real-time 探索",
+     "### 4.1 预注册 H3（正式证据：`async_dual_bench.json/.md`，21:16；`shared_gpu=False`，3 seeds，batch 32，10 episodes/seed，独占快照 11 次/other python=none）",
+     "- **B1 trigger compute-only**：p50 **.674ms vs B0 .971ms = 0.69×**（<4× → **FAIL**）；B1 trigger/T1 p50=1.93×；B1 非暂停 tick p50 .204ms（0.21×B0）。→ **H3（全部子判据合取）= FAIL**；`H3_preregistered=FAIL`。",
+     "- 备注：H3 的“响应延迟”预注册文本原意更接近真实时隙延迟，但原 bench 操作化为 compute-only 并经三方对齐后执行；按“预注册后不因结果改主判据”的纪律，保留 FAIL。",
+     "3. **H3 口径事故（保留 FAIL）**：首次正式 bench 的 compute-only 测出 B1 trigger 0.69×B0 → FAIL；随后新增 real-time tick-slot post-hoc（TICK_MS=2.5ms，事后选 >B0 p95；不是预注册参数）。原 `async_dual_bench.*` 保留字节不动；real-time 存独立文件；**预注册 H3=FAIL**，verify `all_checks_pass=False`；两口径均披露。",
+     "5. **独立性**：`dual-runner` 实现/训练；`dual-timer` 独立计时；`dual-auditor` 独立重算 15×1000 per-episode、参数/FLOPs/pad 扰动、B2a lag/B2b guidance/T1 调度/state 增长/attention 非均匀/梯度探针、bench raw 重算；lead 写 prereg/§P/总结/入库。`async_dual_verify.*` 由 auditor 写（`all_checks_pass=False` 因 H3 预注册 FAIL；H1/H2/hygiene 等 PASS）。"
+    ],
+    "rt_pass": true
+   }
+  },
+  {
+   "id": "summary_required_disclosures",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "summary/§P disclose the audit-relevant caveats: {'BPTT/detach fix disclosed': True, 'B1 per-segment .6667 mentioned': True, 'B1 exact cap .6875 / 88/128 mentioned': True, 'B1 schedule-aware .6219 mentioned': True, 'E=5 / H0=172 / pad 1165 disclosed': True, 'B0 FLOPs lower / aligned disclosed': True, 'negative/boundary discipline preserved': True, 'history/attention small effect disclosed (T1/B1 ablation)': True, 'H3 preregistered FAIL disclosed': True, 'real-time is post-hoc/exploratory and not primary': True, 'TICK_MS=2.5 disclosed': True, 'real-time t=120 bug/fix disclosed': True}",
+   "evidence": {
+    "disclosures": {
+     "BPTT/detach fix disclosed": true,
+     "B1 per-segment .6667 mentioned": true,
+     "B1 exact cap .6875 / 88/128 mentioned": true,
+     "B1 schedule-aware .6219 mentioned": true,
+     "E=5 / H0=172 / pad 1165 disclosed": true,
+     "B0 FLOPs lower / aligned disclosed": true,
+     "negative/boundary discipline preserved": true,
+     "history/attention small effect disclosed (T1/B1 ablation)": true,
+     "H3 preregistered FAIL disclosed": true,
+     "real-time is post-hoc/exploratory and not primary": true,
+     "TICK_MS=2.5 disclosed": true,
+     "real-time t=120 bug/fix disclosed": true
+    }
+   }
+  },
+  {
+   "id": "summary_h3_ratios_match_bench_recompute",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "summary contains recomputed H3 pooled ratios: t1_p50_over_b0_p50=0.359(found), t1_p95_over_b0_p95=0.384(found), b1_trigger_p50_over_b0_p50=0.694(found)",
+   "evidence": {
+    "ratios": [
+     {
+      "name": "t1_p50_over_b0_p50",
+      "value": 0.3595,
+      "found": true
+     },
+     {
+      "name": "t1_p95_over_b0_p95",
+      "value": 0.3841,
+      "found": true
+     },
+     {
+      "name": "b1_trigger_p50_over_b0_p50",
+      "value": 0.6936,
+      "found": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "summary_realtime_ratios_match_recompute",
+   "group": "summary",
+   "status": "PASS",
+   "gating": true,
+   "detail": "summary contains recomputed post-hoc real-time ratios: t1_p50_over_b0_p50=0.354(found), t1_p95_over_b0_p95=0.361(found), b1_trigger_p50_over_b0_p50=19.692(found)",
+   "evidence": {
+    "ratios": [
+     {
+      "name": "t1_p50_over_b0_p50",
+      "value": 0.3545,
+      "found": true
+     },
+     {
+      "name": "t1_p95_over_b0_p95",
+      "value": 0.3613,
+      "found": true
+     },
+     {
+      "name": "b1_trigger_p50_over_b0_p50",
+      "value": 19.6925,
+      "found": true
+     }
+    ]
+   }
+  }
+ ]
+}

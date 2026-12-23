@@ -1,0 +1,55 @@
+verifying POST-HOC realtime async_dual_bench_realtime.json (8320805 bytes) | generated 2026-12-23T21:26:51+08:00
+[PASS] A1_post_hoc_flags: post_hoc=True preregistered_primary=False verdict.kind=post_hoc_exploratory
+[PASS] A2_tick_ms_2.5: meta.TICK_MS=2.5 config.tick_ms=2.5
+[PASS] A3_shared_gpu_false: shared_gpu=False other_python_seen=[] gpu_competitors_seen=[]
+[PASS] A4_snapshots_quiet_before_after_each_block: 11 snapshots; noisy=[]; labels=['before', 'after B0_reactive s0', 'after T1_async_bidir s0', 'after B1_sync_think s0', 'after B0_reactive s1', 'after T1_async_bidir s1', 'after B1_sync_think s1', 'after B0_reactive s2', 'after T1_async_bidir s2', 'after B1_sync_think s2', 'after']
+[PASS] A5_snapshot_windows_no_competitor: snapshot mem/util recorded for all 11; e.g. before=2132.0MiB/6.0% after=2545.0MiB/6.0%
+[PASS] A6_verdict_references_preregistered_FAIL: verdict.preregistered_H3=FAIL preregistered_reference.H3=FAIL verdict.preregistered_primary=False
+[PASS] A7_preregistered_file_intact_H3_FAIL: formal H3=FAIL finished=2026-12-23T21:16:54+08:00 B1 trigger/B0=0.694x T1 p50/B0=0.360x
+[PASS] B1_all_9_runs: runs=[('B0_reactive', 0), ('T1_async_bidir', 0), ('B1_sync_think', 0), ('B0_reactive', 1), ('T1_async_bidir', 1), ('B1_sync_think', 1), ('B0_reactive', 2), ('T1_async_bidir', 2), ('B1_sync_think', 2)]
+[PASS] B2_config: seeds=[0, 1, 2] warmup_episodes=1 measured_episodes=10 batch=32
+[PASS] B3_raw_arrays_same_length: bad=[]
+[PASS] B4_sample_counts: bad=[]
+[PASS] B5_tick_wall_timestamps_consistent_all: n_bad=0 (checked slot=t*2.5, response=available-slot, slip=actual-slot, compute=available-actual, response=slip+compute)
+[PASS] B6_tick_starts_at_or_after_slot: n_bad=0; examples=[]
+[PASS] B7_pacing_actual_start_spacing_2.5ms: median(actual start spacing) per run in [2.40,2.60]ms; bad=[]
+[PASS] B8_slip_mostly_small: all runs: slip p50=0.0007ms p95=0.0033ms p99=2.2166ms max=12.491ms (large max = OS preemption; recorded, counted in response)
+[PASS] B9_bench_pacing_summary_matches_raw: bad=[]
+[PASS] C1_B1_trigger_structure: n_trig=150 (expected 150); bad=[]
+[PASS] C2_trigger_response_is_raw_wall_diff: response_ms == (action_available_abs - trigger_slot_start_abs)*1000 for all 150; bad=[]
+[PASS] C3_resume_slot_is_trigger_slot_plus_Dtick: resume_slot - trigger_slot == 8*2.5ms; response = 20ms + (available-resume_slot); t=120 synthetic at slot128; bad=[]
+[PASS] C4_trigger_is_NOT_Dtick_plus_compute_formula: response - (D*TICK + compute_only) over 150 triggers: min=-1.3720 p50=-0.5631 max=-0.3125 ms (nonzero: = slip_resume - thinker + loop overhead); n_equal_within_0.05ms=0
+[PASS] C5_trigger_response_ge_pause_slots: response - 20ms: min=0.2107 p50=0.2538 max=0.6963 ms (resume slip + resume Actor compute)
+[PASS] C6_B1_pause_and_missed_slots: paused positions per seed=400; missed_action_ticks/seed=12800; bad=[]
+[PASS] C7_T1_trigger_partition: bad=[]
+
+== recomputed from raw samples: REAL-TIME response (post-hoc) ==
+   pooled: T1 p50/B0 p50=0.3545x (ok=True)  T1 p95/B0 p95=0.3613x (ok=True)  T1 max/B0 p50=1.248x (noDx=True)  B1trig/B0=19.693x (ok=True)  -> PASS
+   seed 0: T1 p50/B0=0.779x p95/B0=0.544x noDx=True B1trig/B0=29.783x -> PASS
+   seed 1: T1 p50/B0=0.281x p95/B0=0.113x noDx=True B1trig/B0=17.554x -> PASS
+   seed 2: T1 p50/B0=0.343x p95/B0=0.450x noDx=True B1trig/B0=20.663x -> PASS
+   overall H3_realtime_posthoc = PASS
+
+[PASS] D1_aggregate_pooled_ratios_match_raw: json T1 p50/p95/B1trig = 0.3545/0.3613/19.6925
+[PASS] D2_aggregate_pooled_criteria_match_raw: json H3_pooled=PASS recomputed=PASS
+[PASS] D3_verdict_H3_realtime_matches_raw: json=PASS recomputed=PASS
+[PASS] D4_per_seed_H3_matches_raw: json={'0': 'PASS', '1': 'PASS', '2': 'PASS'} recomputed={'0': 'PASS', '1': 'PASS', '2': 'PASS'}
+[PASS] D5_realtime_B1_trigger_p50_about_D_times_tick: pooled B1 trigger response p50=20.2538 ms (20ms pause slots + 0.2538 ms resume slip+compute)
+[PASS] D6_T1_no_Dx_stall_realtime: max T1 response=1.2839 ms < D*B0 p50=8.2280 ms; ticks >=D*B0 p50: 0
+[PASS] E1_runs_compute_only_present: n=9
+
+== recomputed from raw samples: COMPUTE-ONLY view of the same realtime run ==
+   pooled: T1 p50/B0=0.3534x p95/B0=0.4116x  B1trigger compute/B0=0.7955x (ok=False) -> FAIL
+   overall H3_compute_only (same run) = FAIL
+[PASS] E2_compute_only_ratios_match_raw: json T1=0.35344322981658455 B1trig=0.7955033148615422 recomputed T1=0.3534 B1trig=0.7955
+[PASS] E3_compute_only_view_FAIL_matches_verdict: recomputed=FAIL json=FAIL B1trig ratio=0.796x <4
+[PASS] E4_compute_only_B1_fails_in_both_views: same-run compute-only: T1 p50/p95 PASS; B1 trigger compute FAIL
+[PASS] E5_preregistered_formal_B1_FAIL_T1_PASS: formal: T1 p50/p95=0.360/0.384x PASS; B1trigger=0.694x FAIL; H3=FAIL
+[PASS] F1_T1_concurrency_structural: bad=[]; gpu_serialized per seed=[False, False, False]; overlap_ms per seed=[129.7, 128.1, 140.3]; ticks_inflight per seed=[273, 322, 344]
+[PASS] F2_T1_overlap_sum_consistent: bad=[]
+[PASS] F3_observed_score_sanity: observed closed-loop score means: B0=0.6503 T1=0.7938 B1=0.6183
+
+PREREGISTERED H3 (compute-only formal, untouched async_dual_bench.json) = FAIL
+H3_realtime_posthoc (this post-hoc exploratory run) = PASS
+H3_compute_only (same realtime run's compute view) = FAIL
+Note: this verifies arithmetic/pacing/raw timestamps against the realtime JSON and the intact preregistered file; it does not re-run the GPU. The realtime run is post-hoc exploratory and does NOT replace the preregistered H3=FAIL.

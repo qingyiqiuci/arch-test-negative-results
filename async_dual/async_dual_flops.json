@@ -1,0 +1,579 @@
+{
+ "experiment": "async_dual",
+ "generated_at": "2026-12-23T21:11:54+08:00",
+ "script": "async_dual.py",
+ "formula": "FLOPs = 2*MACs. Linear(in,out,bias): 2*in*out + out. Attention per history key: q.k dot 2*H_S + weighted sum 2*H_S. ReLU/tanh/softmax/LayerNorm/argmax/one-hot not counted. B0 top-1 MoE: gate Linear(6,8) + exactly one expert (6->H0->6); param_pad unused (0 FLOPs). Thinker round k (0-indexed) attends over k history states; per-episode attention keys: T1/B2a/B2b=sum(0..15)=120, B1=sum(0..4)=10.",
+ "dims": {
+  "T": 128,
+  "K": 24,
+  "D": 8,
+  "N_MODES": 4,
+  "N_FAST": 2,
+  "H_A": 48,
+  "H_T": 64,
+  "H_S": 32,
+  "E_EXPERTS": 5,
+  "H0": 172,
+  "ACTOR_IN": 10,
+  "B0_IN": 6,
+  "MSG_DIM": 6,
+  "WINDOW_DIM": 48,
+  "GUIDE_DIM": 4,
+  "B1_PAUSE_BLOCKS": [
+   3,
+   6,
+   9,
+   12,
+   15
+  ],
+  "param_pad_policy": "B0 = top-1 MoE E=5,H0=172,gate + param_pad=1165 unused zeros; total params == T1 exactly; active FLOPs aligned (see flops)",
+  "message": "m_A2T = [onehot(y,4), r_slow, surprise] (6); T2A guidance = belief logits (4)"
+ },
+ "param_counts": {
+  "B0_reactive": {
+   "params_total": 12410,
+   "params_trainable": 11245,
+   "params_actor": 11245,
+   "params_thinker": 0,
+   "params_param_pad": 1165
+  },
+  "B1_sync_think": {
+   "params_total": 12410,
+   "params_trainable": 12410,
+   "params_actor": 822,
+   "params_thinker": 11588,
+   "params_param_pad": 0
+  },
+  "B2a_think2act_only": {
+   "params_total": 12410,
+   "params_trainable": 12410,
+   "params_actor": 822,
+   "params_thinker": 11588,
+   "params_param_pad": 0
+  },
+  "B2b_act2think_only": {
+   "params_total": 12410,
+   "params_trainable": 12410,
+   "params_actor": 822,
+   "params_thinker": 11588,
+   "params_param_pad": 0
+  },
+  "T1_async_bidir": {
+   "params_total": 12410,
+   "params_trainable": 12410,
+   "params_actor": 822,
+   "params_thinker": 11588,
+   "params_param_pad": 0
+  }
+ },
+ "param_shapes": {
+  "B0_reactive": {
+   "moe.param_pad": [
+    1165
+   ],
+   "moe.gate.weight": [
+    5,
+    6
+   ],
+   "moe.gate.bias": [
+    5
+   ],
+   "moe.experts.0.0.weight": [
+    172,
+    6
+   ],
+   "moe.experts.0.0.bias": [
+    172
+   ],
+   "moe.experts.0.2.weight": [
+    6,
+    172
+   ],
+   "moe.experts.0.2.bias": [
+    6
+   ],
+   "moe.experts.1.0.weight": [
+    172,
+    6
+   ],
+   "moe.experts.1.0.bias": [
+    172
+   ],
+   "moe.experts.1.2.weight": [
+    6,
+    172
+   ],
+   "moe.experts.1.2.bias": [
+    6
+   ],
+   "moe.experts.2.0.weight": [
+    172,
+    6
+   ],
+   "moe.experts.2.0.bias": [
+    172
+   ],
+   "moe.experts.2.2.weight": [
+    6,
+    172
+   ],
+   "moe.experts.2.2.bias": [
+    6
+   ],
+   "moe.experts.3.0.weight": [
+    172,
+    6
+   ],
+   "moe.experts.3.0.bias": [
+    172
+   ],
+   "moe.experts.3.2.weight": [
+    6,
+    172
+   ],
+   "moe.experts.3.2.bias": [
+    6
+   ],
+   "moe.experts.4.0.weight": [
+    172,
+    6
+   ],
+   "moe.experts.4.0.bias": [
+    172
+   ],
+   "moe.experts.4.2.weight": [
+    6,
+    172
+   ],
+   "moe.experts.4.2.bias": [
+    6
+   ]
+  },
+  "B1_sync_think": {
+   "actor.fc1.weight": [
+    48,
+    10
+   ],
+   "actor.fc1.bias": [
+    48
+   ],
+   "actor.fc2.weight": [
+    6,
+    48
+   ],
+   "actor.fc2.bias": [
+    6
+   ],
+   "thinker.enc1.weight": [
+    64,
+    48
+   ],
+   "thinker.enc1.bias": [
+    64
+   ],
+   "thinker.enc2.weight": [
+    32,
+    64
+   ],
+   "thinker.enc2.bias": [
+    32
+   ],
+   "thinker.wq.weight": [
+    32,
+    32
+   ],
+   "thinker.wk.weight": [
+    32,
+    32
+   ],
+   "thinker.wv.weight": [
+    32,
+    32
+   ],
+   "thinker.wo.weight": [
+    32,
+    32
+   ],
+   "thinker.ln.weight": [
+    32
+   ],
+   "thinker.ln.bias": [
+    32
+   ],
+   "thinker.ws.weight": [
+    32,
+    64
+   ],
+   "thinker.ws.bias": [
+    32
+   ],
+   "thinker.wb.weight": [
+    4,
+    32
+   ],
+   "thinker.wb.bias": [
+    4
+   ]
+  },
+  "B2a_think2act_only": {
+   "actor.fc1.weight": [
+    48,
+    10
+   ],
+   "actor.fc1.bias": [
+    48
+   ],
+   "actor.fc2.weight": [
+    6,
+    48
+   ],
+   "actor.fc2.bias": [
+    6
+   ],
+   "thinker.enc1.weight": [
+    64,
+    48
+   ],
+   "thinker.enc1.bias": [
+    64
+   ],
+   "thinker.enc2.weight": [
+    32,
+    64
+   ],
+   "thinker.enc2.bias": [
+    32
+   ],
+   "thinker.wq.weight": [
+    32,
+    32
+   ],
+   "thinker.wk.weight": [
+    32,
+    32
+   ],
+   "thinker.wv.weight": [
+    32,
+    32
+   ],
+   "thinker.wo.weight": [
+    32,
+    32
+   ],
+   "thinker.ln.weight": [
+    32
+   ],
+   "thinker.ln.bias": [
+    32
+   ],
+   "thinker.ws.weight": [
+    32,
+    64
+   ],
+   "thinker.ws.bias": [
+    32
+   ],
+   "thinker.wb.weight": [
+    4,
+    32
+   ],
+   "thinker.wb.bias": [
+    4
+   ]
+  },
+  "B2b_act2think_only": {
+   "actor.fc1.weight": [
+    48,
+    10
+   ],
+   "actor.fc1.bias": [
+    48
+   ],
+   "actor.fc2.weight": [
+    6,
+    48
+   ],
+   "actor.fc2.bias": [
+    6
+   ],
+   "thinker.enc1.weight": [
+    64,
+    48
+   ],
+   "thinker.enc1.bias": [
+    64
+   ],
+   "thinker.enc2.weight": [
+    32,
+    64
+   ],
+   "thinker.enc2.bias": [
+    32
+   ],
+   "thinker.wq.weight": [
+    32,
+    32
+   ],
+   "thinker.wk.weight": [
+    32,
+    32
+   ],
+   "thinker.wv.weight": [
+    32,
+    32
+   ],
+   "thinker.wo.weight": [
+    32,
+    32
+   ],
+   "thinker.ln.weight": [
+    32
+   ],
+   "thinker.ln.bias": [
+    32
+   ],
+   "thinker.ws.weight": [
+    32,
+    64
+   ],
+   "thinker.ws.bias": [
+    32
+   ],
+   "thinker.wb.weight": [
+    4,
+    32
+   ],
+   "thinker.wb.bias": [
+    4
+   ]
+  },
+  "T1_async_bidir": {
+   "actor.fc1.weight": [
+    48,
+    10
+   ],
+   "actor.fc1.bias": [
+    48
+   ],
+   "actor.fc2.weight": [
+    6,
+    48
+   ],
+   "actor.fc2.bias": [
+    6
+   ],
+   "thinker.enc1.weight": [
+    64,
+    48
+   ],
+   "thinker.enc1.bias": [
+    64
+   ],
+   "thinker.enc2.weight": [
+    32,
+    64
+   ],
+   "thinker.enc2.bias": [
+    32
+   ],
+   "thinker.wq.weight": [
+    32,
+    32
+   ],
+   "thinker.wk.weight": [
+    32,
+    32
+   ],
+   "thinker.wv.weight": [
+    32,
+    32
+   ],
+   "thinker.wo.weight": [
+    32,
+    32
+   ],
+   "thinker.ln.weight": [
+    32
+   ],
+   "thinker.ln.bias": [
+    32
+   ],
+   "thinker.ws.weight": [
+    32,
+    64
+   ],
+   "thinker.ws.bias": [
+    32
+   ],
+   "thinker.wb.weight": [
+    4,
+    32
+   ],
+   "thinker.wb.bias": [
+    4
+   ]
+  }
+ },
+ "param_alignment": {
+  "T1_params": 12410,
+  "B0_params_incl_pad": 12410,
+  "B0_raw_params": 11245,
+  "B0_param_pad": 1165,
+  "rel_diff_params_B0_vs_T1": 0.0,
+  "same_params_T1_B1_B2a_B2b": true,
+  "flops_ratio_B0_over_T1": 0.9555142638539731
+ },
+ "flops": {
+  "B0_reactive": {
+   "actor_flops_per_tick": 4371,
+   "moe_gate_flops_per_tick": 65,
+   "moe_one_expert_flops_per_tick": 4306,
+   "thinker_flops_per_round_avg": 0,
+   "thinker_rounds_per_episode": 0,
+   "thinker_attention_keys_per_episode": 0,
+   "actor_calls_per_episode": 128,
+   "flops_per_episode": 559488,
+   "flops_per_tick_avg": 4371.0
+  },
+  "T1_async_bidir": {
+   "actor_flops_per_tick": 1590,
+   "thinker_flops_per_round_avg": 23876.0,
+   "thinker_rounds_per_episode": 16,
+   "thinker_attention_keys_per_episode": 120,
+   "actor_calls_per_episode": 128,
+   "flops_per_episode": 585536,
+   "flops_per_tick_avg": 4574.5
+  },
+  "B2a_think2act_only": {
+   "actor_flops_per_tick": 1590,
+   "thinker_flops_per_round_avg": 23876.0,
+   "thinker_rounds_per_episode": 16,
+   "thinker_attention_keys_per_episode": 120,
+   "actor_calls_per_episode": 128,
+   "flops_per_episode": 585536,
+   "flops_per_tick_avg": 4574.5
+  },
+  "B2b_act2think_only": {
+   "actor_flops_per_tick": 1590,
+   "thinker_flops_per_round_avg": 23876.0,
+   "thinker_rounds_per_episode": 16,
+   "thinker_attention_keys_per_episode": 120,
+   "actor_calls_per_episode": 128,
+   "flops_per_episode": 585536,
+   "flops_per_tick_avg": 4574.5
+  },
+  "B1_sync_think": {
+   "actor_flops_per_tick": 1590,
+   "thinker_flops_per_round_avg": 23172.0,
+   "thinker_rounds_per_episode": 5,
+   "thinker_attention_keys_per_episode": 10,
+   "actor_calls_per_episode": 88,
+   "flops_per_episode": 255780,
+   "flops_per_tick_avg": 1998.28125
+  },
+  "_pieces": {
+   "actor_per_tick": 1590,
+   "thinker_enc": 10336,
+   "thinker_attn_proj": 8192,
+   "thinker_per_key": 128,
+   "thinker_state": 4128,
+   "thinker_belief": 260,
+   "thinker_fixed_per_round": 22916,
+   "b0_gate_per_tick": 65,
+   "b0_one_expert_per_tick": 4306,
+   "b0_active_per_tick": 4371,
+   "b0_all_experts_dense_equivalent_per_tick": 21595
+  }
+ },
+ "flops_by_variant": {
+  "B0_reactive": {
+   "flops_actor_per_tick": 4371.0,
+   "flops_thinker_per_round_avg": 0.0,
+   "flops_per_tick_avg": 4371.0,
+   "flops_per_episode": 559488.0,
+   "thinker_rounds_per_episode": 0,
+   "thinker_attention_keys_per_episode": 0,
+   "actor_calls_per_episode": 128
+  },
+  "B1_sync_think": {
+   "flops_actor_per_tick": 1590.0,
+   "flops_thinker_per_round_avg": 23172.0,
+   "flops_per_tick_avg": 1998.28125,
+   "flops_per_episode": 255780.0,
+   "thinker_rounds_per_episode": 5,
+   "thinker_attention_keys_per_episode": 10,
+   "actor_calls_per_episode": 88
+  },
+  "B2a_think2act_only": {
+   "flops_actor_per_tick": 1590.0,
+   "flops_thinker_per_round_avg": 23876.0,
+   "flops_per_tick_avg": 4574.5,
+   "flops_per_episode": 585536.0,
+   "thinker_rounds_per_episode": 16,
+   "thinker_attention_keys_per_episode": 120,
+   "actor_calls_per_episode": 128
+  },
+  "B2b_act2think_only": {
+   "flops_actor_per_tick": 1590.0,
+   "flops_thinker_per_round_avg": 23876.0,
+   "flops_per_tick_avg": 4574.5,
+   "flops_per_episode": 585536.0,
+   "thinker_rounds_per_episode": 16,
+   "thinker_attention_keys_per_episode": 120,
+   "actor_calls_per_episode": 128
+  },
+  "T1_async_bidir": {
+   "flops_actor_per_tick": 1590.0,
+   "flops_thinker_per_round_avg": 23876.0,
+   "flops_per_tick_avg": 4574.5,
+   "flops_per_episode": 585536.0,
+   "thinker_rounds_per_episode": 16,
+   "thinker_attention_keys_per_episode": 120,
+   "actor_calls_per_episode": 128
+  }
+ },
+ "flop_counter_crosscheck": {
+  "batch": 32,
+  "note": "FlopCounterMode counts matmul/linear FLOPs only (2*in*out; no bias, no elementwise). It matches the analytical count exactly for the Actor and for a Thinker round with empty history (dense part). For attention over non-empty history its batched-matmul total is not used; the analytical per-key count (q.k dot 2*H_S + attn.V weighted sum 2*H_S = 128 FLOPs per sample per key) is authoritative for attention.",
+  "measured": {
+   "actor_per_tick::T1_async_bidir": 1536.0,
+   "actor_per_tick::B1_sync_think": 1536.0,
+   "actor_per_tick::B2a_think2act_only": 1536.0,
+   "actor_per_tick::B2b_act2think_only": 1536.0,
+   "actor_per_tick::B0_reactive": 4188.0,
+   "thinker_round_k0": 16640.0
+  },
+  "analytical_no_bias": {
+   "actor_per_tick::T1_async_bidir": 1536.0,
+   "actor_per_tick::B1_sync_think": 1536.0,
+   "actor_per_tick::B2a_think2act_only": 1536.0,
+   "actor_per_tick::B2b_act2think_only": 1536.0,
+   "actor_per_tick::B0_reactive": 4188.0,
+   "thinker_round_k0": 16640.0
+  },
+  "match": {
+   "actor_per_tick::T1_async_bidir": true,
+   "actor_per_tick::B1_sync_think": true,
+   "actor_per_tick::B2a_think2act_only": true,
+   "actor_per_tick::B2b_act2think_only": true,
+   "actor_per_tick::B0_reactive": true,
+   "thinker_round_k0": true
+  },
+  "all_match": true
+ },
+ "notes": [
+  "B0 = reactive top-1 MoE: E=5 experts, H0=172, gate Linear(6,5), + param_pad=1165 unused zero vector (requires_grad=False, 0 FLOPs). Raw B0 params 11245 + pad 1165 = 12410 == T1 params exactly (0.0% diff).",
+  "B0 active FLOPs/tick = 4371 (gate 65 + one expert 4306) vs T1 = 4574.5 (Actor 1590 + Thinker 23876/8). B0/T1 = 95.6% (-4.4%), within +-10%: active FLOPs aligned with exact param alignment. (Pure 2*MACs without bias: 4188 vs 4508 = 92.9%, -7.1%, also within +-10%.)",
+  "B1 has lower average FLOPs/tick (1998.3) because 40/128 ticks are paused (no Actor compute; the Thinker runs 5 rounds during pauses).",
+  "flops_per_tick_avg = flops_per_episode / 128 (schedule-averaged over all ticks incl. missed for B1).",
+  "param_pad is an unused zero vector, counted in params_total, 0 FLOPs.",
+  "FlopCounterMode cross-check matches the analytical count exactly for Actor and the zero-history Thinker dense part; see flop_counter_crosscheck for the per-op caveat on attention over history."
+ ],
+ "device_info": {
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "python": "3.12.9",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "gpu_mem_total_mib": 16275
+ }
+}

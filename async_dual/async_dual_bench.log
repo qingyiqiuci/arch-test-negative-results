@@ -1,0 +1,49 @@
+[21:16:40] command: async_dual_bench.py --seeds 0,1,2 --variants B0_reactive,T1_async_bidir,B1_sync_think --batch 32 --warmup_episodes 1 --measured_episodes 10 --tag formal_h3
+[21:16:40] start: 2026-12-23T21:16:40+08:00 | pid=18804 | python=D:\python1123\python.exe | torch=2.9.1+cu128 | cuda=12.8 | formal=True tag='formal_h3'
+[21:16:40] cfg: batch=32 T=128 K=24 D=8 warmup_episodes=1 measured_episodes=10 seeds=[0, 1, 2] variants=['B0_reactive', 'T1_async_bidir', 'B1_sync_think']
+[21:16:40] B1 pause ticks=[24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 55, 72, 73, 74, 75, 76, 77, 78, 79, 96, 97, 98, 99, 100, 101, 102, 103, 120, 121, 122, 123, 124, 125, 126, 127] triggers=[24, 48, 72, 96, 120]
+[21:16:40] ckpt B0_reactive s0: async_dual_ckpt_B0_reactive_s0.pt (59577 bytes, sha256 5ccbf8826d76...)
+[21:16:40] ckpt B0_reactive s1: async_dual_ckpt_B0_reactive_s1.pt (59577 bytes, sha256 db9fba86d38a...)
+[21:16:40] ckpt B0_reactive s2: async_dual_ckpt_B0_reactive_s2.pt (59577 bytes, sha256 971e59c131ba...)
+[21:16:40] ckpt T1_async_bidir s0: async_dual_ckpt_T1_async_bidir_s0.pt (58397 bytes, sha256 deb7a76b3152...)
+[21:16:40] ckpt T1_async_bidir s1: async_dual_ckpt_T1_async_bidir_s1.pt (58397 bytes, sha256 ead0ecd35c89...)
+[21:16:40] ckpt T1_async_bidir s2: async_dual_ckpt_T1_async_bidir_s2.pt (58397 bytes, sha256 4666b69af188...)
+[21:16:40] ckpt B1_sync_think s0: async_dual_ckpt_B1_sync_think_s0.pt (58373 bytes, sha256 dc721fbe0758...)
+[21:16:40] ckpt B1_sync_think s1: async_dual_ckpt_B1_sync_think_s1.pt (58373 bytes, sha256 32a2062745d2...)
+[21:16:40] ckpt B1_sync_think s2: async_dual_ckpt_B1_sync_think_s2.pt (58373 bytes, sha256 0fa0776f1712...)
+[21:16:41] [snap before] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2133, 16303, 6, 1252, 56.33, 41.08 | other_python=0 | gpu_competitors=0
+[21:16:41] [run] seed=0 variant=B0_reactive ...
+[21:16:43] [done] B0_reactive s0: n_actor=1280 p50=0.6553 p95=1.1001 p99=1.3525 max=1.8938 ms | observed_score=0.6438 missed/ep=0 | 1.717s
+[21:16:43] [snap after B0_reactive s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2450, 16303, 23, 3157, 86.53, 43.74 | other_python=0 | gpu_competitors=0
+[21:16:43] [run] seed=0 variant=T1_async_bidir ...
+[21:16:44] [done] T1_async_bidir s0: n_actor=1280 p50=0.2876 p95=0.6377 p99=0.9259 max=1.2444 ms | trigger n=435 p50=0.3979 p95=0.8288 max=1.2444 | observed_score=0.7791 missed/ep=0 | 1.039s
+[21:16:44]        T1 concurrency: rounds=160 thinker_wall=310.42ms thinker_gpu=305.39ms overlap_ticks_started=343 gpu_overlap=149.36ms gpu_serialized=False ticks_inflight=435
+[21:16:44] [snap after T1_async_bidir s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2493, 16303, 13, 3157, 83.73, 43.83 | other_python=0 | gpu_competitors=0
+[21:16:44] [run] seed=0 variant=B1_sync_think ...
+[21:16:45] [done] B1_sync_think s0: n_actor=880 p50=0.2021 p95=0.5747 p99=0.7214 max=0.9521 ms | trigger n=50 p50=0.6710 p95=1.6405 max=2.0288 | observed_score=0.6179 missed/ep=40 | 0.486s
+[21:16:45] [snap after B1_sync_think s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2493, 16303, 20, 3052, 78.12, 43.91 | other_python=0 | gpu_competitors=0
+[21:16:45] [run] seed=1 variant=B0_reactive ...
+[21:16:47] [done] B0_reactive s1: n_actor=1280 p50=1.1593 p95=2.9982 p99=3.4156 max=3.9991 ms | observed_score=0.6585 missed/ep=0 | 2.288s
+[21:16:48] [snap after B0_reactive s1] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2495, 16303, 23, 3150, 85.78, 44.33 | other_python=0 | gpu_competitors=0
+[21:16:48] [run] seed=1 variant=T1_async_bidir ...
+[21:16:49] [done] T1_async_bidir s1: n_actor=1280 p50=0.5297 p95=0.9212 p99=1.1076 max=1.3958 ms | trigger n=183 p50=0.8267 p95=1.1362 max=1.3958 | observed_score=0.8011 missed/ep=0 | 1.589s
+[21:16:49]        T1 concurrency: rounds=160 thinker_wall=182.99ms thinker_gpu=179.89ms overlap_ticks_started=168 gpu_overlap=105.43ms gpu_serialized=False ticks_inflight=183
+[21:16:50] [snap after T1_async_bidir s1] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2517, 16303, 15, 3127, 84.83, 44.36 | other_python=0 | gpu_competitors=0
+[21:16:50] [run] seed=1 variant=B1_sync_think ...
+[21:16:50] [done] B1_sync_think s1: n_actor=880 p50=0.2457 p95=0.5355 p99=0.6539 max=0.9617 ms | trigger n=50 p50=0.8567 p95=1.4456 max=1.8414 | observed_score=0.6092 missed/ep=40 | 0.462s
+[21:16:50] [snap after B1_sync_think s1] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2517, 16303, 17, 2700, 76.61, 44.28 | other_python=0 | gpu_competitors=0
+[21:16:50] [run] seed=2 variant=B0_reactive ...
+[21:16:52] [done] B0_reactive s2: n_actor=1280 p50=0.8855 p95=1.5603 p99=1.7515 max=2.1247 ms | observed_score=0.6486 missed/ep=0 | 1.619s
+[21:16:52] [snap after B0_reactive s2] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2517, 16303, 19, 3142, 84.80, 44.61 | other_python=0 | gpu_competitors=0
+[21:16:52] [run] seed=2 variant=T1_async_bidir ...
+[21:16:53] [done] T1_async_bidir s2: n_actor=1280 p50=0.2862 p95=0.5957 p99=0.8303 max=1.3435 ms | trigger n=317 p50=0.4559 p95=0.7914 max=1.3435 | observed_score=0.8039 missed/ep=0 | 0.92s
+[21:16:53]        T1 concurrency: rounds=160 thinker_wall=240.44ms thinker_gpu=235.39ms overlap_ticks_started=267 gpu_overlap=115.72ms gpu_serialized=False ticks_inflight=317
+[21:16:53] [snap after T1_async_bidir s2] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2539, 16303, 19, 3142, 77.67, 44.64 | other_python=0 | gpu_competitors=0
+[21:16:53] [run] seed=2 variant=B1_sync_think ...
+[21:16:54] [done] B1_sync_think s2: n_actor=880 p50=0.1985 p95=0.4049 p99=0.5940 max=0.8680 ms | trigger n=50 p50=0.6548 p95=1.0396 max=1.1880 | observed_score=0.6279 missed/ep=40 | 0.358s
+[21:16:54] [snap after B1_sync_think s2] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2539, 16303, 23, 2235, 77.28, 44.36 | other_python=0 | gpu_competitors=0
+[21:16:54] [snap after] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2539, 16303, 6, 3157, 74.12, 43.35 | other_python=0 | gpu_competitors=0
+[21:16:54] saved E:\file\ai\survive\async_dual\async_dual_bench.json (2494902 bytes)
+[21:16:54] saved E:\file\ai\survive\async_dual\async_dual_bench.md (25964 bytes)
+[21:16:54] H3 verdict: FAIL | pooled: T1 p50/B0 p50=0.360x T1 p95/B0 p95=0.384x B1 trigger p50/B0 p50=0.694x | per-seed={'0': 'FAIL', '1': 'FAIL', '2': 'FAIL'} | pooled_pass=FAIL
+[21:16:54] total 13.9s | shared_gpu=False | other_python=none | gpu_competitors=none

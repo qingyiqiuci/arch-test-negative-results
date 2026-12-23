@@ -1,0 +1,109 @@
+===== async_dual Phase 0 pilot  2026-12-23T21:06:18+08:00  device=cuda =====
+[pilot] train_cfg={"optimizer": "AdamW", "steps": 400, "batch_size": 128, "lr": 0.0015, "weight_decay": 0.01, "grad_clip": 1.0, "warmup": 20, "schedule": "cosine", "min_lr_ratio": 0.05, "lambda_belief": 0.5, "loss": "CE_fast + CE_slow + lambda*CE_belief (mean over ticks / rounds; lambda=0.5)", "data_seed_base": 20261223, "data_seed_stride": 10000}
+[pilot] test_cfg={"episodes": 1000, "seed_base": 700000, "batch_size": 250}  dev_cfg={"episodes": 256, "seed_base": 800000, "batch_size": 256}
+[baselines] Oracle(test) score=1.000000 fast=1.0000 slow=1.0000 both=1.0000
+[baselines] B0 Bayes reactive(test) score=0.650082 slow=0.5001 (offset accs: {0: 0.5001, 1: 0.0, 2: 0.0, 3: 0.4999})
+[baselines] B0 best deterministic y->g mapping (subset 20000 ticks): slow=0.5171 (map=[0, 1, 1, 3])
+[baselines] analytic: B0*=.65 (<.70) Oracle=1.0 (>.95) B1*<=.6667; IB: T1=0.86875 B2a=0.75938 B2b=.65 B1=0.62187
+
+----- pilot B0_reactive seed=0 -----
+[train] variant=B0_reactive seed=0 steps=400 batch=128 lr=0.0015 wd=0.01 sched=cosine warmup=20 lambda=0.5 params=12410 trainable=11245 data_seeds=[20261223..20261622]
+[train] B0_reactive s0 step    0/400 lr=7.50e-05 loss=2.09596 actor=2.09596 belief=0.00000
+[train] B0_reactive s0 step   50/400 lr=1.48e-03 loss=1.08947 actor=1.08947 belief=0.00000
+[dev] B0_reactive s0 step  100 score=0.65062 fast=1.0000 slow=0.5009 belief=0.0000
+[train] B0_reactive s0 step  100/400 lr=1.35e-03 loss=0.76679 actor=0.76679 belief=0.00000
+[train] B0_reactive s0 step  150/400 lr=1.12e-03 loss=0.72389 actor=0.72389 belief=0.00000
+[dev] B0_reactive s0 step  200 score=0.64855 fast=1.0000 slow=0.4979 belief=0.0000
+[train] B0_reactive s0 step  200/400 lr=8.44e-04 loss=0.71201 actor=0.71201 belief=0.00000
+[train] B0_reactive s0 step  250/400 lr=5.53e-04 loss=0.70777 actor=0.70777 belief=0.00000
+[dev] B0_reactive s0 step  300 score=0.64692 fast=1.0000 slow=0.4956 belief=0.0000
+[train] B0_reactive s0 step  300/400 lr=3.02e-04 loss=0.70544 actor=0.70544 belief=0.00000
+[train] B0_reactive s0 step  350/400 lr=1.33e-04 loss=0.70481 actor=0.70481 belief=0.00000
+[train] B0_reactive s0 step  399/400 lr=7.50e-05 loss=0.70449 actor=0.70449 belief=0.00000
+[train] B0_reactive s0 done: 400 steps in 2.03s (5.1 ms/step)
+[dev] B0_reactive s0 final dev score=0.64998 fast=1.0000 slow=0.5000 belief=0.0000 missed=0.0
+[pilot] B0_reactive TEST score=0.6516 fast=1.0000 slow=0.5023 both=0.5023 missed=0.0 stale=0.0 belief_acc=0.0000
+
+----- pilot B1_sync_think seed=0 -----
+[train] variant=B1_sync_think seed=0 steps=400 batch=128 lr=0.0015 wd=0.01 sched=cosine warmup=20 lambda=0.5 params=12410 trainable=12410 data_seeds=[20261223..20261622]
+[train] B1_sync_think s0 step    0/400 lr=7.50e-05 loss=2.83899 actor=2.12431 belief=1.42935
+[train] B1_sync_think s0 step   50/400 lr=1.48e-03 loss=1.34354 actor=1.27212 belief=0.14284
+[dev] B1_sync_think s0 step  100 score=0.62341 fast=0.6875 slow=0.5959 belief=0.9992
+[train] B1_sync_think s0 step  100/400 lr=1.35e-03 loss=0.57829 actor=0.56154 belief=0.03349
+[train] B1_sync_think s0 step  150/400 lr=1.12e-03 loss=0.36854 actor=0.35868 belief=0.01970
+[dev] B1_sync_think s0 step  200 score=0.62350 fast=0.6875 slow=0.5961 belief=0.9984
+[train] B1_sync_think s0 step  200/400 lr=8.44e-04 loss=0.31101 actor=0.30266 belief=0.01669
+[train] B1_sync_think s0 step  250/400 lr=5.53e-04 loss=0.28676 actor=0.27776 belief=0.01800
+[dev] B1_sync_think s0 step  300 score=0.62333 fast=0.6875 slow=0.5958 belief=0.9969
+[train] B1_sync_think s0 step  300/400 lr=3.02e-04 loss=0.26724 actor=0.26196 belief=0.01056
+[train] B1_sync_think s0 step  350/400 lr=1.33e-04 loss=0.26155 actor=0.25526 belief=0.01258
+[train] B1_sync_think s0 step  399/400 lr=7.50e-05 loss=0.25865 actor=0.25362 belief=0.01008
+[train] B1_sync_think s0 done: 400 steps in 6.52s (16.3 ms/step)
+[dev] B1_sync_think s0 final dev score=0.62361 fast=0.6875 slow=0.5962 belief=0.9992 missed=40.0
+[pilot] B1_sync_think TEST score=0.6234 fast=0.6875 slow=0.5960 both=0.5960 missed=40.0 stale=24.0 belief_acc=0.9980
+
+----- pilot B2a_think2act_only seed=0 -----
+[train] variant=B2a_think2act_only seed=0 steps=400 batch=128 lr=0.0015 wd=0.01 sched=cosine warmup=20 lambda=0.5 params=12410 trainable=12410 data_seeds=[20261223..20261622]
+[train] B2a_think2act_only s0 step    0/400 lr=7.50e-05 loss=2.84076 actor=2.12819 belief=1.42514
+[train] B2a_think2act_only s0 step   50/400 lr=1.48e-03 loss=1.81681 actor=1.73565 belief=0.16232
+[dev] B2a_think2act_only s0 step  100 score=0.69332 fast=1.0000 slow=0.5619 belief=0.9984
+[train] B2a_think2act_only s0 step  100/400 lr=1.35e-03 loss=1.16466 actor=1.14430 belief=0.04073
+[train] B2a_think2act_only s0 step  150/400 lr=1.12e-03 loss=0.88591 actor=0.87343 belief=0.02497
+[dev] B2a_think2act_only s0 step  200 score=0.69181 fast=1.0000 slow=0.5597 belief=0.9984
+[train] B2a_think2act_only s0 step  200/400 lr=8.44e-04 loss=0.79839 actor=0.79040 belief=0.01597
+[train] B2a_think2act_only s0 step  250/400 lr=5.53e-04 loss=0.76488 actor=0.75751 belief=0.01472
+[dev] B2a_think2act_only s0 step  300 score=0.68892 fast=1.0000 slow=0.5556 belief=0.9987
+[train] B2a_think2act_only s0 step  300/400 lr=3.02e-04 loss=0.75309 actor=0.74691 belief=0.01236
+[train] B2a_think2act_only s0 step  350/400 lr=1.33e-04 loss=0.74378 actor=0.73779 belief=0.01198
+[train] B2a_think2act_only s0 step  399/400 lr=7.50e-05 loss=0.74281 actor=0.73707 belief=0.01147
+[train] B2a_think2act_only s0 done: 400 steps in 16.16s (40.4 ms/step)
+[dev] B2a_think2act_only s0 final dev score=0.69202 fast=1.0000 slow=0.5600 belief=0.9987 missed=0.0
+[pilot] B2a_think2act_only TEST score=0.6929 fast=1.0000 slow=0.5612 both=0.5612 missed=0.0 stale=88.0 belief_acc=0.9986
+
+----- pilot B2b_act2think_only seed=0 -----
+[train] variant=B2b_act2think_only seed=0 steps=400 batch=128 lr=0.0015 wd=0.01 sched=cosine warmup=20 lambda=0.5 params=12410 trainable=12410 data_seeds=[20261223..20261622]
+[train] B2b_act2think_only s0 step    0/400 lr=7.50e-05 loss=2.83952 actor=2.12764 belief=1.42376
+[train] B2b_act2think_only s0 step   50/400 lr=1.48e-03 loss=1.78956 actor=1.70918 belief=0.16075
+[dev] B2b_act2think_only s0 step  100 score=0.64761 fast=1.0000 slow=0.4966 belief=0.9993
+[train] B2b_act2think_only s0 step  100/400 lr=1.35e-03 loss=1.16190 actor=1.14207 belief=0.03966
+[train] B2b_act2think_only s0 step  150/400 lr=1.12e-03 loss=0.89319 actor=0.87633 belief=0.03371
+[dev] B2b_act2think_only s0 step  200 score=0.65169 fast=1.0000 slow=0.5024 belief=0.9983
+[train] B2b_act2think_only s0 step  200/400 lr=8.44e-04 loss=0.80519 actor=0.79646 belief=0.01744
+[train] B2b_act2think_only s0 step  250/400 lr=5.53e-04 loss=0.77304 actor=0.76582 belief=0.01445
+[dev] B2b_act2think_only s0 step  300 score=0.64938 fast=1.0000 slow=0.4991 belief=0.9980
+[train] B2b_act2think_only s0 step  300/400 lr=3.02e-04 loss=0.76041 actor=0.75353 belief=0.01377
+[train] B2b_act2think_only s0 step  350/400 lr=1.33e-04 loss=0.75550 actor=0.74813 belief=0.01475
+[train] B2b_act2think_only s0 step  399/400 lr=7.50e-05 loss=0.75242 actor=0.74600 belief=0.01284
+[train] B2b_act2think_only s0 done: 400 steps in 15.14s (37.8 ms/step)
+[dev] B2b_act2think_only s0 final dev score=0.64942 fast=1.0000 slow=0.4992 belief=0.9978 missed=0.0
+[pilot] B2b_act2think_only TEST score=0.6510 fast=1.0000 slow=0.5015 both=0.5015 missed=0.0 stale=128.0 belief_acc=0.9986
+
+----- pilot T1_async_bidir seed=0 -----
+[train] variant=T1_async_bidir seed=0 steps=400 batch=128 lr=0.0015 wd=0.01 sched=cosine warmup=20 lambda=0.5 params=12410 trainable=12410 data_seeds=[20261223..20261622]
+[train] T1_async_bidir s0 step    0/400 lr=7.50e-05 loss=2.83825 actor=2.12637 belief=1.42376
+[train] T1_async_bidir s0 step   50/400 lr=1.48e-03 loss=1.63445 actor=1.55215 belief=0.16461
+[dev] T1_async_bidir s0 step  100 score=0.76072 fast=1.0000 slow=0.6582 belief=0.9978
+[train] T1_async_bidir s0 step  100/400 lr=1.35e-03 loss=1.01920 actor=0.99894 belief=0.04052
+[train] T1_async_bidir s0 step  150/400 lr=1.12e-03 loss=0.74820 actor=0.73592 belief=0.02457
+[dev] T1_async_bidir s0 step  200 score=0.83055 fast=1.0000 slow=0.7579 belief=0.9980
+[train] T1_async_bidir s0 step  200/400 lr=8.44e-04 loss=0.63569 actor=0.62794 belief=0.01550
+[train] T1_async_bidir s0 step  250/400 lr=5.53e-04 loss=0.59580 actor=0.58828 belief=0.01504
+[dev] T1_async_bidir s0 step  300 score=0.83077 fast=1.0000 slow=0.7582 belief=0.9980
+[train] T1_async_bidir s0 step  300/400 lr=3.02e-04 loss=0.57883 actor=0.57279 belief=0.01208
+[train] T1_async_bidir s0 step  350/400 lr=1.33e-04 loss=0.56837 actor=0.56183 belief=0.01309
+[train] T1_async_bidir s0 step  399/400 lr=7.50e-05 loss=0.57006 actor=0.56390 belief=0.01232
+[train] T1_async_bidir s0 done: 400 steps in 16.28s (40.7 ms/step)
+[dev] T1_async_bidir s0 final dev score=0.83226 fast=1.0000 slow=0.7604 belief=0.9980 missed=0.0
+[pilot] T1_async_bidir TEST score=0.8328 fast=1.0000 slow=0.7612 both=0.7612 missed=0.0 stale=48.0 belief_acc=0.9985
+
+===== Phase 0 gate =====
+  [PASS] B0_score_lt_0.70: B0 score=0.6516
+  [PASS] Oracle_gt_0.95: oracle=1.0000 (analytic 1.0)
+  [PASS] B1_score_le_0.70: B1 score=0.6234 (prereg upper 0.6667)
+  [PASS] B1_missed_structure: B1 missed_ticks=40.0 (expected 40)
+  [PASS] T1_missed_zero: T1 missed_ticks=0.0
+  [PASS] T1_gt_B0: T1=0.8328 vs B0=0.6516
+  [FAIL] B1_vs_T1_le_-0.03: T1-B1=+0.2094 (B1<=T1-3pp)
+  [PASS] no_nan: all finite
+  => Phase 0 gate: FAIL
+[pilot] wrote E:\file\ai\survive\async_dual\async_dual_pilot.json, E:\file\ai\survive\async_dual\async_dual_pilot.md; total wall=57.8s

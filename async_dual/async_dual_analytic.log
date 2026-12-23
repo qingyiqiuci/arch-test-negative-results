@@ -1,0 +1,45 @@
+{
+  "protocol": {
+    "T": 128,
+    "K": 24,
+    "D": 8,
+    "weights": {
+      "fast": 0.3,
+      "slow": 0.7
+    },
+    "episodes_per_strategy": 5000,
+    "seed": 20261223
+  },
+  "analytic": {
+    "B0_reactive_upper_bound": 0.6499999999999999,
+    "Oracle": 1.0,
+    "B1_sync_think_upper_bound_if_post_think_perfect": 0.6666666666666666,
+    "T1_perfect_thinker_upper_bound": 0.7666666666666666,
+    "note": "single-tick y leaves g in {y,y-1}; any reactive f(o_t) has slow<=.5; B1 pauses D ticks every K and scores 0 on paused ticks; T1 keeps fast=1 during transition, slow stale for <=D ticks."
+  },
+  "bayes_ideal_observer": {
+    "fresh_window_D8_post_acc": 0.9963,
+    "B0_reactive": {
+      "score": 0.6515946874999993,
+      "fast_acc": 1.0,
+      "slow_acc": 0.502278125,
+      "both_acc": 0.502278125,
+      "missed_frac": 0.0
+    },
+    "T1_async_bidir": {
+      "score": 0.7462062499999994,
+      "fast_acc": 1.0,
+      "slow_acc": 0.6374375,
+      "both_acc": 0.6374375,
+      "missed_frac": 0.0
+    },
+    "B1_sync_think": {
+      "score": 0.65229,
+      "fast_acc": 0.6875,
+      "slow_acc": 0.6372,
+      "both_acc": 0.6372,
+      "missed_frac": 0.3125
+    }
+  }
+}
+saved E:\file\ai\survive\async_dual\async_dual_analytic.json

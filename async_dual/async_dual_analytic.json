@@ -1,0 +1,47 @@
+{
+  "protocol": {
+    "T": 128,
+    "K": 24,
+    "D": 8,
+    "weights": {
+      "fast": 0.3,
+      "slow": 0.7
+    },
+    "episodes_per_strategy": 5000,
+    "seed": 20261223
+  },
+  "analytic": {
+    "B0_reactive_upper_bound": 0.6499999999999999,
+    "Oracle": 1.0,
+    "T1_perfect_thinker_upper_bound": 0.7666666666666666,
+    "note": "B0 bound: single-tick y leaves g in {y,y-1}, so reactive slow<=.5. B1: 5 full pauses at switches (blocks 3,6,9,12,15) -> 40 paused ticks (31.25%), so the exact fast-action cap is 88/128=.6875 (per-segment periodic .6667 is a per-segment formula, not the T=128 arithmetic); with no guidance in blocks 0-2 and Bayesian slow ~.9963 after pauses, schedule-aware ideal B1=.6219. T1_bayes_only .7462 uses belief-only actor (ignores current y when guidance stale); an actor that combines current y + stale guidance can do better (dual-runner ideal .8688); empirical pilot .8328. All are references, not pass thresholds.",
+    "B1_per_segment_periodic_bound": 0.6666666666666666,
+    "B1_actual_schedule_cap": 0.6875,
+    "B1_n_pause_ticks": 40,
+    "B1_schedule_aware_ideal": 0.6205799999999999
+  },
+  "bayes_ideal_observer": {
+    "fresh_window_D8_post_acc": 0.9963,
+    "B0_reactive": {
+      "score": 0.6515946874999993,
+      "fast_acc": 1.0,
+      "slow_acc": 0.502278125,
+      "both_acc": 0.502278125,
+      "missed_frac": 0.0
+    },
+    "T1_async_bidir": {
+      "score": 0.7462062499999994,
+      "fast_acc": 1.0,
+      "slow_acc": 0.6374375,
+      "both_acc": 0.6374375,
+      "missed_frac": 0.0
+    },
+    "B1_sync_think": {
+      "score": 0.65229,
+      "fast_acc": 0.6875,
+      "slow_acc": 0.6372,
+      "both_acc": 0.6372,
+      "missed_frac": 0.3125
+    }
+  }
+}

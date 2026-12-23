@@ -1,0 +1,51 @@
+[21:26:15] command: async_dual_bench_realtime.py --seeds 0,1,2 --batch 32 --warmup_episodes 1 --measured_episodes 10 --tick_ms 2.5
+[21:26:15] start: 2026-12-23T21:26:15+08:00 | pid=18920 | post_hoc=True | preregistered_primary=False | TICK_MS=2.5 | formal=True
+[21:26:15] cfg: batch=32 T=128 K=24 D=8 warmup=1 measured=10 seeds=[0, 1, 2] variants=['B0_reactive', 'T1_async_bidir', 'B1_sync_think']
+[21:26:15] ckpt B0_reactive s0: async_dual_ckpt_B0_reactive_s0.pt (59577 bytes, sha256 5ccbf8826d76...)
+[21:26:15] ckpt B0_reactive s1: async_dual_ckpt_B0_reactive_s1.pt (59577 bytes, sha256 db9fba86d38a...)
+[21:26:15] ckpt B0_reactive s2: async_dual_ckpt_B0_reactive_s2.pt (59577 bytes, sha256 971e59c131ba...)
+[21:26:15] ckpt T1_async_bidir s0: async_dual_ckpt_T1_async_bidir_s0.pt (58397 bytes, sha256 deb7a76b3152...)
+[21:26:15] ckpt T1_async_bidir s1: async_dual_ckpt_T1_async_bidir_s1.pt (58397 bytes, sha256 ead0ecd35c89...)
+[21:26:15] ckpt T1_async_bidir s2: async_dual_ckpt_T1_async_bidir_s2.pt (58397 bytes, sha256 4666b69af188...)
+[21:26:15] ckpt B1_sync_think s0: async_dual_ckpt_B1_sync_think_s0.pt (58373 bytes, sha256 dc721fbe0758...)
+[21:26:15] ckpt B1_sync_think s1: async_dual_ckpt_B1_sync_think_s1.pt (58373 bytes, sha256 32a2062745d2...)
+[21:26:15] ckpt B1_sync_think s2: async_dual_ckpt_B1_sync_think_s2.pt (58373 bytes, sha256 0fa0776f1712...)
+[21:26:15] preregistered reference: H3=FAIL (compute-only formal, untouched)
+[21:26:15] [snap before] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2132, 16303, 6, 1237, 56.89, 43.16 | other_python=0 | gpu_competitors=0
+[21:26:16] [run realtime] seed=0 variant=B0_reactive ...
+[21:26:19] [done rt] B0_reactive s0: n_actor=1280 response p50=0.6795 p95=1.7016 max=2.5059 ms | compute p50=0.6790 p95=1.7010 | slip p50=0.0005 max=0.3988 | observed_score=0.6438 | 3.818s
+[21:26:20] [snap after B0_reactive s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2457, 16303, 12, 2970, 76.57, 44.50 | other_python=0 | gpu_competitors=0
+[21:26:20] [run realtime] seed=0 variant=T1_async_bidir ...
+[21:26:23] [done rt] T1_async_bidir s0: n_actor=1280 response p50=0.5291 p95=0.9259 max=1.2839 ms | compute p50=0.5273 p95=0.9229 | slip p50=0.0018 max=0.0874 | observed_score=0.7933 | 3.564s
+[21:26:23]        T1: rounds=160 ticks_inflight=273 gpu_overlap=129.7ms/597.8ms gpu_serialized=False
+[21:26:24] [snap after T1_async_bidir s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2499, 16303, 10, 2377, 70.75, 44.02 | other_python=0 | gpu_competitors=0
+[21:26:24] [run realtime] seed=0 variant=B1_sync_think ...
+[21:26:27] [done rt] B1_sync_think s0: n_actor=880 response p50=0.2191 p95=0.5013 max=0.7802 ms | compute p50=0.2184 p95=0.4998 | slip p50=0.0006 max=0.0171 | trigger response n=50 p50=20.2359 p95=20.4564 max=20.5718 | trigger compute n=50 p50=0.7862 | missed slots=400 | observed_score=0.6179 | 3.528s
+[21:26:27] [snap after B1_sync_think s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2499, 16303, 8, 1980, 64.20, 43.32 | other_python=0 | gpu_competitors=0
+[21:26:27] [run realtime] seed=1 variant=B0_reactive ...
+[21:26:31] [done rt] B0_reactive s1: n_actor=1280 response p50=1.1539 p95=5.7527 max=14.6503 ms | compute p50=1.1386 p95=2.7702 | slip p50=0.0005 max=12.4910 | observed_score=0.6585 | 3.511s
+[21:26:31] [snap after B0_reactive s1] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2501, 16303, 15, 2842, 77.42, 44.64 | other_python=0 | gpu_competitors=0
+[21:26:31] [run realtime] seed=1 variant=T1_async_bidir ...
+[21:26:35] [done rt] T1_async_bidir s1: n_actor=1280 response p50=0.3248 p95=0.6505 max=1.1983 ms | compute p50=0.3218 p95=0.6483 | slip p50=0.0018 max=0.0935 | observed_score=0.7889 | 3.56s
+[21:26:35]        T1: rounds=160 ticks_inflight=322 gpu_overlap=128.1ms/693.7ms gpu_serialized=False
+[21:26:35] [snap after T1_async_bidir s1] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2523, 16303, 10, 2302, 68.41, 43.69 | other_python=0 | gpu_competitors=0
+[21:26:35] [run realtime] seed=1 variant=B1_sync_think ...
+[21:26:39] [done rt] B1_sync_think s1: n_actor=880 response p50=0.2349 p95=0.6247 max=0.9540 ms | compute p50=0.2342 p95=0.6220 | slip p50=0.0006 max=0.4498 | trigger response n=50 p50=20.2542 p95=20.5609 max=20.6494 | trigger compute n=50 p50=0.9095 | missed slots=400 | observed_score=0.6092 | 3.528s
+[21:26:39] [snap after B1_sync_think s1] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2534, 16303, 8, 1950, 65.09, 43.18 | other_python=0 | gpu_competitors=0
+[21:26:39] [run realtime] seed=2 variant=B0_reactive ...
+[21:26:42] [done rt] B0_reactive s2: n_actor=1280 response p50=0.9819 p95=1.7794 max=6.7019 ms | compute p50=0.9779 p95=1.7438 | slip p50=0.0005 max=4.3118 | observed_score=0.6486 | 3.509s
+[21:26:43] [snap after B0_reactive s2] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2523, 16303, 14, 2550, 73.90, 44.11 | other_python=0 | gpu_competitors=0
+[21:26:43] [run realtime] seed=2 variant=T1_async_bidir ...
+[21:26:46] [done rt] T1_async_bidir s2: n_actor=1280 response p50=0.3369 p95=0.8008 max=1.2014 ms | compute p50=0.3335 p95=0.7984 | slip p50=0.0017 max=0.0455 | observed_score=0.7991 | 3.559s
+[21:26:46]        T1: rounds=160 ticks_inflight=344 gpu_overlap=140.3ms/740.7ms gpu_serialized=False
+[21:26:47] [snap after T1_async_bidir s2] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2545, 16303, 10, 2400, 69.76, 43.52 | other_python=0 | gpu_competitors=0
+[21:26:47] [run realtime] seed=2 variant=B1_sync_think ...
+[21:26:50] [done rt] B1_sync_think s2: n_actor=880 response p50=0.2210 p95=0.5539 max=0.8444 ms | compute p50=0.2204 p95=0.5531 | slip p50=0.0006 max=0.0367 | trigger response n=50 p50=20.2891 p95=20.5599 max=20.6963 | trigger compute n=50 p50=0.8390 | missed slots=400 | observed_score=0.6279 | 3.527s
+[21:26:50] [snap after B1_sync_think s2] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2545, 16303, 8, 2070, 65.60, 42.96 | other_python=0 | gpu_competitors=0
+[21:26:51] [snap after] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2545, 16303, 6, 1710, 63.69, 42.62 | other_python=0 | gpu_competitors=0
+[21:26:51] saved E:\file\ai\survive\async_dual\async_dual_bench_realtime.json (8320805 bytes)
+[21:26:51] saved E:\file\ai\survive\async_dual\async_dual_bench_realtime.md (24976 bytes)
+[21:26:51] PREREGISTERED H3 (compute-only formal, untouched) = FAIL
+[21:26:51] H3_realtime_posthoc = PASS | pooled ratios: T1 p50/B0=0.35449685023548066
+[21:26:51] H3_compute_only_from_realtime_run = FAIL | B1 trigger compute ratio = 0.7955033148615422
+[21:26:51] total 35.5s | shared_gpu=False | other_python=none | gpu_competitors=none

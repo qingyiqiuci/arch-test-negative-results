@@ -7,6 +7,16 @@ Controlled negative results for a proposed "cheaper inference" architecture (JEP
 > 性质：toy/受控 proxy + Qwen2.5-0.5B 小规模 pilot；**不是**完整架构的训练结果，**不做 AGI 宣称**。  
 > 完整记录：[NEGATIVE_RESULT_RECORD.md](NEGATIVE_RESULT_RECORD.md)；验收表：[FINAL_VERDICT.md](FINAL_VERDICT.md)；活计划：[VALIDATION_PLAN.md](VALIDATION_PLAN.md)；缺口审计：[GAP_AUDIT.md](GAP_AUDIT.md)；收口台账：[GAP_CLOSURE_PLAN.md](GAP_CLOSURE_PLAN.md)。**Round 25 总报告：[ROUND25_REPORT.md](ROUND25_REPORT.md)**（台账 [ROUND25_PLAN.md](ROUND25_PLAN.md)、原始滚动 [ROUND25_NOTES.md](ROUND25_NOTES.md)、独立核验 [round25_verify.py](round25_verify.py)/[round25_verify.json](round25_verify.json) 73/73 PASS）。
 
+## 后续实验：CONCURRENT `async_dual`（2026-12-23 20:47–21:35）—— 真正异步双流闭环
+
+> 在 MoE 多出口证实“单次前向多出口 + CUDA streams 不是异步认知”后，切入 `对话.txt §11–12` / `agi/FINAL_SYNTHESIS.md §4` 唯一未验证核心项：**Fast Actor + Slow Thinker 独立进度、双向通信 + 跨深度历史状态**。新目录 `E:\file\ai\survive\async_dual\`；整合总结：[async_dual_summary.md](https://github.com/qingyiqiuci/arch-test-negative-results/blob/main/async_dual/async_dual_summary.md)（本地 `../async_dual/async_dual_summary.md`）；预注册 `async_dual_prereg.md`；审计 `async_dual_verify.*` / `async_dual_audit.md`。
+
+- **H1 闭环胜出 PASS（3/3 seeds）**：`T1_async_bidir` **0.8324±0.0011** vs 纯反应 `B0_reactive` **0.6501±0.0023**（**+18.22pp**）vs 同步停下思考 `B1_sync_think` **0.6215±0.0017**（**+21.08pp**）；B1 实测几乎精确吻合 schedule-aware ideal 0.6219（漏 40 ticks），B0 吻合解析上限 0.65。
+- **H2 双向必要 PASS（3/3 seeds）**：`T1` vs `B2a_think2act_only`（A→T 滞后 8 ticks）**0.6914±0.0015（+14.09pp）**；vs `B2b_act2think_only`（T→A=0）**0.6496±0.0012（+18.28pp）**。B2b 的 Thinker belief_acc 仍 .9985 但 Actor 回到纯反应 → **知道≠用到，必须回传调制**。
+- **H3 预注册 FAIL（compute-only）**：T1 Actor p50/p95 = 0.36×/0.38× B0（PASS，无 D× 停顿；GPU 并发重叠、`shared_gpu=False`）；**B1 trigger compute-only 0.69× B0 <4× → FAIL**（B1 的 D× 代价是 D 个漏 tick，不是 Thinker 算力尖峰）。**post-hoc real-time tick-slot**（TICK_MS=2.5ms，独立文件）：T1 0.354×/0.361× B0、B1 trigger 20.25ms=19.69× B0 → 探索性 PASS，**不改变预注册 H3=FAIL**；`async_dual_verify` `all_checks_pass=False`。
+- **参数对齐**：T1/B1/B2a/B2b 均 12,410（Actor 822 + Thinker 11588）；B0 raw 11,245 + pad 1,165 = 12,410；active FLOPs B0 4371 vs T1 4574.5（95.6%，B0 略低 4.4%，如实记录）。**深度/历史 Attention 诊断消融**：belief .9985→.9961、score 变化 ≤0.08pp → 参与但非得分主因；优势主因是异步双向机制（Actor 不停 + 双向及时通信）。
+- **边界**：toy 4 模式/2 fast 在线环境、12,410 参数、3 seeds、单卡、toy 无真实工具/LLM/多卡；H3 预注册未全过；T2 shared-vs-split 未做；不外推 AGI。**H1/H2 为本项目至今关于“真正异步双流”的首个受控正证据；H3 的教训：同步停等的代价体现在漏 tick/响应时隙，不必然体现为 Thinker 计算时间尖峰。**
+
 ## Round 25 追加（2026-12-23 19:07–20:20）：MoE 宽度 × 共享主干多出口（说/行动/继续思考）× 异步
 
 > 用户明确要求验证“用 MoE 提供宽度、在共享主干上分出说话/行动/继续思考出口、服务推理更便宜 + 异步执行”的组合。**新预注册**（19:27，先于 pilot/final）：`moe_multiexit_prereg.md`；整合总结：**[MOE_MULTIEXIT_SUMMARY.md](MOE_MULTIEXIT_SUMMARY.md)**（质量/FLOPs：[`moe_multiexit.md`](moe_multiexit.md)；墙钟/异步：[`moe_multiexit_bench.md`](moe_multiexit_bench.md)）。

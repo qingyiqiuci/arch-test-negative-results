@@ -1,0 +1,376 @@
+{
+ "json": "E:\\file\\ai\\survive\\async_dual\\async_dual_bench.json",
+ "h3_recomputed": "FAIL",
+ "pooled": {
+  "t1_p50_ratio": 0.3595037059773572,
+  "t1_p95_ratio": 0.38411813571679887,
+  "t1_p50_ok": true,
+  "t1_p95_ok": true,
+  "t1_max_over_b0_p50": 1.437191079433326,
+  "t1_ge_Dx_b0": 0,
+  "t1_ge_4x_b0": 0,
+  "t1_no_Dx_stall": true,
+  "b1_trigger_p50_ratio": 0.6936264342549624,
+  "b1_trigger_ok": false,
+  "b1_trigger_over_t1_p50": 1.9293999553335603,
+  "H3_pooled": "FAIL"
+ },
+ "per_seed": {
+  "0": {
+   "t1_p50_ratio": 0.4388494592098835,
+   "t1_p95_ratio": 0.579647034124568,
+   "t1_p50_ok": true,
+   "t1_p95_ok": true,
+   "t1_max_over_b0_p50": 1.8988326914777025,
+   "t1_ge_Dx_b0": 0,
+   "t1_ge_4x_b0": 0,
+   "t1_no_Dx_stall": true,
+   "b1_trigger_p50_ratio": 1.0238803735087063,
+   "b1_trigger_ok": false,
+   "b1_trigger_over_t1_p50": 2.333101595595283,
+   "H3_seed": "FAIL"
+  },
+  "1": {
+   "t1_p50_ratio": 0.4569136591421771,
+   "t1_p95_ratio": 0.3072344712558722,
+   "t1_p50_ok": true,
+   "t1_p95_ok": true,
+   "t1_max_over_b0_p50": 1.204002413109984,
+   "t1_ge_Dx_b0": 0,
+   "t1_ge_4x_b0": 0,
+   "t1_no_Dx_stall": true,
+   "b1_trigger_p50_ratio": 0.7390235497889207,
+   "b1_trigger_ok": false,
+   "b1_trigger_over_t1_p50": 1.6174249445209952,
+   "H3_seed": "FAIL"
+  },
+  "2": {
+   "t1_p50_ratio": 0.32320723259276024,
+   "t1_p95_ratio": 0.38177169457325993,
+   "t1_p50_ok": true,
+   "t1_p95_ok": true,
+   "t1_max_over_b0_p50": 1.517221912344669,
+   "t1_ge_Dx_b0": 0,
+   "t1_ge_4x_b0": 0,
+   "t1_no_Dx_stall": true,
+   "b1_trigger_p50_ratio": 0.7394692304353135,
+   "b1_trigger_ok": false,
+   "b1_trigger_over_t1_p50": 2.287910528806271,
+   "H3_seed": "FAIL"
+  }
+ },
+ "checks": [
+  {
+   "id": "A1_formal_run",
+   "status": "PASS",
+   "detail": "meta.formal=True verdict.formal=True"
+  },
+  {
+   "id": "A2_shared_gpu_false",
+   "status": "PASS",
+   "detail": "meta.shared_gpu=False"
+  },
+  {
+   "id": "A3_no_other_python_seen",
+   "status": "PASS",
+   "detail": "other_python_seen=[]"
+  },
+  {
+   "id": "A4_no_gpu_competitors_seen",
+   "status": "PASS",
+   "detail": "gpu_competitors_seen=[]"
+  },
+  {
+   "id": "A5_snapshots_before_after",
+   "status": "PASS",
+   "detail": "11 snapshots; labels=['before', 'after B0_reactive s0', 'after T1_async_bidir s0', 'after B1_sync_think s0', 'after B0_reactive s1', 'after T1_async_bidir s1', 'after B1_sync_think s1', 'after B0_reactive s2', 'after T1_async_bidir s2', 'after B1_sync_think s2', 'after']"
+  },
+  {
+   "id": "A6_all_snapshots_quiet",
+   "status": "PASS",
+   "detail": "snapshots with competitors=[]"
+  },
+  {
+   "id": "B1_all_9_runs_present",
+   "status": "PASS",
+   "detail": "runs=[('B0_reactive', 0), ('T1_async_bidir', 0), ('B1_sync_think', 0), ('B0_reactive', 1), ('T1_async_bidir', 1), ('B1_sync_think', 1), ('B0_reactive', 2), ('T1_async_bidir', 2), ('B1_sync_think', 2)]"
+  },
+  {
+   "id": "B2_seeds_012",
+   "status": "PASS",
+   "detail": "config.seeds=[0, 1, 2]"
+  },
+  {
+   "id": "B3_warmup_measured_config",
+   "status": "PASS",
+   "detail": "warmup_episodes=1 measured_episodes=10 batch=32"
+  },
+  {
+   "id": "B4_B0_reactive_s0_array_len",
+   "status": "PASS",
+   "detail": "actor=1280 n_actor_samples=1280 cuda=1280 ticks=1280"
+  },
+  {
+   "id": "B5_B0_reactive_s0_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=1280 expected=1280"
+  },
+  {
+   "id": "B4_B0_reactive_s1_array_len",
+   "status": "PASS",
+   "detail": "actor=1280 n_actor_samples=1280 cuda=1280 ticks=1280"
+  },
+  {
+   "id": "B5_B0_reactive_s1_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=1280 expected=1280"
+  },
+  {
+   "id": "B4_B0_reactive_s2_array_len",
+   "status": "PASS",
+   "detail": "actor=1280 n_actor_samples=1280 cuda=1280 ticks=1280"
+  },
+  {
+   "id": "B5_B0_reactive_s2_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=1280 expected=1280"
+  },
+  {
+   "id": "B4_T1_async_bidir_s0_array_len",
+   "status": "PASS",
+   "detail": "actor=1280 n_actor_samples=1280 cuda=1280 ticks=1280"
+  },
+  {
+   "id": "B5_T1_async_bidir_s0_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=1280 expected=1280"
+  },
+  {
+   "id": "B6_T1_async_bidir_s0_trigger_partition",
+   "status": "PASS",
+   "detail": "inflight=435 trigger=435 nontrigger=845"
+  },
+  {
+   "id": "B4_T1_async_bidir_s1_array_len",
+   "status": "PASS",
+   "detail": "actor=1280 n_actor_samples=1280 cuda=1280 ticks=1280"
+  },
+  {
+   "id": "B5_T1_async_bidir_s1_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=1280 expected=1280"
+  },
+  {
+   "id": "B6_T1_async_bidir_s1_trigger_partition",
+   "status": "PASS",
+   "detail": "inflight=183 trigger=183 nontrigger=1097"
+  },
+  {
+   "id": "B4_T1_async_bidir_s2_array_len",
+   "status": "PASS",
+   "detail": "actor=1280 n_actor_samples=1280 cuda=1280 ticks=1280"
+  },
+  {
+   "id": "B5_T1_async_bidir_s2_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=1280 expected=1280"
+  },
+  {
+   "id": "B6_T1_async_bidir_s2_trigger_partition",
+   "status": "PASS",
+   "detail": "inflight=317 trigger=317 nontrigger=963"
+  },
+  {
+   "id": "B4_B1_sync_think_s0_array_len",
+   "status": "PASS",
+   "detail": "actor=880 n_actor_samples=880 cuda=880 ticks=880"
+  },
+  {
+   "id": "B5_B1_sync_think_s0_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=880 expected=880"
+  },
+  {
+   "id": "B7_B1_s0_pause_structure",
+   "status": "PASS",
+   "detail": "paused t=[24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 55, 72, 73, 74, 75, 76, 77, 78, 79, 96, 97, 98, 99, 100, 101, 102, 103, 120, 121, 122, 123, 124, 125, 126, 127] n_positions=400 missed_actions=12800"
+  },
+  {
+   "id": "B8_B1_s0_no_actor_on_paused",
+   "status": "PASS",
+   "detail": "overlap=[]"
+  },
+  {
+   "id": "B9_B1_s0_trigger_count",
+   "status": "PASS",
+   "detail": "trigger n=50 expected=50"
+  },
+  {
+   "id": "B10_B1_s0_trigger_arrays_consistent",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "B11_B1_s0_latency_decomposes",
+   "status": "PASS",
+   "detail": "min(latency - thinker - resume_actor) = 0.006000 ms (>=0)"
+  },
+  {
+   "id": "B12_B1_s0_trigger_times",
+   "status": "PASS",
+   "detail": "trigger_t set=[24, 48, 72, 96, 120]"
+  },
+  {
+   "id": "B4_B1_sync_think_s1_array_len",
+   "status": "PASS",
+   "detail": "actor=880 n_actor_samples=880 cuda=880 ticks=880"
+  },
+  {
+   "id": "B5_B1_sync_think_s1_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=880 expected=880"
+  },
+  {
+   "id": "B7_B1_s1_pause_structure",
+   "status": "PASS",
+   "detail": "paused t=[24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 55, 72, 73, 74, 75, 76, 77, 78, 79, 96, 97, 98, 99, 100, 101, 102, 103, 120, 121, 122, 123, 124, 125, 126, 127] n_positions=400 missed_actions=12800"
+  },
+  {
+   "id": "B8_B1_s1_no_actor_on_paused",
+   "status": "PASS",
+   "detail": "overlap=[]"
+  },
+  {
+   "id": "B9_B1_s1_trigger_count",
+   "status": "PASS",
+   "detail": "trigger n=50 expected=50"
+  },
+  {
+   "id": "B10_B1_s1_trigger_arrays_consistent",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "B11_B1_s1_latency_decomposes",
+   "status": "PASS",
+   "detail": "min(latency - thinker - resume_actor) = 0.006000 ms (>=0)"
+  },
+  {
+   "id": "B12_B1_s1_trigger_times",
+   "status": "PASS",
+   "detail": "trigger_t set=[24, 48, 72, 96, 120]"
+  },
+  {
+   "id": "B4_B1_sync_think_s2_array_len",
+   "status": "PASS",
+   "detail": "actor=880 n_actor_samples=880 cuda=880 ticks=880"
+  },
+  {
+   "id": "B5_B1_sync_think_s2_sample_counts",
+   "status": "PASS",
+   "detail": "len(actor)=880 expected=880"
+  },
+  {
+   "id": "B7_B1_s2_pause_structure",
+   "status": "PASS",
+   "detail": "paused t=[24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 55, 72, 73, 74, 75, 76, 77, 78, 79, 96, 97, 98, 99, 100, 101, 102, 103, 120, 121, 122, 123, 124, 125, 126, 127] n_positions=400 missed_actions=12800"
+  },
+  {
+   "id": "B8_B1_s2_no_actor_on_paused",
+   "status": "PASS",
+   "detail": "overlap=[]"
+  },
+  {
+   "id": "B9_B1_s2_trigger_count",
+   "status": "PASS",
+   "detail": "trigger n=50 expected=50"
+  },
+  {
+   "id": "B10_B1_s2_trigger_arrays_consistent",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "B11_B1_s2_latency_decomposes",
+   "status": "PASS",
+   "detail": "min(latency - thinker - resume_actor) = 0.006200 ms (>=0)"
+  },
+  {
+   "id": "B12_B1_s2_trigger_times",
+   "status": "PASS",
+   "detail": "trigger_t set=[24, 48, 72, 96, 120]"
+  },
+  {
+   "id": "C1_pooled_B0_reactive_matches_raw",
+   "status": "PASS",
+   "detail": "raw p50=0.971200 p95=2.011855 max=3.999100 n=3840 | json p50=0.971200 p95=2.011855 max=3.999100 n=3840"
+  },
+  {
+   "id": "C1_pooled_T1_async_bidir_matches_raw",
+   "status": "PASS",
+   "detail": "raw p50=0.349150 p95=0.772790 max=1.395800 n=3840 | json p50=0.349150 p95=0.772790 max=1.395800 n=3840"
+  },
+  {
+   "id": "C1_pooled_B1_sync_think_matches_raw",
+   "status": "PASS",
+   "detail": "raw p50=0.203800 p95=0.543600 max=0.961700 n=2640 | json p50=0.203800 p95=0.543600 max=0.961700 n=2640"
+  },
+  {
+   "id": "C2_per_seed_actor_matches_raw",
+   "status": "PASS",
+   "detail": "mismatches=[]"
+  },
+  {
+   "id": "C3_per_seed_trigger_matches_raw",
+   "status": "PASS",
+   "detail": "mismatches=[]"
+  },
+  {
+   "id": "D1_pooled_ratios_match_json",
+   "status": "PASS",
+   "detail": "json={'t1_p50_over_b0_p50': 0.3595037059773572, 't1_p95_over_b0_p95': 0.38411813571679887, 'b1_trigger_p50_over_b0_p50': 0.6936264342549624}"
+  },
+  {
+   "id": "D2_pooled_criteria_match_json",
+   "status": "PASS",
+   "detail": "json H3_pooled=FAIL recomputed=FAIL"
+  },
+  {
+   "id": "D3_verdict_H3_matches_recompute",
+   "status": "PASS",
+   "detail": "json verdict.H3=FAIL recomputed=FAIL"
+  },
+  {
+   "id": "D4_per_seed_H3_matches_recompute",
+   "status": "PASS",
+   "detail": "json={'0': 'FAIL', '1': 'FAIL', '2': 'FAIL'} recomputed={'0': 'FAIL', '1': 'FAIL', '2': 'FAIL'}"
+  },
+  {
+   "id": "D5_H3_definition_strict",
+   "status": "PASS",
+   "detail": "PASS iff pooled and every seed meet: T1 p50<=1.5xB0 p50, T1 p95<=2.0xB0 p95, max(T1)<D*p50(B0), B1 trigger p50>=4xB0 p50"
+  },
+  {
+   "id": "E1_T1_actor_does_not_wait",
+   "status": "PASS",
+   "detail": "actor_waits_for_thinker=False"
+  },
+  {
+   "id": "E2_T1_rounds_count",
+   "status": "PASS",
+   "detail": "rounds per seed=[160, 160, 160] expected=160"
+  },
+  {
+   "id": "E3_T1_overlap_reported",
+   "status": "PASS",
+   "detail": "gpu_overlap_ms_total per seed=[149.355, 105.435, 115.721]; gpu_serialized=[False, False, False]"
+  },
+  {
+   "id": "E4_observed_score_sanity",
+   "status": "PASS",
+   "detail": "observed closed-loop score means: B0=0.6503 T1=0.7947 B1=0.6183"
+  }
+ ],
+ "fails": [],
+ "all_checks_pass": true
+}

@@ -1,0 +1,340 @@
+{
+ "json": "E:\\file\\ai\\survive\\async_dual\\async_dual_bench_realtime.json",
+ "post_hoc": true,
+ "preregistered_H3": "FAIL",
+ "H3_realtime_posthoc": "PASS",
+ "H3_compute_only_from_realtime_run": "FAIL",
+ "realtime": {
+  "pooled": {
+   "t1_p50_ratio": 0.35449685023548066,
+   "t1_p95_ratio": 0.36131473916729884,
+   "t1_p50_ok": true,
+   "t1_p95_ok": true,
+   "t1_no_Dx_stall": true,
+   "t1_max_over_b0_p50": 1.248322794501971,
+   "t1_ge_Dx_b0_p50": 0,
+   "b1_trigger_p50_ratio": 19.692513327559354,
+   "b1_trigger_ok": true,
+   "b1_trigger_over_t1_p50": 55.55060168934719,
+   "H3": "PASS"
+  },
+  "per_seed": {
+   "0": {
+    "t1_p50_ratio": 0.7787180903295591,
+    "t1_p95_ratio": 0.5441018253646418,
+    "t1_p50_ok": true,
+    "t1_p95_ok": true,
+    "t1_no_Dx_stall": true,
+    "t1_max_over_b0_p50": 1.8896165762600343,
+    "t1_ge_Dx_b0_p50": 0,
+    "b1_trigger_p50_ratio": 29.78269155879056,
+    "b1_trigger_ok": true,
+    "b1_trigger_over_t1_p50": 38.24579386127567,
+    "H3": "PASS"
+   },
+   "1": {
+    "t1_p50_ratio": 0.28149239982609336,
+    "t1_p95_ratio": 0.11307743684140432,
+    "t1_p50_ok": true,
+    "t1_p95_ok": true,
+    "t1_no_Dx_stall": true,
+    "t1_max_over_b0_p50": 1.038523189142416,
+    "t1_ge_Dx_b0_p50": 0,
+    "b1_trigger_p50_ratio": 17.553581438705233,
+    "b1_trigger_ok": true,
+    "b1_trigger_over_t1_p50": 62.358988908936354,
+    "H3": "PASS"
+   },
+   "2": {
+    "t1_p50_ratio": 0.343161213797489,
+    "t1_p95_ratio": 0.45001587608419,
+    "t1_p50_ok": true,
+    "t1_p95_ok": true,
+    "t1_no_Dx_stall": true,
+    "t1_max_over_b0_p50": 1.2235461902781544,
+    "t1_ge_Dx_b0_p50": 0,
+    "b1_trigger_p50_ratio": 20.66310206001781,
+    "b1_trigger_ok": true,
+    "b1_trigger_over_t1_p50": 60.21397882166195,
+    "H3": "PASS"
+   }
+  },
+  "H3": "PASS",
+  "p50": {
+   "B0_reactive": 1.0285000025760382,
+   "T1_async_bidir": 0.36460001138038933,
+   "B1_sync_think": 0.2253500060760416
+  },
+  "p95": {
+   "B0_reactive": 2.220819999638478,
+   "T1_async_bidir": 0.8024149989068973,
+   "B1_sync_think": 0.5665450196829622
+  },
+  "max": {
+   "B0_reactive": 14.650300014181994,
+   "T1_async_bidir": 1.2838999973610044,
+   "B1_sync_think": 0.9540000028209761
+  }
+ },
+ "compute_only": {
+  "pooled": {
+   "t1_p50_ratio": 0.35344322981658455,
+   "t1_p95_ratio": 0.411648207590233,
+   "t1_p50_ok": true,
+   "t1_p95_ok": true,
+   "t1_no_Dx_stall": true,
+   "t1_max_over_b0_p50": 1.250780327286936,
+   "t1_ge_Dx_b0_p50": 0,
+   "b1_trigger_p50_ratio": 0.7955033148615422,
+   "b1_trigger_ok": false,
+   "b1_trigger_over_t1_p50": 2.2507244381915585,
+   "H3": "FAIL"
+  },
+  "per_seed": {
+   "0": {
+    "t1_p50_ratio": 0.7765832038966557,
+    "t1_p95_ratio": 0.5425439694742469,
+    "t1_p50_ok": true,
+    "t1_p95_ok": true,
+    "t1_no_Dx_stall": true,
+    "t1_max_over_b0_p50": 1.8885125060208816,
+    "t1_ge_Dx_b0_p50": 0,
+    "b1_trigger_p50_ratio": 1.1578055969151655,
+    "b1_trigger_ok": false,
+    "b1_trigger_over_t1_p50": 1.4908970360235105,
+    "H3": "FAIL"
+   },
+   "1": {
+    "t1_p50_ratio": 0.2826841136957346,
+    "t1_p95_ratio": 0.23400902863647993,
+    "t1_p50_ok": true,
+    "t1_p95_ok": true,
+    "t1_no_Dx_stall": true,
+    "t1_max_over_b0_p50": 1.0506345746334473,
+    "t1_ge_Dx_b0_p50": 0,
+    "b1_trigger_p50_ratio": 0.7988230605786624,
+    "b1_trigger_ok": false,
+    "b1_trigger_over_t1_p50": 2.8258505585441953,
+    "H3": "FAIL"
+   },
+   "2": {
+    "t1_p50_ratio": 0.3410032276500586,
+    "t1_p95_ratio": 0.45785699086581955,
+    "t1_p50_ok": true,
+    "t1_p95_ok": true,
+    "t1_no_Dx_stall": true,
+    "t1_max_over_b0_p50": 1.2270798127791978,
+    "t1_ge_Dx_b0_p50": 0,
+    "b1_trigger_p50_ratio": 0.8580048045205003,
+    "b1_trigger_ok": false,
+    "b1_trigger_over_t1_p50": 2.516119306064149,
+    "H3": "FAIL"
+   }
+  },
+  "H3": "FAIL",
+  "p50": {
+   "B0_reactive": 1.0252000065520406,
+   "T1_async_bidir": 0.36235000152373686,
+   "B1_sync_think": 0.2247500015073456
+  },
+  "p95": {
+   "B0_reactive": 1.9439050018263508,
+   "T1_async_bidir": 0.800205009727506,
+   "B1_sync_think": 0.565120009559905
+  },
+  "max": {
+   "B0_reactive": 3.8640999991912395,
+   "T1_async_bidir": 1.2822999997297302,
+   "B1_sync_think": 0.944199986406602
+  }
+ },
+ "checks": [
+  {
+   "id": "A1_post_hoc_flags",
+   "status": "PASS",
+   "detail": "post_hoc=True preregistered_primary=False verdict.kind=post_hoc_exploratory"
+  },
+  {
+   "id": "A2_tick_ms_2.5",
+   "status": "PASS",
+   "detail": "meta.TICK_MS=2.5 config.tick_ms=2.5"
+  },
+  {
+   "id": "A3_shared_gpu_false",
+   "status": "PASS",
+   "detail": "shared_gpu=False other_python_seen=[] gpu_competitors_seen=[]"
+  },
+  {
+   "id": "A4_snapshots_quiet_before_after_each_block",
+   "status": "PASS",
+   "detail": "11 snapshots; noisy=[]; labels=['before', 'after B0_reactive s0', 'after T1_async_bidir s0', 'after B1_sync_think s0', 'after B0_reactive s1', 'after T1_async_bidir s1', 'after B1_sync_think s1', 'after B0_reactive s2', 'after T1_async_bidir s2', 'after B1_sync_think s2', 'after']"
+  },
+  {
+   "id": "A5_snapshot_windows_no_competitor",
+   "status": "PASS",
+   "detail": "snapshot mem/util recorded for all 11; e.g. before=2132.0MiB/6.0% after=2545.0MiB/6.0%"
+  },
+  {
+   "id": "A6_verdict_references_preregistered_FAIL",
+   "status": "PASS",
+   "detail": "verdict.preregistered_H3=FAIL preregistered_reference.H3=FAIL verdict.preregistered_primary=False"
+  },
+  {
+   "id": "A7_preregistered_file_intact_H3_FAIL",
+   "status": "PASS",
+   "detail": "formal H3=FAIL finished=2026-12-23T21:16:54+08:00 B1 trigger/B0=0.694x T1 p50/B0=0.360x"
+  },
+  {
+   "id": "B1_all_9_runs",
+   "status": "PASS",
+   "detail": "runs=[('B0_reactive', 0), ('T1_async_bidir', 0), ('B1_sync_think', 0), ('B0_reactive', 1), ('T1_async_bidir', 1), ('B1_sync_think', 1), ('B0_reactive', 2), ('T1_async_bidir', 2), ('B1_sync_think', 2)]"
+  },
+  {
+   "id": "B2_config",
+   "status": "PASS",
+   "detail": "seeds=[0, 1, 2] warmup_episodes=1 measured_episodes=10 batch=32"
+  },
+  {
+   "id": "B3_raw_arrays_same_length",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "B4_sample_counts",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "B5_tick_wall_timestamps_consistent_all",
+   "status": "PASS",
+   "detail": "n_bad=0 (checked slot=t*2.5, response=available-slot, slip=actual-slot, compute=available-actual, response=slip+compute)"
+  },
+  {
+   "id": "B6_tick_starts_at_or_after_slot",
+   "status": "PASS",
+   "detail": "n_bad=0; examples=[]"
+  },
+  {
+   "id": "B7_pacing_actual_start_spacing_2.5ms",
+   "status": "PASS",
+   "detail": "median(actual start spacing) per run in [2.40,2.60]ms; bad=[]"
+  },
+  {
+   "id": "B8_slip_mostly_small",
+   "status": "PASS",
+   "detail": "all runs: slip p50=0.0007ms p95=0.0033ms p99=2.2166ms max=12.491ms (large max = OS preemption; recorded, counted in response)"
+  },
+  {
+   "id": "B9_bench_pacing_summary_matches_raw",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "C1_B1_trigger_structure",
+   "status": "PASS",
+   "detail": "n_trig=150 (expected 150); bad=[]"
+  },
+  {
+   "id": "C2_trigger_response_is_raw_wall_diff",
+   "status": "PASS",
+   "detail": "response_ms == (action_available_abs - trigger_slot_start_abs)*1000 for all 150; bad=[]"
+  },
+  {
+   "id": "C3_resume_slot_is_trigger_slot_plus_Dtick",
+   "status": "PASS",
+   "detail": "resume_slot - trigger_slot == 8*2.5ms; response = 20ms + (available-resume_slot); t=120 synthetic at slot128; bad=[]"
+  },
+  {
+   "id": "C4_trigger_is_NOT_Dtick_plus_compute_formula",
+   "status": "PASS",
+   "detail": "response - (D*TICK + compute_only) over 150 triggers: min=-1.3720 p50=-0.5631 max=-0.3125 ms (nonzero: = slip_resume - thinker + loop overhead); n_equal_within_0.05ms=0"
+  },
+  {
+   "id": "C5_trigger_response_ge_pause_slots",
+   "status": "PASS",
+   "detail": "response - 20ms: min=0.2107 p50=0.2538 max=0.6963 ms (resume slip + resume Actor compute)"
+  },
+  {
+   "id": "C6_B1_pause_and_missed_slots",
+   "status": "PASS",
+   "detail": "paused positions per seed=400; missed_action_ticks/seed=12800; bad=[]"
+  },
+  {
+   "id": "C7_T1_trigger_partition",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "D1_aggregate_pooled_ratios_match_raw",
+   "status": "PASS",
+   "detail": "json T1 p50/p95/B1trig = 0.3545/0.3613/19.6925"
+  },
+  {
+   "id": "D2_aggregate_pooled_criteria_match_raw",
+   "status": "PASS",
+   "detail": "json H3_pooled=PASS recomputed=PASS"
+  },
+  {
+   "id": "D3_verdict_H3_realtime_matches_raw",
+   "status": "PASS",
+   "detail": "json=PASS recomputed=PASS"
+  },
+  {
+   "id": "D4_per_seed_H3_matches_raw",
+   "status": "PASS",
+   "detail": "json={'0': 'PASS', '1': 'PASS', '2': 'PASS'} recomputed={'0': 'PASS', '1': 'PASS', '2': 'PASS'}"
+  },
+  {
+   "id": "D5_realtime_B1_trigger_p50_about_D_times_tick",
+   "status": "PASS",
+   "detail": "pooled B1 trigger response p50=20.2538 ms (20ms pause slots + 0.2538 ms resume slip+compute)"
+  },
+  {
+   "id": "D6_T1_no_Dx_stall_realtime",
+   "status": "PASS",
+   "detail": "max T1 response=1.2839 ms < D*B0 p50=8.2280 ms; ticks >=D*B0 p50: 0"
+  },
+  {
+   "id": "E1_runs_compute_only_present",
+   "status": "PASS",
+   "detail": "n=9"
+  },
+  {
+   "id": "E2_compute_only_ratios_match_raw",
+   "status": "PASS",
+   "detail": "json T1=0.35344322981658455 B1trig=0.7955033148615422 recomputed T1=0.3534 B1trig=0.7955"
+  },
+  {
+   "id": "E3_compute_only_view_FAIL_matches_verdict",
+   "status": "PASS",
+   "detail": "recomputed=FAIL json=FAIL B1trig ratio=0.796x <4"
+  },
+  {
+   "id": "E4_compute_only_B1_fails_in_both_views",
+   "status": "PASS",
+   "detail": "same-run compute-only: T1 p50/p95 PASS; B1 trigger compute FAIL"
+  },
+  {
+   "id": "E5_preregistered_formal_B1_FAIL_T1_PASS",
+   "status": "PASS",
+   "detail": "formal: T1 p50/p95=0.360/0.384x PASS; B1trigger=0.694x FAIL; H3=FAIL"
+  },
+  {
+   "id": "F1_T1_concurrency_structural",
+   "status": "PASS",
+   "detail": "bad=[]; gpu_serialized per seed=[False, False, False]; overlap_ms per seed=[129.7, 128.1, 140.3]; ticks_inflight per seed=[273, 322, 344]"
+  },
+  {
+   "id": "F2_T1_overlap_sum_consistent",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "id": "F3_observed_score_sanity",
+   "status": "PASS",
+   "detail": "observed closed-loop score means: B0=0.6503 T1=0.7938 B1=0.6183"
+  }
+ ],
+ "fails": [],
+ "all_checks_pass": true
+}

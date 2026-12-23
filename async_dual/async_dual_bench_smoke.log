@@ -1,0 +1,23 @@
+[21:15:30] command: async_dual_bench.py --smoke --ckpt_pattern async_dual_pilot_ckpt_{variant}_s{seed}.pt --seeds 0 --measured_episodes 2 --warmup_episodes 1
+[21:15:30] start: 2026-12-23T21:15:30+08:00 | pid=16892 | python=D:\python1123\python.exe | torch=2.9.1+cu128 | cuda=12.8 | formal=False tag=''
+[21:15:30] cfg: batch=32 T=128 K=24 D=8 warmup_episodes=1 measured_episodes=2 seeds=[0] variants=['B0_reactive', 'T1_async_bidir', 'B1_sync_think']
+[21:15:30] B1 pause ticks=[24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 55, 72, 73, 74, 75, 76, 77, 78, 79, 96, 97, 98, 99, 100, 101, 102, 103, 120, 121, 122, 123, 124, 125, 126, 127] triggers=[24, 48, 72, 96, 120]
+[21:15:30] ckpt B0_reactive s0: async_dual_pilot_ckpt_B0_reactive_s0.pt (59751 bytes, sha256 4fb59a1b6a09...)
+[21:15:30] ckpt T1_async_bidir s0: async_dual_pilot_ckpt_T1_async_bidir_s0.pt (58541 bytes, sha256 0b44d305bd14...)
+[21:15:30] ckpt B1_sync_think s0: async_dual_pilot_ckpt_B1_sync_think_s0.pt (58517 bytes, sha256 77b6df61c548...)
+[21:15:30] [snap before] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2164, 16303, 6, 1350, 56.04, 40.85 | other_python=0 | gpu_competitors=0
+[21:15:30] [run] seed=0 variant=B0_reactive ...
+[21:15:31] [done] B0_reactive s0: n_actor=256 p50=0.6593 p95=1.6026 p99=1.8063 max=2.0636 ms | observed_score=0.6438 missed/ep=0 | 0.856s
+[21:15:31] [snap after B0_reactive s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2480, 16303, 22, 3075, 70.38, 42.84 | other_python=0 | gpu_competitors=0
+[21:15:31] [run] seed=0 variant=T1_async_bidir ...
+[21:15:32] [done] T1_async_bidir s0: n_actor=256 p50=0.2474 p95=0.5885 p99=0.8031 max=0.9318 ms | trigger n=82 p50=0.4298 p95=0.7099 max=0.9318 | observed_score=0.7775 missed/ep=0 | 0.291s
+[21:15:32]        T1 concurrency: rounds=32 thinker_wall=62.38ms thinker_gpu=61.47ms overlap_ticks_started=68 gpu_overlap=30.11ms gpu_serialized=False ticks_inflight=82
+[21:15:32] [snap after T1_async_bidir s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2512, 16303, 15, 2805, 72.28, 42.45 | other_python=0 | gpu_competitors=0
+[21:15:32] [run] seed=0 variant=B1_sync_think ...
+[21:15:32] [done] B1_sync_think s0: n_actor=176 p50=0.1972 p95=0.3871 p99=0.5044 max=0.9594 ms | trigger n=10 p50=0.7076 p95=1.1807 max=1.4130 | observed_score=0.6179 missed/ep=40 | 0.101s
+[21:15:32] [snap after B1_sync_think s0] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2512, 16303, 13, 2835, 72.40, 42.39 | other_python=0 | gpu_competitors=0
+[21:15:32] [snap after] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2512, 16303, 5, 2947, 71.15, 41.53 | other_python=0 | gpu_competitors=0
+[21:15:33] saved E:\file\ai\survive\async_dual\async_dual_bench_smoke.json (217600 bytes)
+[21:15:33] saved E:\file\ai\survive\async_dual\async_dual_bench_smoke.md (21721 bytes)
+[21:15:33] H3 verdict: SMOKE_ONLY | pooled: T1 p50/B0 p50=0.375x T1 p95/B0 p95=0.367x B1 trigger p50/B0 p50=1.073x | per-seed=None | pooled_pass=None
+[21:15:33] total 2.9s | shared_gpu=False | other_python=none | gpu_competitors=none
