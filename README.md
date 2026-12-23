@@ -7,6 +7,17 @@ Controlled negative results for a proposed "cheaper inference" architecture (JEP
 > 性质：toy/受控 proxy + Qwen2.5-0.5B 小规模 pilot；**不是**完整架构的训练结果，**不做 AGI 宣称**。  
 > 完整记录：[NEGATIVE_RESULT_RECORD.md](NEGATIVE_RESULT_RECORD.md)；验收表：[FINAL_VERDICT.md](FINAL_VERDICT.md)；活计划：[VALIDATION_PLAN.md](VALIDATION_PLAN.md)；缺口审计：[GAP_AUDIT.md](GAP_AUDIT.md)；收口台账：[GAP_CLOSURE_PLAN.md](GAP_CLOSURE_PLAN.md)。**Round 25 总报告：[ROUND25_REPORT.md](ROUND25_REPORT.md)**（台账 [ROUND25_PLAN.md](ROUND25_PLAN.md)、原始滚动 [ROUND25_NOTES.md](ROUND25_NOTES.md)、独立核验 [round25_verify.py](round25_verify.py)/[round25_verify.json](round25_verify.json) 73/73 PASS）。
 
+## 后续实验：`skill_kv_distill`（2026-12-23 21:41–23:00）—— Skill KV-Cache 自蒸馏（真实 LLM Qwen2.5-0.5B）
+
+> 用户最新构想（`user/conjecture.txt`）：让**不加载 Skill KV cache 的模型向加载了它的同一模型做蒸馏**（In-Context → In-Weights）。真实 LLM 首轮验证；目录 [`skill_kv_distill/`](skill_kv_distill/)；先看 [summary](skill_kv_distill/skill_kv_distill_summary.md)、[audit](skill_kv_distill/skill_kv_distill_audit.md)、[prereg §P.3/§P.4](skill_kv_distill/skill_kv_distill_prereg.md)。
+> 目标：**BBH `boolean_expressions`**（train 150 / held-out test 100）；Skill=`train[1:28]` 27 个 multi-turn 示范（**594 tokens**，无 test 泄漏/近重复）；OOD=**SVAMP test 300**；LoRA r32/alpha64；240×8；3 seeds。
+
+- **H1 PASS（3/3）**：`SelfDistill_KL` test **.6633±.0170**（67/64/68）vs Base .530、Teacher_KV .690（+16.0pp）；recovery **.875/.688/.938，mean .833≥.50**；`SFT_hard` .6067±.0189（mean recovery .479<.50）。
+- **H2a PASS / H2b FAIL**：KL held-out 3/3 > SFT（+5/+2/+10pp，mean +5.67pp）；但 **OOD SVAMP：Base 55.67% → SFT 9.33%（−46.33pp）、KL 0.89%（−54.78pp）**，KL 反而多忘 8.44pp → **“软蒸馏更抗遗忘”不成立**；两者均灾难性遗忘；H2 仅凭 H2a PASS。
+- **H3 预注册 FAIL**：无正式独占 bench（warm B=8 bug ABORT；外部并行任务占 GPU）；ABORT cold 实测：**B=1 TTFT 0.951×、total 0.961×（<1.2× FAIL）**；**B=8 TTFT 5.725×、total 2.373×（PASS）**；KV **13.64×↓**、峰值显存更低；warm B=1 0.838×/0.932×，warm B=8 NOT RUN；`shared_gpu=True` 标记 → 仅 exploratory；**H3=FAIL 不变**。
+- **merge**：权重级 168/168 exact；raw `merge_check` 0.15/argmax 100% **pass=False 全 6**（保留不改阈）；functional 16 题 5/6（KL_s0 15/16）；merged KL test 66/63/64 vs LoRA 67/64/68（一致率 .97–1.0）；H1/H2 用 LoRA，H3 用 merged。
+- **审计**：`verify` **72 PASS / 18 FAIL**（H2b、F7、M2/M3/M4、H3 系列）；**`all_checks_pass=False`**；预算 300×4→240×8（pilot test 已观测，探索性调整）、594<800、OOD batch 32→128、merge bf16 非逐题一致、旧 pilot OOD 错 prompt 作废均如实披露。**边界**：0.5B/单任务/3 seeds；不外推 7B、8k、AGI 或“便宜且不忘的在线自我进化”。
+
 ## 后续实验：CONCURRENT `async_dual`（2026-12-23 20:47–21:35）—— 真正异步双流闭环
 
 > 在 MoE 多出口证实“单次前向多出口 + CUDA streams 不是异步认知”后，切入 `对话.txt §11–12` / `agi/FINAL_SYNTHESIS.md §4` 唯一未验证核心项：**Fast Actor + Slow Thinker 独立进度、双向通信 + 跨深度历史状态**。新目录 `E:\file\ai\survive\async_dual\`；整合总结：[async_dual_summary.md](https://github.com/qingyiqiuci/arch-test-negative-results/blob/main/async_dual/async_dual_summary.md)（本地 `../async_dual/async_dual_summary.md`）；预注册 `async_dual_prereg.md`；审计 `async_dual_verify.*` / `async_dual_audit.md`。
