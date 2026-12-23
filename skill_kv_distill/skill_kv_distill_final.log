@@ -1,0 +1,125 @@
+====================================================================================================
+[phase1] start 2026-12-23 22:37:38 | task=BBH:boolean_expressions test=100 ood=SVAMP(300) | skill_sha=16319e6ce68b skill_tokens=594.0 | steps=240 bs=8 lr=0.0003 kl=forward T=1 seeds=0,1,2
+[phase1] rollouts: kept=150/150 mean_tok=4.0 has_####=0.000 format_ok=1.000 has_eos=1.000 leak_ok=True
+[phase1] leakage: skill-test 13gram hits=0 lcs=32 id_overlap=0 q_overlap=0 ok=True
+[phase1] Base/Teacher TEST reused from probe attempt 8: Base 0.5300 (53/100), Teacher 0.6900 (69/100)
+[phase1] Base OOD(SVAMP, math prompt, no Skill, bs=128) acc=0.5567 (167/300) no_ans=0.000 fmt=0.000 mean_tok=176.9 sec=14.0
+------------------------------------------------------------------------------------------
+[phase1] seed 0: rollouts n=150; batches=240 x 8 = 1920 samples
+[train:SFT s0] step 1/240 loss 0.7691 (avg25 0.7691) lr 1.50e-05 gnorm 52.78 tok 32 elapsed 0.6s (552 ms/step)
+[train:SFT s0] step 25/240 loss 0.0966 (avg25 0.2330) lr 3.00e-04 gnorm 1.51 tok 32 elapsed 2.6s (104 ms/step)
+[train:SFT s0] step 50/240 loss 0.1029 (avg25 0.1438) lr 2.89e-04 gnorm 1.38 tok 32 elapsed 4.7s (93 ms/step)
+[train:SFT s0] step 75/240 loss 0.0742 (avg25 0.1412) lr 2.62e-04 gnorm 0.58 tok 32 elapsed 6.8s (91 ms/step)
+[train:SFT s0] step 100/240 loss 0.0682 (avg25 0.0892) lr 2.23e-04 gnorm 2.00 tok 32 elapsed 8.9s (89 ms/step)
+[train:SFT s0] step 125/240 loss 0.1063 (avg25 0.0651) lr 1.77e-04 gnorm 1.75 tok 32 elapsed 11.0s (88 ms/step)
+[train:SFT s0] step 150/240 loss 0.0094 (avg25 0.0689) lr 1.29e-04 gnorm 0.21 tok 32 elapsed 13.1s (88 ms/step)
+[train:SFT s0] step 175/240 loss 0.0012 (avg25 0.0239) lr 8.56e-05 gnorm 0.05 tok 32 elapsed 15.3s (87 ms/step)
+[train:SFT s0] step 200/240 loss 0.0001 (avg25 0.0044) lr 5.25e-05 gnorm 0.00 tok 32 elapsed 17.4s (87 ms/step)
+[train:SFT s0] step 225/240 loss 0.0001 (avg25 0.0010) lr 3.35e-05 gnorm 0.00 tok 32 elapsed 19.5s (87 ms/step)
+[train:SFT s0] step 240/240 loss 0.0001 (avg25 0.0009) lr 3.00e-05 gnorm 0.00 tok 32 elapsed 20.7s (86 ms/step)
+[phase1] s0 SFT train=20.8s loss 0.7691->0.0001 gnorm_max=52.78 peak=3535MiB nan=False
+[phase1] s0 SFT TEST acc=0.6200 (62/100) no_ans=0.000 fmt=1.000 | OOD acc=0.0833 (25/300)
+[train:KL s0] step 1/240 loss 0.4835 (avg25 0.4835) lr 1.50e-05 gnorm 49.73 tok 32 elapsed 0.3s (272 ms/step)
+[train:KL s0] step 25/240 loss 0.0124 (avg25 0.0507) lr 3.00e-04 gnorm 0.34 tok 32 elapsed 5.4s (217 ms/step)
+[train:KL s0] step 50/240 loss 0.0035 (avg25 0.0100) lr 2.89e-04 gnorm 0.09 tok 32 elapsed 10.9s (219 ms/step)
+[train:KL s0] step 75/240 loss 0.0039 (avg25 0.0062) lr 2.62e-04 gnorm 0.07 tok 32 elapsed 16.3s (218 ms/step)
+[train:KL s0] step 100/240 loss 0.0021 (avg25 0.0032) lr 2.23e-04 gnorm 0.05 tok 32 elapsed 21.7s (217 ms/step)
+[train:KL s0] step 125/240 loss 0.0018 (avg25 0.0019) lr 1.77e-04 gnorm 0.09 tok 32 elapsed 27.1s (217 ms/step)
+[train:KL s0] step 150/240 loss 0.0007 (avg25 0.0024) lr 1.29e-04 gnorm 0.02 tok 32 elapsed 32.5s (217 ms/step)
+[train:KL s0] step 175/240 loss 0.0007 (avg25 0.0011) lr 8.56e-05 gnorm 0.01 tok 32 elapsed 37.9s (216 ms/step)
+[train:KL s0] step 200/240 loss 0.0008 (avg25 0.0007) lr 5.25e-05 gnorm 0.04 tok 32 elapsed 43.3s (216 ms/step)
+[train:KL s0] step 225/240 loss 0.0003 (avg25 0.0005) lr 3.35e-05 gnorm 0.02 tok 32 elapsed 48.7s (216 ms/step)
+[train:KL s0] step 240/240 loss 0.0003 (avg25 0.0004) lr 3.00e-05 gnorm 0.01 tok 32 elapsed 51.9s (216 ms/step)
+[phase1] s0 KL train=51.9s loss 0.4835->0.0003 gnorm_max=49.73 peak=3759MiB nan=False
+[phase1] s0 KL TEST acc=0.6700 (67/100) no_ans=0.000 fmt=1.000 | OOD acc=0.0067 (2/300)
+[phase1] s0 KL merge RAW(0.15): last64_max=2.0000 argmax=0.9773 pass=False | FUNCTIONAL: last_top1=16/16 greedy_ids=15/16 pred=15/16 pass=False | pred agree test=0.9700 | merged test=0.6600 (LoRA test=0.6700)
+[phase1] s0 SFT merge RAW(0.15): last64_max=1.6250 argmax=0.9773 pass=False | FUNCTIONAL: last_top1=16/16 greedy_ids=16/16 pred=16/16 pass=True | pred agree test=1.0000 | merged test=0.6200 (LoRA test=0.6200)
+[phase1] s0 summary: Base=0.5300 Teacher=0.6900 SFT=0.6200 (rec 0.562) KL=0.6700 (rec 0.875) | OOD Base=0.5567 Teacher=0.5567 SFT=0.0833 KL=0.0067
+------------------------------------------------------------------------------------------
+[phase1] seed 1: rollouts n=150; batches=240 x 8 = 1920 samples
+[train:SFT s1] step 1/240 loss 1.3489 (avg25 1.3489) lr 1.50e-05 gnorm 72.99 tok 32 elapsed 0.2s (169 ms/step)
+[train:SFT s1] step 25/240 loss 0.4173 (avg25 0.2633) lr 3.00e-04 gnorm 6.06 tok 32 elapsed 2.2s (89 ms/step)
+[train:SFT s1] step 50/240 loss 0.1091 (avg25 0.1559) lr 2.89e-04 gnorm 1.16 tok 32 elapsed 4.3s (87 ms/step)
+[train:SFT s1] step 75/240 loss 0.1302 (avg25 0.1054) lr 2.62e-04 gnorm 1.02 tok 32 elapsed 6.4s (86 ms/step)
+[train:SFT s1] step 100/240 loss 0.1291 (avg25 0.0644) lr 2.23e-04 gnorm 2.77 tok 32 elapsed 8.6s (86 ms/step)
+[train:SFT s1] step 125/240 loss 0.1710 (avg25 0.0733) lr 1.77e-04 gnorm 2.85 tok 32 elapsed 10.7s (85 ms/step)
+[train:SFT s1] step 150/240 loss 0.0027 (avg25 0.0361) lr 1.29e-04 gnorm 0.15 tok 32 elapsed 12.8s (85 ms/step)
+[train:SFT s1] step 175/240 loss 0.0004 (avg25 0.0148) lr 8.56e-05 gnorm 0.01 tok 32 elapsed 14.9s (85 ms/step)
+[train:SFT s1] step 200/240 loss 0.0003 (avg25 0.0100) lr 5.25e-05 gnorm 0.01 tok 32 elapsed 17.0s (85 ms/step)
+[train:SFT s1] step 225/240 loss 0.0001 (avg25 0.0003) lr 3.35e-05 gnorm 0.00 tok 32 elapsed 19.1s (85 ms/step)
+[train:SFT s1] step 240/240 loss 0.0000 (avg25 0.0001) lr 3.00e-05 gnorm 0.00 tok 32 elapsed 20.4s (85 ms/step)
+[phase1] s1 SFT train=20.4s loss 1.3489->0.0000 gnorm_max=72.99 peak=3525MiB nan=False
+[phase1] s1 SFT TEST acc=0.6200 (62/100) no_ans=0.000 fmt=1.000 | OOD acc=0.1700 (51/300)
+[train:KL s1] step 1/240 loss 0.9218 (avg25 0.9218) lr 1.50e-05 gnorm 66.22 tok 32 elapsed 0.3s (271 ms/step)
+[train:KL s1] step 25/240 loss 0.0126 (avg25 0.0626) lr 3.00e-04 gnorm 0.26 tok 32 elapsed 5.4s (218 ms/step)
+[train:KL s1] step 50/240 loss 0.0229 (avg25 0.0073) lr 2.89e-04 gnorm 0.56 tok 32 elapsed 10.8s (216 ms/step)
+[train:KL s1] step 75/240 loss 0.0032 (avg25 0.0061) lr 2.62e-04 gnorm 0.05 tok 32 elapsed 16.2s (216 ms/step)
+[train:KL s1] step 100/240 loss 0.0050 (avg25 0.0043) lr 2.23e-04 gnorm 0.12 tok 32 elapsed 21.6s (216 ms/step)
+[train:KL s1] step 125/240 loss 0.0023 (avg25 0.0018) lr 1.77e-04 gnorm 0.04 tok 32 elapsed 27.0s (216 ms/step)
+[train:KL s1] step 150/240 loss 0.0009 (avg25 0.0016) lr 1.29e-04 gnorm 0.04 tok 32 elapsed 32.4s (216 ms/step)
+[train:KL s1] step 175/240 loss 0.0010 (avg25 0.0009) lr 8.56e-05 gnorm 0.03 tok 32 elapsed 37.8s (216 ms/step)
+[train:KL s1] step 200/240 loss 0.0004 (avg25 0.0008) lr 5.25e-05 gnorm 0.02 tok 32 elapsed 43.2s (216 ms/step)
+[train:KL s1] step 225/240 loss 0.0003 (avg25 0.0005) lr 3.35e-05 gnorm 0.02 tok 32 elapsed 48.7s (216 ms/step)
+[train:KL s1] step 240/240 loss 0.0005 (avg25 0.0004) lr 3.00e-05 gnorm 0.03 tok 32 elapsed 51.9s (216 ms/step)
+[phase1] s1 KL train=51.9s loss 0.9218->0.0005 gnorm_max=66.22 peak=3759MiB nan=False
+[phase1] s1 KL TEST acc=0.6400 (64/100) no_ans=0.000 fmt=1.000 | OOD acc=0.0133 (4/300)
+[phase1] s1 KL merge RAW(0.15): last64_max=4.3789 argmax=0.9716 pass=False | FUNCTIONAL: last_top1=16/16 greedy_ids=16/16 pred=16/16 pass=True | pred agree test=0.9700 | merged test=0.6300 (LoRA test=0.6400)
+[phase1] s1 SFT merge RAW(0.15): last64_max=2.3750 argmax=0.9886 pass=False | FUNCTIONAL: last_top1=16/16 greedy_ids=16/16 pred=16/16 pass=True | pred agree test=1.0000 | merged test=0.6200 (LoRA test=0.6200)
+[phase1] s1 summary: Base=0.5300 Teacher=0.6900 SFT=0.6200 (rec 0.562) KL=0.6400 (rec 0.688) | OOD Base=0.5567 Teacher=0.5567 SFT=0.1700 KL=0.0133
+------------------------------------------------------------------------------------------
+[phase1] seed 2: rollouts n=150; batches=240 x 8 = 1920 samples
+[train:SFT s2] step 1/240 loss 1.0712 (avg25 1.0712) lr 1.50e-05 gnorm 81.27 tok 32 elapsed 0.1s (139 ms/step)
+[train:SFT s2] step 25/240 loss 0.0612 (avg25 0.2706) lr 3.00e-04 gnorm 0.84 tok 32 elapsed 2.1s (85 ms/step)
+[train:SFT s2] step 50/240 loss 0.0356 (avg25 0.1731) lr 2.89e-04 gnorm 0.73 tok 32 elapsed 4.2s (84 ms/step)
+[train:SFT s2] step 75/240 loss 0.0833 (avg25 0.1812) lr 2.62e-04 gnorm 1.88 tok 32 elapsed 6.3s (84 ms/step)
+[train:SFT s2] step 100/240 loss 0.1365 (avg25 0.1566) lr 2.23e-04 gnorm 1.83 tok 32 elapsed 8.3s (83 ms/step)
+[train:SFT s2] step 125/240 loss 0.3313 (avg25 0.1033) lr 1.77e-04 gnorm 10.62 tok 32 elapsed 10.4s (83 ms/step)
+[train:SFT s2] step 150/240 loss 0.0038 (avg25 0.1059) lr 1.29e-04 gnorm 0.19 tok 32 elapsed 12.5s (83 ms/step)
+[train:SFT s2] step 175/240 loss 0.0009 (avg25 0.0386) lr 8.56e-05 gnorm 0.08 tok 32 elapsed 14.6s (83 ms/step)
+[train:SFT s2] step 200/240 loss 0.0066 (avg25 0.0290) lr 5.25e-05 gnorm 0.47 tok 32 elapsed 16.7s (83 ms/step)
+[train:SFT s2] step 225/240 loss 0.0003 (avg25 0.0068) lr 3.35e-05 gnorm 0.03 tok 32 elapsed 18.7s (83 ms/step)
+[train:SFT s2] step 240/240 loss 0.0004 (avg25 0.0006) lr 3.00e-05 gnorm 0.02 tok 32 elapsed 20.0s (83 ms/step)
+[phase1] s2 SFT train=20.0s loss 1.0712->0.0004 gnorm_max=81.27 peak=3525MiB nan=False
+[phase1] s2 SFT TEST acc=0.5800 (58/100) no_ans=0.000 fmt=1.000 | OOD acc=0.0267 (8/300)
+[train:KL s2] step 1/240 loss 1.1194 (avg25 1.1194) lr 1.50e-05 gnorm 84.69 tok 32 elapsed 0.3s (262 ms/step)
+[train:KL s2] step 25/240 loss 0.0052 (avg25 0.0750) lr 3.00e-04 gnorm 0.19 tok 32 elapsed 5.3s (213 ms/step)
+[train:KL s2] step 50/240 loss 0.0006 (avg25 0.0058) lr 2.89e-04 gnorm 0.05 tok 32 elapsed 10.6s (212 ms/step)
+[train:KL s2] step 75/240 loss 0.0023 (avg25 0.0051) lr 2.62e-04 gnorm 0.07 tok 32 elapsed 16.0s (214 ms/step)
+[train:KL s2] step 100/240 loss 0.0071 (avg25 0.0035) lr 2.23e-04 gnorm 0.20 tok 32 elapsed 21.4s (214 ms/step)
+[train:KL s2] step 125/240 loss 0.0034 (avg25 0.0030) lr 1.77e-04 gnorm 0.05 tok 32 elapsed 26.8s (214 ms/step)
+[train:KL s2] step 150/240 loss 0.0020 (avg25 0.0019) lr 1.29e-04 gnorm 0.06 tok 32 elapsed 32.2s (214 ms/step)
+[train:KL s2] step 175/240 loss 0.0033 (avg25 0.0016) lr 8.56e-05 gnorm 0.10 tok 32 elapsed 37.6s (215 ms/step)
+[train:KL s2] step 200/240 loss 0.0011 (avg25 0.0010) lr 5.25e-05 gnorm 0.04 tok 32 elapsed 42.9s (215 ms/step)
+[train:KL s2] step 225/240 loss 0.0007 (avg25 0.0005) lr 3.35e-05 gnorm 0.02 tok 32 elapsed 48.3s (215 ms/step)
+[train:KL s2] step 240/240 loss 0.0006 (avg25 0.0005) lr 3.00e-05 gnorm 0.03 tok 32 elapsed 51.6s (215 ms/step)
+[phase1] s2 KL train=51.6s loss 1.1194->0.0006 gnorm_max=84.69 peak=3759MiB nan=False
+[phase1] s2 KL TEST acc=0.6800 (68/100) no_ans=0.000 fmt=1.000 | OOD acc=0.0067 (2/300)
+[phase1] s2 KL merge RAW(0.15): last64_max=2.7891 argmax=0.9545 pass=False | FUNCTIONAL: last_top1=16/16 greedy_ids=16/16 pred=16/16 pass=True | pred agree test=0.9600 | merged test=0.6400 (LoRA test=0.6800)
+[phase1] s2 SFT merge RAW(0.15): last64_max=2.6875 argmax=0.9943 pass=False | FUNCTIONAL: last_top1=16/16 greedy_ids=16/16 pred=16/16 pass=True | pred agree test=1.0000 | merged test=0.5800 (LoRA test=0.5800)
+[phase1] s2 summary: Base=0.5300 Teacher=0.6900 SFT=0.5800 (rec 0.312) KL=0.6800 (rec 0.938) | OOD Base=0.5567 Teacher=0.5567 SFT=0.0267 KL=0.0067
+====================================================================================================
+[phase1] SUMMARY over seeds [0, 1, 2] (finalized 2026-12-23 22:43:46 from complete per-seed records):
+  base_test                  mean=0.5300 sd=0.0000 values=[0.53, 0.53, 0.53]
+  teacher_test               mean=0.6900 sd=0.0000 values=[0.69, 0.69, 0.69]
+  teacher_minus_base_pp      mean=16.0000 sd=0.0000 values=[16.0, 16.0, 16.0]
+  SFT_test                   mean=0.6067 sd=0.0189 values=[0.62, 0.62, 0.58]
+  KL_test                    mean=0.6633 sd=0.0170 values=[0.67, 0.64, 0.68]
+  SFT_recovery               mean=0.4792 sd=0.1179 values=[0.5625, 0.5625, 0.3125]
+  KL_recovery                mean=0.8333 sd=0.1062 values=[0.875, 0.6875, 0.9375]
+  SFT_minus_base_pp          mean=7.6667 sd=1.8856 values=[9.0, 9.0, 5.0]
+  KL_minus_base_pp           mean=13.3333 sd=1.6997 values=[14.0, 11.0, 15.0]
+  base_ood                   mean=0.5567 sd=0.0000 values=[0.556667, 0.556667, 0.556667]
+  teacher_ood                mean=0.5567 sd=0.0000 values=[0.556667, 0.556667, 0.556667]
+  SFT_ood                    mean=0.0933 sd=0.0589 values=[0.083333, 0.17, 0.026667]
+  KL_ood                     mean=0.0089 sd=0.0031 values=[0.006667, 0.013333, 0.006667]
+  SFT_ood_drop_pp            mean=46.3333 sd=5.8925 values=[47.33, 38.67, 53.0]
+  KL_ood_drop_pp             mean=54.7767 sd=0.3158 values=[55.0, 54.33, 55.0]
+  test_minus_SFT_pp          mean=5.6667 sd=3.2998 values=[5.0, 2.0, 10.0]
+  ood_drop_KL_minus_SFT_pp   mean=8.4433 sd=5.6034 values=[7.67, 15.66, 2.0]
+  merged_SFT_test            mean=0.6067 sd=0.0189 values=[0.62, 0.62, 0.58]
+  merged_KL_test             mean=0.6433 sd=0.0125 values=[0.66, 0.63, 0.64]
+[phase1] verdicts(computed, LoRA primary): {'H1': True, 'H2a_strict': True, 'H2a_lax': True, 'H2b': False, 'H2': True, 'note': 'computed for convenience; auditor/lead verify independently; H3 by timer. H1/H2 primary = LoRA adapter eval (per lead).'}
+[phase1] verdicts_merged_primary: {'KL_merged_test': [0.66, 0.63, 0.64], 'SFT_merged_test': [0.62, 0.62, 0.58], 'KL_merged_recovery': [0.8125, 0.625, 0.6875], 'H1': True, 'H2a_strict': True, 'H2b': False, 'note': 'sensitivity only; H2b OOD uses LoRA SFT/KL (merged OOD not evaluated)'}
+[phase1] peak_alloc_MiB_max=3758.8 all_merge_raw_pass=False all_merge_functional_pass=False all_no_nan=True
+[phase1] merge greedy ids: ['15/16', '16/16', '16/16', '16/16', '16/16', '16/16'] | pred agreement whole test: [0.97, 1.0, 0.97, 1.0, 0.96, 1.0]
+[phase1] ALL DONE 2026-12-23 22:43:46

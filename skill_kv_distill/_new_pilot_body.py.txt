@@ -1,0 +1,139 @@
+    # OOD prompt = OOD task's own base prompt (math SYSTEM_PROMPT), NO Skill KV (prereg §1.1)
+    ood_skill = C.ood_base_skill(cfg["ood_task"])
+    # shared teacher model for KL training
+    teacher = C.load_base_model("cuda")
+    batches = C.make_batch_indices(len(exs), steps, cfg["bs"], seed)
+    order_hash = C.batch_stream_hash(batches)
+    diags, evals = {}, {}
+    peak_overall = 0.0
+    for group in ("SFT", "KL"):
+        torch.cuda.reset_peak_memory_stats("cuda")
+        diag = C.train_group(group, exs, batches, seed, cfg_run, tok, OUT, teacher=teacher, log=llog)
+        diag["adapter_path"] = os.path.join(OUT, "skill_kv_distill_pilot_ckpt_%s_s%d.pt" % (group, seed))
+        os.replace(os.path.join(OUT, "skill_kv_distill_ckpt_%s_s%d.pt" % (group, seed)), diag["adapter_path"])
+        diags[group] = diag
+        peak_overall = max(peak_overall, diag["peak_alloc_MiB"])
+        llog("[pilot] %s s%d done: train=%.1fs loss %.4f->%.4f gnorm_max=%.2f peak_alloc=%.0fMiB nan=%s" % (
+            group, seed, diag["train_seconds"], diag["loss_first"], diag["loss_last"], diag["grad_norm_max"],
+            diag["peak_alloc_MiB"], diag["nan_or_inf"]))
+        m = C.load_lora_model(diag["adapter_path"], seed=seed, r=cfg["lora_r"], alpha=cfg["lora_alpha"])
+        ev = C.evaluate_model(m, tok, test_rows, teacher=False, task=cfg["task"], skill=_skill_pilot,
+                              max_new_tokens=cfg["max_new_tokens"])
+        oe = C.evaluate_model(m, tok, ood_rows, teacher=False, task=cfg["ood_task"], skill=ood_skill,
+                              max_new_tokens=cfg["ood_max_new_tokens"])
+        evals[group] = {"test": ev, "ood": oe}
+        llog("[pilot] %s s%d TEST acc=%.4f (%d/%d) | OOD(%s) acc=%.4f (%d/%d) no_ans=%.3f mean_tok=%.1f" % (
+            group, seed, ev["acc"], ev["n_correct"], ev["n_total"], cfg["ood_task"], oe["acc"], oe["n_correct"],
+            oe["n_total"], oe["no_answer_rate"], oe["mean_gen_tokens"]))
+        del m
+        torch.cuda.empty_cache()
+    del teacher
+    torch.cuda.empty_cache()
+    # Base / Teacher eval on test + Base OOD (no skill; Teacher OOD == Base OOD same weights/prompts)
+    bm = C.load_base_model("cuda")
+    base_ev = C.evaluate_model(bm, tok, test_rows, teacher=False, task=cfg["task"], skill=_skill_pilot,
+                               max_new_tokens=cfg["max_new_tokens"])
+    teacher_ev = C.evaluate_model(bm, tok, test_rows, teacher=True, task=cfg["task"], skill=_skill_pilot,
+                                  max_new_tokens=cfg["max_new_tokens"])
+    base_ood = C.evaluate_model(bm, tok, ood_rows, teacher=False, task=cfg["ood_task"], skill=ood_skill,
+                                max_new_tokens=cfg["ood_max_new_tokens"])
+    teacher_ood = C.evaluate_model(bm, tok, ood_rows, teacher=False, task=cfg["ood_task"], skill=ood_skill,
+                                   max_new_tokens=cfg["ood_max_new_tokens"])
+    llog("[pilot] Base TEST acc=%.4f | TeacherKV TEST acc=%.4f | delta=%.2fpp" % (
+        base_ev["acc"], teacher_ev["acc"], (teacher_ev["acc"] - base_ev["acc"]) * 100))
+    llog("[pilot] Base OOD(%s) acc=%.4f (%d/%d) no_ans=%.3f mean_tok=%.1f | Teacher(no skill) OOD=%.4f (identical=%s)" % (
+        cfg["ood_task"], base_ood["acc"], base_ood["n_correct"], base_ood["n_total"], base_ood["no_answer_rate"],
+        base_ood["mean_gen_tokens"], teacher_ood["acc"], base_ood["acc"] == teacher_ood["acc"]))
+    for g, ev in evals.items():
+        ev["test"]["delta_vs_base_pp"] = round((ev["test"]["acc"] - base_ev["acc"]) * 100, 2)
+        ev["test"]["recovery"] = round((ev["test"]["acc"] - base_ev["acc"]) / max(1e-9, teacher_ev["acc"] - base_ev["acc"]), 4)
+        ev["ood"]["ood_drop_pp"] = round((base_ood["acc"] - ev["ood"]["acc"]) * 100, 2)
+
+    # merge checks for both groups (raw logits check kept as-is + functional greedy/pred equivalence)
+    torch.cuda.reset_peak_memory_stats("cuda")
+    os.makedirs(MERGED_DIR, exist_ok=True)
+    mchk, fchk, merged_evals = {}, {}, {}
+    for group in ("KL", "SFT"):
+        ap = diags[group]["adapter_path"]
+        mp = os.path.join(MERGED_DIR, "PILOT_%s_s0.pt" % group)
+        C.save_merged_state(ap, mp, seed=seed, r=cfg["lora_r"], alpha=cfg["lora_alpha"])
+        raw = merge_check_for(ap, mp, seed, cfg, tok)
+        raw["group"] = group + "_pilot"
+        raw["merged_path"] = mp
+        fun = merge_functional_for(ap, mp, seed, cfg, tok)
+        fun["group"] = group + "_pilot"
+        fun["merged_path"] = mp
+        mm = C.load_merged_model(mp)
+        mev = C.evaluate_model(mm, tok, test_rows, teacher=False, task=cfg["task"], skill=_skill_pilot,
+                               max_new_tokens=cfg["max_new_tokens"])
+        moev = C.evaluate_model(mm, tok, ood_rows, teacher=False, task=cfg["ood_task"], skill=ood_skill,
+                                max_new_tokens=cfg["ood_max_new_tokens"])
+        del mm
+        torch.cuda.empty_cache()
+        raw["merged_test_acc"] = mev["acc"]
+        raw["lora_test_acc"] = evals[group]["test"]["acc"]
+        raw["merged_ood_acc"] = moev["acc"]
+        raw["lora_ood_acc"] = evals[group]["ood"]["acc"]
+        raw["prediction_agreement_test"] = round(sum(int(a["correct"] == b["correct"] and a["pred"] == b["pred"]) for a, b in zip(mev["examples"], evals[group]["test"]["examples"])) / len(mev["examples"]), 4)
+        raw["prediction_agreement_ood"] = round(sum(int(a["correct"] == b["correct"] and a["pred"] == b["pred"]) for a, b in zip(moev["examples"], evals[group]["ood"]["examples"])) / len(moev["examples"]), 4)
+        mchk[group] = raw
+        fchk[group] = fun
+        merged_evals[group] = {"test": mev, "ood": moev}
+        llog("[pilot] %s merge raw: last64_max=%.4f argmax_agree=%.4f pass(0.15)=%s | functional: last_top1=%s greedy_ids=%s pred=%s pass=%s | merged test=%.4f ood=%.4f | pred agree test=%.4f ood=%.4f" % (
+            group, raw["logit_max_abs_diff"], raw["argmax_agreement"], raw["pass"], fun["last_token_top1_agreement"],
+            fun["greedy_token_ids_agree"], fun["pred_agree"], fun["pass"], mev["acc"], moev["acc"],
+            raw["prediction_agreement_test"], raw["prediction_agreement_ood"]))
+    del bm
+    torch.cuda.empty_cache()
+    nvidia = None
+    try:
+        import subprocess
+        nvidia = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.total,utilization.gpu", "--format=csv,noheader"],
+                                capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        pass
+    kl_ood_drop = round((base_ood["acc"] - evals["KL"]["ood"]["acc"]) * 100, 2)
+    sft_ood_drop = round((base_ood["acc"] - evals["SFT"]["ood"]["acc"]) * 100, 2)
+    out = {"meta": {"timestamp": C.now_str(), "purpose": "Phase-0 single-seed smoke; NOT formal H1-H3 evidence",
+                    "prereg": "skill_kv_distill_prereg.md", "gpu": gpu_name(), "nvidia_smi_after": nvidia,
+                    "demo_selection": "Skill demos = train[1:30] (train[0] excluded: near-duplicate of test[85]; erratum)",},
+           "config": cfg_run, "skill": {"sha256": cfg["skill_sha256"], "n_examples": cfg["skill_n_examples"],
+                                        "skill_tokens": cfg["skill_tokens"], "skill_tokens_min": cfg["skill_tokens_min"],
+                                        "skill_tokens_max": cfg["skill_tokens_max"], "text": _skill_pilot["text"],
+                                        "format": _skill_pilot["format"], "base_system": _skill_pilot["base_system"],
+                                        "demo_start": _skill_pilot.get("demo_start"), "demo_end": _skill_pilot.get("demo_end"),
+                                        "demo_train_indices": [e.get("train_index") for e in _skill_pilot["examples"]]},
+           "rollouts": {k: v for k, v in rmeta.items() if k not in ("question_sha256_stream",)},
+           "data_order_hash": order_hash, "data_order_hash_identical_SFT_KL": diags["SFT"]["data_order_hash"] == diags["KL"]["data_order_hash"],
+           "init_hash_identical_SFT_KL": diags["SFT"]["init_hash"] == diags["KL"]["init_hash"],
+           "teacher": {"test": teacher_ev, "ood": teacher_ood, "ood_note": "Teacher OOD = base weights, NO Skill; same prompts as Base OOD; identical to base.ood"},
+           "base": {"test": base_ev, "ood": base_ood},
+           "SFT": {"train": diags["SFT"], "test": evals["SFT"]["test"], "ood": evals["SFT"]["ood"], "merged": merged_evals["SFT"]},
+           "KL": {"train": diags["KL"], "test": evals["KL"]["test"], "ood": evals["KL"]["ood"], "merged": merged_evals["KL"]},
+           "merge_check_raw": mchk, "merge_functional": fchk,
+           "derived": {"base_test": base_ev["acc"], "teacher_test": teacher_ev["acc"], "base_ood": base_ood["acc"],
+                       "SFT_test": evals["SFT"]["test"]["acc"], "KL_test": evals["KL"]["test"]["acc"],
+                       "SFT_recovery": round((evals["SFT"]["test"]["acc"] - base_ev["acc"]) / max(1e-9, teacher_ev["acc"] - base_ev["acc"]), 4),
+                       "KL_recovery": round((evals["KL"]["test"]["acc"] - base_ev["acc"]) / max(1e-9, teacher_ev["acc"] - base_ev["acc"]), 4),
+                       "SFT_ood": evals["SFT"]["ood"]["acc"], "KL_ood": evals["KL"]["ood"]["acc"],
+                       "SFT_ood_drop_pp": sft_ood_drop, "KL_ood_drop_pp": kl_ood_drop,
+                       "ood_drop_KL_minus_SFT_pp": round(kl_ood_drop - sft_ood_drop, 2),
+                       "test_minus_SFT_pp": round((evals["KL"]["test"]["acc"] - evals["SFT"]["test"]["acc"]) * 100, 2)},
+           "memory": {"peak_alloc_MiB_max_over_training": round(peak_overall, 1), "limit_MiB": 12288,
+                      "within_12GB": bool(peak_overall <= 12288)},
+           "sanity": {"no_nan": not (diags["SFT"]["nan_or_inf"] or diags["KL"]["nan_or_inf"]),
+                      "rollout_leakage_ok": rmeta["leakage"]["ok"],
+                      "merge_raw_logits_0.15_pass": bool(mchk["KL"]["pass"] and mchk["SFT"]["pass"]),
+                      "merge_functional_pass": bool(fchk["KL"]["pass"] and fchk["SFT"]["pass"]),
+                      "within_12GB": bool(peak_overall <= 12288),
+                      "same_data_order": diags["SFT"]["data_order_hash"] == diags["KL"]["data_order_hash"],
+                      "same_init": diags["SFT"]["init_hash"] == diags["KL"]["init_hash"]}}
+    write_json(PILOT_JSON, out)
+    llog("[pilot] SUMMARY base=%.4f teacher=%.4f SFT=%.4f(rec %.3f) KL=%.4f(rec %.3f) | OOD base=%.4f SFT=%.4f(drop %.1f) KL=%.4f(drop %.1f) | peak=%.0fMiB | sanity=%s" % (
+        base_ev["acc"], teacher_ev["acc"], evals["SFT"]["test"]["acc"], out["derived"]["SFT_recovery"],
+        evals["KL"]["test"]["acc"], out["derived"]["KL_recovery"], base_ood["acc"], evals["SFT"]["ood"]["acc"],
+        sft_ood_drop, evals["KL"]["ood"]["acc"], kl_ood_drop, peak_overall, out["sanity"]))
+    llog("[pilot] done %s" % C.now_str())
+    return out
+
+

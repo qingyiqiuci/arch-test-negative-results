@@ -1,0 +1,51 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+cfg task BBH:boolean_expressions skill sha d34795f0 n_ex sk 29
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 64449.12it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   3%|��         | 8/290 [00:00<00:04, 59.48it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1806.93it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   6%|��         | 18/290 [00:00<00:02, 93.50it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1345.66it/s]
+merge check: {'logit_max_abs_diff': 2.117188, 'logit_mean_abs_diff': 0.05736808, 'argmax_agreement': 0.988636, 'pass': False}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   7%|��         | 19/290 [00:00<00:01, 151.99it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1464.51it/s]
+merged KL test acc=0.6400 (64/100)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   3%|��         | 8/290 [00:00<00:06, 46.92it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1400.88it/s]
+Base OOD acc=0.2867 (86/300) noans=0.437 fmt=0.000 mean_tok=86.9 sec=148.6
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   3%|��         | 10/290 [00:00<00:02, 96.15it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1700.88it/s]
+SFT test acc 0.64 | pred agree w merged: 0.84
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   4%|��         | 11/290 [00:00<00:03, 85.93it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1542.47it/s]
+SFT OOD acc=0.0233 (7/300) noans=0.187 fmt=0.000 mean_tok=10.2 sec=35.8
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   2%|��         | 6/290 [00:00<00:08, 33.66it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1444.43it/s]
+KL test acc 0.63 | pred agree w merged: 0.97
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   3%|��         | 9/290 [00:00<00:03, 76.59it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1371.09it/s]
+KL OOD acc=0.0000 (0/300) noans=1.000 fmt=0.000 mean_tok=4.0 sec=3.9
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   2%|��         | 7/290 [00:00<00:04, 69.65it/s]
+Loading weights:   5%|��         | 14/290 [00:00<00:04, 65.79it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1342.49it/s]
+KL_merged OOD acc=0.0000 (0/300) agree_w_lora=1.0000
+SAVED _pilot_finish.json

@@ -1,0 +1,7 @@
+====================================================================================================
+[probe] start 2026-12-23 22:21:11 candidates=['BBH:boolean_expressions'] skill_examples=27 skill_format=multi_turn skill_style=mt_short skill_source=None demo_start=1
+[probe:BBH:boolean_expressions] Base      acc=0.5300 (53/100) no_ans=0.000 fmt=1.000 mean_tok=2.0 sec=5.0
+[probe:BBH:boolean_expressions] TeacherKV acc=0.6900 (69/100) no_ans=0.000 fmt=1.000 mean_tok=4.0 sec=6.8
+[probe:BBH:boolean_expressions] delta=+16.00pp skill_tokens=[594, 594, 594] gate={'base_in_range': True, 'delta_ge_min_pp': True, 'skill_tokens_in_range': True, 'no_leakage': True, 'pass': True}
+[probe] SELECTED task=BBH:boolean_expressions ood=SVAMP (attempt 8)
+[probe] done 2026-12-23 22:21:25 selected=BBH:boolean_expressions

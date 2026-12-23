@@ -1,0 +1,38 @@
+{
+ "boolean_expressions": {
+  "_meta": {
+   "task": "boolean_expressions",
+   "k": 29,
+   "skill_text_tokens": 638,
+   "dev_n": 100,
+   "split": "train[:150]/test[150:250]; dev=train[60:100]",
+   "rule": "Evaluate the boolean expression exactly, respecting parentheses and precedence: NOT first, then AND, then OR. True/False are case-sensitive values; 'not' flips the value; 'and' is true only if both sides are true; 'or' is true if at least one side is true. Work inside the innermost parentheses first.",
+   "fmt": "Answer: True or False",
+   "style": "multi_turn"
+  },
+  "Base": {
+   "correct": 53,
+   "n": 100,
+   "acc": 0.53,
+   "seconds": 1.8,
+   "no_answer": 0,
+   "prompt_tokens": 44,
+   "samples": [
+    "False",
+    "False"
+   ]
+  },
+  "Teacher_KV": {
+   "correct": 69,
+   "n": 100,
+   "acc": 0.69,
+   "seconds": 2.6,
+   "no_answer": 0,
+   "prompt_tokens": 682,
+   "samples": [
+    "Answer: False",
+    "Answer: False"
+   ]
+  }
+ }
+}

@@ -1,0 +1,48 @@
+[22:12:15] ====================================================================================================
+[22:12:15] skill_kv_distill_bench.py | formal=False smoke=True tag='sanity'
+[22:12:15] command: python.exe skill_kv_distill_bench.py --smoke --seeds 0 --adapter-dir C:\Users\ROG\AppData\Local\Temp\skill_timer_fake_adapter --merged-dir C:\Users\ROG\AppData\Local\Temp\skill_timer_fake_merged --rounds 1 --queries-b1 2 --queries-b8 8 --max-new-tokens 8 --warmup-queries 1 --tag sanity
+[22:12:15] started=2026-12-23T22:12:15.476+08:00 pid=14032
+[22:12:15] queries: B1=2 B8=8 | rounds=1 warm_rounds=1 | warmup_q=1 | max_new_tokens=8 eos=151645 pad=151643
+[22:12:15] seeds=[0] batch_sizes=[1, 8] modes=['cold', 'warm']
+[22:12:15] task=BBH:boolean_expressions test_rows=100 sample_rows=8 ids=['bbh-boolean_expressions-150', 'bbh-boolean_expressions-151', 'bbh-boolean_expressions-152', 'bbh-boolean_expressions-153', 'bbh-boolean_expressions-154', 'bbh-boolean_expressions-155', 'bbh-boolean_expressions-156', 'bbh-boolean_expressions-157']
+[22:12:15] prompt tokens: skill_prefix S=665 (same for all=True); base_prompt=[44, 44, 44, 44, 44, 44, 44, 44]; teacher_prompt=[682, 682, 682, 682, 682, 682, 682, 682]; skill_tokens(teacher-base)=[638, 638, 638, 638, 638, 638, 638, 638]
+[22:12:16] arch: {"num_hidden_layers": 24, "num_attention_heads": 14, "num_key_value_heads": 2, "hidden_size": 896, "head_dim": 64, "dtype": "bfloat16", "itemsize_bytes": 2, "kv_per_token_bytes": 12288, "formula": "2 (K,V) * layers * kv_heads * head_dim * itemsize * seq_tokens (batch multiplies)"}
+[22:12:17] student weights: {"0": {"merged": true, "adapter": true}}
+[22:12:17] [snap before] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2402, 16303, 30, 3165, 93.23, 44.59
+[22:12:17] smoke/non-formal run: shared_gpu=True (informational; formal result requires shared_gpu=False)
+[22:12:17] watcher started (1.5s): other python* + nvidia-smi samples
+[22:12:17] ---- sanity ----
+[22:12:24] [sanity s0] merge recompute max_abs=0.0038902759552001953 exact=168/168 | non_target_diff=0 | merged=lora logits maxdiff=2.324219 top1=4/8 | greedy match=1/4
+[22:12:25] smoke: competitor present (shared_gpu=True) at after sanity; continuing because non-formal
+[22:12:25] sanity done in 7.44s
+[22:12:25] ---- timing blocks ----
+[22:12:25] [block cold B=1 Base] loaded in 0.86s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3492.0MiB
+[22:12:26] [block cold B=1 Base] rounds: r1 TTFT=30.3 total=57 tok=2 | torch_peak_alloc=961.5MiB res=1014.0MiB | nv_peak(warmup)=3494.0MiB | block_wall=1.0s
+[22:12:26] [snap after cold B=1 Base (order 1)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2502, 16303, 49, 3165, 92.37, 45.01
+[22:12:27] [block cold B=1 Teacher_KV] loaded in 0.60s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3492.0MiB
+[22:12:27] [block cold B=1 Teacher_KV] rounds: r1 TTFT=33.2 total=112 tok=4 | torch_peak_alloc=1040.4MiB res=1076.0MiB | nv_peak(warmup)=3556.0MiB | block_wall=0.9s
+[22:12:27] [snap after cold B=1 Teacher_KV (order 2)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2506, 16303, 80, 3157, 96.69, 47.62
+[22:12:29] [block cold B=1 Student_merged_s0] loaded in 1.81s | merged_state_dict:KL_s0.pt | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3492.0MiB
+[22:12:30] [block cold B=1 Student_merged_s0] rounds: r1 TTFT=29.4 total=202 tok=8 | torch_peak_alloc=961.5MiB res=1014.0MiB | nv_peak(warmup)=3494.0MiB | block_wall=2.4s
+[22:12:30] [snap after cold B=1 Student_merged_s0 (order 3)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2502, 16303, 76, 3165, 98.49, 45.60
+[22:12:31] [block cold B=8 Base] loaded in 0.67s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3492.0MiB
+[22:12:31] [block cold B=8 Base] rounds: r1 TTFT=31.7 total=106 tok=20 | torch_peak_alloc=977.4MiB res=1022.0MiB | nv_peak(warmup)=3502.0MiB | block_wall=0.9s
+[22:12:32] [snap after cold B=8 Base (order 4)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2502, 16303, 60, 3157, 97.92, 45.34
+[22:12:32] [block cold B=8 Teacher_KV] loaded in 0.62s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3500.0MiB
+[22:12:33] [block cold B=8 Teacher_KV] rounds: r1 TTFT=155.4 total=233 tok=32 | torch_peak_alloc=1600.0MiB res=1626.0MiB | nv_peak(warmup)=4114.0MiB | block_wall=1.1s
+[22:12:33] [snap after cold B=8 Teacher_KV (order 5)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2510, 16303, 85, 3135, 140.58, 49.00
+[22:12:35] [block cold B=8 Student_merged_s0] loaded in 1.83s | merged_state_dict:KL_s0.pt | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3495.0MiB
+[22:12:36] [block cold B=8 Student_merged_s0] rounds: r1 TTFT=29.6 total=232 tok=60 | torch_peak_alloc=977.4MiB res=1022.0MiB | nv_peak(warmup)=3505.0MiB | block_wall=2.3s
+[22:12:36] [snap after cold B=8 Student_merged_s0 (order 6)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2505, 16303, 77, 3165, 97.15, 45.62
+[22:12:37] [block warm B=1 Teacher_KV] loaded in 0.63s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3495.0MiB
+[22:12:37] [warm skill prefill B=1] prefix_tokens=665 | single(batch1): wall=29.8ms gpu=29.2ms kv=7.8MiB | batch=1: wall=28.9ms gpu=28.7ms kv=7.8MiB | amortized/request=28.7ms
+[22:12:37] [block warm B=1 Teacher_KV] rounds: r1 TTFT=26.3 total=103 tok=4 | torch_peak_alloc=983.4MiB res=1084.0MiB | nv_peak(warmup)=3567.0MiB | block_wall=1.2s
+[22:12:38] [snap after warm B=1 Teacher_KV (order 7)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2517, 16303, 77, 3165, 100.82, 45.57
+[22:12:38] [block warm B=8 Teacher_KV] loaded in 0.61s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=3494.0MiB
+[22:12:38] [warm skill prefill B=8] prefix_tokens=665 | single(batch1): wall=32.1ms gpu=31.5ms kv=7.8MiB | batch=8: wall=149.9ms gpu=149.7ms kv=62.3MiB | amortized/request=18.7ms
+[22:12:39] [block warm B=8 Teacher_KV] rounds: r1 TTFT=26.7 total=101 tok=32 | torch_peak_alloc=1165.6MiB res=1604.0MiB | nv_peak(warmup)=4084.0MiB | block_wall=1.0s
+[22:12:39] [snap after warm B=8 Teacher_KV (order 8)] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2862, 16303, 80, 3150, 122.71, 47.56
+[22:12:39] [snap after] COMPETITOR: [{'kind': 'python', 'pid': 24540, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" _pilot_finish.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 2862, 16303, 31, 3157, 121.49, 45.79
+[22:12:39] run finished: wall=24.4s | shared_gpu=True | other_python=[24540] | gpu_competitors=none | watcher_other_python=[24540, 24540, 24540, 24540, 24540, 24540, 24540, 24540, 24540, 24540, 24540, 24540] | error=None
+[22:12:39] saved E:\file\ai\survive\skill_kv_distill\skill_kv_distill_bench_smoke_sanity.json (251267 bytes)
+[22:12:39] saved E:\file\ai\survive\skill_kv_distill\skill_kv_distill_bench_smoke_sanity.md (27884 bytes)

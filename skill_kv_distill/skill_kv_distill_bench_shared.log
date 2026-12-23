@@ -1,0 +1,25 @@
+[22:52:23] ====================================================================================================
+[22:52:23] skill_kv_distill_bench.py | formal=False shared_run=True smoke=False tag='' | valid_for_H3=False
+[22:52:23] command: python.exe skill_kv_distill_bench.py --shared-run --modes cold
+[22:52:23] started=2026-12-23T22:52:23.422+08:00 pid=6288
+[22:52:23] SHARED-GPU EXPLORATORY RUN: co-tenant = skill_kv_preserve/run_preserve.py pid=21028 (external parallel Round A3 task) ; shared_gpu will be True; NOT valid for H3 (pre-registered H3 requires shared_gpu=False)
+[22:52:23] queries: B1=16 B8=16 | rounds=25 warm_rounds=25 | warmup_q=4 | max_new_tokens=32 eos=151645 pad=151643
+[22:52:23] seeds=[0, 1, 2] batch_sizes=[1, 8] modes=['cold']
+[22:52:23] task=BBH:boolean_expressions test_rows=100 sample_rows=16 ids=['bbh-boolean_expressions-150', 'bbh-boolean_expressions-151', 'bbh-boolean_expressions-152', 'bbh-boolean_expressions-153', 'bbh-boolean_expressions-154', 'bbh-boolean_expressions-155', 'bbh-boolean_expressions-156', 'bbh-boolean_expressions-157', 'bbh-boolean_expressions-158', 'bbh-boolean_expressions-159', 'bbh-boolean_expressions-160', 'bbh-boolean_expressions-161', 'bbh-boolean_expressions-162', 'bbh-boolean_expressions-163', 'bbh-boolean_expressions-164', 'bbh-boolean_expressions-165']
+[22:52:23] prompt tokens: skill_prefix S=621 (same for all=True); base_prompt=[44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44]; teacher_prompt=[638, 638, 638, 638, 638, 638, 638, 638, 638, 638, 638, 638, 638, 638, 638, 638]; skill_tokens(teacher-base)=[594, 594, 594, 594, 594, 594, 594, 594, 594, 594, 594, 594, 594, 594, 594, 594]
+[22:52:24] arch: {"num_hidden_layers": 24, "num_attention_heads": 14, "num_key_value_heads": 2, "hidden_size": 896, "head_dim": 64, "dtype": "bfloat16", "itemsize_bytes": 2, "kv_per_token_bytes": 12288, "formula": "2 (K,V) * layers * kv_heads * head_dim * itemsize * seq_tokens (batch multiplies)"}
+[22:52:26] student weights: {"0": {"merged": true, "adapter": true}, "1": {"merged": true, "adapter": true}, "2": {"merged": true, "adapter": true}}
+[22:52:27] [snap before] COMPETITOR: [{'kind': 'python', 'pid': 21028, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 11820, 16303, 52, 3142, 170.57, 52.14
+[22:52:27] smoke/non-formal run: shared_gpu=True (informational; formal result requires shared_gpu=False)
+[22:52:27] watcher started (1.5s): other python* + nvidia-smi samples
+[22:52:27] ---- sanity ----
+[22:52:34] [sanity s0] merge recompute max_abs=0.0014962553977966309 exact=168/168 | non_target_diff=0 | merged=lora logits maxdiff=0.375 top1=8/8 | greedy match=4/4
+[22:52:40] [sanity s1] merge recompute max_abs=0.001228928565979004 exact=168/168 | non_target_diff=0 | merged=lora logits maxdiff=0.296875 top1=8/8 | greedy match=4/4
+[22:52:47] [sanity s2] merge recompute max_abs=0.0018822550773620605 exact=168/168 | non_target_diff=0 | merged=lora logits maxdiff=0.243164 top1=8/8 | greedy match=4/4
+[22:52:47] shared-run (exploratory, NOT valid for H3): competitor present (shared_gpu=True) at after sanity; continuing because shared GPU run
+[22:52:47] sanity done in 20.01s
+[22:52:47] ---- timing blocks ----
+[22:52:47] [block cold B=1 Base] loaded in 0.55s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=12910.0MiB
+[22:53:23] [block cold B=1 Base] rounds: r1 TTFT=50.8 total=107 tok=3 r2 TTFT=46.2 total=111 tok=3 r3 TTFT=37.0 total=122 tok=3 r4 TTFT=50.1 total=111 tok=3 r5 TTFT=48.5 total=108 tok=3 r6 TTFT=27.7 total=95 tok=3 r7 TTFT=31.2 total=96 tok=3 r8 TTFT=46.1 total=107 tok=3 r9 TTFT=48.8 total=106 tok=3 r10 TTFT=48.5 total=111 tok=3 r11 TTFT=32.8 total=98 tok=3 r12 TTFT=28.3 total=67 tok=3 r13 TTFT=28.9 total=82 tok=3 r14 TTFT=28.4 total=67 tok=3 r15 TTFT=28.6 total=71 tok=3 r16 TTFT=31.7 total=76 tok=3 r17 TTFT=29.9 total=72 tok=3 r18 TTFT=31.9 total=77 tok=3 r19 TTFT=30.6 total=73 tok=3 r20 TTFT=30.3 total=77 tok=3 r21 TTFT=26.2 total=63 tok=3 r22 TTFT=25.6 total=62 tok=3 r23 TTFT=29.5 total=71 tok=3 r24 TTFT=30.6 total=74 tok=3 r25 TTFT=31.1 total=75 tok=3 | torch_peak_alloc=961.5MiB res=1014.0MiB | nv_peak(warmup)=12912.0MiB | block_wall=36.3s
+[22:53:23] [snap after cold B=1 Base (order 1)] COMPETITOR: [{'kind': 'python', 'pid': 21028, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 11913, 16303, 78, 3142, 128.30, 50.51
+[22:53:24] [block cold B=1 Teacher_KV] loaded in 0.58s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=959.5MiB | nvidia_used_after_load=12903.0MiB

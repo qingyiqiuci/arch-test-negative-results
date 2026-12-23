@@ -1,0 +1,25 @@
+[22:50:16] ====================================================================================================
+[22:50:16] skill_kv_distill_bench.py | formal=False smoke=True tag='warm8fix'
+[22:50:16] command: python.exe skill_kv_distill_bench.py --smoke --seeds 0 --modes warm --batch-sizes 8 --queries-b8 8 --queries-b1 8 --rounds 1 --warmup-queries 16 --max-new-tokens 32 --no-sanity --tag warm8fix
+[22:50:16] started=2026-12-23T22:50:16.574+08:00 pid=12320
+[22:50:16] queries: B1=8 B8=8 | rounds=1 warm_rounds=1 | warmup_q=16 | max_new_tokens=32 eos=151645 pad=151643
+[22:50:16] seeds=[0] batch_sizes=[8] modes=['warm']
+[22:50:16] task=BBH:boolean_expressions test_rows=100 sample_rows=8 ids=['bbh-boolean_expressions-150', 'bbh-boolean_expressions-151', 'bbh-boolean_expressions-152', 'bbh-boolean_expressions-153', 'bbh-boolean_expressions-154', 'bbh-boolean_expressions-155', 'bbh-boolean_expressions-156', 'bbh-boolean_expressions-157']
+[22:50:16] prompt tokens: skill_prefix S=621 (same for all=True); base_prompt=[44, 44, 44, 44, 44, 44, 44, 44]; teacher_prompt=[638, 638, 638, 638, 638, 638, 638, 638]; skill_tokens(teacher-base)=[594, 594, 594, 594, 594, 594, 594, 594]
+[22:50:17] arch: {"num_hidden_layers": 24, "num_attention_heads": 14, "num_key_value_heads": 2, "hidden_size": 896, "head_dim": 64, "dtype": "bfloat16", "itemsize_bytes": 2, "kv_per_token_bytes": 12288, "formula": "2 (K,V) * layers * kv_heads * head_dim * itemsize * seq_tokens (batch multiplies)"}
+[22:50:18] student weights: {"0": {"merged": true, "adapter": true}}
+[22:50:18] [snap before] COMPETITOR: [{'kind': 'python', 'pid': 21028, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 4725, 16303, 37, 3150, 105.48, 44.75
+[22:50:18] smoke/non-formal run: shared_gpu=True (informational; formal result requires shared_gpu=False)
+[22:50:18] watcher started (1.5s): other python* + nvidia-smi samples
+[22:50:18] ---- sanity ----
+[22:50:18] smoke: competitor present (shared_gpu=True) at after sanity; continuing because non-formal
+[22:50:18] sanity done in Nones
+[22:50:18] ---- timing blocks ----
+[22:50:19] [block warm B=8 Teacher_KV] loaded in 0.55s | sk.load_base_model(BASE_MODEL, bf16, cuda) | n_lora_modules=0 | weights=942.3MiB | torch_alloc_after_load=950.2MiB | nvidia_used_after_load=5723.0MiB
+[22:50:20] [warm skill prefill B=8] prefix_tokens=621 | single(batch1): wall=981.2ms gpu=943.7ms kv=7.3MiB | batch=8: wall=138.2ms gpu=138.0ms kv=58.2MiB | amortized/request=17.2ms
+[22:50:20] [block warm B=8 Teacher_KV] rounds: r1 TTFT=28.6 total=107 tok=32 | torch_peak_alloc=1155.4MiB res=1578.0MiB | nv_peak(warmup)=6377.0MiB | block_wall=2.2s
+[22:50:21] [snap after warm B=8 Teacher_KV (order 1)] COMPETITOR: [{'kind': 'python', 'pid': 21028, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 5138, 16303, 73, 3142, 139.81, 47.00
+[22:50:21] [snap after] COMPETITOR: [{'kind': 'python', 'pid': 21028, 'name': 'python.exe', 'command': '"D:\\python1123\\python.exe" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py'}] | gpu=0, NVIDIA GeForce RTX 5080, 621.01, 5138, 16303, 36, 3142, 135.47, 45.34
+[22:50:23] run finished: wall=6.8s | shared_gpu=True | other_python=[21028] | gpu_competitors=none | watcher_other_python=[21028, 21028] | error=None
+[22:50:23] saved E:\file\ai\survive\skill_kv_distill\skill_kv_distill_bench_smoke_warm8fix.json (61727 bytes)
+[22:50:23] saved E:\file\ai\survive\skill_kv_distill\skill_kv_distill_bench_smoke_warm8fix.md (20173 bytes)

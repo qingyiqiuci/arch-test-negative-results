@@ -1,0 +1,22 @@
+====================================================================================================
+[pilot] start 2026-12-23 22:21:57 seed=0 steps=150 kl=forward bs=4 lr=0.0003 lora_r=32 alpha=64
+[pilot] kept examples=150; completion mean_tok=4.0
+[pilot] test=BBH:boolean_expressions n=100 prompt_tokens(mean)=44.0 | ood=SVAMP n=300
+[train:SFT s0] step 1/150 loss 0.2630 (avg25 0.2630) lr 1.50e-05 gnorm 30.97 tok 16 elapsed 0.7s (686 ms/step)
+[train:SFT s0] step 25/150 loss 0.1353 (avg25 0.2139) lr 2.99e-04 gnorm 2.26 tok 16 elapsed 6.5s (261 ms/step)
+[train:SFT s0] step 50/150 loss 0.1232 (avg25 0.2126) lr 2.68e-04 gnorm 0.43 tok 16 elapsed 13.3s (266 ms/step)
+[train:SFT s0] step 75/150 loss 0.3129 (avg25 0.2036) lr 2.00e-04 gnorm 5.68 tok 16 elapsed 19.8s (264 ms/step)
+[train:SFT s0] step 100/150 loss 0.1517 (avg25 0.1524) lr 1.20e-04 gnorm 1.12 tok 16 elapsed 27.0s (270 ms/step)
+[train:SFT s0] step 125/150 loss 0.0152 (avg25 0.1240) lr 5.58e-05 gnorm 0.34 tok 16 elapsed 33.5s (268 ms/step)
+[train:SFT s0] step 150/150 loss 0.0785 (avg25 0.1096) lr 3.00e-05 gnorm 1.62 tok 16 elapsed 40.5s (270 ms/step)
+[pilot] SFT s0 done: train=40.5s loss 0.2630->0.0785 gnorm_max=92.68 peak_alloc=2833MiB nan=False
+[pilot] SFT s0 TEST acc=0.5500 (55/100) | OOD(SVAMP) acc=0.0000 (0/300) no_ans=0.990 mean_tok=251.0
+[train:KL s0] step 1/150 loss 0.1975 (avg25 0.1975) lr 1.50e-05 gnorm 30.02 tok 16 elapsed 0.2s (230 ms/step)
+[train:KL s0] step 25/150 loss 0.0158 (avg25 0.0463) lr 2.99e-04 gnorm 0.81 tok 16 elapsed 4.3s (172 ms/step)
+[train:KL s0] step 50/150 loss 0.0195 (avg25 0.0163) lr 2.68e-04 gnorm 0.41 tok 16 elapsed 8.2s (163 ms/step)
+[train:KL s0] step 75/150 loss 0.0068 (avg25 0.0082) lr 2.00e-04 gnorm 0.25 tok 16 elapsed 11.9s (158 ms/step)
+[train:KL s0] step 100/150 loss 0.0032 (avg25 0.0054) lr 1.20e-04 gnorm 0.04 tok 16 elapsed 15.7s (157 ms/step)
+[train:KL s0] step 125/150 loss 0.0011 (avg25 0.0067) lr 5.58e-05 gnorm 0.04 tok 16 elapsed 19.5s (156 ms/step)
+[train:KL s0] step 150/150 loss 0.0013 (avg25 0.0038) lr 3.00e-05 gnorm 0.08 tok 16 elapsed 23.2s (155 ms/step)
+[pilot] KL s0 done: train=23.2s loss 0.1975->0.0013 gnorm_max=47.39 peak_alloc=2939MiB nan=False
+[pilot] KL s0 TEST acc=0.6000 (60/100) | OOD(SVAMP) acc=0.0067 (2/300) no_ans=0.970 mean_tok=3.1

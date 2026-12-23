@@ -1,0 +1,80 @@
+def _task_pred(task, text):
+    if task.startswith("BBH:"):
+        return C.bbh_extract(task.split(":", 1)[1], text)
+    return C.extract_answer(text)
+
+
+def _task_correct(task, text, gold):
+    if task.startswith("BBH:"):
+        return C.bbh_is_correct(task.split(":", 1)[1], text, gold)
+    return C.is_correct(text, gold)
+
+
+def merge_functional_for(adapter_path, merged_path, seed, cfg, tok, n_prompts=16):
+    """Functional merge equivalence (lead decision after timer/runner diagnosis).
+
+    The merge formula is exact in state_dict space: merged target weights == bf16(fp32(W) + (alpha/r)*B@A)
+    (168/168 targets; checked in save_merged_state / auditor / timer). LoRA-vs-merged logits differ only by
+    bf16 rounding of the stored W_eff vs the bf16 autocast LoRA path, so the PASS criteria are functional:
+      - last-token top-1 agreement == 100%
+      - greedy generated token ids identical on all fixed test prompts
+      - extracted pred and correctness identical on all fixed test prompts
+    Per-position last-64 logits max|Δ| / mean|Δ| and last-token max|Δ| are reported for information only
+    (not a hard threshold).
+    """
+    te = C.load_task(cfg["task"])["test"]
+    qs = [te[i]["question"] for i in range(min(n_prompts, len(te)))]
+    golds = [te[i]["gold"] for i in range(min(n_prompts, len(te)))]
+    skill = _skill_for_selected(cfg)
+    prompts = [C.build_base_prompt(tok, q, skill) for q in qs]
+    lora = C.load_lora_model(adapter_path, seed=seed, r=cfg["lora_r"], alpha=cfg["lora_alpha"])
+    merged = C.load_merged_model(merged_path)
+    last_l, last_m, win_l, win_m = [], [], [], []
+    with torch.no_grad():
+        for p in prompts:
+            ids = torch.tensor([tok(p, add_special_tokens=False)["input_ids"]], dtype=torch.long, device="cuda")
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                zl = lora(input_ids=ids, use_cache=False).logits[0].float().cpu()
+                zm = merged(input_ids=ids, use_cache=False).logits[0].float().cpu()
+            last_l.append(zl[-1])
+            last_m.append(zm[-1])
+            win_l.append(zl[-64:])
+            win_m.append(zm[-64:])
+    last_max = max(float((a - b).abs().max()) for a, b in zip(last_l, last_m))
+    last_mean = sum(float((a - b).abs().mean()) for a, b in zip(last_l, last_m)) / len(last_l)
+    win_max = max(float((a - b).abs().max()) for a, b in zip(win_l, win_m))
+    win_mean = sum(float((a - b).abs().mean()) for a, b in zip(win_l, win_m)) / len(win_l)
+    last_top1 = sum(int(a.argmax() == b.argmax()) for a, b in zip(last_l, last_m))
+
+    gl = C.generate_texts(lora, tok, prompts, max_new_tokens=cfg["max_new_tokens"], bs=cfg["eval_bs"])
+    gm = C.generate_texts(merged, tok, prompts, max_new_tokens=cfg["max_new_tokens"], bs=cfg["eval_bs"])
+    tok_agree = sum(int(a["ids"] == b["ids"]) for a, b in zip(gl, gm))
+    pred_agree = 0
+    corr_agree = 0
+    for a, b, g in zip(gl, gm, golds):
+        pa, pb = _task_pred(cfg["task"], a["text"]), _task_pred(cfg["task"], b["text"])
+        ca, cb = _task_correct(cfg["task"], a["text"], g), _task_correct(cfg["task"], b["text"], g)
+        pred_agree += int(pa == pb)
+        corr_agree += int(ca == cb)
+    n = len(prompts)
+    res = {"seed": seed, "adapter": os.path.basename(adapter_path), "merged": os.path.basename(merged_path),
+           "n_prompts": n, "prompt_source": "first %d rows of %s test (fixed order)" % (n, cfg["task"]),
+           "last_token_logit_max_abs_diff": round(last_max, 6),
+           "last_token_logit_mean_abs_diff": round(last_mean, 8),
+           "last64_logit_max_abs_diff_info_only": round(win_max, 6),
+           "last64_logit_mean_abs_diff_info_only": round(win_mean, 8),
+           "last_token_top1_agreement": "%d/%d" % (last_top1, n), "last_token_top1_agree_rate": round(last_top1 / n, 6),
+           "greedy_token_ids_agree": "%d/%d" % (tok_agree, n), "greedy_token_ids_agree_rate": round(tok_agree / n, 6),
+           "pred_agree": "%d/%d" % (pred_agree, n), "correct_agree": "%d/%d" % (corr_agree, n),
+           "lora_predictions": [{"text": a["text"], "ids": a["ids"], "pred": _task_pred(cfg["task"], a["text"]),
+                                 "correct": bool(_task_correct(cfg["task"], a["text"], g))} for a, g in zip(gl, golds)],
+           "merged_predictions": [{"text": b["text"], "ids": b["ids"], "pred": _task_pred(cfg["task"], b["text"]),
+                                   "correct": bool(_task_correct(cfg["task"], b["text"], g))} for b, g in zip(gm, golds)],
+           "pass_criteria": "last_token_top1 100% AND greedy token ids 100% identical AND pred 100% identical AND correct 100% identical",
+           "pass": bool(last_top1 == n and tok_agree == n and pred_agree == n and corr_agree == n),
+           "note": "merge formula W_eff = W + (alpha/r)*B@A in fp32 then stored bf16; per-position logits differences are bf16 rounding only (info, no hard threshold)."}
+    del lora, merged
+    torch.cuda.empty_cache()
+    return res
+
+

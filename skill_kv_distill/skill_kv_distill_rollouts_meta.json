@@ -1,0 +1,39 @@
+{
+ "created": "2026-12-23 22:22:05",
+ "task": "BBH:boolean_expressions",
+ "split": "train",
+ "n_questions": 150,
+ "n_kept": 150,
+ "n_filtered": 0,
+ "filter_reasons": {},
+ "filter_rule": {
+  "min_completion_tokens": 2,
+  "drop_non_eos_at_limit": false,
+  "drop_duplicate_texts": false,
+  "note": "BBH answers are short (e.g. 'Answer: True'); do NOT dedupe (binary answers would be biased); min length 2 (1 content token + EOS)"
+ },
+ "skill_sha256": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+ "rollout_filter_uses_gold": false,
+ "teacher_greedy": true,
+ "max_new_tokens": 32,
+ "rollout_bs": 16,
+ "rollout_seconds": 7.1,
+ "peak_alloc_MiB": 2098.2,
+ "mean_completion_tokens": 4.0,
+ "mean_completion_tokens_all": 4.0,
+ "has_marker_rate": 0.0,
+ "has_answer_rate": 1.0,
+ "format_ok_rate": 1.0,
+ "format_ok_definition": "extractable answer (BBH judge)",
+ "answer_accuracy_on_rollouts_diagnostic_only": 0.7467,
+ "has_eos_rate": 1.0,
+ "truncated_rate": 0.0,
+ "leakage": {
+  "n_rollouts": 150,
+  "rollout_question_in_test": 0,
+  "rollout_question_not_in_train": 0,
+  "ok": true
+ },
+ "question_sha256_stream": "e29bd74efd2f3b9232bb26254802bf01b224df94d4e6f055d5cb4e2f07cb929b",
+ "kept_idx_hash": "0b2c0367a9867c5feb374972b8cb9f76f5eb4775e17833caf7d30f44e112f117"
+}

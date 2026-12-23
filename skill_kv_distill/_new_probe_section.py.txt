@@ -1,0 +1,143 @@
+def _max_new_for(task):
+    return 96 if task.startswith("BBH:") else 256
+
+
+def _auto_k_bbh(tok, task, style):
+    """Pick k (3..16) so skill_tokens is in [512,1500] and closest to 850 (prefer 800-1300); train-only."""
+    best = None
+    for k in range(3, 17):
+        sk = C.build_skill(task, n_examples=k, style=style)
+        st = C.skill_token_stats(tok, skill=sk)
+        m = st["skill_tokens_mean"]
+        if st["skill_tokens_min"] < 512 or st["skill_tokens_max"] > 1500:
+            continue
+        if best is None or abs(m - 850) < abs(best[1] - 850):
+            best = (k, m)
+    return best[0] if best else 8
+
+
+def _candidate_block(tok, base_model, task, skill, test_rows, attempts_log, gate_cfg):
+    t0 = time.time()
+    skill_text = skill["text"]
+    stats = C.skill_token_stats(tok, skill=skill)
+    leak = C.leakage_report(task, skill_text, demo_questions=C.demo_questions_for(skill))
+    n = len(test_rows)
+    mn = _max_new_for(task)
+    log = lambda m: log_line(m, PROBE_LOG)
+    b = C.evaluate_model(base_model, tok, test_rows, teacher=False, task=task, skill=skill, max_new_tokens=mn)
+    log("[probe:%s] Base      acc=%.4f (%d/%d) no_ans=%.3f fmt=%.3f mean_tok=%.1f sec=%.1f" % (
+        task, b["acc"], b["n_correct"], n, b["no_answer_rate"], b["format_rate"], b["mean_gen_tokens"], b["eval_seconds"]))
+    t = C.evaluate_model(base_model, tok, test_rows, teacher=True, task=task, skill=skill, max_new_tokens=mn)
+    log("[probe:%s] TeacherKV acc=%.4f (%d/%d) no_ans=%.3f fmt=%.3f mean_tok=%.1f sec=%.1f" % (
+        task, t["acc"], t["n_correct"], n, t["no_answer_rate"], t["format_rate"], t["mean_gen_tokens"], t["eval_seconds"]))
+    delta_pp = round((t["acc"] - b["acc"]) * 100.0, 3)
+    gate = {
+        "base_in_range": bool(gate_cfg["base_range"][0] <= b["acc"] <= gate_cfg["base_range"][1]),
+        "delta_ge_min_pp": bool(delta_pp >= gate_cfg["min_delta_pp"]),
+        "skill_tokens_in_range": bool(gate_cfg["skill_tokens"][0] <= stats["skill_tokens_min"] and stats["skill_tokens_max"] <= gate_cfg["skill_tokens"][1]),
+        "no_leakage": bool(leak["ok"]),
+    }
+    gate["pass"] = bool(all(gate.values()))
+    block = {"task": task, "n_test": n, "max_new_tokens": mn, "base_acc": b["acc"], "teacher_acc": t["acc"],
+             "delta_pp": delta_pp, "base_n_correct": b["n_correct"], "teacher_n_correct": t["n_correct"],
+             "skill_tokens": stats, "leakage": leak, "gate": gate,
+             "base": b, "teacher": t, "seconds": round(time.time() - t0, 1)}
+    log("[probe:%s] delta=%+.2fpp skill_tokens=%s gate=%s" % (task, delta_pp, stats["skill_tokens"], gate))
+    return block
+
+
+def cmd_probe(args):
+    if os.path.exists(PROBE_LOG):
+        os.remove(PROBE_LOG)
+    tok = get_tokenizer()
+    candidates = [x.strip() for x in args.candidates.split(",") if x.strip()]
+    probe = read_json(PROBE_JSON, default=None)
+    if probe is None:
+        probe = {"meta": {"created": C.now_str(), "prereg": "skill_kv_distill_prereg.md",
+                          "purpose": "Phase-0 task/skill selection gate (prereg §1.1); test labels used ONLY for this gate",
+                          "gpu": gpu_name(), "torch": torch.__version__},
+                 "gate_thresholds": {"base_range": list(C.GATE_BASE_RANGE), "min_delta_pp": C.GATE_MIN_DELTA_PP,
+                                     "skill_tokens_range": list(C.GATE_SKILL_TOKENS),
+                                     "ood_for": dict(C.OOD_FOR, **{"BBH:*": "SVAMP"})},
+                 "attempts": [], "candidates": {}, "selected": None}
+    probe["meta"]["updated"] = C.now_str()
+    fmt = args.skill_format or C.SKILL_FORMAT
+    style = args.skill_style or "lead"
+    log_line("=" * 100, PROBE_LOG)
+    log_line("[probe] start %s candidates=%s skill_examples=%s skill_format=%s skill_style=%s skill_source=%s" % (
+        C.now_str(), candidates, args.skill_examples, fmt, style, args.skill_source), PROBE_LOG)
+    base_model = C.load_base_model("cuda")
+
+    for task in candidates:
+        skill_task = args.skill_source or task
+        n_examples = args.skill_examples
+        if task.startswith("BBH:") and n_examples is None:
+            n_examples = _auto_k_bbh(tok, skill_task, style)
+            log_line("[probe:%s] auto k=%d (target ~850 skill tokens)" % (task, n_examples), PROBE_LOG)
+        skill = C.build_skill(skill_task, n_examples=n_examples, fmt=fmt, style=style)
+        d = C.load_task(task)
+        block = _candidate_block(tok, base_model, task, skill, d["test"], probe["attempts"], {
+            "base_range": C.GATE_BASE_RANGE, "min_delta_pp": C.GATE_MIN_DELTA_PP, "skill_tokens": C.GATE_SKILL_TOKENS})
+        attempt = {"attempt_no": len(probe["attempts"]) + 1, "timestamp": C.now_str(), "task": task,
+                   "skill_version": C.SKILL_VERSION, "skill_format": skill["format"], "skill_style": style,
+                   "skill_source_task": skill["task"], "n_examples": skill["n_examples"],
+                   "skill_sha256": C.sha256_text(skill["text"]), "skill_rules": skill["rules"],
+                   "base_system": skill["base_system"],
+                   "examples": [{k: e[k] for k in ("example_no", "train_index", "id", "type", "equation", "steps", "gold", "solution") if k in e} for e in skill["examples"]],
+                   "skill_text": skill["text"], "base_acc": block["base_acc"], "teacher_acc": block["teacher_acc"],
+                   "delta_pp": block["delta_pp"], "skill_tokens": block["skill_tokens"], "leakage": block["leakage"],
+                   "gate": block["gate"], "seconds": block["seconds"], "max_new_tokens": block["max_new_tokens"]}
+        probe["attempts"].append(attempt)
+        probe["candidates"].setdefault(task, {})["latest"] = {k: v for k, v in block.items() if k not in ("base", "teacher")}
+        probe["candidates"][task]["latest"]["attempt_no"] = attempt["attempt_no"]
+        probe["candidates"][task]["latest"]["per_example"] = {"base": block["base"]["examples"],
+                                                               "teacher": block["teacher"]["examples"]}
+        probe["candidates"][task]["latest"]["skill_text"] = skill["text"]
+        probe["candidates"][task].setdefault("history", []).append(
+            {k: attempt[k] for k in ("attempt_no", "timestamp", "skill_format", "skill_style", "skill_source_task",
+                                     "n_examples", "skill_sha256", "base_acc", "teacher_acc", "delta_pp", "skill_tokens", "gate")})
+        if block["gate"]["pass"] and probe.get("selected") is None:
+            ood = C.ood_for(task)
+            mn = _max_new_for(task)
+            probe["selected"] = {
+                "task": task, "ood_task": ood,
+                "ood_test_n": len(C.load_task(ood)["test"]),
+                "attempt_no": attempt["attempt_no"], "skill_sha256": attempt["skill_sha256"],
+                "skill_tokens": block["skill_tokens"], "base_acc": block["base_acc"], "teacher_acc": block["teacher_acc"],
+                "delta_pp": block["delta_pp"], "selected_at": C.now_str(),
+                "note": "frozen after Phase-0 gate; no further skill edits allowed",
+            }
+            with open(SKILL_TXT, "w", encoding="utf-8", newline="\n") as f:
+                f.write(skill["text"])
+            cfg = dict(DEFAULT_CONFIG)
+            cfg["task"] = task
+            cfg["ood_task"] = ood
+            cfg["skill_format"] = skill["format"]
+            cfg["skill_style"] = style
+            cfg["skill_sha256"] = attempt["skill_sha256"]
+            cfg["skill_n_examples"] = skill["n_examples"]
+            cfg["skill_tokens"] = block["skill_tokens"]["skill_tokens_mean"]
+            cfg["skill_tokens_min"] = block["skill_tokens"]["skill_tokens_min"]
+            cfg["skill_tokens_max"] = block["skill_tokens"]["skill_tokens_max"]
+            cfg["skill_file"] = "skill_kv_distill_skill.txt"
+            cfg["skill_source"] = "%s train split only: %s (style=%s, k=%d); no test/dev content" % (
+                skill["task"], "system-text rule + worked examples" if skill["format"] == "system_text" else "multi-turn worked demos + rules",
+                style, skill["n_examples"])
+            cfg["max_new_tokens"] = mn
+            cfg["ood_max_new_tokens"] = 256
+            cfg["test_questions"] = "%s test (n=%d), fixed order; use skill_kv_common.load_test_questions()" % (task, len(d["test"]))
+            cfg["ood_questions"] = "%s test (n=%d), fixed order; use load_test_questions(ood=True)" % (ood, len(C.load_task(ood)["test"]))
+            cfg["frozen_at"] = C.now_str()
+            cfg["frozen_after_probe_attempt"] = attempt["attempt_no"]
+            write_json(CONFIG_JSON, cfg)
+            attempt["skill_text_path"] = SKILL_TXT
+            log_line("[probe] SELECTED task=%s ood=%s (attempt %d)" % (task, ood, attempt["attempt_no"]), PROBE_LOG)
+        write_json(PROBE_JSON, probe)
+        if probe.get("selected") is not None and args.stop_on_first:
+            break
+    log_line("[probe] done %s selected=%s" % (C.now_str(), (probe.get("selected") or {}).get("task")), PROBE_LOG)
+    del base_model
+    torch.cuda.empty_cache()
+    return probe
+
+

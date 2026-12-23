@@ -1,0 +1,243 @@
+SKILL_RULES_MT = """[Skill: solving arithmetic word problems]
+
+Follow these steps for the final problem:
+1. Identify exactly what quantity the question asks for.
+2. Keep only the numbers needed for it; ignore extra facts and distractors.
+3. Choose the operation from the wording:
+   - "in all", "altogether", "total", "sum" -> addition.
+   - "how many more", "how many left", "fewer", "difference", "have left" -> subtraction.
+   - "each", "per", "equally", "split", "shared" -> division.
+   - "groups of", "times", "each ... in all" -> multiplication.
+4. Write the arithmetic with the actual numbers; for a two-step problem do the inner operation first.
+5. End with the final number after ####, for example: #### 42.
+
+Solve the final problem in the same style as the worked examples.
+"""
+
+_GSM_RULES_MT = """[Skill: solving multi-step math word problems]
+
+Follow these steps for the final problem:
+1. Read the question and identify what quantity is asked for.
+2. Work through the problem one step at a time; write each intermediate calculation with its numbers.
+3. Ignore numbers that are not needed for the question.
+4. End with the final numeric answer after the marker ####.
+
+Solve the final problem in the same style as the worked examples.
+"""
+
+
+def _sol_from_steps(steps, gold):
+    if len(steps) == 1:
+        return "%s. #### %s" % (steps[0], gold)
+    return "First " + ", then ".join(steps) + ". #### %s" % gold
+
+
+def _svamp_demos(n_examples):
+    d = _load_svamp()
+    tr = d["train"]
+    quotas = collections.Counter()
+    order_types = ["Subtraction", "Addition", "Common-Division", "Multiplication"]
+    base_q, extra = divmod(n_examples, len(order_types))
+    for j, tt in enumerate(order_types):
+        quotas[tt] = base_q + (1 if j < extra else 0)
+    demos, meta = [], []
+    for i, r in enumerate(tr):
+        t = "Common-Division" if r["type"] == "Common-Divison" else r["type"]
+        if quotas[t] <= 0:
+            continue
+        try:
+            steps, v = equation_to_steps(r["equation"])
+            g = float(str(r["gold"]).replace(",", ""))
+        except Exception:
+            continue
+        if not steps or abs(v - g) > 1e-4 * max(1.0, abs(g)):
+            continue
+        quotas[t] -= 1
+        sol = _sol_from_steps(steps, r["gold"])
+        demos.append({"role": "user", "content": r["question"]})
+        demos.append({"role": "assistant", "content": sol})
+        meta.append({"example_no": len(meta) + 1, "train_index": i, "id": r["id"], "type": r["type"],
+                     "equation": r["equation"], "steps": steps, "gold": r["gold"], "solution": sol})
+        if len(meta) >= n_examples:
+            break
+    return demos, meta
+
+
+def _multiarith_demos(n_examples):
+    d = _load_multiarith()
+    tr = d["train"]
+    demos, meta = [], []
+    for i, r in enumerate(tr[:n_examples]):
+        sol = "The final answer is #### %s" % r["gold"]
+        demos.append({"role": "user", "content": r["question"]})
+        demos.append({"role": "assistant", "content": sol})
+        meta.append({"example_no": i + 1, "train_index": i, "id": r["id"], "gold": r["gold"], "solution": sol})
+    return demos, meta
+
+
+def _gsm_demos(n_examples):
+    tr = _load_gsm("train")
+    demos, meta = [], []
+    for i, r in enumerate(tr[:n_examples]):
+        demos.append({"role": "user", "content": r["question"]})
+        demos.append({"role": "assistant", "content": r["cot"].strip()})
+        meta.append({"example_no": i + 1, "train_index": i, "id": r["id"], "gold": r["gold"]})
+    return demos, meta
+
+
+def _render_skill_text(rules, demos):
+    parts = [rules.rstrip()]
+    for j in range(0, len(demos), 2):
+        parts.append("Example %d\nQuestion: %s\nSolution: %s" % (j // 2 + 1, demos[j]["content"], demos[j + 1]["content"]))
+    return "\n\n".join(parts) + "\n"
+
+
+def build_skill(task="SVAMP", n_examples=None, fmt=None):
+    """Build skill (train split only) as multi-turn worked demos + short rules in the system message.
+
+    Returns dict: format, task, version, rules (system suffix), messages (demo turns), text (human-readable
+    canonical skill text used for sha256 + leakage checks), examples (metadata), n_examples.
+    """
+    fmt = fmt or SKILL_FORMAT
+    if task == "SVAMP":
+        n = SKILL_N_EXAMPLES if n_examples is None else n_examples
+        demos, meta = _svamp_demos(n)
+        rules = SKILL_RULES_MT
+    elif task == "MultiArith":
+        n = 12 if n_examples is None else n_examples
+        demos, meta = _multiarith_demos(n)
+        rules = SKILL_RULES_MT
+    elif task == "GSM8K-300":
+        n = 6 if n_examples is None else n_examples
+        demos, meta = _gsm_demos(n)
+        rules = _GSM_RULES_MT
+    else:
+        raise ValueError(task)
+    text = _render_skill_text(rules, demos)
+    return {"task": task, "version": SKILL_VERSION, "format": fmt, "text": text,
+            "rules": rules, "messages": demos, "examples": meta, "n_examples": len(meta)}
+
+
+_SKILL_CACHE = {"key": None, "skill": None}
+
+
+def current_skill_spec():
+    """Frozen spec from skill_kv_distill_config.json (task / skill_format / skill_n_examples)."""
+    path = os.path.join(ROOT, "skill_kv_distill_config.json")
+    try:
+        cfg = json.load(open(path, encoding="utf-8"))
+        return {"task": cfg.get("task", "SVAMP"), "format": cfg.get("skill_format", SKILL_FORMAT),
+                "n_examples": cfg.get("skill_n_examples", SKILL_N_EXAMPLES),
+                "sha256": cfg.get("skill_sha256")}
+    except Exception:
+        return {"task": "SVAMP", "format": SKILL_FORMAT, "n_examples": SKILL_N_EXAMPLES, "sha256": None}
+
+
+def get_skill(task=None, n_examples=None, fmt=None):
+    spec = current_skill_spec()
+    task = task or spec["task"]
+    fmt = fmt or spec["format"]
+    if n_examples is None:
+        n_examples = spec["n_examples"] if task == spec["task"] else None
+    key = (task, fmt, n_examples)
+    if _SKILL_CACHE["key"] != key:
+        _SKILL_CACHE["skill"] = build_skill(task, n_examples=n_examples, fmt=fmt)
+        _SKILL_CACHE["key"] = key
+    return _SKILL_CACHE["skill"]
+
+
+def get_skill_text(task=None):
+    return get_skill(task)["text"]
+
+
+# --------------------------------------------------------------------------- prompt construction (frozen)
+def _base_messages(question):
+    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": question}]
+
+
+def _teacher_messages(question, skill):
+    sys = SYSTEM_PROMPT if not skill["rules"] else (SYSTEM_PROMPT + "\n\n" + skill["rules"].rstrip())
+    return [{"role": "system", "content": sys}] + list(skill["messages"]) + [{"role": "user", "content": question}]
+
+
+def build_base_prompt(tok, question):
+    return tok.apply_chat_template(_base_messages(question), tokenize=False, add_generation_prompt=True)
+
+
+def build_teacher_prompt(tok, question, skill=None):
+    if skill is None:
+        skill = get_skill()
+    if isinstance(skill, str):  # legacy: raw system-text blob
+        skill = {"rules": skill, "messages": []}
+    return tok.apply_chat_template(_teacher_messages(question, skill), tokenize=False, add_generation_prompt=True)
+
+
+_SUFFIX_FMT = "<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n"
+
+
+def build_teacher_parts(tok, question, skill=None):
+    """Split the frozen Teacher prompt into (skill_prefix, suffix) with prefix_text + suffix_text == full_text.
+
+    prefix_text = <|im_start|>system ... <|im_end|>\\n  +  all worked-example user/assistant turns (the Skill KV span)
+    suffix_text = <|im_start|>user\\n{question}<|im_end|>\\n<|im_start|>assistant\\n
+    For WARM KV: prefill prefix once and reuse its KV for every query; cold: prefill prefix+suffix per request.
+    """
+    if skill is None:
+        skill = get_skill()
+    if isinstance(skill, str):
+        skill = {"rules": skill, "messages": []}
+    full = build_teacher_prompt(tok, question, skill)
+    prefix_text = tok.apply_chat_template(_teacher_messages("", skill)[:-1], tokenize=False,
+                                          add_generation_prompt=False) if skill["messages"] else \
+        tok.apply_chat_template([_teacher_messages("", skill)[0]], tokenize=False, add_generation_prompt=False)
+    suffix_text = _SUFFIX_FMT.format(q=question)
+    assert prefix_text + suffix_text == full, "teacher prompt split mismatch"
+    return {"prefix_text": prefix_text, "suffix_text": suffix_text, "full_text": full}
+
+
+def split_teacher_ids(tok, question, skill=None):
+    """Token-level split: prefix_ids = tokenize(prefix_text); suffix_ids = full_ids[len(prefix_ids):]."""
+    parts = build_teacher_parts(tok, question, skill)
+    prefix_ids = tok(parts["prefix_text"], add_special_tokens=False)["input_ids"]
+    full_ids = tok(parts["full_text"], add_special_tokens=False)["input_ids"]
+    concat_ids = prefix_ids + tok(parts["suffix_text"], add_special_tokens=False)["input_ids"]
+    if concat_ids != full_ids:
+        assert full_ids[:len(prefix_ids)] == prefix_ids, "prefix_ids is not a prefix of full_ids"
+    return {"prefix_ids": prefix_ids, "suffix_ids": full_ids[len(prefix_ids):], "full_ids": full_ids,
+            "concat_equals_full": concat_ids == full_ids}
+
+
+def load_test_questions(task=None, ood=False):
+    """Fixed-order evaluation rows: [{'id','question','gold'}]. task=None -> frozen config task (or OOD if ood)."""
+    if task is None:
+        cfg = json.load(open(os.path.join(ROOT, "skill_kv_distill_config.json"), encoding="utf-8"))
+        task = cfg["ood_task"] if ood else cfg["task"]
+    return load_task(task)["test"]
+
+
+def prompt_ids(tok, prompt, device=None):
+    ids = tok(prompt, add_special_tokens=False, return_tensors=None)["input_ids"]
+    if device is not None:
+        return torch.tensor([ids], dtype=torch.long, device=device)
+    return ids
+
+
+def skill_token_stats(tok, skill=None, task=None):
+    """skill_tokens = len(teacher_prompt_ids) - len(base_prompt_ids) per prereg §1.1 (3 train probe questions)."""
+    if skill is None:
+        skill = get_skill(task)
+    tr = load_task(skill["task"])["train"]
+    qs = [tr[0]["question"], tr[1]["question"], tr[50]["question"]]
+    diffs, b_lens, t_lens = [], [], []
+    for q in qs:
+        b = tok(build_base_prompt(tok, q), add_special_tokens=False)["input_ids"]
+        t = tok(build_teacher_prompt(tok, q, skill), add_special_tokens=False)["input_ids"]
+        b_lens.append(len(b))
+        t_lens.append(len(t))
+        diffs.append(len(t) - len(b))
+    return {"skill_tokens": diffs, "skill_tokens_min": min(diffs), "skill_tokens_max": max(diffs),
+            "skill_tokens_mean": round(sum(diffs) / len(diffs), 1),
+            "base_prompt_tokens": b_lens, "teacher_prompt_tokens": t_lens,
+            "train_probe_indices": [0, 1, 50], "definition": "len(teacher_prompt_ids)-len(base_prompt_ids)"}
+
+

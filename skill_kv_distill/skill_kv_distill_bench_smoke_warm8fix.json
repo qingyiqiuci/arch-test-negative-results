@@ -1,0 +1,1930 @@
+{
+ "meta": {
+  "script": "skill_kv_distill_bench.py",
+  "formal": false,
+  "formal_result": false,
+  "smoke": true,
+  "tag": "warm8fix",
+  "started": "2026-12-23T22:50:16.574+08:00",
+  "finished": "2026-12-23T22:50:23.347+08:00",
+  "wall_seconds": 6.77,
+  "pid": 12320,
+  "command": "python.exe skill_kv_distill_bench.py --smoke --seeds 0 --modes warm --batch-sizes 8 --queries-b8 8 --queries-b1 8 --rounds 1 --warmup-queries 16 --max-new-tokens 32 --no-sanity --tag warm8fix",
+  "shared_gpu": true,
+  "other_python_seen": [
+   {
+    "kind": "python",
+    "pid": 21028,
+    "name": "python.exe",
+    "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+   }
+  ],
+  "gpu_competitors_seen": [],
+  "error": null,
+  "aborted_shared": false,
+  "exclusive": {
+   "enforced": false,
+   "allow_shared": false,
+   "policy": "shared_gpu=False required: no other python* process (Win32_Process; snapshots + 1.5s watcher), no other GPU compute app (nvidia-smi --query-compute-apps), and nvidia-smi aggregate not busy: before CUDA mem<4200MiB & util<50%; after CUDA exists mem<6200MiB & util<85%. Snapshots: before, after every (mode,batch_size,group) block, after. Formal outputs written only when shared_gpu==False.",
+   "idle_baseline_mib": 4725.0,
+   "idle_baseline_util_pct": 37.0,
+   "watcher": {
+    "interval_s": 1.5,
+    "n_samples": 2,
+    "other_python_seen": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py",
+      "time": "2026-12-23T22:50:18.654+08:00"
+     },
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py",
+      "time": "2026-12-23T22:50:20.561+08:00"
+     }
+    ],
+    "n_other_python_seen": 2,
+    "gpu_peak_mem_mib": 6374.0,
+    "gpu_peak_util_pct": 73.0,
+    "last_error": null,
+    "note": "nvidia-smi samples during the whole run incl. our own GPU usage; used only as context. Exclusivity = snapshots (other python / other compute apps / thresholds) + watcher other_python_seen."
+   },
+   "watcher_other_python_seen": [
+    {
+     "kind": "python",
+     "pid": 21028,
+     "name": "python.exe",
+     "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py",
+     "time": "2026-12-23T22:50:18.654+08:00"
+    },
+    {
+     "kind": "python",
+     "pid": 21028,
+     "name": "python.exe",
+     "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py",
+     "time": "2026-12-23T22:50:20.561+08:00"
+    }
+   ]
+  },
+  "snapshots": [
+   {
+    "time": "2026-12-23T22:50:18.245+08:00",
+    "pid": 12320,
+    "gpu_csv": "0, NVIDIA GeForce RTX 5080, 621.01, 4725, 16303, 37, 3150, 105.48, 44.75",
+    "gpu_rc": 0,
+    "compute_apps": [
+     {
+      "pid": 9812,
+      "name": "C:\\Windows\\System32\\ShellHost.exe",
+      "mem_mib": null,
+      "raw": "9812, C:\\Windows\\System32\\ShellHost.exe, [N/A]"
+     },
+     {
+      "pid": 2060,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
+      "mem_mib": null,
+      "raw": "2060, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe, [N/A]"
+     },
+     {
+      "pid": 9760,
+      "name": "C:\\Windows\\explorer.exe",
+      "mem_mib": null,
+      "raw": "9760, C:\\Windows\\explorer.exe, [N/A]"
+     },
+     {
+      "pid": 11520,
+      "name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe",
+      "mem_mib": null,
+      "raw": "11520, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]"
+     },
+     {
+      "pid": 11504,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe",
+      "mem_mib": null,
+      "raw": "11504, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]"
+     },
+     {
+      "pid": 13880,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "13880, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 11356,
+      "name": "C:\\Program Files\\WindowsApps\\28017CharlesMilette.TranslucentTB_2026.4.0.0_x64__v826wp6bftszj\\TranslucentTB.exe",
+      "mem_mib": null,
+      "raw": "11356, C:\\Program Files\\WindowsApps\\28017CharlesMilette.TranslucentTB_2026.4.0.0_x64__v826wp6bftszj\\TranslucentTB.exe, [N/A]"
+     },
+     {
+      "pid": 10452,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+      "mem_mib": null,
+      "raw": "10452, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]"
+     },
+     {
+      "pid": 15812,
+      "name": "C:\\Program Files\\AMD\\CNext\\CNext\\AMDRSSrcExt.exe",
+      "mem_mib": null,
+      "raw": "15812, C:\\Program Files\\AMD\\CNext\\CNext\\AMDRSSrcExt.exe, [N/A]"
+     },
+     {
+      "pid": 14516,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "14516, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 15948,
+      "name": "C:\\Program Files\\AMD\\CNext\\CNext\\RadeonSoftware.exe",
+      "mem_mib": null,
+      "raw": "15948, C:\\Program Files\\AMD\\CNext\\CNext\\RadeonSoftware.exe, [N/A]"
+     },
+     {
+      "pid": 8668,
+      "name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe",
+      "mem_mib": null,
+      "raw": "8668, C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe, [N/A]"
+     },
+     {
+      "pid": 12860,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe",
+      "mem_mib": null,
+      "raw": "12860, C:\\Users\\ROG\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe, [N/A]"
+     },
+     {
+      "pid": 6020,
+      "name": "D:\\steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe",
+      "mem_mib": null,
+      "raw": "6020, D:\\steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe, [N/A]"
+     },
+     {
+      "pid": 24436,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "24436, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 24364,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "mem_mib": null,
+      "raw": "24364, C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]"
+     },
+     {
+      "pid": 11196,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "mem_mib": null,
+      "raw": "11196, C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]"
+     },
+     {
+      "pid": 21692,
+      "name": "C:\\Program Files\\WindowsApps\\Facebook.Muse_6.36.100.0_x64__8xx8rvfyw5nnt\\Muse.Root.exe",
+      "mem_mib": null,
+      "raw": "21692, C:\\Program Files\\WindowsApps\\Facebook.Muse_6.36.100.0_x64__8xx8rvfyw5nnt\\Muse.Root.exe, [N/A]"
+     },
+     {
+      "pid": 18624,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "18624, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 19388,
+      "name": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+      "mem_mib": null,
+      "raw": "19388, C:\\Windows\\System32\\ApplicationFrameHost.exe, [N/A]"
+     },
+     {
+      "pid": 17792,
+      "name": "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe",
+      "mem_mib": null,
+      "raw": "17792, C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe, [N/A]"
+     },
+     {
+      "pid": 21028,
+      "name": "D:\\python1123\\python.exe",
+      "mem_mib": null,
+      "raw": "21028, D:\\python1123\\python.exe, [N/A]"
+     },
+     {
+      "pid": 12320,
+      "name": "D:\\python1123\\python.exe",
+      "mem_mib": null,
+      "raw": "12320, D:\\python1123\\python.exe, [N/A]"
+     }
+    ],
+    "python_processes": [
+     {
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     },
+     {
+      "pid": 12320,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" skill_kv_distill_bench.py --smoke --seeds 0 --modes warm --batch-sizes 8 --queries-b8 8 --queries-b1 8 --rounds 1 --warmup-queries 16 --max-new-tokens 32 --no-sanity --tag warm8fix"
+     }
+    ],
+    "python_ps_rc": 0,
+    "torch_cuda_allocated_mib": 0.0,
+    "torch_cuda_reserved_mib": 0.0,
+    "label": "before",
+    "other_python": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     }
+    ],
+    "gpu_competitors": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     }
+    ],
+    "mem_mib": 4725.0,
+    "util_pct": 37.0
+   },
+   {
+    "time": "2026-12-23T22:50:20.923+08:00",
+    "pid": 12320,
+    "gpu_csv": "0, NVIDIA GeForce RTX 5080, 621.01, 5138, 16303, 73, 3142, 139.81, 47.00",
+    "gpu_rc": 0,
+    "compute_apps": [
+     {
+      "pid": 9812,
+      "name": "C:\\Windows\\System32\\ShellHost.exe",
+      "mem_mib": null,
+      "raw": "9812, C:\\Windows\\System32\\ShellHost.exe, [N/A]"
+     },
+     {
+      "pid": 2060,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
+      "mem_mib": null,
+      "raw": "2060, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe, [N/A]"
+     },
+     {
+      "pid": 9760,
+      "name": "C:\\Windows\\explorer.exe",
+      "mem_mib": null,
+      "raw": "9760, C:\\Windows\\explorer.exe, [N/A]"
+     },
+     {
+      "pid": 11520,
+      "name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe",
+      "mem_mib": null,
+      "raw": "11520, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]"
+     },
+     {
+      "pid": 11504,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe",
+      "mem_mib": null,
+      "raw": "11504, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]"
+     },
+     {
+      "pid": 13880,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "13880, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 11356,
+      "name": "C:\\Program Files\\WindowsApps\\28017CharlesMilette.TranslucentTB_2026.4.0.0_x64__v826wp6bftszj\\TranslucentTB.exe",
+      "mem_mib": null,
+      "raw": "11356, C:\\Program Files\\WindowsApps\\28017CharlesMilette.TranslucentTB_2026.4.0.0_x64__v826wp6bftszj\\TranslucentTB.exe, [N/A]"
+     },
+     {
+      "pid": 10452,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+      "mem_mib": null,
+      "raw": "10452, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]"
+     },
+     {
+      "pid": 15812,
+      "name": "C:\\Program Files\\AMD\\CNext\\CNext\\AMDRSSrcExt.exe",
+      "mem_mib": null,
+      "raw": "15812, C:\\Program Files\\AMD\\CNext\\CNext\\AMDRSSrcExt.exe, [N/A]"
+     },
+     {
+      "pid": 14516,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "14516, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 15948,
+      "name": "C:\\Program Files\\AMD\\CNext\\CNext\\RadeonSoftware.exe",
+      "mem_mib": null,
+      "raw": "15948, C:\\Program Files\\AMD\\CNext\\CNext\\RadeonSoftware.exe, [N/A]"
+     },
+     {
+      "pid": 8668,
+      "name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe",
+      "mem_mib": null,
+      "raw": "8668, C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe, [N/A]"
+     },
+     {
+      "pid": 12860,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe",
+      "mem_mib": null,
+      "raw": "12860, C:\\Users\\ROG\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe, [N/A]"
+     },
+     {
+      "pid": 6020,
+      "name": "D:\\steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe",
+      "mem_mib": null,
+      "raw": "6020, D:\\steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe, [N/A]"
+     },
+     {
+      "pid": 24436,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "24436, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 24364,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "mem_mib": null,
+      "raw": "24364, C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]"
+     },
+     {
+      "pid": 11196,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "mem_mib": null,
+      "raw": "11196, C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]"
+     },
+     {
+      "pid": 21692,
+      "name": "C:\\Program Files\\WindowsApps\\Facebook.Muse_6.36.100.0_x64__8xx8rvfyw5nnt\\Muse.Root.exe",
+      "mem_mib": null,
+      "raw": "21692, C:\\Program Files\\WindowsApps\\Facebook.Muse_6.36.100.0_x64__8xx8rvfyw5nnt\\Muse.Root.exe, [N/A]"
+     },
+     {
+      "pid": 18624,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "18624, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 19388,
+      "name": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+      "mem_mib": null,
+      "raw": "19388, C:\\Windows\\System32\\ApplicationFrameHost.exe, [N/A]"
+     },
+     {
+      "pid": 17792,
+      "name": "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe",
+      "mem_mib": null,
+      "raw": "17792, C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe, [N/A]"
+     },
+     {
+      "pid": 21028,
+      "name": "D:\\python1123\\python.exe",
+      "mem_mib": null,
+      "raw": "21028, D:\\python1123\\python.exe, [N/A]"
+     },
+     {
+      "pid": 12320,
+      "name": "D:\\python1123\\python.exe",
+      "mem_mib": null,
+      "raw": "12320, D:\\python1123\\python.exe, [N/A]"
+     }
+    ],
+    "python_processes": [
+     {
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     },
+     {
+      "pid": 12320,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" skill_kv_distill_bench.py --smoke --seeds 0 --modes warm --batch-sizes 8 --queries-b8 8 --queries-b1 8 --rounds 1 --warmup-queries 16 --max-new-tokens 32 --no-sanity --tag warm8fix"
+     }
+    ],
+    "python_ps_rc": 0,
+    "torch_cuda_allocated_mib": 79.69,
+    "torch_cuda_reserved_mib": 352.0,
+    "label": "after warm B=8 Teacher_KV (order 1)",
+    "other_python": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     }
+    ],
+    "gpu_competitors": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     }
+    ],
+    "mem_mib": 5138.0,
+    "util_pct": 73.0
+   },
+   {
+    "time": "2026-12-23T22:50:21.293+08:00",
+    "pid": 12320,
+    "gpu_csv": "0, NVIDIA GeForce RTX 5080, 621.01, 5138, 16303, 36, 3142, 135.47, 45.34",
+    "gpu_rc": 0,
+    "compute_apps": [
+     {
+      "pid": 9812,
+      "name": "C:\\Windows\\System32\\ShellHost.exe",
+      "mem_mib": null,
+      "raw": "9812, C:\\Windows\\System32\\ShellHost.exe, [N/A]"
+     },
+     {
+      "pid": 2060,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
+      "mem_mib": null,
+      "raw": "2060, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe, [N/A]"
+     },
+     {
+      "pid": 9760,
+      "name": "C:\\Windows\\explorer.exe",
+      "mem_mib": null,
+      "raw": "9760, C:\\Windows\\explorer.exe, [N/A]"
+     },
+     {
+      "pid": 11520,
+      "name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe",
+      "mem_mib": null,
+      "raw": "11520, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]"
+     },
+     {
+      "pid": 11504,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe",
+      "mem_mib": null,
+      "raw": "11504, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]"
+     },
+     {
+      "pid": 13880,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "13880, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 11356,
+      "name": "C:\\Program Files\\WindowsApps\\28017CharlesMilette.TranslucentTB_2026.4.0.0_x64__v826wp6bftszj\\TranslucentTB.exe",
+      "mem_mib": null,
+      "raw": "11356, C:\\Program Files\\WindowsApps\\28017CharlesMilette.TranslucentTB_2026.4.0.0_x64__v826wp6bftszj\\TranslucentTB.exe, [N/A]"
+     },
+     {
+      "pid": 10452,
+      "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+      "mem_mib": null,
+      "raw": "10452, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]"
+     },
+     {
+      "pid": 15812,
+      "name": "C:\\Program Files\\AMD\\CNext\\CNext\\AMDRSSrcExt.exe",
+      "mem_mib": null,
+      "raw": "15812, C:\\Program Files\\AMD\\CNext\\CNext\\AMDRSSrcExt.exe, [N/A]"
+     },
+     {
+      "pid": 14516,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "14516, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 15948,
+      "name": "C:\\Program Files\\AMD\\CNext\\CNext\\RadeonSoftware.exe",
+      "mem_mib": null,
+      "raw": "15948, C:\\Program Files\\AMD\\CNext\\CNext\\RadeonSoftware.exe, [N/A]"
+     },
+     {
+      "pid": 8668,
+      "name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe",
+      "mem_mib": null,
+      "raw": "8668, C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe, [N/A]"
+     },
+     {
+      "pid": 12860,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe",
+      "mem_mib": null,
+      "raw": "12860, C:\\Users\\ROG\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe, [N/A]"
+     },
+     {
+      "pid": 6020,
+      "name": "D:\\steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe",
+      "mem_mib": null,
+      "raw": "6020, D:\\steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe, [N/A]"
+     },
+     {
+      "pid": 24436,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "24436, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 24364,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "mem_mib": null,
+      "raw": "24364, C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]"
+     },
+     {
+      "pid": 11196,
+      "name": "C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "mem_mib": null,
+      "raw": "11196, C:\\Users\\ROG\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]"
+     },
+     {
+      "pid": 21692,
+      "name": "C:\\Program Files\\WindowsApps\\Facebook.Muse_6.36.100.0_x64__8xx8rvfyw5nnt\\Muse.Root.exe",
+      "mem_mib": null,
+      "raw": "21692, C:\\Program Files\\WindowsApps\\Facebook.Muse_6.36.100.0_x64__8xx8rvfyw5nnt\\Muse.Root.exe, [N/A]"
+     },
+     {
+      "pid": 18624,
+      "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe",
+      "mem_mib": null,
+      "raw": "18624, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]"
+     },
+     {
+      "pid": 19388,
+      "name": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+      "mem_mib": null,
+      "raw": "19388, C:\\Windows\\System32\\ApplicationFrameHost.exe, [N/A]"
+     },
+     {
+      "pid": 17792,
+      "name": "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe",
+      "mem_mib": null,
+      "raw": "17792, C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe, [N/A]"
+     },
+     {
+      "pid": 21028,
+      "name": "D:\\python1123\\python.exe",
+      "mem_mib": null,
+      "raw": "21028, D:\\python1123\\python.exe, [N/A]"
+     },
+     {
+      "pid": 12320,
+      "name": "D:\\python1123\\python.exe",
+      "mem_mib": null,
+      "raw": "12320, D:\\python1123\\python.exe, [N/A]"
+     }
+    ],
+    "python_processes": [
+     {
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     },
+     {
+      "pid": 12320,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" skill_kv_distill_bench.py --smoke --seeds 0 --modes warm --batch-sizes 8 --queries-b8 8 --queries-b1 8 --rounds 1 --warmup-queries 16 --max-new-tokens 32 --no-sanity --tag warm8fix"
+     }
+    ],
+    "python_ps_rc": 0,
+    "torch_cuda_allocated_mib": 9.12,
+    "torch_cuda_reserved_mib": 352.0,
+    "label": "after",
+    "other_python": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     }
+    ],
+    "gpu_competitors": [
+     {
+      "kind": "python",
+      "pid": 21028,
+      "name": "python.exe",
+      "command": "\"D:\\python1123\\python.exe\" E:\\file\\ai\\survive\\skill_kv_preserve\\run_preserve.py"
+     }
+    ],
+    "mem_mib": 5138.0,
+    "util_pct": 36.0
+   }
+  ],
+  "env": {
+   "torch": "2.9.1+cu128",
+   "cuda": "12.8",
+   "transformers": "5.27.1",
+   "gpu_name": "NVIDIA GeForce RTX 5080",
+   "platform": "Windows-11-10.0.26100-SP0",
+   "python": "D:\\python1123\\python.exe",
+   "device_properties": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "total_memory_mib": 16275.8,
+    "multi_processor_count": 84
+   },
+   "driver": "621.01"
+  },
+  "arch": {
+   "num_hidden_layers": 24,
+   "num_attention_heads": 14,
+   "num_key_value_heads": 2,
+   "hidden_size": 896,
+   "head_dim": 64,
+   "dtype": "bfloat16",
+   "itemsize_bytes": 2,
+   "kv_per_token_bytes": 12288,
+   "formula": "2 (K,V) * layers * kv_heads * head_dim * itemsize * seq_tokens (batch multiplies)"
+  },
+  "prereg": "skill_kv_distill_prereg.md §0/§5/§9? (H3); task prompt",
+  "ckpt_meta": {
+   "0": {
+    "merged_path": "E:\\file\\ai\\survive\\skill_kv_distill\\skill_kv_distill_merged\\KL_s0.pt",
+    "merged_sha256": "a4b82cf0f853df21110bec6aeab6ad19815a437a5818f117a2ac25d14a53c80e",
+    "adapter_path": "E:\\file\\ai\\survive\\skill_kv_distill\\skill_kv_distill_ckpt_KL_s0.pt",
+    "adapter_sha256": "9bcc92c5dfacdda46654bfc780584709e77e8ecfd305a1b4a691e9155b78639d"
+   }
+  },
+  "file_layout": {
+   "formal": "skill_kv_distill_bench.json/.md/.log",
+   "smoke": "skill_kv_distill_bench_smoke.json/.md/.log",
+   "abort": "skill_kv_distill_bench_ABORT_shared.json/.md/.log"
+  },
+  "timing_definitions": {
+   "t0": "perf_counter() before prompt construction/tokenization for the request (batch)",
+   "ttft_ms": "(perf_counter right after first generated token is available on host) - t0; includes prompt build+tokenize+H2D+prefill+first argmax+cuda synchronize",
+   "total_ms": "(perf_counter right after final generated token is available on host) - t0; includes TTFT + all decode steps; stops at EOS (inclusive) or max_new_tokens",
+   "gpu_prefill_first_ms": "CUDA event start (recorded just before prefill, after tokenize+H2D+clone) -> event after first argmax (GPU stream time)",
+   "gpu_decode_ms": "event after first argmax -> event after final argmax (GPU stream time)",
+   "token_step_gpu_ms[k-1]": "CUDA event elapsed from start event to the event recorded after the k-th generated token",
+   "equal_k_gpu_ms[K]": "token_step_gpu_ms[min(K, steps)-1]: GPU time to produce min(K, served steps) tokens; equals served GPU wall when EOS/all rows finish before K",
+   "B=1 request": "one query",
+   "B=8 request": "one batch of up to 8 queries; TTFT = until first tokens of the batch are on host; total = until every row hit EOS or max_new_tokens; rows that finish early are fed pad tokens and ignored",
+   "decode_tok_per_s": "sum(n_generated_tokens across rows) / total_ms (includes prefill; served throughput)",
+   "stream_decode_tok_per_s": "(steps-1) / gpu_decode_ms: per-stream decode rate after first token",
+   "n_generated_tokens": "tokens produced per row incl. EOS if emitted; n_output_tokens excludes EOS",
+   "primary aggregate": "median across measured rounds of the per-round mean (over requests in the round); all raw samples stored in runs"
+  },
+  "written_to": "E:\\file\\ai\\survive\\skill_kv_distill\\skill_kv_distill_bench_smoke_warm8fix.json"
+ },
+ "config": {
+  "task": "BBH:boolean_expressions",
+  "groups": [
+   "Base",
+   "Teacher_KV",
+   "Student_merged_s0"
+  ],
+  "is_bbh": true,
+  "bbh_name": "boolean_expressions",
+  "judge": "BBH: sk.bbh_extract(name,text) -> sk.bbh_norm == sk.bbh_norm(gold); has_answer = extractable; no #### required",
+  "equal_k_list": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "seeds": [
+   0
+  ],
+  "batch_sizes": [
+   8
+  ],
+  "modes": [
+   "warm"
+  ],
+  "queries_b1": 8,
+  "queries_b8": 8,
+  "rounds": 1,
+  "warm_rounds": 1,
+  "warmup_queries": {
+   "b1": 8,
+   "b8": 8
+  },
+  "warmup_queries_b1": 8,
+  "warmup_batches_b8": 1,
+  "max_new_tokens": 32,
+  "do_sample": false,
+  "eos_token_id": 151645,
+  "pad_token_id": 151643,
+  "group_order_cold": [
+   "Base",
+   "Teacher_KV",
+   "Student_merged_s0"
+  ],
+  "group_order_warm": [
+   "Teacher_KV"
+  ],
+  "warm_mode_groups_measured": [
+   "Teacher_KV"
+  ],
+  "warm_mode_reuse": "Student_merged/Base have no Skill KV: their warm per-query path is identical to cold, so warm ratios reuse their cold measurements (same model, requests, rounds). Only Teacher_KV is measured in warm mode.",
+  "fixed_sample": "fixed sample = first 8 rows of load_test_questions() (fixed order); B=1 uses first 8 of it, B=8 uses first 8 of it (same order)",
+  "tests_are_train_disjoint": "test split rows only (no train queries); see runner leakage report"
+ },
+ "data": {
+  "task": "BBH:boolean_expressions",
+  "n_test_total": 100,
+  "selection": "first 8 rows of load_test_questions() (fixed order)",
+  "sample_indices_into_load_test_questions": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sample_ids": [
+   "bbh-boolean_expressions-150",
+   "bbh-boolean_expressions-151",
+   "bbh-boolean_expressions-152",
+   "bbh-boolean_expressions-153",
+   "bbh-boolean_expressions-154",
+   "bbh-boolean_expressions-155",
+   "bbh-boolean_expressions-156",
+   "bbh-boolean_expressions-157"
+  ],
+  "b1_query_indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "b8_query_indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "rows": [
+   {
+    "id": "bbh-boolean_expressions-150",
+    "question": "not True and False or False and False is",
+    "gold": "False"
+   },
+   {
+    "id": "bbh-boolean_expressions-151",
+    "question": "not True or True and False or False is",
+    "gold": "False"
+   },
+   {
+    "id": "bbh-boolean_expressions-152",
+    "question": "( not ( False ) and False ) is",
+    "gold": "False"
+   },
+   {
+    "id": "bbh-boolean_expressions-153",
+    "question": "False or ( True and not True ) is",
+    "gold": "False"
+   },
+   {
+    "id": "bbh-boolean_expressions-154",
+    "question": "not False and not True or not True is",
+    "gold": "False"
+   },
+   {
+    "id": "bbh-boolean_expressions-155",
+    "question": "( False or not not not False ) is",
+    "gold": "True"
+   },
+   {
+    "id": "bbh-boolean_expressions-156",
+    "question": "( not False ) or True and False is",
+    "gold": "True"
+   },
+   {
+    "id": "bbh-boolean_expressions-157",
+    "question": "( not not True ) or not False is",
+    "gold": "True"
+   }
+  ]
+ },
+ "prompt_spec": {
+  "task": "BBH:boolean_expressions",
+  "ood_task": "SVAMP",
+  "model": "E:\\file\\ai\\survive\\models\\Qwen2.5-0.5B-Instruct",
+  "system_prompt": "Solve the problem carefully. End with exactly one line `Answer: True` or `Answer: False`.",
+  "skill_version": "v2",
+  "skill_file": "E:\\file\\ai\\survive\\skill_kv_distill\\skill_kv_distill_skill.txt",
+  "skill_sha256": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+  "skill_text_from_get_skill_text_sha256": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+  "skill_tokens_config": 594.0,
+  "base_prompt_fn": "skill_kv_common.build_base_prompt(tok, question)",
+  "teacher_prompt_fn": "skill_kv_common.build_teacher_prompt(tok, question) (= get_skill_text inside system message)",
+  "warm_split_fn": "skill_kv_common.build_teacher_parts: prefix = up to+incl first '<|im_end|>\\n' after Skill, suffix = user turn + assistant header",
+  "eos_token": "sk.EOS (=151645, <|im_end|>)",
+  "pad_token": "sk.PAD (=151643, <|endoftext|>)",
+  "max_new_tokens": 32,
+  "do_sample": false,
+  "tokenizer_add_special_tokens": false,
+  "endoftext_stripped_like_evaluate_model": true,
+  "is_bbh": true,
+  "bbh_name": "boolean_expressions",
+  "judge": "BBH: sk.bbh_extract(name,text) -> sk.bbh_norm == sk.bbh_norm(gold); has_answer = extractable; no #### required",
+  "gold_field": "BBH target / Answer / final_ans (skill_kv_common.load_test_questions)",
+  "skill_sha256_config": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+  "skill_sha256_file": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+  "skill_format_config": "multi_turn",
+  "skill_n_examples_config": 27
+ },
+ "arch": {
+  "num_hidden_layers": 24,
+  "num_attention_heads": 14,
+  "num_key_value_heads": 2,
+  "hidden_size": 896,
+  "head_dim": 64,
+  "dtype": "bfloat16",
+  "itemsize_bytes": 2,
+  "kv_per_token_bytes": 12288,
+  "formula": "2 (K,V) * layers * kv_heads * head_dim * itemsize * seq_tokens (batch multiplies)"
+ },
+ "runs": [
+  {
+   "query_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "prompt_tokens": [
+    638,
+    638,
+    638,
+    638,
+    638,
+    638,
+    638,
+    638
+   ],
+   "fed_suffix_tokens": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "suffix_tokens": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "skill_prefix_tokens": 621,
+   "n_generated_tokens": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_output_tokens": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "finish_reason": [
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos"
+   ],
+   "row_finish_step": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "steps": 4,
+   "ttft_ms": 157.9432,
+   "total_ms": 349.5384,
+   "tokenize_ms": 0.0274,
+   "warm_kv_prepare_ms": 1.5899,
+   "h2d_ms": 3.2956,
+   "host_sync_first_overhead_ms": 154.6202,
+   "gpu_prefill_first_ms": 154.4264,
+   "gpu_decode_ms": 190.4947,
+   "gpu_total_ms": 344.9211,
+   "decode_ms_per_step_gpu": 63.4982,
+   "decode_tok_per_s": 91.549,
+   "stream_decode_tok_per_s": 15.748,
+   "token_step_gpu_ms": [
+    154.4264,
+    289.9968,
+    317.3857,
+    344.9211
+   ],
+   "equal_k_gpu_ms": {
+    "1": 154.426,
+    "2": 289.997,
+    "4": 344.921,
+    "8": 344.921,
+    "16": 344.921,
+    "32": 344.921
+   },
+   "kv_seq_prefill": 638,
+   "kv_seq_end": 641,
+   "kv_bytes_prefill": 62717952,
+   "kv_bytes_end": 63012864,
+   "mode": "warm",
+   "batch_size": 8,
+   "group": "Teacher_KV",
+   "group_kind": "teacher",
+   "seed": null,
+   "round": 0,
+   "warmup": true,
+   "pass_index": -1,
+   "request_index": 0,
+   "n_batches": 1,
+   "query_ids": [
+    "bbh-boolean_expressions-150",
+    "bbh-boolean_expressions-151",
+    "bbh-boolean_expressions-152",
+    "bbh-boolean_expressions-153",
+    "bbh-boolean_expressions-154",
+    "bbh-boolean_expressions-155",
+    "bbh-boolean_expressions-156",
+    "bbh-boolean_expressions-157"
+   ],
+   "memory_pass": true
+  },
+  {
+   "query_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "prompt_tokens": [
+    638,
+    638,
+    638,
+    638,
+    638,
+    638,
+    638,
+    638
+   ],
+   "fed_suffix_tokens": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "suffix_tokens": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "skill_prefix_tokens": 621,
+   "n_generated_tokens": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_output_tokens": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "finish_reason": [
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos",
+    "eos"
+   ],
+   "row_finish_step": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "steps": 4,
+   "ttft_ms": 28.6536,
+   "total_ms": 107.2927,
+   "tokenize_ms": 0.0196,
+   "warm_kv_prepare_ms": 1.572,
+   "h2d_ms": 3.5497,
+   "host_sync_first_overhead_ms": 25.0843,
+   "gpu_prefill_first_ms": 24.8761,
+   "gpu_decode_ms": 77.8414,
+   "gpu_total_ms": 102.7175,
+   "decode_ms_per_step_gpu": 25.9471,
+   "decode_tok_per_s": 298.25,
+   "stream_decode_tok_per_s": 38.54,
+   "token_step_gpu_ms": [
+    24.8761,
+    49.1551,
+    76.7488,
+    102.7175
+   ],
+   "equal_k_gpu_ms": {
+    "1": 24.876,
+    "2": 49.155,
+    "4": 102.717,
+    "8": 102.717,
+    "16": 102.717,
+    "32": 102.717
+   },
+   "kv_seq_prefill": 638,
+   "kv_seq_end": 641,
+   "kv_bytes_prefill": 62717952,
+   "kv_bytes_end": 63012864,
+   "mode": "warm",
+   "batch_size": 8,
+   "group": "Teacher_KV",
+   "group_kind": "teacher",
+   "seed": null,
+   "round": 1,
+   "warmup": false,
+   "pass_index": 0,
+   "request_index": 0,
+   "n_batches": 1,
+   "query_ids": [
+    "bbh-boolean_expressions-150",
+    "bbh-boolean_expressions-151",
+    "bbh-boolean_expressions-152",
+    "bbh-boolean_expressions-153",
+    "bbh-boolean_expressions-154",
+    "bbh-boolean_expressions-155",
+    "bbh-boolean_expressions-156",
+    "bbh-boolean_expressions-157"
+   ],
+   "generated_token_ids": [
+    [
+     16141,
+     25,
+     3557,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3557,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3007,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3557,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3007,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3007,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3007,
+     151645
+    ],
+    [
+     16141,
+     25,
+     3007,
+     151645
+    ]
+   ],
+   "generated_texts": [
+    "Answer: False",
+    "Answer: False",
+    "Answer: True",
+    "Answer: False",
+    "Answer: True",
+    "Answer: True",
+    "Answer: True",
+    "Answer: True"
+   ],
+   "answers": [
+    {
+     "query_index": 0,
+     "id": "bbh-boolean_expressions-150",
+     "gold": "False",
+     "pred": "False",
+     "correct": true,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 1,
+     "id": "bbh-boolean_expressions-151",
+     "gold": "False",
+     "pred": "False",
+     "correct": true,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 2,
+     "id": "bbh-boolean_expressions-152",
+     "gold": "False",
+     "pred": "True",
+     "correct": false,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 3,
+     "id": "bbh-boolean_expressions-153",
+     "gold": "False",
+     "pred": "False",
+     "correct": true,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 4,
+     "id": "bbh-boolean_expressions-154",
+     "gold": "False",
+     "pred": "True",
+     "correct": false,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 5,
+     "id": "bbh-boolean_expressions-155",
+     "gold": "True",
+     "pred": "True",
+     "correct": true,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 6,
+     "id": "bbh-boolean_expressions-156",
+     "gold": "True",
+     "pred": "True",
+     "correct": true,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    },
+    {
+     "query_index": 7,
+     "id": "bbh-boolean_expressions-157",
+     "gold": "True",
+     "pred": "True",
+     "correct": true,
+     "has_answer": true,
+     "has_####": false,
+     "format_ok": true,
+     "n_generated_tokens": 4,
+     "n_output_tokens": 3,
+     "finish_reason": "eos"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "order": 1,
+   "mode": "warm",
+   "batch_size": 8,
+   "group": "Teacher_KV",
+   "group_kind": "teacher",
+   "seed": null,
+   "group_order_in_config": 0,
+   "load": {
+    "source": "sk.load_base_model(BASE_MODEL, bf16, cuda)",
+    "kind": "teacher",
+    "n_lora_modules": 0,
+    "n_params": 494032768
+   },
+   "load_seconds": 2.638,
+   "weight_bytes": 988065536,
+   "n_queries": 8,
+   "n_batches_per_round": 1,
+   "n_rounds": 1,
+   "warmup_queries": 8,
+   "warmup_n_batches": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "ttft_ms_mean": 28.65,
+     "total_ms_mean": 107.29,
+     "gen_tokens_mean": 32.0
+    }
+   ],
+   "warm_skill_prefill": {
+    "skill_prefix_tokens": 621,
+    "single_batch1": {
+     "batch": 1,
+     "skill_prefix_tokens": 621,
+     "wall_ms": 981.1552,
+     "gpu_event_ms": 943.6725,
+     "kv_bytes": 7630848,
+     "n_layers": 24,
+     "seq_len": 621
+    },
+    "prefill_batch": {
+     "batch": 8,
+     "skill_prefix_tokens": 621,
+     "wall_ms": 138.1593,
+     "gpu_event_ms": 137.9625,
+     "kv_bytes": 61046784,
+     "n_layers": 24,
+     "seq_len": 621
+    },
+    "per_request_amortized_gpu_ms_batch": 17.2453,
+    "per_request_amortized_wall_ms_single": 981.1552,
+    "cache_bytes_batch": 61046784,
+    "nvidia_used_after_skill_prefill_mib": 6376.0,
+    "note": "Skill KV prefilled once per (mode,B) Teacher block; cost NOT included in per-query TTFT/total. Batch prefills are repeated skill prefix (B copies) so each request holds its own skill KV."
+   },
+   "memory": {
+    "idle_baseline_mib": 4725.0,
+    "idle_baseline_util_pct": 37.0,
+    "nvidia_smi_used_after_load_mib": 5723.0,
+    "nvidia_smi_util_after_load_pct": 27.0,
+    "torch_alloc_after_load_mib": 950.167,
+    "torch_reserved_after_load_mib": 992.0,
+    "torch_peak_allocated_warmup_mib": 1155.41,
+    "torch_peak_reserved_warmup_mib": 1578.0,
+    "torch_peak_allocated_measured_mib": 1155.41,
+    "torch_peak_reserved_measured_mib": 1578.0,
+    "torch_peak_allocated_measured_bytes": 1211535360,
+    "torch_peak_reserved_measured_bytes": 1654652928,
+    "nvidia_smi_sampler_warmup": {
+     "n_samples": 5,
+     "interval_s": 0.02,
+     "peak_used_mib": 6377.0,
+     "median_used_mib": 6376.0,
+     "peak_util_pct": 69.0,
+     "peak_power_w": 135.17,
+     "samples": [
+      {
+       "t": 3.793,
+       "mem_mib": 6375.0,
+       "util_pct": 69.0,
+       "power_w": 130.86
+      },
+      {
+       "t": 3.863,
+       "mem_mib": 6377.0,
+       "util_pct": 69.0,
+       "power_w": 130.86
+      },
+      {
+       "t": 3.971,
+       "mem_mib": 6376.0,
+       "util_pct": 47.0,
+       "power_w": 135.17
+      },
+      {
+       "t": 4.033,
+       "mem_mib": 6376.0,
+       "util_pct": 47.0,
+       "power_w": 135.17
+      },
+      {
+       "t": 4.126,
+       "mem_mib": 6375.0,
+       "util_pct": 47.0,
+       "power_w": 135.17
+      }
+     ]
+    },
+    "nvidia_smi_peak_used_mib": 6377.0,
+    "nvidia_smi_peak_delta_vs_idle_mib": 1652.0,
+    "torch_peak_alloc_delta_vs_after_load_mib": 205.243,
+    "torch_peak_alloc_delta_vs_weights_mib": 213.117,
+    "note": "torch peaks: reset before warmup, then reset before measured rounds; *_measured = max over all measured rounds. nvidia-smi peak = max of 0.08s samples during the warmup pass (4 queries for B=1, 1 batch of 8 for B=8); delta = peak - idle baseline (before any CUDA in this process)."
+   },
+   "snapshot_after": {
+    "label": "after warm B=8 Teacher_KV (order 1)",
+    "time": "2026-12-23T22:50:20.923+08:00",
+    "mem_mib": 5138.0,
+    "util_pct": 73.0,
+    "n_other_python": 1,
+    "n_gpu_competitors": 1
+   },
+   "block_wall_seconds": 2.21
+  }
+ ],
+ "sanity": {
+  "ran": false,
+  "merge_equivalence": {},
+  "lora_absence": {},
+  "prompt_checks": {
+   "skill_prefix_tokens_S": 621,
+   "same_prefix_all_queries": true,
+   "skill_tokens_teacher_minus_base_per_query": [
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594,
+    594
+   ],
+   "skill_tokens_min": 594,
+   "skill_tokens_max": 594,
+   "skill_tokens_config": 594.0,
+   "prefix_plus_suffix_eq_full_tokenization": true,
+   "skill_text_sha256": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+   "skill_text_len_chars": 2008,
+   "per_query": [
+    {
+     "id": "bbh-boolean_expressions-150",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "eaa634e29d4ffc2c",
+     "teacher_prompt_sha256": "5f1676a0e7c4f11f"
+    },
+    {
+     "id": "bbh-boolean_expressions-151",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "2fc15fa325865bd8",
+     "teacher_prompt_sha256": "7af081851e03f59b"
+    },
+    {
+     "id": "bbh-boolean_expressions-152",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "05ac925aae67478a",
+     "teacher_prompt_sha256": "92dbc07158567f25"
+    },
+    {
+     "id": "bbh-boolean_expressions-153",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "11ff88963c1c8f8c",
+     "teacher_prompt_sha256": "cb5323bce7ca1989"
+    },
+    {
+     "id": "bbh-boolean_expressions-154",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "2431b844b1686ac4",
+     "teacher_prompt_sha256": "601c60dada2071f5"
+    },
+    {
+     "id": "bbh-boolean_expressions-155",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "27fec53f7e1706cc",
+     "teacher_prompt_sha256": "1e74785c44f6df15"
+    },
+    {
+     "id": "bbh-boolean_expressions-156",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "52eea222d70b905f",
+     "teacher_prompt_sha256": "7d2c4d86aeaadb9d"
+    },
+    {
+     "id": "bbh-boolean_expressions-157",
+     "base_prompt_tokens": 44,
+     "prefix_tokens": 621,
+     "suffix_tokens": 17,
+     "teacher_prompt_tokens": 638,
+     "skill_tokens": 594,
+     "base_prompt_sha256": "ee9dd13799ca9865",
+     "teacher_prompt_sha256": "4f1661325a4bbf31"
+    }
+   ],
+   "note": "Teacher prompt = skill prefix (system+Skill) + question suffix; Student/Base prompt = system instruction + question. skill_tokens = len(teacher_ids) - len(base_ids) per query. All groups scored with sk.extract_answer / sk.is_correct."
+  },
+  "notes": [
+   "sanity skipped by --no-sanity"
+  ],
+  "outputs_last_round_cold": {
+   "8": {}
+  },
+  "warm_vs_cold_teacher_token_ids": {},
+  "note": "Outputs are from the last measured round of each cold group; all groups use the same fixed sample, same greedy decoding, same max_new_tokens, same sk.extract_answer/sk.is_correct scoring. No tokens are printed to logs; generated token ids/texts are stored in runs[...] only for the last measured round."
+ },
+ "aggregate": {
+  "cold": {},
+  "warm": {
+   "8": {
+    "Teacher_KV": {
+     "label": "warm B=8 Teacher_KV",
+     "n_rounds": 1,
+     "rounds": [
+      {
+       "round": 1,
+       "n_requests": 1,
+       "n_queries": 8,
+       "ttft_ms_mean": 28.654,
+       "ttft_ms_median": 28.654,
+       "ttft_ms_sd": 0.0,
+       "total_ms_mean": 107.293,
+       "total_ms_median": 107.293,
+       "total_ms_sd": 0.0,
+       "gpu_prefill_first_ms_mean": 24.876,
+       "gpu_total_ms_mean": 102.718,
+       "decode_tok_per_s_mean": 298.25,
+       "decode_ms_per_step_gpu_mean": 25.9471,
+       "stream_decode_tok_per_s_mean": 38.54,
+       "n_generated_tokens_mean_per_request": 32.0,
+       "n_generated_tokens_mean_per_query": 4.0,
+       "n_output_tokens_mean_per_query": 3.0,
+       "prompt_tokens_mean_per_query": 638.0,
+       "n_eos_stops": 8,
+       "n_max_len_stops": 0
+      }
+     ],
+     "ttft_ms_median_rounds": 28.654,
+     "ttft_ms_mean_rounds": 28.654,
+     "ttft_ms_sd_rounds": 0.0,
+     "total_ms_median_rounds": 107.293,
+     "total_ms_mean_rounds": 107.293,
+     "total_ms_sd_rounds": 0.0,
+     "all_requests_ttft_ms_median": 28.654,
+     "all_requests_total_ms_median": 107.293,
+     "all_requests_n": 1,
+     "ttft_ms_range_rounds": [
+      28.654,
+      28.654
+     ],
+     "total_ms_range_rounds": [
+      107.293,
+      107.293
+     ],
+     "decode_tok_per_s_median_rounds": 298.25,
+     "decode_ms_per_step_gpu_median_rounds": 25.9471,
+     "n_generated_tokens_mean_per_query": 4.0,
+     "n_output_tokens_mean_per_query": 3.0,
+     "prompt_tokens_mean_per_query": 638.0
+    }
+   }
+  }
+ },
+ "memory": {
+  "idle_baseline_mib": 4725.0,
+  "idle_baseline_util_pct": 37.0,
+  "definitions": {
+   "torch_peak_allocated_measured_mib": "torch.cuda.max_memory_allocated() over measured rounds (model weights + CUDA allocator tensors + KV + activations), reset before measured rounds",
+   "torch_peak_reserved_measured_mib": "torch.cuda.max_memory_reserved() over measured rounds",
+   "nvidia_smi_peak_used_mib": "max nvidia-smi memory.used sampled ~every 0.08-0.1s (0.02s sleep + process time) during the warmup/memory pass (B=1: first 8 queries; B=8: all 16 queries = two full batches), while the group's model is the only model resident",
+   "nvidia_smi_peak_delta_vs_idle_mib": "nvidia_smi_peak_used_mib - idle baseline (before any CUDA in this process)",
+   "kv_bytes": "measured sum over DynamicCache layers of K+V tensor bytes at prefill end / generation end (see kv section); theory = 2*layers*kv_heads*head_dim*2bytes*seq"
+  },
+  "by_config": {
+   "warm_B8": {
+    "Teacher_KV": {
+     "seed": null,
+     "group_kind": "teacher",
+     "memory": {
+      "idle_baseline_mib": 4725.0,
+      "idle_baseline_util_pct": 37.0,
+      "nvidia_smi_used_after_load_mib": 5723.0,
+      "nvidia_smi_util_after_load_pct": 27.0,
+      "torch_alloc_after_load_mib": 950.167,
+      "torch_reserved_after_load_mib": 992.0,
+      "torch_peak_allocated_warmup_mib": 1155.41,
+      "torch_peak_reserved_warmup_mib": 1578.0,
+      "torch_peak_allocated_measured_mib": 1155.41,
+      "torch_peak_reserved_measured_mib": 1578.0,
+      "torch_peak_allocated_measured_bytes": 1211535360,
+      "torch_peak_reserved_measured_bytes": 1654652928,
+      "nvidia_smi_sampler_warmup": {
+       "n_samples": 5,
+       "interval_s": 0.02,
+       "peak_used_mib": 6377.0,
+       "median_used_mib": 6376.0,
+       "peak_util_pct": 69.0,
+       "peak_power_w": 135.17,
+       "samples": [
+        {
+         "t": 3.793,
+         "mem_mib": 6375.0,
+         "util_pct": 69.0,
+         "power_w": 130.86
+        },
+        {
+         "t": 3.863,
+         "mem_mib": 6377.0,
+         "util_pct": 69.0,
+         "power_w": 130.86
+        },
+        {
+         "t": 3.971,
+         "mem_mib": 6376.0,
+         "util_pct": 47.0,
+         "power_w": 135.17
+        },
+        {
+         "t": 4.033,
+         "mem_mib": 6376.0,
+         "util_pct": 47.0,
+         "power_w": 135.17
+        },
+        {
+         "t": 4.126,
+         "mem_mib": 6375.0,
+         "util_pct": 47.0,
+         "power_w": 135.17
+        }
+       ]
+      },
+      "nvidia_smi_peak_used_mib": 6377.0,
+      "nvidia_smi_peak_delta_vs_idle_mib": 1652.0,
+      "torch_peak_alloc_delta_vs_after_load_mib": 205.243,
+      "torch_peak_alloc_delta_vs_weights_mib": 213.117,
+      "note": "torch peaks: reset before warmup, then reset before measured rounds; *_measured = max over all measured rounds. nvidia-smi peak = max of 0.08s samples during the warmup pass (4 queries for B=1, 1 batch of 8 for B=8); delta = peak - idle baseline (before any CUDA in this process)."
+     },
+     "warm_skill_prefill": {
+      "skill_prefix_tokens": 621,
+      "single_batch1": {
+       "batch": 1,
+       "skill_prefix_tokens": 621,
+       "wall_ms": 981.1552,
+       "gpu_event_ms": 943.6725,
+       "kv_bytes": 7630848,
+       "n_layers": 24,
+       "seq_len": 621
+      },
+      "prefill_batch": {
+       "batch": 8,
+       "skill_prefix_tokens": 621,
+       "wall_ms": 138.1593,
+       "gpu_event_ms": 137.9625,
+       "kv_bytes": 61046784,
+       "n_layers": 24,
+       "seq_len": 621
+      },
+      "per_request_amortized_gpu_ms_batch": 17.2453,
+      "per_request_amortized_wall_ms_single": 981.1552,
+      "cache_bytes_batch": 61046784,
+      "nvidia_used_after_skill_prefill_mib": 6376.0,
+      "note": "Skill KV prefilled once per (mode,B) Teacher block; cost NOT included in per-query TTFT/total. Batch prefills are repeated skill prefix (B copies) so each request holds its own skill KV."
+     },
+     "weight_bytes": 988065536,
+     "load": {
+      "source": "sk.load_base_model(BASE_MODEL, bf16, cuda)",
+      "kind": "teacher",
+      "n_lora_modules": 0,
+      "n_params": 494032768
+     }
+    },
+    "Student_merged_s0": {
+     "seed": 0,
+     "group_kind": "student",
+     "reused_from": "cold",
+     "memory": null
+    },
+    "Base": {
+     "group_kind": "base",
+     "reused_from": "cold",
+     "memory": null
+    }
+   }
+  }
+ },
+ "kv": {
+  "per_token_bytes": 12288,
+  "arch": {
+   "num_hidden_layers": 24,
+   "num_attention_heads": 14,
+   "num_key_value_heads": 2,
+   "hidden_size": 896,
+   "head_dim": 64,
+   "dtype": "bfloat16",
+   "itemsize_bytes": 2,
+   "kv_per_token_bytes": 12288,
+   "formula": "2 (K,V) * layers * kv_heads * head_dim * itemsize * seq_tokens (batch multiplies)"
+  },
+  "definitions": {
+   "kv_bytes_prefill": "measured DynamicCache K+V bytes after prompt prefill (teacher cold: S+Q tokens; student/base: prompt tokens; batch tensor => padded batch seq)",
+   "kv_bytes_end": "measured DynamicCache K+V bytes after the final generated token; the cache holds prompt tokens + (steps-1) fed decode tokens per row (the EOS token itself is never fed back; rows finishing early are fed pad tokens)",
+   "theory_prefill_padded": "per_token_bytes * batch * kv_seq_prefill (kv_seq_prefill = max prompt length incl S for warm); equals measured kv_bytes_prefill byte-for-byte",
+   "theory_end_padded": "per_token_bytes * batch * (kv_seq_prefill + steps - 1); equals measured kv_bytes_end byte-for-byte",
+   "theory_prefill_nopad": "per_token_bytes * sum(real prompt tokens over rows) (teacher: S+Q per user turn; student/base: own prompt)",
+   "theory_end_nopad": "per_token_bytes * (sum(real prompt tokens) + batch * (steps - 1)) (every row receives steps-1 decode inputs, pad after EOS)",
+   "teacher_prefix": "S = Skill prefix tokens (system + 29 multi-turn demos + template, through the last assistant demo turn); Q = question suffix tokens (user turn + assistant header); Teacher cold prompt = S+Q; Student/Base prompt = base system + question + template"
+  },
+  "by_config": {
+   "warm_B8": {
+    "Teacher_KV": {
+     "requests": [
+      {
+       "round": 1,
+       "request_index": 0,
+       "query_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "prompt_tokens": [
+        638,
+        638,
+        638,
+        638,
+        638,
+        638,
+        638,
+        638
+       ],
+       "skill_prefix_tokens": 621,
+       "n_generated_tokens": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "steps": 4,
+       "kv_seq_prefill": 638,
+       "kv_seq_end": 641,
+       "kv_bytes_prefill": 62717952,
+       "kv_bytes_end": 63012864,
+       "kv_theory_prefill_padded": 62717952,
+       "kv_theory_end_padded": 63012864,
+       "kv_theory_prefill_nopad": 62717952,
+       "kv_theory_end_nopad": 63012864
+      }
+     ],
+     "kv_bytes_prefill_max": 62717952,
+     "kv_bytes_prefill_mean": 62717952.0,
+     "kv_bytes_end_max": 63012864,
+     "kv_bytes_end_mean": 63012864.0,
+     "kv_theory_prefill_nopad_max": 62717952,
+     "kv_theory_end_nopad_max": 63012864,
+     "kv_theory_prefill_padded_max": 62717952,
+     "kv_theory_end_padded_max": 63012864,
+     "measured_equals_padded_theory_prefill": true,
+     "measured_equals_padded_theory_end": true
+    }
+   }
+  }
+ },
+ "verdict": {
+  "H3": "FAIL",
+  "formal": false,
+  "formal_result": false,
+  "shared_gpu": true,
+  "criteria": {
+   "B8_cold_ttft_ratio_ge_1.2": false,
+   "B8_cold_ttft_ratio_mean": null,
+   "B8_cold_total_ratio_ge_1.2": false,
+   "B8_cold_total_ratio_mean": null,
+   "B8_student_kv_lt_teacher": false,
+   "B8_student_peak_allocated_lt_teacher": false,
+   "shared_gpu_false": false,
+   "formal": false,
+   "no_error": true
+  },
+  "criteria_policy": "H3 PASS iff formal run, shared_gpu=False, no error, and for every tested batch size B: cold TTFT ratio Teacher/Student mean-of-per-seed >= 1.2, cold total wall ratio >= 1.2, Student peak KV bytes < Teacher, Student peak total memory (torch max_memory_allocated over measured rounds) < Teacher. Warm KV and Base are reported but are NOT H3 criteria.",
+  "cold_ratios": {
+   "8": null
+  },
+  "warm_ratios_secondary": {
+   "8": {
+    "ttft": {
+     "per_seed": {},
+     "mean_of_per_seed_ratios": null,
+     "sd_of_per_seed_ratios": null,
+     "ratio_of_means": null,
+     "teacher_median_ms": 28.654,
+     "student_median_ms_per_seed": {}
+    },
+    "total": {
+     "per_seed": {},
+     "mean_of_per_seed_ratios": null,
+     "sd_of_per_seed_ratios": null,
+     "ratio_of_means": null,
+     "teacher_median_ms": 107.293,
+     "student_median_ms_per_seed": {}
+    }
+   }
+  },
+  "memory_cold": {
+   "8": null
+  },
+  "memory_warm": {
+   "8": {
+    "teacher": {
+     "torch_peak_allocated_measured_mib": 1155.41,
+     "torch_peak_reserved_measured_mib": 1578.0,
+     "nvidia_smi_peak_used_mib": 6377.0,
+     "nvidia_smi_peak_delta_vs_idle_mib": 1652.0
+    },
+    "students": {},
+    "comparison": {
+     "torch_peak_allocated_measured_mib": {
+      "teacher": 1155.41,
+      "student_mean": null,
+      "student_all_lt_teacher": false,
+      "student_mean_lt_teacher": false,
+      "ratio_teacher_over_student_mean": null,
+      "reduction_mib_mean": null
+     },
+     "torch_peak_reserved_measured_mib": {
+      "teacher": 1578.0,
+      "student_mean": null,
+      "student_all_lt_teacher": false,
+      "student_mean_lt_teacher": false,
+      "ratio_teacher_over_student_mean": null,
+      "reduction_mib_mean": null
+     },
+     "nvidia_smi_peak_used_mib": {
+      "teacher": 6377.0,
+      "student_mean": null,
+      "student_all_lt_teacher": false,
+      "student_mean_lt_teacher": false,
+      "ratio_teacher_over_student_mean": null,
+      "reduction_mib_mean": null
+     },
+     "nvidia_smi_peak_delta_vs_idle_mib": {
+      "teacher": 1652.0,
+      "student_mean": null,
+      "student_all_lt_teacher": false,
+      "student_mean_lt_teacher": false,
+      "ratio_teacher_over_student_mean": null,
+      "reduction_mib_mean": null
+     }
+    },
+    "kv": {
+     "teacher": {
+      "kv_bytes_end_max": 63012864,
+      "kv_bytes_end_mean": 63012864.0,
+      "kv_bytes_prefill_max": 62717952,
+      "kv_bytes_prefill_mean": 62717952.0,
+      "kv_theory_end_nopad_max": 63012864,
+      "kv_theory_prefill_nopad_max": 62717952
+     },
+     "students": {},
+     "comparison": {
+      "end_max": {
+       "teacher": 63012864,
+       "student_mean": null,
+       "student_all_lt_teacher": false,
+       "ratio_teacher_over_student_mean": null,
+       "reduction_bytes_mean": null
+      },
+      "prefill_max": {
+       "teacher": 62717952,
+       "student_mean": null,
+       "student_all_lt_teacher": false,
+       "ratio_teacher_over_student_mean": null,
+       "reduction_bytes_mean": null
+      }
+     }
+    }
+   }
+  },
+  "failed_criteria": [
+   "B8_cold_ttft_ratio_ge_1.2",
+   "B8_cold_total_ratio_ge_1.2",
+   "B8_student_kv_lt_teacher",
+   "B8_student_peak_allocated_lt_teacher",
+   "shared_gpu_false",
+   "formal"
+  ],
+  "warm_note": "warm KV is secondary and not an H3 criterion. In warm mode the Skill prefix is prefilled once (cost reported separately, excluded from per-query TTFT/total); per-query Teacher only prefills the question suffix and reuses the cached Skill prefix. Student/Base have no Skill KV so their warm per-query path equals cold (reused)."
+ },
+ "prereg_ref": {
+  "file": "skill_kv_distill_prereg.md",
+  "H3": "§0 H3 / §5",
+  "thresholds": {
+   "ttft_ratio": 1.2,
+   "total_ratio": 1.2
+  },
+  "note": "thresholds unchanged; negative/partial result reported as FAIL with true ratios"
+ }
+}

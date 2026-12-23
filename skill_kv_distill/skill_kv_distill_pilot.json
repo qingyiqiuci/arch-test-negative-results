@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "purpose": "Phase-0 pilot archive only; NOT formal H1-H3 evidence. Reconstructed from pilot logs because both pilot processes were terminated during slow OOD evals (lead kill) before the script could write its own JSON.",
+  "note": "Formal evidence = skill_kv_distill_runs.json (Phase 1, 240 steps x bs=8, demos train[1:28], 594 skill tokens).",
+  "archived_at": "2026-12-23 22:48 +08:00"
+ },
+ "pilot_A_pre_demo_fix": {
+  "when": "2026-12-23 22:09:29 - 22:11:53",
+  "skill": "BBH:boolean_expressions, mt_short k=29, demos train[:29] (638 skill tokens; contains near-duplicate train[0] of test[85]) — superseded",
+  "budget": "seed 0, 240 steps x bs=8, lr 3e-4, cosine warmup 20, forward KL T=1; rollouts train[:150] 150/150 kept mean 4.0 tok",
+  "base_test": 0.53,
+  "teacher_kv_test": 0.69,
+  "SFT_test": 0.64,
+  "SFT_recovery": 0.6875,
+  "KL_test": 0.63,
+  "KL_recovery": 0.625,
+  "train_seconds": {"SFT": 20.9, "KL": 55.6},
+  "peak_alloc_MiB": {"SFT": 3536, "KL": 3860},
+  "merge_check_raw": {"logit_max_abs_diff": 2.117188, "logit_mean_abs_diff": 0.05736808, "argmax_agreement": 0.988636, "pass_0.15": false, "note": "last-64-position bf16 rounding; weight-level merge formula verified exact"},
+  "merged_test_acc": {"KL": 0.64, "lora_KL": 0.63, "SFT": 0.64, "lora_SFT": 0.64},
+  "ood": "NOT VALID / archived as negative engineering artifact: evaluated with BBH system prompt by mistake (skill=BBH passed to SVAMP), giving Base 86/300=.2867, SFT 7/300=.0233, KL 0/300 — must NOT be used. See _pilot_finish.json/.log.",
+  "artifacts": ["pilot_stdout.tmp (overwritten by pilot B)", "skill_kv_distill_pilot_ckpt_{SFT,KL}_s0.pt", "skill_kv_distill_merged/PILOT_KL_s0.pt", "_pilot_finish.json", "_pilot_finish.log"]
+ },
+ "pilot_B_150x4_killed": {
+  "when": "2026-12-23 22:21:57 - 22:29 (killed by lead during slow OOD; pilot not used for formal budget)",
+  "skill": "BBH:boolean_expressions, mt_short k=27, demos train[1:28] (594 skill tokens) — same frozen skill later used in Phase 1",
+  "budget": "seed 0, 150 steps x bs=4, lr 3e-4, forward KL T=1",
+  "base_test": 0.53,
+  "teacher_kv_test": 0.69,
+  "SFT_test": 0.55,
+  "SFT_recovery": 0.125,
+  "KL_test": 0.60,
+  "KL_recovery": 0.4375,
+  "SFT_train_seconds": 40.5,
+  "KL_train_seconds": 23.2,
+  "peak_alloc_MiB": {"SFT": 2833, "KL": 2939},
+  "SFT_ood_svamp_math_prompt": {"acc": 0.0, "n": 300, "note": "correct math SYSTEM_PROMPT, no Skill; SFT generated ~256 tokens of junk per item (mean_tok 251, no_ans .99)"},
+  "KL_ood_svamp_math_prompt": {"acc": 0.006667, "n": 300, "mean_tok": 3.1, "no_ans": 0.97},
+  "conclusion": "150 steps x bs=4 (600 samples) under-trained (recovery 12.5% / 43.75%); budget frozen to 240 steps x bs=8 (1920 samples) from the 22:09 pilot recipe / pilot convergence, not from test criteria. OOD collapse confirmed with correct SVAMP prompt.",
+  "artifacts": ["skill_kv_distill_pilot.log", "pilot_stdout.tmp"]
+ }
+}

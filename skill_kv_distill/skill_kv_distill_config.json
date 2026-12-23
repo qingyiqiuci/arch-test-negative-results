@@ -1,0 +1,166 @@
+{
+ "experiment": "skill_kv_distill",
+ "prereg": "skill_kv_distill/skill_kv_distill_prereg.md",
+ "model": "E:\\file\\ai\\survive\\models\\Qwen2.5-0.5B-Instruct",
+ "task": "BBH:boolean_expressions",
+ "ood_task": "SVAMP",
+ "task_data": {
+  "SVAMP": {
+   "path": "E:\\file\\ai\\survive\\data\\real\\svamp.json",
+   "question_field": "question_concat (train & test; = Body + Question)",
+   "gold_field": "Answer",
+   "id_field": "ID",
+   "split": "train 700 / test 300 (test = full test, fixed order)"
+  },
+  "MultiArith": {
+   "path": "E:\\file\\ai\\survive\\data\\real\\multiarith.json",
+   "question_field": "question (stripped)",
+   "gold_field": "final_ans",
+   "split": "train 420 / test 180 (test = full, fixed order)"
+  },
+  "GSM8K-300": {
+   "path": "E:\\file\\ai\\survive\\data\\gsm8k\\train.jsonl ; E:\\file\\ai\\survive\\data\\gsm8k\\test.jsonl",
+   "question_field": "question",
+   "gold_field": "answer after ####",
+   "split": "train 7473 / test first 300 fixed"
+  },
+  "BBH": {
+   "path": "E:\\file\\ai\\survive\\skill_kv_distill\\data\\bbh/<task>.json",
+   "question_field": "input (stripped)",
+   "gold_field": "target (stripped)",
+   "split": "train = examples[:150] (skill demos + rollout queries); test = examples[150:250] (100, fixed); dev = examples[60:100] used only for lead screening; no test/dev in skill"
+  }
+ },
+ "ood_max_new_tokens": 256,
+ "skill_style": "mt_short",
+ "eos_token_id": 151645,
+ "pad_token_id": 151643,
+ "generation": {
+  "do_sample": false,
+  "max_new_tokens": 32,
+  "ood_max_new_tokens": 256,
+  "eos_token_id": 151645,
+  "pad_token_id": 151643,
+  "stop_on_eos": true,
+  "prompt_is_preformatted_chat_string": true
+ },
+ "chat_messages": {
+  "base": [
+   {
+    "role": "system",
+    "content": "Solve the problem carefully. End with exactly one line `Answer: True` or `Answer: False`."
+   },
+   {
+    "role": "user",
+    "content": "{question}"
+   }
+  ],
+  "teacher": "multi_turn: [{'role':'system','content':base_system}] + 27 x [{'role':'user','content':demo_question},{'role':'assistant','content':demo_answer}] + [{'role':'user','content':'{question}'}]",
+  "teacher_system_content": "Solve the problem carefully. End with exactly one line `Answer: True` or `Answer: False`.",
+  "demo_assistant_content_examples": [
+   "Answer: True",
+   "Answer: False",
+   "Answer: False"
+  ],
+  "add_generation_prompt": true,
+  "tokenize": false,
+  "note": "apply_chat_template(messages, tokenize=False, add_generation_prompt=True); tokenizer.add_special_tokens=False; token_ids = tok(prompt, add_special_tokens=False)['input_ids']. Skill KV span = everything before the final user turn (see build_teacher_parts/split_teacher_ids)."
+ },
+ "system_prompt": "Solve the problem carefully. End with exactly one line `Answer: True` or `Answer: False`.",
+ "skill_version": "v2",
+ "skill_format": "multi_turn",
+ "skill_source": "BBH:boolean_expressions train split only: multi-turn chat demos train[1:28] (27 demos; train[0] excluded because it is a near-duplicate of test[85]); assistant turns contain ONLY 'Answer: <target>'; system = SYS format instruction, NO rules text; no test/dev content",
+ "max_new_tokens": 32,
+ "eval_bs": 8,
+ "rollout_bs": 16,
+ "lora_r": 32,
+ "lora_alpha": 64.0,
+ "lora_dropout": 0.0,
+ "lora_targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "dtype": "bfloat16",
+ "lora_master_weights": "float32 (autocast bf16 forward; same as lm_qwen_real.py)",
+ "optimizer": "AdamW",
+ "steps": 240,
+ "bs": 8,
+ "lr": 0.0003,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "weight_decay": 0.0,
+ "grad_clip": 1.0,
+ "lr_schedule": "cosine",
+ "warmup_steps": 20,
+ "min_lr_ratio": 0.1,
+ "kl_type": "forward",
+ "kl_temperature": 1.0,
+ "kl_lambda": 1.0,
+ "sft_loss": "hard-label CE on teacher rollout tokens (EOS included, prompt masked -100)",
+ "max_seq_len": 2048,
+ "rollout_filter": {
+  "min_completion_tokens": 2,
+  "drop_non_eos_at_limit": false,
+  "drop_duplicate_texts": false,
+  "note": "BBH answers are short (e.g. 'Answer: True'); do NOT dedupe (binary answers would be biased); min length 2 (1 content token + EOS)"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "pilot_steps": 240,
+ "judge": "extract_boolean: last \\b(True|False)\\b in generated text (case-insensitive) -> capitalize; gold raw 'True'/'False'; no-answer = wrong; same extractor for Base/Teacher/SFT/KL",
+ "skill_sha256": "16319e6ce68bb784e6f00f3cca279b15ba7c2496386175baafc121cfb48fcffe",
+ "skill_n_examples": 27,
+ "skill_tokens": 594.0,
+ "skill_tokens_min": 594,
+ "skill_tokens_max": 594,
+ "skill_file": "skill_kv_distill_skill.txt",
+ "skill_demo_start": 1,
+ "skill_demo_end": 28,
+ "skill_demo_train_indices": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27
+ ],
+ "test_questions": "BBH:boolean_expressions test (n=100), fixed order; use skill_kv_common.load_test_questions()",
+ "ood_questions": "SVAMP test (n=300), fixed order; use load_test_questions(ood=True)",
+ "frozen_at": "2026-12-23 22:21:24",
+ "frozen_after_probe_attempt": 8,
+ "ood_eval_bs": 128,
+ "budget_note_phase0": "Phase0 budget adjustment: pilot 150 steps x bs4 underfit (SFT .55/KL .60, recovery 12.5%/43.75%); frozen formal budget = 240 steps x bs8 (same samples/recipe as the earlier 240xbs8 pilot that gave SFT .64/KL .63, recovery 68.75%/62.5%). OOD eval batch=128 (engineering only; greedy/256 max_new/judge unchanged). Recorded in §P.",
+ "budget_note": "Phase-0 budget frozen: 240 steps x bs 8 = 1920 samples (12.8 epochs over 150 rollouts), warmup 20, cosine to 0.1x, lr 3e-4, AdamW betas (0.9,0.95), wd 0, clip 1.0, LoRA r32 alpha64, all attn+MLP linears, bf16 base, fp32 LoRA masters. Earlier pilot with 150 steps x bs4 (600 samples) gave SFT .55 / KL .60 and was NOT used; 240x8 is the frozen Phase-1 budget (same recipe as pre-fix train[:29] pilot which gave .64/.63). Test was not used to pick budget; budget picked from pilot convergence/dev only.",
+ "ood_eval_bs_note": "OOD SVAMP 300 eval batch = 128 (engineering only; greedy/extract/judge/max_new=256 unchanged; Base OOD checked ~0.5667). Test-100 eval batch = 8 (same as probe). Merged models evaluated on test only; no full merged OOD (H2b uses LoRA SFT/KL OOD)."
+}

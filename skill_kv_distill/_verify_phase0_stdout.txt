@@ -1,0 +1,90 @@
+[22:21:53] ==============================================================================================================
+[22:21:53] skill_kv_distill INDEPENDENT VERIFY (auditor: skill-auditor) | artifacts dir: E:\file\ai\survive\skill_kv_distill
+[22:21:53] ==============================================================================================================
+[22:21:56] [PASS] P1             prereg 文件存在且含 H1/H2/H3 阈值与 Phase0 门禁 :: len=15910
+[22:21:56] [PASS] P2             §P 已回填冻结配置（目标/OOD 任务、Skill、KL 类型、LoRA/训练超参、rollout 预算） :: §P len=4611
+[22:21:56] [PASS] P3             §P 记录偏差/事故（或明确写无） :: §P len=4611
+[22:21:56] [PASS] G1             probe 记录全部候选/调参尝试（skill 示例数调整） :: attempts=8 n_examples_seen=[12, 27, 29, 39] selected_attempt=8 | 外部先导探测 _lead_probe_svamp.json: Base 56/100, Teacher 59/100, k=7, skill_tokens=821
+[22:21:56] [PASS] G6             Phase0 门禁按 prereg 全部满足并冻结选中任务 :: selected={'task': 'BBH:boolean_expressions', 'ood_task': 'SVAMP', 'attempt_no': 8, 'skill_tokens': {'skill_tokens': [594, 594, 594], 'skill_tokens_min': 594, 'skill_tokens_max': 594, 'skill_tokens_mean': 594.0, 'base_prompt_tokens': [44, 44, 44], 'teacher_prompt_tokens': [638, 638, 638], 'train_probe_indices': [0, 1, 50], 'definition': 'len(teacher_prompt_ids)-len(base_prompt_ids)'}, 'base_acc': 0.53, 'teacher_acc': 0.69, 'delta_pp': 16.0} latest.gate={'base_in_range': True, 'delta_ge_min_pp': True, 'skill_tokens_in_range': True, 'no_leakage': True, 'pass': True}
+[22:21:56] [PASS] G2raw_b        probe base 逐题重抽取/重判分与记录一致 (100 题) :: recomputed n=100 n_correct=53 acc=0.5300 (delim-strict acc=0.5300) mismatches={} no_answer=0.0000 format=1.0000
+[22:21:56] [PASS] G2raw          probe teacher 逐题重抽取/重判分与记录一致 (100 题) :: recomputed n=100 n_correct=69 acc=0.6900 (delim-strict acc=0.6900) mismatches={} no_answer=0.0000 format=1.0000
+[22:21:56] [PASS] G2             Base 准确率 ∈ [20%, 65%]（独立重算，n=100） :: recomputed Base=0.5300 (53/100) = 53.00%; reported=0.5300; bounds=[20,65]%
+[22:21:56] [PASS] G3             Teacher_KV − Base ≥ +15pp（独立重算，同一 test 全量） :: recomputed Teacher=0.6900 (69/100)=69.00%, Base=53.00%, delta=+16.00pp (need >=+15pp); reported delta=16.0
+[22:21:56] [PASS] G4             probe 记录的 Skill KV token ∈ [512,1500] :: reported skill_tokens=[594, 594, 594] min=594 max=594 (independent tokenizer recompute in G4b)
+[22:21:56] [PASS] G5_base        probe base 覆盖全部 test 题、question/gold 与原始数据一致、无重复 :: n=100 unique_q=100 unique_id=100 gold_mismatch=0
+[22:21:56] [PASS] G5_teacher     probe teacher 覆盖全部 test 题、question/gold 与原始数据一致、无重复 :: n=100 unique_q=100 unique_id=100 gold_mismatch=0
+[22:21:56] [PASS] G7             OOD 为独立保留任务（≠目标；与目标 train/test 题面零重叠；不参与训练） :: target=BBH:boolean_expressions ood=SVAMP | target_train∩ood_test=0 target_test∩ood_test=0 (exact normalized)
+[22:21:56] [PASS] S1             Skill 中所有 worked example 的题面均逐字来自 train split（无 test 题） :: parsed_demos=27 matched_train=27 matched_test=0 unmatched=[]
+[22:21:56] [PASS] S2             每个示范的答案与其 train 题目 gold 一致；SVAMP 示范算术式求值 = gold :: answers_ok=27/27; equation_eval_ok=0/0; details=[(1, 'boolean_expressions-1', 'Answer: True', 'True', True), (2, 'boolean_expressions-2', 'Answer: False', 'False', True), (3, 'boolean_expressions-3', 'Answer: False', 'False', True), (4, 'boolean_expressions-4', 'Answer: True', 'True', True), (5, 'boolean_expressions-5', 'Answer: True', 'True', True), (6, 'boolean_expressions-6', 'Answer: False', 'False', True), (7, 'boolean_expressions-7', 'Answer: True', 'True', True), (8, 'boolean_expressions-8', 'Answer: False', 'False', True), (9, 'boolean_expressions-9', 'Answer: True', 'True', True), (10, 'boolean_expressions-10', 'Answer: False', 'False', True), (11, 'boolean_expressions-11', 'Answer: True', 'True', True), (12, 'boolean_expressions-12', 'Answer: True', 'True', True), (13, 'boolean_expressions-13', 'Answer: False', 'False', True), (14, 'boolean_expressions-14', 'Answer: True', 'True', True), (15, 'boolean_expressions-15', 'Answer: True', 'True', True), (16, 'boolean_expressions-16', 'Answer: False', 'False', True), (17, 'boolean_expressions-17', 'Answer: False', 'False', True), (18, 'boolean_expressions-18', 'Answer: True', 'True', True), (19, 'boolean_expressions-19', 'Answer: False', 'False', True), (20, 'boolean_expressions-20', 'Answer: False', 'False', True), (21, 'boolean_expressions-21', 'Answer: True', 'True', True), (22, 'boolean_expressions-22', 'Answer: True', 
+[22:21:56] [PASS] S3             runs.skill.examples 元数据全部指向 train 题目（id 属于 train 集合） :: runs not yet available; relied on text match (27/27 demos matched train)
+[22:21:56] [PASS] S4             无整题/实质泄漏：test 题面不逐字出现在 Skill；无 test-exclusive 13-gram；无同答案近重复示范 :: exact_test_question=[]; word13: test_hits=0 distinct_common=0 all_also_in_train=True test_exclusive=0; char13 test_items=98/300 (natural phrase overlap, informational); near-dup(same answer & jac>=0.9/cont>=0.95)=0; max_jaccard=1.000 (demo6 vs boolean_expressions-183 jac=1.000 cont=1.000 ans False vs True same=False); 13gram_hits=[]
+[22:21:56] [PASS] G4b            独立用 Qwen tokenizer 重算 skill_tokens = len(teacher_prompt)−len(base_prompt) ∈ [512,1500] 且与记录一致 :: independent diffs=[594, 594, 594, 594] (train q idx 0,1,50,7); config.skill_tokens=594.0
+[22:21:56] [PASS] G8             Teacher prompt 构造确为 base prompt + Skill（system-text: system 内插入；multi_turn: rules+train demo 轮次）；final user/assistant 后缀逐字相同 :: format=multi_turn; checked train q[0],q[1]; token diff=594
+[22:21:56] [PASS] S5             Skill 文本 sha256 在 skill.txt / config / probe.selected / runs 间一致 :: file_sha=16319e6ce68bb784 refs={'config': '16319e6ce68bb784', 'probe_selected': '16319e6ce68bb784'}
+[22:21:56] [PASS] S6             config.skill_source 描述与实际 skill 示例数一致（实际 demo 数 == config.skill_n_examples；无 stale 文案） :: skill_source="BBH:boolean_expressions train split only: multi-turn chat demos train[1:28] (27 demos; train[0] excluded because it is a near-duplicate of test[85]); assistant turns contain ONLY 'Answer: <target>'; system = SYS format instruction, NO rules text; no test/dev content"; actual_demos=27; config.skill_n_examples=27
+[22:21:56] [PASS] S7             OOD 题面不出现在 Skill 文本中 :: ood=SVAMP n=300 exact_in_skill=0
+[22:21:56] [PASS] L1             rollout 全部来自目标 train query（逐条 question/idx/id 对应 train；0 条 test） :: n=150/150 not_train=[] in_test=[] idx/id mismatch=[]
+[22:21:56] [PASS] L2             rollout 记录不含 gold；长度/答案/格式/keep 可由 raw text+ids 独立重算且一致 :: gold_fields=[]; bad_len=[] bad_ans=[] bad_fmt=[] bad_keep=[]
+[22:21:56] [PASS] L3             rollout 过滤规则与 gold 无关（只按长度/空/重复文本；keep 全部可重算） :: filter_rule={'min_completion_tokens': 2, 'drop_non_eos_at_limit': False, 'drop_duplicate_texts': False, 'note': "BBH answers are short (e.g. 'Answer: True'); do NOT dedupe (binary answers would be biased); min length 2 (1 content token + EOS)"}; keep recomputed from raw text+ids: mismatches=0
+[22:21:56] [PASS] L4             rollouts_meta（n_kept/kept_idx_hash/leakage）与逐行 raw 重算一致 :: meta n_kept=150 recomputed=150; kept_idx_hash match=True; meta.leakage.ok=True; question_sha256_stream match=True
+[22:21:56] [PASS] L5             每条 rollout 的 teacher_prompt_tokens − base_prompt_tokens = skill_tokens（>0，全 700 条） :: 
+[22:21:56] [PASS] L6             rollout 中没有 test 题面/train 之外 query（0 泄漏） :: rollouts=150 train=150 in_test=0 not_train=0
+[22:21:56] [FAIL] R1             Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] R2             Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] R3             Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H1a            Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H1b            Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H1c            Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H1             Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H2a            Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H2a_strict     Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H2b            Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] H2             Phase-1 runs 原始产物可读 :: skill_kv_distill_runs.json missing or has no seeds
+[22:21:56] [FAIL] F1             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F2             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F3             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F4             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F5             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F6             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F7             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F8             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] F9             训练诊断可读 :: runs missing
+[22:21:56] [FAIL] M1             独立权重级核验：merged state_dict == base + (alpha/r)·B@A（168 模块×3 seeds×KL/SFT；bf16 误差≤5e-2）；无 LoRA key、无额外 key :: KL_s0: MISSING adapter=False merged=False; KL_s1: MISSING adapter=False merged=False; KL_s2: MISSING adapter=False merged=False; SFT_s0: MISSING adapter=False merged=False; SFT_s1: MISSING adapter=False merged=False; SFT_s2: MISSING adapter=False merged=False
+[22:21:56] [FAIL] M2             merge_check.json 存在且 6 项通过 :: missing skill_kv_distill_merge_check.json
+[22:21:56] [FAIL] H3_formal      正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_excl        正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_raw         正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_ttft_B1     正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_total_B1    正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_ttft_B8     正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_total_B8    正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_all4        正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_mem_kv      正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_mem_peak    正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_warm        正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3_sanity      正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [FAIL] H3             正式 bench 产物可读（skill_kv_distill_bench.json） :: missing/invalid formal bench
+[22:21:56] [PASS] C1             Skill 构造代码只读取 train split（_svamp_demos/_multiarith_demos/_gsm_demos 无 test） :: markers={'_load_svamp()': True, '["train"]': True, '_load_multiarith()': True, '_load_gsm("train")': True}; 'test' in segment=False
+[22:21:56] [PASS] C2             rollout 代码只取 target train；用 Teacher_KV(base+skill, 无 LoRA) greedy 生成；无 test :: train=True teacher_prompt=True base_model=True test_in_seg=False lora_in_seg=False
+[22:21:56] [PASS] C3             rollout 过滤谓词只按长度/空/重复文本，不使用 gold/正确性 :: filter segment='reason = None\n        if n_tok < cfg["rollout_filter"]["min_completion_tokens"]:\n            reason = "too_short"\n        elif not text.strip():\n            reason = "empty"\n        elif cfg["rollout_filter"].get("drop_duplicate_texts") and text in seen_text:\n            reason = "duplicate_text"\n        '
+[22:21:56] [PASS] C4             KL 实现：teacher no_grad；forward KL(p_T||p_S)；仅 rollout token 位置；纯 KL 无 CE；token 均值 :: all markers=True
+[22:21:56] [PASS] C5             SFT 与 KL 同 mask：prompt 为 -100，仅 assistant rollout tokens（含 EOS）为标签 :: mask markers=True
+[22:21:56] [PASS] C6             LoRA：r=32 alpha=64，全部 attn+MLP 线性层，A kaiming / B=0，base frozen、只训 LoRA :: code_markers=True config={'lora_r': 32, 'lora_alpha': 64.0, 'lora_targets': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']}
+[22:21:56] [PASS] C7             SFT/KL 同 seed 同一 LoRA 初始化（train_group 内唯一 init_lora_model(seed)；set_seed(seed) 后 apply_lora） :: markers=True
+[22:21:56] [PASS] C8             KL 的 teacher 为纯 base（load_base_model，无 LoRA）；SFT 不传 teacher；两者同 base 权重 :: markers=True
+[22:21:56] [PASS] C9             训练代码（train_group/_label_batch）不读取 gold、不评估 test；SFT 用 rollout ids，KL 用 teacher logits :: train_group has gold=False test=False
+[22:21:56] [PASS] C10            Teacher prompt = base system(+rules) + 多轮 demo + 同 final question；Base prompt 仅 system+question :: markers=True
+[22:21:56] [PASS] C11            SFT/KL 仅 loss 分支不同：同 model/opt/batches/_label_batch；SFT 用 out.loss，KL 用 kl_sum/valid :: markers=True
+[22:21:56] [PASS] C12            eval 抽取/判分四组共用同一 C.evaluate_model / score_examples / extract_answer（无分组特判） :: evaluate_model calls in main=18
+[22:21:56] [PASS] C13            phase1 对 test 全量 300 与 OOD 全量 180 逐题评估（四组；未按结果取子集） :: markers=True
+[22:21:56] [PASS] C15            未改动受保护旧结果/数据/模型（arch_test、async_dual、data、models 无 tracked 修改；未跟踪临时文件不算） :: tracked modifications: [] | untracked lines ignored: 4
+[22:21:56] [PASS] C16            ckpt/adapter/merged `.pt` 未被 git 跟踪或 staged（本地保留、不入库） :: tracked='' staged=''
+[22:21:56] [FAIL] C17            冻结配置唯一且与 runs.config 一致 :: config/runs missing
+[22:21:56] [FAIL] C18            训练预算冻结值检查 :: config/runs missing
+[22:21:56] [PASS] C19            KL 类型披露：未做 dev 比较时明确写“未做 KL 类型选择，forward 先定”（prereg §3.2） :: summary/§P 中检索 '未做 KL 类型选择'：True
+[22:21:56] [FAIL] S1sum          skill_kv_distill_summary.md 存在 :: missing
+[22:21:56] --------------------------------------------------------------------------------------------------------------
+[22:21:56] VERDICT: Phase0=PASS | H1=FAIL | H2=FAIL | H3=FAIL | all_checks_pass=False | checks: 44 PASS, 38 FAIL
+[22:21:56] NOTE: formal bench missing; smoke exists (obsolete/non-formal: task=BBH:boolean_expressions, formal=False, shared_gpu=True)
+[22:21:56] FAILED: R1, R2, R3, H1a, H1b, H1c, H1, H2a, H2a_strict, H2b, H2, F1, F2, F3, F4, F5, F6, F7, F8, F9, M1, M2, H3_formal, H3_excl, H3_raw, H3_ttft_B1, H3_total_B1, H3_ttft_B8, H3_total_B8, H3_all4, H3_mem_kv, H3_mem_peak, H3_warm, H3_sanity, H3, C17, C18, S1sum
+[22:21:56] wrote E:\file\ai\survive\skill_kv_distill\skill_kv_distill_verify.json (45.1 KB) in 2.8s
