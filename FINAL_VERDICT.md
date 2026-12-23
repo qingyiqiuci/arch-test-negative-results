@@ -173,3 +173,13 @@
 - **范围外**：AGI、真实多模态/真实 LLM、Qwen 全参预训练、真实 Qwen 规模 loop/早退、独立复现。
 - **新研究/需新预注册**：6-02 的生成下游（triage pilot 已做）、6-04 更接近 I-JEPA 的目标；2-03 随机化因果 mediation；真实 LLM 早退/loop；#3 更强新训练法；#4 真实请求调度/F5；#5 新 kernel/更大模型 wall；D2 deep 更长步是否追平。
 - **R25 内未完成/减量**（最终状态见 `ROUND25_REPORT.md §8`、`ROUND25_GAP_CLOSURE.md`）：**A6 KL/clip 消融**（三次被显存停，无 eval→未完成）；**WEAK50 RL / WEAK100 150/200 多 seed**（仅 seed0 曲线）；**replica R9**（9/10 R）；**tiny mul**（未做）；**hard3_50 墙钟已做（仅 s1 转正）**；**B5/B1 s1-s2/short BPTT/DAgger/6-02/D4/D5/D2/D10/F3/gateft10/rank128/shared/tiny 3-12/13/14 全部完成**；**D2 deep 12000 追平**为 post-hoc exploratory（另报/若未做标未测）；**不能把 WEAK25 RL 1 seed、WEAK100 s1 格式退化、A6 未完成写成稳**。
+
+## 9. 追加验证（2026-12-23 19:07–20:20）：MoE 宽度 × 共享主干多出口 × 异步
+
+> 用户后续明确要求验证“MoE 提供宽度 + 共享主干分出说/行动/继续思考出口 + 异步执行”。新预注册 `moe_multiexit_prereg.md`；整合总结 `MOE_MULTIEXIT_SUMMARY.md`（质量 `moe_multiexit.md`；墙钟 `moe_multiexit_bench.md`）。H=7（pilot 未进入目标区间，按 dense think 最低 fallback；不按 MoE 挑）；3 seeds×6 变体。
+
+- **H1 MoE 宽度：条件性正，非普遍**。`moe1_het` macro .9589±.0009/think .9352 vs 同 active `dense_het` .9539/.9253（+0.50/+0.99pp，3/3 seeds 方向；100.6 vs 100.3M）；vs 参数匹配 `densewide_het` .9516/.9233（+0.73/+1.19pp；active 41.9%）；但 `dense_hom`（2.18M）macro .9645 > moe1_het .9589、同深度 moe1_hom .9642≈dense_hom .9645（无增益）；top-2 +0.14pp macro/active +42%（无实质）；dense 加宽 −0.23pp；路由健康；MoE 训练 wall 3.2×、naive 推理 wall 2.1× dense。
+- **H2 多出口：有代价**。moe1_het vs moe1_hom：full FLOPs 0.635×（−36.5%），think −0.11pp、act −1.50pp、macro −0.53pp；dense 下 −1.22/−1.94/−1.06pp → 非无损早退。
+- **H3 继续思考 gate：条件性正**。moe1_het stop 92.9%、gated .9313 vs .9352（−0.39pp 均值；逐 seed −0.77/−0.60/+0.20）、mean depth 4.28/8、think-only FLOPs 0.674×、gated full 0.786×（79.1M）；固定 τ=.9 stop .864/gated .9343（−0.09pp）→ 均值正，逐 seed 最大 −0.77pp。
+- **异步/墙钟：只提前首输出/行动，不提升总吞吐**。真 CUDA stream R5 全无增益；同步 het_fused_batch vs hom_batched：T_speak .47–.49×、T_act .64–.68×、T_all ~1.00×、wall .95–1.03×（B1/32/128；干净独占 shared_gpu=False）；行动窗口 B1 ~6.9ms；工具重叠仅解析模拟；**naive sparse MoE fused wall 16.99 vs dense 7.98ms（2.13× 慢，FLOPs 同）→ FLOPs 便宜≠墙钟便宜**。正确性全过。
+- **判定**：组合 toy 可行；`moe1_het` 是异构多出口最佳质量/成本点；MoE 宽度仅条件性小正；多出口/继续思考均值正但非无损；异步只提前首输出/行动、不提升总吞吐；推理更便宜只在 FLOPs 账本成立（100.6 vs 158/240M），墙钟需 fused kernel 才可能兑现；**不外推 LLM/AGI**；边界见 `MOE_MULTIEXIT_SUMMARY.md §5`。

@@ -1,0 +1,32 @@
+[20:13:53] command: moe_multiexit_bench.py --device cuda --rounds 3 --warmup 2 --seeds 0 --bs 1,32,128 --n_by_b 1:32,32:512,128:1024 --n_test 3000 --n_correct 512 --acc_bs 256 --variants moe2_het,densewide_het,dense_hom --out moe_multiexit_bench_extra.json --md moe_multiexit_bench_extra.md --log moe_multiexit_bench_extra.log --wait_quiet_sec 60 --quiet_confirm 2 --quiet_poll_sec 5
+[20:13:53] start: 2026-12-23T20:13:53+08:00 | pid=22476 | python=D:\python1123\python.exe | torch=2.9.1+cu128 | cuda=12.8
+[20:13:53] [gpu before] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 1944, 16303, 5, 1087, 54.64, 45.29
+[20:13:53] waiting for quiet GPU (0/60s, quiet 1/2); gpu_competitors=[]
+[20:13:58] [gpu before(wait 5s)] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 1975, 16303, 6, 1485, 56.60, 45.57
+[20:13:58] resolved H=7 from ckpt config
+[20:13:58] [discover] variants=['dense_hom', 'densewide_het', 'moe2_het'] missing_seeds={'dense_hom': [], 'densewide_het': [], 'moe2_het': []}
+[20:13:58] ================ SEED 0 ================
+[20:13:58] [seed 0] dense_hom: loaded moe_me_ckpt_dense_hom_s0.pt params=2184348 depths=[8, 8, 8] hops=7
+[20:13:58] [seed 0] densewide_het: loaded moe_me_ckpt_densewide_het_s0.pt params=4651164 depths=[2, 8, 4] hops=7
+[20:13:59] [seed 0] moe2_het: loaded moe_me_ckpt_moe2_het_s0.pt params=4317900 depths=[2, 8, 4] hops=7
+[20:13:59] [seed 0] data: n=3000 H=7 tests, X=(3000, 18)
+[20:13:59] [seed 0] dense_hom acc: dense_hom_serial: macro=0.9659 | dense_hom_batched: macro=0.9659
+[20:13:59] [seed 0] dense_hom correctness: native_vs_serial: max|d|=0.00e+00 agree=1.0000 pass=True | dense_hom_batched: max|d|=5.72e-06 agree=1.0000 pass=True
+[20:13:59] [seed 0] dense_hom acc+correctness took 0.9s
+[20:14:00] [seed 0] densewide_het acc: densewide_het_serial: macro=0.9541 | densewide_het_staged_seq: macro=0.9541 | densewide_het_fused_batch: macro=0.9541 | densewide_het_stream: macro=0.9541
+[20:14:00] [seed 0] densewide_het correctness: native_vs_serial: max|d|=0.00e+00 agree=1.0000 pass=True | densewide_het_staged_seq: max|d|=0.00e+00 agree=1.0000 pass=True | densewide_het_fused_batch: max|d|=5.72e-06 agree=1.0000 pass=True | densewide_het_stream: max|d|=0.00e+00 agree=1.0000 pass=True
+[20:14:00] [seed 0] densewide_het acc+correctness took 0.5s
+[20:14:02] [seed 0] moe2_het acc: moe2_het_serial: macro=0.9640 | moe2_het_staged_seq: macro=0.9640 | moe2_het_fused_batch: macro=0.9640 | moe2_het_stream: macro=0.9640
+[20:14:02] [seed 0] moe2_het correctness: native_vs_serial: max|d|=0.00e+00 agree=1.0000 pass=True | moe2_het_staged_seq: max|d|=0.00e+00 agree=1.0000 pass=True | moe2_het_fused_batch: max|d|=5.72e-06 agree=1.0000 pass=True | moe2_het_stream: max|d|=0.00e+00 agree=1.0000 pass=True
+[20:14:02] [seed 0] moe2_het acc+correctness took 2.1s
+[20:14:03] [event seed0 B1] dense_hom_serial: T_speak=5.71 T_act=9.81 T_think=14.22 | dense_hom_batched: T_speak=7.39 T_act=7.40 T_think=7.41 | densewide_het_serial: T_speak=2.23 T_act=4.62 T_think=8.51 | densewide_het_staged_seq: T_speak=2.51 T_act=5.34 T_think=8.71 | densewide_het_fused_batch: T_speak=3.99 T_act=6.03 T_think=9.86 | densewide_het_stream: T_speak=2.14 T_act=4.65 T_think=8.74 | moe2_het_serial: T_speak=9.01 T_act=15.15 T_think=28.03 | moe2_het_staged_seq: T_speak=8.80 T_act=18.64 T_think=28.13 | moe2_het_fused_batch: T_speak=8.86 T_act=12.50 T_think=19.07 | moe2_het_stream: T_speak=8.44 T_act=14.71 T_think=27.77
+[20:14:04] [event seed0 B32] dense_hom_serial: T_speak=5.26 T_act=9.44 T_think=13.83 | dense_hom_batched: T_speak=7.57 T_act=7.58 T_think=7.59 | densewide_het_serial: T_speak=1.97 T_act=4.42 T_think=8.08 | densewide_het_staged_seq: T_speak=2.33 T_act=5.26 T_think=8.36 | densewide_het_fused_batch: T_speak=2.92 T_act=4.46 T_think=8.14 | densewide_het_stream: T_speak=2.12 T_act=4.25 T_think=8.20 | moe2_het_serial: T_speak=8.96 T_act=15.69 T_think=29.38 | moe2_het_staged_seq: T_speak=8.77 T_act=18.46 T_think=28.55 | moe2_het_fused_batch: T_speak=8.68 T_act=12.02 T_think=18.43 | moe2_het_stream: T_speak=8.66 T_act=15.86 T_think=28.48
+[20:14:05] [event seed0 B128] dense_hom_serial: T_speak=7.27 T_act=14.26 T_think=25.78 | dense_hom_batched: T_speak=7.24 T_act=7.25 T_think=7.26 | densewide_het_serial: T_speak=2.58 T_act=4.27 T_think=8.33 | densewide_het_staged_seq: T_speak=2.36 T_act=5.90 T_think=8.75 | densewide_het_fused_batch: T_speak=4.23 T_act=5.65 T_think=9.10 | densewide_het_stream: T_speak=2.63 T_act=4.68 T_think=8.72 | moe2_het_serial: T_speak=10.04 T_act=16.48 T_think=43.36 | moe2_het_staged_seq: T_speak=12.65 T_act=22.38 T_think=33.20 | moe2_het_fused_batch: T_speak=9.27 T_act=12.81 T_think=19.82 | moe2_het_stream: T_speak=9.94 T_act=16.96 T_think=33.88
+[20:14:22] [wall seed0] dense_hom_serial=16.0774 | dense_hom_batched=7.2464 | densewide_het_serial=9.0454 | densewide_het_staged_seq=8.7124 | densewide_het_fused_batch=7.9231 | densewide_het_stream=10.9087 | moe2_het_serial=30.6600 | moe2_het_staged_seq=32.4240 | moe2_het_fused_batch=20.4326 | moe2_het_stream=31.6079  (ms/seq, n=32)
+[20:14:31] [wall seed0] dense_hom_serial=0.4442 | dense_hom_batched=0.2592 | densewide_het_serial=0.3017 | densewide_het_staged_seq=0.2806 | densewide_het_fused_batch=0.2503 | densewide_het_stream=0.2891 | moe2_het_serial=1.0724 | moe2_het_staged_seq=0.9506 | moe2_het_fused_batch=0.6343 | moe2_het_stream=0.8943  (ms/seq, n=512)
+[20:14:36] [wall seed0] dense_hom_serial=0.1003 | dense_hom_batched=0.0606 | densewide_het_serial=0.0647 | densewide_het_staged_seq=0.0781 | densewide_het_fused_batch=0.0980 | densewide_het_stream=0.1033 | moe2_het_serial=0.2926 | moe2_het_staged_seq=0.2861 | moe2_het_fused_batch=0.2206 | moe2_het_stream=0.2778  (ms/seq, n=1024)
+[20:14:36] [seed 0] done in 37.6s peak_cuda=563.9 MiB
+[20:14:37] [gpu after] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2934, 16303, 6, 3150, 99.13, 50.23
+[20:14:37] saved moe_multiexit_bench_extra.json
+[20:14:37] saved moe_multiexit_bench_extra.md
+[20:14:37] total 43.9s | shared_gpu=False | other_work=none

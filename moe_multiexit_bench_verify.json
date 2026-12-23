@@ -1,0 +1,238 @@
+{
+ "n_checks": 30,
+ "n_pass": 30,
+ "all_pass": true,
+ "checks": [
+  {
+   "name": "meta: shared_gpu=False",
+   "pass": true,
+   "detail": false
+  },
+  {
+   "name": "meta: no other work / cpu cotenancy",
+   "pass": true,
+   "detail": [
+    [],
+    []
+   ]
+  },
+  {
+   "name": "config: 3 seeds 0/1/2",
+   "pass": true,
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "config: H=7",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "config: n_by_b 32/1024/2048",
+   "pass": true,
+   "detail": {
+    "1": 32,
+    "32": 1024,
+    "128": 2048
+   }
+  },
+  {
+   "name": "correctness: all non-serial methods pass (max|d|<1e-3, argmax 1.0)",
+   "pass": true,
+   "detail": [
+    [
+     "moe1_het",
+     "het_staged_seq",
+     0.0,
+     1.0
+    ],
+    [
+     "moe1_het",
+     "het_fused_batch",
+     7.62939453125e-06,
+     1.0
+    ],
+    [
+     "moe1_het",
+     "het_stream",
+     0.0,
+     1.0
+    ],
+    [
+     "moe1_hom",
+     "hom_batched",
+     7.62939453125e-06,
+     1.0
+    ],
+    [
+     "dense_het",
+     "dense_het_staged_seq",
+     0.0,
+     1.0
+    ],
+    [
+     "dense_het",
+     "dense_het_fused_batch",
+     6.67572021484375e-06,
+     1.0
+    ],
+    [
+     "dense_het",
+     "dense_het_stream",
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "wall B1: moe1_het serial=25.41",
+   "pass": true,
+   "detail": 25.40824375015897
+  },
+  {
+   "name": "wall B1: moe1_het fused=16.99 (0.67x serial)",
+   "pass": true,
+   "detail": 16.992997916683333
+  },
+  {
+   "name": "wall B32: fused/serial=0.67x",
+   "pass": true,
+   "detail": 0.6700695252165557
+  },
+  {
+   "name": "wall B128: fused/serial=0.67x",
+   "pass": true,
+   "detail": 0.6671352112551936
+  },
+  {
+   "name": "wall B1: hom_batched=17.28, moe1 fused/hom=0.983",
+   "pass": true,
+   "detail": 17.2804270831269
+  },
+  {
+   "name": "wall B32/B128: fused vs hom_batched 0.95-1.03x",
+   "pass": true,
+   "detail": [
+    0.9473531911273496,
+    1.0343846405031643
+   ]
+  },
+  {
+   "name": "wall: MoE fused is 2.1-2.5x slower than dense_het fused",
+   "pass": true,
+   "detail": [
+    2.13,
+    2.27,
+    2.51
+   ]
+  },
+  {
+   "name": "wall: stream/serial ~1.0 all B (no stream gain)",
+   "pass": true,
+   "detail": [
+    0.999,
+    1.012,
+    0.995
+   ]
+  },
+  {
+   "name": "wall: dense stream/serial all >0.90 (R5 no gain)",
+   "pass": true,
+   "detail": [
+    1.019,
+    0.979,
+    1.015
+   ]
+  },
+  {
+   "name": "event B1: fused vs hom_batched T_speak .47-.49",
+   "pass": true,
+   "detail": 0.4686716504934205
+  },
+  {
+   "name": "event B1: fused vs hom_batched T_act .64-.68",
+   "pass": true,
+   "detail": 0.6431447352938834
+  },
+  {
+   "name": "event B1: fused vs hom_batched T_all ~1.0-1.04",
+   "pass": true,
+   "detail": 1.000817330959317
+  },
+  {
+   "name": "event B1: stream vs serial no <=0.90 gain",
+   "pass": true,
+   "detail": [
+    1.005,
+    0.999,
+    0.999
+   ]
+  },
+  {
+   "name": "event B32: fused vs hom_batched T_speak .47-.49",
+   "pass": true,
+   "detail": 0.4768670869583813
+  },
+  {
+   "name": "event B32: fused vs hom_batched T_act .64-.68",
+   "pass": true,
+   "detail": 0.6588402957896213
+  },
+  {
+   "name": "event B32: fused vs hom_batched T_all ~1.0-1.04",
+   "pass": true,
+   "detail": 1.017276568645872
+  },
+  {
+   "name": "event B32: stream vs serial no <=0.90 gain",
+   "pass": true,
+   "detail": [
+    0.986,
+    1.004,
+    0.99
+   ]
+  },
+  {
+   "name": "event B128: fused vs hom_batched T_speak .47-.49",
+   "pass": true,
+   "detail": 0.48553469593247084
+  },
+  {
+   "name": "event B128: fused vs hom_batched T_act .64-.68",
+   "pass": true,
+   "detail": 0.6767350001280674
+  },
+  {
+   "name": "event B128: fused vs hom_batched T_all ~1.0-1.04",
+   "pass": true,
+   "detail": 1.0369980100774905
+  },
+  {
+   "name": "event B128: stream vs serial no <=0.90 gain",
+   "pass": true,
+   "detail": [
+    0.981,
+    1.014,
+    1.006
+   ]
+  },
+  {
+   "name": "event B1: moe1 fused T_speak=9.01, T_act=12.37, T_think=19.25",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "event B1: hom_batched T_speak=19.22",
+   "pass": true,
+   "detail": 19.22093900044759
+  },
+  {
+   "name": "B1 fused action window T_think-T_act ~6.9ms",
+   "pass": true,
+   "detail": 6.884640375773111
+  }
+ ]
+}

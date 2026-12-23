@@ -1,0 +1,20 @@
+[19:34:14] command: moe_multiexit_bench.py --device cuda --rounds 2 --warmup 1 --seeds 0 --bs 1 --n_by_b 1:16 --n_test 64 --n_correct 64 --ckpt_glob moe_me_ckpt_pilot_*_H8_s0.pt --variants pilot_dense_het_H8,pilot_moe1_het_H8 --out moe_multiexit_bench_smoke.json --md moe_multiexit_bench_smoke.md --log moe_multiexit_bench_smoke.log
+[19:34:14] start: 2026-12-23T19:34:14+08:00 | pid=3948 | python=D:\python1123\python.exe | torch=2.9.1+cu128 | cuda=12.8
+[19:34:14] [gpu before] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2320, 16303, 5, 1267, 56.07, 42.17
+[19:34:14] resolved H=8 from ckpt config
+[19:34:14] [discover] variants=['pilot_dense_het_H8', 'pilot_moe1_het_H8'] missing_seeds={'pilot_dense_het_H8': [], 'pilot_moe1_het_H8': []}
+[19:34:14] ================ SEED 0 ================
+[19:34:15] [seed 0] pilot_dense_het_H8: loaded moe_me_ckpt_pilot_dense_het_H8_s0.pt params=1938588 depths=[2, 8, 4] hops=8
+[19:34:15] [seed 0] pilot_moe1_het_H8: loaded moe_me_ckpt_pilot_moe1_het_H8_s0.pt params=4317900 depths=[2, 8, 4] hops=8
+[19:34:15] [seed 0] data: n=64 H=8 tests, X=(64, 18)
+[19:34:15] [seed 0] pilot_dense_het_H8 acc: dense_het_serial: macro=0.9167 | dense_het_staged_seq: macro=0.9167 | dense_het_fused_batch: macro=0.9167 | dense_het_stream: macro=0.9167
+[19:34:15] [seed 0] pilot_dense_het_H8 correctness: native_vs_serial: max|d|=0.00e+00 agree=1.0000 pass=True | dense_het_staged_seq: max|d|=0.00e+00 agree=1.0000 pass=True | dense_het_fused_batch: max|d|=3.81e-06 agree=1.0000 pass=True | dense_het_stream: max|d|=0.00e+00 agree=1.0000 pass=True
+[19:34:15] [seed 0] pilot_dense_het_H8 acc+correctness took 0.7s
+[19:34:16] [seed 0] pilot_moe1_het_H8 acc: het_serial: macro=0.9427 | het_staged_seq: macro=0.9427 | het_fused_batch: macro=0.9427 | het_stream: macro=0.9427
+[19:34:16] [seed 0] pilot_moe1_het_H8 correctness: native_vs_serial: max|d|=0.00e+00 agree=1.0000 pass=True | het_staged_seq: max|d|=0.00e+00 agree=1.0000 pass=True | het_fused_batch: max|d|=4.17e-06 agree=1.0000 pass=True | het_stream: max|d|=0.00e+00 agree=1.0000 pass=True
+[19:34:16] [seed 0] pilot_moe1_het_H8 acc+correctness took 0.5s
+[19:34:16] [event seed0 B1] dense_het_serial: T_speak=2.10 T_act=4.20 T_think=8.17 | dense_het_staged_seq: T_speak=2.17 T_act=4.95 T_think=8.01 | dense_het_fused_batch: T_speak=2.70 T_act=4.21 T_think=7.30 | dense_het_stream: T_speak=2.38 T_act=4.57 T_think=8.34 | het_serial: T_speak=9.20 T_act=16.04 T_think=27.71 | het_staged_seq: T_speak=7.90 T_act=16.82 T_think=25.33 | het_fused_batch: T_speak=8.84 T_act=11.78 T_think=17.66 | het_stream: T_speak=7.66 T_act=13.70 T_think=25.01
+[19:34:22] [wall seed0] dense_het_serial=9.9979 | dense_het_staged_seq=9.7166 | dense_het_fused_batch=8.1997 | dense_het_stream=9.2599 | het_serial=40.1078 | het_staged_seq=34.8797 | het_fused_batch=29.4154 | het_stream=42.3730  (ms/seq, n=16)
+[19:34:22] [seed 0] done in 7.4s peak_cuda=147.5 MiB
+[19:34:22] [gpu after] quiet: 0, NVIDIA GeForce RTX 5080, 621.01, 2998, 16303, 25, 3150, 86.75, 44.50
+[19:34:22] saved moe_multiexit_bench_smoke.json

@@ -1,0 +1,49 @@
+PASS  runs file: 18 runs = 6 variants x seeds 0,1,2 at H=7
+PASS  each run: branch_depths / params / think4_depth / ffn_type match variant spec
+PASS  each run: 12 test metrics present (speak, think, act, think4, macro), speak==1.0, macro==mean(speak,think,act)
+PASS  MoE runs have routing stats + aux; dense runs have route=None and aux_test=None
+PASS  18 final ckpt files exist with expected names moe_me_ckpt_{variant}_s{seed}.pt
+PASS  ckpt metadata/state_dict param counts/test_acc match runs for all 18 ckpts
+PASS  flops cache: all 6 variants present; every run's flops == measured cache; params match
+PASS  FLOPs: speak_only + act_only == speak_act (within 0.1M) for het variants
+PASS  FLOPs: het full == trunk-shared: dense 100.3M, moe1 100.6M; hom full 158.0/158.5M
+PASS  FLOPs ratios: moe1/densewide=0.419, moe2/densewide=0.596, het/hom=0.635 (dense & moe1) | 0.419, 0.596, 0.635, 0.635
+PASS  summary: 18 runs / H=7 / 6 variants x 3 seeds
+PASS  summary quality/train_s/gate/params/flops match recomputation from 18 runs
+PASS  summary route stats (usage, usage_max, entropies, kept_gate, aux) match runs
+PASS  summary conf/selective stats match runs
+PASS  H1: moe1_het macro > densewide_het by >0.5pp; think > by >1pp (3/3 seeds moe1 macro > every densewide seed) | Δmacro=+0.72pp, Δthink=+1.19pp, moe1 macros=['0.9581', '0.9586', '0.9599'] vs densewide=['0.9501', '0.9507', '0.9541']
+PASS  H1: moe1_het active FLOPs ~42% of densewide & params ~93% (matched-params, much lower active)
+PASS  H1: moe1_het macro > dense_het by >0.4pp & think by >0.8pp; active FLOPs within 1% of dense_het; params 2.23x | Δmacro=+0.49pp, Δthink=+0.99pp
+PASS  H1: dense widening (densewide vs dense_het) gives NO gain: macro lower, think lower, FLOPs/params 2.4x | Δmacro=-0.23pp
+PASS  H1: moe2_het vs moe1_het: small macro gain (+0.05..+0.3pp), think within ±0.1pp; active FLOPs 1.42x; same params | Δmacro=+0.14pp, Δthink=-0.03pp
+PASS  H1: moe2_het > densewide by >0.5pp macro at 60% active FLOPs; active 1.42x moe1 | Δmacro=+0.87pp
+PASS  H1: hom: moe1_hom vs dense_hom tie (|Δmacro|<0.1pp, |Δthink|<0.3pp) at same active FLOPs & 2.09x params -> MoE no gain at full depth | Δmacro=-0.03pp
+PASS  H1 routing moe1_het: usage sums to 1, usage_max<=0.35 (no collapse), usage_entropy>1.3, aux<1.02, kept_gate in (0,1] | usage=['0.242', '0.230', '0.268', '0.259'], max=0.299, ent=1.371, aux=1.0069
+PASS  H1 routing moe2_het: usage sums to 1, usage_max<=0.35 (no collapse), usage_entropy>1.3, aux<1.02, kept_gate in (0,1] | usage=['0.253', '0.244', '0.246', '0.256'], max=0.284, ent=1.378, aux=1.0079
+PASS  H1 routing moe1_hom: usage sums to 1, usage_max<=0.35 (no collapse), usage_entropy>1.3, aux<1.02, kept_gate in (0,1] | usage=['0.241', '0.249', '0.262', '0.249'], max=0.292, ent=1.374, aux=1.0055
+PASS  H2: dense het vs hom: macro cost -1.06pp (within -0.8..-1.3pp), think -1.22pp, act -1.95pp; full FLOPs 0.635x | Δmacro=-1.06pp, Δthink=-1.22pp, Δact=-1.94pp
+PASS  H2: moe1 het vs hom: macro cost -0.53pp (within -0.3..-0.8pp), think ~-0.11pp, act -1.50pp; full FLOPs 0.635x | Δmacro=-0.54pp, Δthink=-0.11pp, Δact=-1.50pp
+PASS  H2: het saves 36.5% full FLOPs; speak_only ~0.20x hom full, act_only ~0.27x, think8_only ~0.42x
+PASS  H2: early-exit penalty is smaller under MoE (-0.53pp) than dense (-1.06pp) macro; het ranking: moe2_het > moe1_het > dense_het > densewide_het, moe2 best het by macro (+0.14pp) at 1.42x moe1 active FLOPs -> moe1 best per-FLOP het | moe1_het=0.9589, moe2_het=0.9603, dense_het=0.9539, densewide=0.9516
+PASS  H3: every run satisfies val gated>=val think8-0.5pp (tau chosen on val), tau in grid, mean_depth=4*stop+8*(1-stop)
+PASS  H3: het variants stop 89-95% at depth4; test gated within 0.2-0.4pp of think8 (mean delta -0.2..-0.45pp) | {'dense_het': (0.909, -0.2), 'densewide_het': (0.893, -0.39), 'moe1_het': (0.929, -0.39), 'moe2_het': (0.947, -0.32)}
+PASS  H3: all runs delta within -1.0pp..+0.4pp; mean delta negative for every variant (not free) | {'dense_het': -0.2, 'densewide_het': -0.39, 'moe1_het': -0.39, 'moe2_het': -0.32, 'dense_hom': -0.33, 'moe1_hom': -0.31}
+PASS  H3: fixed tau=.9 (no val tuning): het stop 81-87%, |gated - think8| <= 0.2pp | {'dense_het': (0.837, 0.9257), 'densewide_het': (0.816, 0.9232), 'moe1_het': (0.864, 0.9343), 'moe2_het': (0.865, 0.9349)}
+PASS  H3 derived: het think-only rel 0.67-0.69, gated full rel 0.784-0.796; hom aux-only 0.70-0.70 / 0.876-0.877 | {'dense_het': (np.float64(0.681), np.float64(0.791), np.float64(79.3)), 'densewide_het': (np.float64(0.689), np.float64(0.796), np.float64(191.1)), 'moe1_het': (np.float64(0.674), np.float64(0.786), np.float64(79.1)), 'moe2_het': (np.float64(0.673), np.float64(0.784), np.float64(112.3)), 'dense_hom': (np.float64(0.704), np.float64(0.877), np.float64(138.6)), 'moe1_hom': (np.float64(0.701), np.float64(0.876), np.float64(138.8))}
+PASS  H3: think@4 accuracy is well above chance (.125) for all variants (early-exit head usable): .905-.924 | {'dense_het': 0.9108, 'densewide_het': 0.9049, 'moe1_het': 0.9228, 'moe2_het': 0.9241, 'dense_hom': 0.9061, 'moe1_hom': 0.9064}
+PASS  H3: gate's test_think8_acc equals test think accuracy for all variants (same think@8 head)
+PASS  moe_multiexit.md: every variant macro/think/think4/act mean±sd, params, full FLOPs, per-seed think&macro present & match JSON
+PASS  moe_multiexit.md: gate table numbers (stop±sd, gated±sd, delta, depth, rel FLOPs, abs gated FLOPs, fixed tau.9) match JSON
+PASS  moe_multiexit.md: route stats (usage list, usage_max±sd, router_entropy, kept_gate, aux, usage_entropy) match JSON
+PASS  moe_multiexit.md: key FLOPs/params ratios present (0.419,0.596,0.635,0.928,2.227,1.422,2.089,1.003,2.394)
+PASS  moe_multiexit_prereg.md §P: all pilot think/macro values match pilot JSON
+PASS  moe_multiexit_prereg.md §P: states no H in [.65,.92], explicit fallback (lowest dense think / max headroom) -> H=7, not chosen by MoE; train_s 136.6 vs 42.2
+PASS  data: gen_data_hops(H=5) == fork_exits.gen_data(act_mode='think') bitwise (X, speak, think, act)
+PASS  data: gen_data_hops(H=7) think == manual v^7(q) iteration & act == digitize(think,[2,5,7])
+PASS  CPU tiny models: fused_full_forward == model.forward (max|Δ|<1e-4); forward_single_exit/exit_logits == forward (<1e-5) for dense_het/moe1_het/moe2_het/dense_hom | {'dense_het': ('0.0e+00', '0.0e+00', '0.0e+00'), 'moe1_het': ('3.0e-07', '0.0e+00', '0.0e+00'), 'moe2_het': ('0.0e+00', '0.0e+00', '0.0e+00'), 'dense_hom': ('0.0e+00', '0.0e+00', '0.0e+00')}
+PASS  stage plan het: branches [0,2,1] layers 0-1 / [2,1] 2-3 / [1] 4-7 (speak, act+think4, think); hom plan depths 8
+PASS  async bench: moe_multiexit_bench.md final (clean rerun, shared_gpu=False/other_work=none in log) contains the cited wall/event/ratio numbers & 'no stable stream gain' verdict; early 0.85x noted as isolated noise
+PASS  moe_multiexit.md §6: async/wall summary cites final bench numbers & flags (no stable stream gain; fused vs serial 0.67x wall / T_act 0.80x; vs hom_batched T_speak 0.47-0.49x but wall ~flat; naive MoE 2.1-3.1x slower than dense; tool sim analytic only)
+
+VERIFY: 47/47 checks passed; all_checks_pass=True (0.4s)

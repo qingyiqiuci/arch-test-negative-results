@@ -1,0 +1,74 @@
+=== final dense_het H=7 seed=0 ===
+[dense_het H7 s0] step 1/1000 loss 7.1028 (s 2.429 a 1.349 t 2.172 t4 2.307 aux 0.0000) elapsed 1.0s
+[dense_het H7 s0] step 200/1000 loss 1.3246 (s 0.001 a 0.454 t 0.567 t4 0.607 aux 0.0000) elapsed 13.1s
+[dense_het H7 s0] step 400/1000 loss 0.8022 (s 0.000 a 0.279 t 0.329 t4 0.389 aux 0.0000) elapsed 25.2s
+[dense_het H7 s0] step 600/1000 loss 0.4598 (s 0.000 a 0.161 t 0.169 t4 0.258 aux 0.0000) elapsed 34.8s
+[dense_het H7 s0] step 800/1000 loss 0.2267 (s 0.000 a 0.085 t 0.067 t4 0.149 aux 0.0000) elapsed 44.7s
+[dense_het H7 s0] step 1000/1000 loss 0.1312 (s 0.000 a 0.051 t 0.029 t4 0.102 aux 0.0000) elapsed 54.3s
+[dense_het H7 s0] test speak 1.0000 think 0.9303 think4 0.9123 act 0.9370 macro 0.9558 | params 1938588 train 54.4s ckpt moe_me_ckpt_dense_het_s0.pt
+=== final dense_het H=7 seed=1 ===
+[dense_het H7 s1] step 1/1000 loss 7.3079 (s 2.435 a 1.365 t 2.376 t4 2.263 aux 0.0000) elapsed 0.1s
+[dense_het H7 s1] step 200/1000 loss 1.2909 (s 0.001 a 0.445 t 0.557 t4 0.576 aux 0.0000) elapsed 9.7s
+[dense_het H7 s1] step 400/1000 loss 0.7944 (s 0.000 a 0.269 t 0.335 t4 0.381 aux 0.0000) elapsed 19.1s
+[dense_het H7 s1] step 600/1000 loss 0.5046 (s 0.000 a 0.177 t 0.195 t4 0.264 aux 0.0000) elapsed 29.1s
+[dense_het H7 s1] step 800/1000 loss 0.2787 (s 0.000 a 0.100 t 0.094 t4 0.168 aux 0.0000) elapsed 38.6s
+[dense_het H7 s1] step 1000/1000 loss 0.1335 (s 0.000 a 0.052 t 0.033 t4 0.098 aux 0.0000) elapsed 48.2s
+[dense_het H7 s1] test speak 1.0000 think 0.9127 think4 0.9053 act 0.9330 macro 0.9486 | params 1938588 train 48.3s ckpt moe_me_ckpt_dense_het_s1.pt
+=== final dense_het H=7 seed=2 ===
+[dense_het H7 s2] step 1/1000 loss 7.9099 (s 2.328 a 1.465 t 2.675 t4 2.884 aux 0.0000) elapsed 0.1s
+[dense_het H7 s2] step 200/1000 loss 1.3038 (s 0.001 a 0.450 t 0.559 t4 0.589 aux 0.0000) elapsed 9.9s
+[dense_het H7 s2] step 400/1000 loss 0.7675 (s 0.000 a 0.265 t 0.315 t4 0.375 aux 0.0000) elapsed 19.5s
+[dense_het H7 s2] step 600/1000 loss 0.4653 (s 0.000 a 0.172 t 0.168 t4 0.250 aux 0.0000) elapsed 29.4s
+[dense_het H7 s2] step 800/1000 loss 0.2326 (s 0.000 a 0.091 t 0.070 t4 0.144 aux 0.0000) elapsed 38.8s
+[dense_het H7 s2] step 1000/1000 loss 0.1190 (s 0.000 a 0.045 t 0.028 t4 0.094 aux 0.0000) elapsed 48.6s
+[dense_het H7 s2] test speak 1.0000 think 0.9330 think4 0.9147 act 0.9393 macro 0.9574 | params 1938588 train 48.7s ckpt moe_me_ckpt_dense_het_s2.pt
+=== final densewide_het H=7 seed=0 ===
+[densewide_het H7 s0] step 1/1000 loss 7.4064 (s 2.257 a 1.347 t 2.607 t4 2.390 aux 0.0000) elapsed 0.1s
+[densewide_het H7 s0] step 200/1000 loss 1.4288 (s 0.003 a 0.480 t 0.628 t4 0.635 aux 0.0000) elapsed 10.3s
+[densewide_het H7 s0] step 400/1000 loss 0.9435 (s 0.000 a 0.315 t 0.408 t4 0.441 aux 0.0000) elapsed 20.5s
+[densewide_het H7 s0] step 600/1000 loss 0.6061 (s 0.000 a 0.202 t 0.251 t4 0.306 aux 0.0000) elapsed 31.2s
+[densewide_het H7 s0] step 800/1000 loss 0.3158 (s 0.000 a 0.114 t 0.112 t4 0.180 aux 0.0000) elapsed 41.6s
+[densewide_het H7 s0] step 1000/1000 loss 0.1905 (s 0.000 a 0.071 t 0.056 t4 0.126 aux 0.0000) elapsed 51.8s
+[densewide_het H7 s0] test speak 1.0000 think 0.9240 think4 0.9117 act 0.9383 macro 0.9541 | params 4651164 train 52.0s ckpt moe_me_ckpt_densewide_het_s0.pt
+=== final densewide_het H=7 seed=1 ===
+[densewide_het H7 s1] step 1/1000 loss 7.6910 (s 2.380 a 2.052 t 2.131 t4 2.256 aux 0.0000) elapsed 0.1s
+[densewide_het H7 s1] step 200/1000 loss 1.4775 (s 0.004 a 0.503 t 0.641 t4 0.659 aux 0.0000) elapsed 10.5s
+[densewide_het H7 s1] step 400/1000 loss 0.9503 (s 0.000 a 0.320 t 0.404 t4 0.453 aux 0.0000) elapsed 20.7s
+[densewide_het H7 s1] step 600/1000 loss 0.6296 (s 0.000 a 0.218 t 0.252 t4 0.318 aux 0.0000) elapsed 31.4s
+[densewide_het H7 s1] step 800/1000 loss 0.3648 (s 0.000 a 0.132 t 0.129 t4 0.208 aux 0.0000) elapsed 41.8s
+[densewide_het H7 s1] step 1000/1000 loss 0.1961 (s 0.000 a 0.075 t 0.056 t4 0.131 aux 0.0000) elapsed 52.5s
+[densewide_het H7 s1] test speak 1.0000 think 0.9247 think4 0.9007 act 0.9273 macro 0.9507 | params 4651164 train 52.7s ckpt moe_me_ckpt_densewide_het_s1.pt
+=== final densewide_het H=7 seed=2 ===
+[densewide_het H7 s2] step 1/1000 loss 7.5097 (s 2.176 a 1.698 t 2.418 t4 2.437 aux 0.0000) elapsed 0.1s
+[densewide_het H7 s2] step 200/1000 loss 1.4784 (s 0.002 a 0.494 t 0.653 t4 0.659 aux 0.0000) elapsed 10.1s
+[densewide_het H7 s2] step 400/1000 loss 0.8747 (s 0.000 a 0.295 t 0.374 t4 0.411 aux 0.0000) elapsed 20.3s
+[densewide_het H7 s2] step 600/1000 loss 0.5376 (s 0.000 a 0.186 t 0.212 t4 0.279 aux 0.0000) elapsed 30.8s
+[densewide_het H7 s2] step 800/1000 loss 0.3145 (s 0.000 a 0.116 t 0.109 t4 0.178 aux 0.0000) elapsed 40.9s
+[densewide_het H7 s2] step 1000/1000 loss 0.1713 (s 0.000 a 0.065 t 0.048 t4 0.116 aux 0.0000) elapsed 51.2s
+[densewide_het H7 s2] test speak 1.0000 think 0.9213 think4 0.9023 act 0.9290 macro 0.9501 | params 4651164 train 51.4s ckpt moe_me_ckpt_densewide_het_s2.pt
+=== final dense_hom H=7 seed=0 ===
+[dense_hom H7 s0] step 1/1000 loss 7.3476 (s 2.260 a 1.538 t 2.352 t4 2.394 aux 0.0000) elapsed 0.1s
+[dense_hom H7 s0] step 200/1000 loss 1.3705 (s 0.002 a 0.457 t 0.586 t4 0.650 aux 0.0000) elapsed 15.7s
+[dense_hom H7 s0] step 400/1000 loss 0.7846 (s 0.000 a 0.241 t 0.336 t4 0.414 aux 0.0000) elapsed 30.8s
+[dense_hom H7 s0] step 600/1000 loss 0.4525 (s 0.000 a 0.124 t 0.179 t4 0.299 aux 0.0000) elapsed 46.1s
+[dense_hom H7 s0] step 800/1000 loss 0.2252 (s 0.000 a 0.052 t 0.077 t4 0.192 aux 0.0000) elapsed 61.3s
+[dense_hom H7 s0] step 1000/1000 loss 0.1207 (s 0.000 a 0.019 t 0.033 t4 0.139 aux 0.0000) elapsed 77.1s
+[dense_hom H7 s0] test speak 1.0000 think 0.9413 think4 0.9123 act 0.9563 macro 0.9659 | params 2184348 train 77.3s ckpt moe_me_ckpt_dense_hom_s0.pt
+=== final dense_hom H=7 seed=1 ===
+[dense_hom H7 s1] step 1/1000 loss 7.5864 (s 2.328 a 1.492 t 2.441 t4 2.649 aux 0.0000) elapsed 0.1s
+[dense_hom H7 s1] step 200/1000 loss 1.3453 (s 0.003 a 0.446 t 0.583 t4 0.627 aux 0.0000) elapsed 15.8s
+[dense_hom H7 s1] step 400/1000 loss 0.7883 (s 0.000 a 0.236 t 0.344 t4 0.416 aux 0.0000) elapsed 31.0s
+[dense_hom H7 s1] step 600/1000 loss 0.4814 (s 0.000 a 0.136 t 0.197 t4 0.296 aux 0.0000) elapsed 46.0s
+[dense_hom H7 s1] step 800/1000 loss 0.2373 (s 0.000 a 0.052 t 0.086 t4 0.198 aux 0.0000) elapsed 61.7s
+[dense_hom H7 s1] step 1000/1000 loss 0.1230 (s 0.000 a 0.016 t 0.034 t4 0.145 aux 0.0000) elapsed 77.0s
+[dense_hom H7 s1] test speak 1.0000 think 0.9293 think4 0.9087 act 0.9503 macro 0.9599 | params 2184348 train 77.1s ckpt moe_me_ckpt_dense_hom_s1.pt
+=== final dense_hom H=7 seed=2 ===
+[dense_hom H7 s2] step 1/1000 loss 7.9890 (s 2.417 a 1.998 t 2.449 t4 2.250 aux 0.0000) elapsed 0.1s
+[dense_hom H7 s2] step 200/1000 loss 1.2920 (s 0.002 a 0.420 t 0.559 t4 0.622 aux 0.0000) elapsed 15.9s
+[dense_hom H7 s2] step 400/1000 loss 0.7505 (s 0.000 a 0.226 t 0.320 t4 0.409 aux 0.0000) elapsed 31.4s
+[dense_hom H7 s2] step 600/1000 loss 0.4361 (s 0.000 a 0.113 t 0.167 t4 0.312 aux 0.0000) elapsed 47.0s
+[dense_hom H7 s2] step 800/1000 loss 0.2083 (s 0.000 a 0.034 t 0.066 t4 0.216 aux 0.0000) elapsed 62.5s
+[dense_hom H7 s2] step 1000/1000 loss 0.1122 (s 0.000 a 0.010 t 0.024 t4 0.156 aux 0.0000) elapsed 78.1s
+[dense_hom H7 s2] test speak 1.0000 think 0.9420 think4 0.8973 act 0.9610 macro 0.9677 | params 2184348 train 78.2s ckpt moe_me_ckpt_dense_hom_s2.pt
+saved summary E:\file\ai\survive\arch_test\moe_multiexit_summary.json (9 runs)
+done; runs file moe_multiexit_final_a_runs.json (9 records)

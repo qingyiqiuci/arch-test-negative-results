@@ -7,6 +7,17 @@ Controlled negative results for a proposed "cheaper inference" architecture (JEP
 > 性质：toy/受控 proxy + Qwen2.5-0.5B 小规模 pilot；**不是**完整架构的训练结果，**不做 AGI 宣称**。  
 > 完整记录：[NEGATIVE_RESULT_RECORD.md](NEGATIVE_RESULT_RECORD.md)；验收表：[FINAL_VERDICT.md](FINAL_VERDICT.md)；活计划：[VALIDATION_PLAN.md](VALIDATION_PLAN.md)；缺口审计：[GAP_AUDIT.md](GAP_AUDIT.md)；收口台账：[GAP_CLOSURE_PLAN.md](GAP_CLOSURE_PLAN.md)。**Round 25 总报告：[ROUND25_REPORT.md](ROUND25_REPORT.md)**（台账 [ROUND25_PLAN.md](ROUND25_PLAN.md)、原始滚动 [ROUND25_NOTES.md](ROUND25_NOTES.md)、独立核验 [round25_verify.py](round25_verify.py)/[round25_verify.json](round25_verify.json) 73/73 PASS）。
 
+## Round 25 追加（2026-12-23 19:07–20:20）：MoE 宽度 × 共享主干多出口（说/行动/继续思考）× 异步
+
+> 用户明确要求验证“用 MoE 提供宽度、在共享主干上分出说话/行动/继续思考出口、服务推理更便宜 + 异步执行”的组合。**新预注册**（19:27，先于 pilot/final）：`moe_multiexit_prereg.md`；整合总结：**[MOE_MULTIEXIT_SUMMARY.md](MOE_MULTIEXIT_SUMMARY.md)**（质量/FLOPs：[`moe_multiexit.md`](moe_multiexit.md)；墙钟/异步：[`moe_multiexit_bench.md`](moe_multiexit_bench.md)）。
+
+- **设置**：8-key 表/18-token 任务，`speak=v[q]`、`act=digitize(v^7(q),[2,5,7])`、`think=v^7(q)`（H=7；pilot 未进入目标难度，按“dense think 最低/headroom 最大”的明确 fallback 取 H7，不按 MoE 挑）；trunk 4 + shared branch 8 全部可选 dense/MoE；**稀疏 top-1/top-2 MoE E=4**（只算路由到的 expert）；多出口 `het=[speak2, think8, act4]` + `think@4` aux 头；3 seeds × 6 变体 =18 runs；`dense_hom` 为 [8,8,8] 对照。
+- **H1 MoE 宽度（条件性正结果）**：`moe1_het` macro **.9589±.0009**/think .9352，同 active FLOPs 的 `dense_het` .9539/.9253（**+0.50pp/+0.99pp，3/3 seeds 方向**；active 100.6 vs 100.3M）；参数匹配 `densewide_het` .9516/.9233（**+0.73pp/+1.19pp，active 仅 41.9%**）；但 **`dense_hom`（2.18M）macro .9645 > moe1_het .9589**、同深度 `moe1_hom` .9642≈dense_hom .9645（**同深度 MoE 无增益**）；top-2 仅 +0.14pp macro 而 active +42% → 无实质增益；dense 加宽 −0.23pp（无效）；路由健康无塌缩（usage≈.25，entropy 1.371/1.386）；**MoE 训练 wall ~3.2×、推理 naive wall 2.1× dense**。
+- **H2 多出口（有代价的 trade-off）**：`moe1_het` vs `moe1_hom`：full FLOPs **0.635×（−36.5%）**，think **−0.11pp**、act **−1.50pp**、macro **−0.53pp**；dense 下代价更大（think −1.22/act −1.94/macro −1.06pp）。不是无损早退；行动头 depth4 损失最大。
+- **H3 继续思考 gate（条件性正）**：think@4 置信度≥τ 停、否则继续到 8；`moe1_het` val 选 τ → test **stop 92.9%**、gated **.9313 vs .9352（−0.39pp 均值）**、mean depth 4.28/8、think-only FLOPs **0.674×**、gated full **79.1M（0.786×）**；逐 seed −0.77/−0.60/+0.20pp；固定 τ=.9 stop .864/gated .9343（−0.09pp）。均值正、逐 seed 有 >0.5pp 波动。
+- **异步/墙钟（独占干净 bench；`shared_gpu=False`）**：**真 CUDA stream 无收益**（R5 B1/32/128 全部 no gain；stream≈serial）；**同步 `het_fused_batch`** 相对 `hom_batched`：**T_speak 0.47×、T_act 0.64–0.68×、T_all ~1.00×、wall 0.95–1.03×**（B1/B32/B128）→ **只有首输出/行动提前（行动窗口 B1 ~6.9ms），总吞吐基本持平**；相对 `het_serial` wall 0.67×；工具延迟重叠仅解析模拟（B1 L=5ms −47.4%），非真实工具。**naive sparse MoE 的 fused wall 16.99ms vs dense 7.98ms（慢 2.13×，FLOPs 同）→ FLOPs 便宜≠墙钟便宜**。
+- **判定**：组合 toy 可行；`moe1_het` 是异构多出口中最佳质量/成本点；MoE 宽度只在异构多出口设置里有 +0.5pp 级条件正收益（同深度无、非显著）；多出口与继续思考均为“均值/条件正、非无损”；异步只把首输出/行动提前，**不提升总吞吐**；推理更便宜仅在 FLOPs 账本成立，墙钟被 naive sparse MoE 成本吃掉，需 fused kernel 才可能兑现。**不外推 LLM/AGI**；边界详见 `MOE_MULTIEXIT_SUMMARY.md §5`。
+
 ## Round 25 更新（2026-12-23，续战收口；详表/边界见 [ROUND25_REPORT.md](ROUND25_REPORT.md) 与 FINAL_VERDICT §8）
 
 > 用户要求“把没有下一步之前不要停”后的第二轮收口：06:30 起约 7 小时，逐项执行 GAP_AUDIT 剩余与 R24 暴露的下一步；预注册先行、失败保留；**下列 R25 结论优先级高于 R24 及更早历史表述**。

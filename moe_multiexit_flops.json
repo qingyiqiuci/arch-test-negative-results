@@ -1,0 +1,167 @@
+{
+ "dense_het_H5": {
+  "variant": "dense_het",
+  "H": 5,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 1938588,
+  "flops_per_seq": {
+   "full": 100314112.0,
+   "speak_only": 31078400.0,
+   "act_only": 42615808.0,
+   "think8_only": 65693696.0,
+   "think4_only": 42616832.0,
+   "speak_act": 73694208.0
+  }
+ },
+ "dense_het_H7": {
+  "variant": "dense_het",
+  "H": 7,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 1938588,
+  "flops_per_seq": {
+   "full": 100314112.0,
+   "speak_only": 31078400.0,
+   "act_only": 42615808.0,
+   "think8_only": 65693696.0,
+   "think4_only": 42616832.0,
+   "speak_act": 73694208.0
+  }
+ },
+ "dense_het_H8": {
+  "variant": "dense_het",
+  "H": 8,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 1938588,
+  "flops_per_seq": {
+   "full": 100314112.0,
+   "speak_only": 31078400.0,
+   "act_only": 42615808.0,
+   "think8_only": 65693696.0,
+   "think4_only": 42616832.0,
+   "speak_act": 73694208.0
+  }
+ },
+ "moe1_het_H7": {
+  "variant": "moe1_het",
+  "H": 7,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 4317900,
+  "flops_per_seq": {
+   "full": 100645888.0,
+   "speak_only": 31188992.0,
+   "act_only": 42763264.0,
+   "think8_only": 65914880.0,
+   "think4_only": 42764288.0,
+   "speak_act": 73952256.0
+  }
+ },
+ "dense_het_H9": {
+  "variant": "dense_het",
+  "H": 9,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 1938588,
+  "flops_per_seq": {
+   "full": 100314112.0,
+   "speak_only": 31078400.0,
+   "act_only": 42615808.0,
+   "think8_only": 65693696.0,
+   "think4_only": 42616832.0,
+   "speak_act": 73694208.0
+  }
+ },
+ "dense_het_H10": {
+  "variant": "dense_het",
+  "H": 10,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 1938588,
+  "flops_per_seq": {
+   "full": 100314112.0,
+   "speak_only": 31078400.0,
+   "act_only": 42615808.0,
+   "think8_only": 65693696.0,
+   "think4_only": 42616832.0,
+   "speak_act": 73694208.0
+  }
+ },
+ "moe1_het_H8": {
+  "variant": "moe1_het",
+  "H": 8,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 4317900,
+  "flops_per_seq": {
+   "full": 100645888.0,
+   "speak_only": 31188992.0,
+   "act_only": 42763264.0,
+   "think8_only": 65914880.0,
+   "think4_only": 42764288.0,
+   "speak_act": 73952256.0
+  }
+ },
+ "densewide_het_H7": {
+  "variant": "densewide_het",
+  "H": 7,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 4651164,
+  "flops_per_seq": {
+   "full": 240102400.0,
+   "speak_only": 75315200.0,
+   "act_only": 102777856.0,
+   "think8_only": 157706240.0,
+   "think4_only": 102778880.0,
+   "speak_act": 178093056.0
+  }
+ },
+ "dense_hom_H7": {
+  "variant": "dense_hom",
+  "H": 7,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 2184348,
+  "flops_per_seq": {
+   "full": 158006272.0,
+   "speak_only": 65693696.0,
+   "act_only": 65692672.0,
+   "think8_only": 65693696.0,
+   "think4_only": 42616832.0,
+   "speak_act": 131386368.0
+  }
+ },
+ "moe2_het_H7": {
+  "variant": "moe2_het",
+  "H": 7,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 4317900,
+  "flops_per_seq": {
+   "full": 143113216.0,
+   "speak_only": 45344768.0,
+   "act_only": 61637632.0,
+   "think8_only": 94226432.0,
+   "think4_only": 61638656.0,
+   "speak_act": 106982400.0
+  }
+ },
+ "moe1_hom_H7": {
+  "variant": "moe1_hom",
+  "H": 7,
+  "batch": 32,
+  "method": "FlopCounterMode(display=False), eval, no_grad, per-seq",
+  "params": 4563660,
+  "flops_per_seq": {
+   "full": 158522368.0,
+   "speak_only": 65914880.0,
+   "act_only": 65913856.0,
+   "think8_only": 65914880.0,
+   "think4_only": 42764288.0,
+   "speak_act": 131828736.0
+  }
+ }
+}

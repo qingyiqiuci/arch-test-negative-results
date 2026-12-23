@@ -1,0 +1,74 @@
+=== final moe1_het H=7 seed=0 ===
+[moe1_het H7 s0] step 1/1000 loss 7.6121 (s 2.499 a 1.431 t 2.387 t4 2.546 aux 1.1035) elapsed 1.6s
+[moe1_het H7 s0] step 200/1000 loss 1.2293 (s 0.001 a 0.418 t 0.516 t4 0.548 aux 1.0181) elapsed 37.3s
+[moe1_het H7 s0] step 400/1000 loss 0.7286 (s 0.000 a 0.250 t 0.288 t4 0.340 aux 1.0144) elapsed 67.1s
+[moe1_het H7 s0] step 600/1000 loss 0.3864 (s 0.000 a 0.135 t 0.132 t4 0.198 aux 1.0114) elapsed 96.8s
+[moe1_het H7 s0] step 800/1000 loss 0.1683 (s 0.000 a 0.058 t 0.044 t4 0.092 aux 1.0100) elapsed 126.9s
+[moe1_het H7 s0] step 1000/1000 loss 0.0867 (s 0.000 a 0.026 t 0.015 t4 0.052 aux 1.0056) elapsed 158.3s
+[moe1_het H7 s0] test speak 1.0000 think 0.9320 think4 0.9300 act 0.9437 macro 0.9586 | params 4317900 train 158.6s ckpt moe_me_ckpt_moe1_het_s0.pt
+=== final moe1_het H=7 seed=1 ===
+[moe1_het H7 s1] step 1/1000 loss 7.5807 (s 2.512 a 1.480 t 2.361 t4 2.413 aux 1.0535) elapsed 0.2s
+[moe1_het H7 s1] step 200/1000 loss 1.2362 (s 0.001 a 0.421 t 0.519 t4 0.549 aux 1.0327) elapsed 35.8s
+[moe1_het H7 s1] step 400/1000 loss 0.7349 (s 0.000 a 0.247 t 0.296 t4 0.342 aux 1.0205) elapsed 72.0s
+[moe1_het H7 s1] step 600/1000 loss 0.4196 (s 0.000 a 0.147 t 0.147 t4 0.211 aux 1.0166) elapsed 108.1s
+[moe1_het H7 s1] step 800/1000 loss 0.2005 (s 0.000 a 0.069 t 0.053 t4 0.117 aux 1.0082) elapsed 145.0s
+[moe1_het H7 s1] step 1000/1000 loss 0.0985 (s 0.000 a 0.031 t 0.016 t4 0.063 aux 1.0076) elapsed 176.0s
+[moe1_het H7 s1] test speak 1.0000 think 0.9353 think4 0.9237 act 0.9443 macro 0.9599 | params 4317900 train 176.2s ckpt moe_me_ckpt_moe1_het_s1.pt
+=== final moe1_het H=7 seed=2 ===
+[moe1_het H7 s2] step 1/1000 loss 7.4491 (s 2.263 a 1.496 t 2.397 t4 2.544 aux 1.0564) elapsed 0.1s
+[moe1_het H7 s2] step 200/1000 loss 1.2941 (s 0.001 a 0.441 t 0.541 t4 0.580 aux 1.0332) elapsed 29.7s
+[moe1_het H7 s2] step 400/1000 loss 0.7575 (s 0.000 a 0.263 t 0.295 t4 0.356 aux 1.0219) elapsed 59.7s
+[moe1_het H7 s2] step 600/1000 loss 0.4177 (s 0.000 a 0.150 t 0.139 t4 0.217 aux 1.0131) elapsed 90.0s
+[moe1_het H7 s2] step 800/1000 loss 0.2078 (s 0.000 a 0.075 t 0.054 t4 0.118 aux 1.0093) elapsed 119.9s
+[moe1_het H7 s2] step 1000/1000 loss 0.1018 (s 0.000 a 0.031 t 0.016 t4 0.070 aux 1.0092) elapsed 149.4s
+[moe1_het H7 s2] test speak 1.0000 think 0.9383 think4 0.9147 act 0.9360 macro 0.9581 | params 4317900 train 149.6s ckpt moe_me_ckpt_moe1_het_s2.pt
+=== final moe1_hom H=7 seed=0 ===
+[moe1_hom H7 s0] step 1/1000 loss 7.4023 (s 2.521 a 1.416 t 2.318 t4 2.249 aux 1.1115) elapsed 0.3s
+[moe1_hom H7 s0] step 200/1000 loss 1.2543 (s 0.002 a 0.408 t 0.536 t4 0.576 aux 1.0160) elapsed 46.2s
+[moe1_hom H7 s0] step 400/1000 loss 0.7503 (s 0.000 a 0.229 t 0.313 t4 0.377 aux 1.0121) elapsed 79.2s
+[moe1_hom H7 s0] step 600/1000 loss 0.4015 (s 0.000 a 0.107 t 0.152 t4 0.245 aux 1.0078) elapsed 109.6s
+[moe1_hom H7 s0] step 800/1000 loss 0.1708 (s 0.000 a 0.034 t 0.050 t4 0.132 aux 1.0046) elapsed 139.3s
+[moe1_hom H7 s0] step 1000/1000 loss 0.0915 (s 0.000 a 0.010 t 0.018 t4 0.088 aux 1.0035) elapsed 169.8s
+[moe1_hom H7 s0] test speak 1.0000 think 0.9437 think4 0.9227 act 0.9597 macro 0.9678 | params 4563660 train 169.9s ckpt moe_me_ckpt_moe1_hom_s0.pt
+=== final moe1_hom H=7 seed=1 ===
+[moe1_hom H7 s1] step 1/1000 loss 7.3600 (s 2.319 a 1.658 t 2.238 t4 2.247 aux 1.0564) elapsed 0.1s
+[moe1_hom H7 s1] step 200/1000 loss 1.2969 (s 0.002 a 0.418 t 0.543 t4 0.627 aux 1.0326) elapsed 30.1s
+[moe1_hom H7 s1] step 400/1000 loss 0.7275 (s 0.000 a 0.211 t 0.295 t4 0.402 aux 1.0184) elapsed 60.7s
+[moe1_hom H7 s1] step 600/1000 loss 0.4052 (s 0.000 a 0.097 t 0.143 t4 0.291 aux 1.0101) elapsed 91.2s
+[moe1_hom H7 s1] step 800/1000 loss 0.2063 (s 0.000 a 0.031 t 0.057 t4 0.196 aux 1.0088) elapsed 121.3s
+[moe1_hom H7 s1] step 1000/1000 loss 0.1176 (s 0.000 a 0.009 t 0.018 t4 0.140 aux 1.0067) elapsed 152.0s
+[moe1_hom H7 s1] test speak 1.0000 think 0.9437 think4 0.9033 act 0.9620 macro 0.9686 | params 4563660 train 152.2s ckpt moe_me_ckpt_moe1_hom_s1.pt
+=== final moe1_hom H=7 seed=2 ===
+[moe1_hom H7 s2] step 1/1000 loss 7.8725 (s 2.455 a 1.882 t 2.317 t4 2.393 aux 1.0583) elapsed 0.1s
+[moe1_hom H7 s2] step 200/1000 loss 1.3635 (s 0.002 a 0.442 t 0.586 t4 0.625 aux 1.0326) elapsed 30.2s
+[moe1_hom H7 s2] step 400/1000 loss 0.7666 (s 0.000 a 0.233 t 0.316 t4 0.394 aux 1.0155) elapsed 60.9s
+[moe1_hom H7 s2] step 600/1000 loss 0.4328 (s 0.000 a 0.110 t 0.165 t4 0.274 aux 1.0136) elapsed 90.8s
+[moe1_hom H7 s2] step 800/1000 loss 0.2165 (s 0.001 a 0.041 t 0.063 t4 0.182 aux 1.0092) elapsed 119.9s
+[moe1_hom H7 s2] step 1000/1000 loss 0.1149 (s 0.000 a 0.011 t 0.023 t4 0.121 aux 1.0052) elapsed 150.1s
+[moe1_hom H7 s2] test speak 1.0000 think 0.9217 think4 0.8933 act 0.9473 macro 0.9563 | params 4563660 train 150.3s ckpt moe_me_ckpt_moe1_hom_s2.pt
+=== final moe2_het H=7 seed=0 ===
+[moe2_het H7 s0] step 1/1000 loss 7.7354 (s 2.501 a 1.483 t 2.458 t4 2.547 aux 1.0554) elapsed 0.2s
+[moe2_het H7 s0] step 200/1000 loss 1.3068 (s 0.002 a 0.439 t 0.548 t4 0.594 aux 1.0250) elapsed 21.6s
+[moe2_het H7 s0] step 400/1000 loss 0.7375 (s 0.001 a 0.252 t 0.288 t4 0.352 aux 1.0149) elapsed 42.9s
+[moe2_het H7 s0] step 600/1000 loss 0.4101 (s 0.000 a 0.143 t 0.147 t4 0.200 aux 1.0073) elapsed 64.1s
+[moe2_het H7 s0] step 800/1000 loss 0.1941 (s 0.000 a 0.068 t 0.056 t4 0.100 aux 1.0068) elapsed 85.3s
+[moe2_het H7 s0] step 1000/1000 loss 0.1041 (s 0.000 a 0.034 t 0.020 t4 0.060 aux 1.0044) elapsed 106.6s
+[moe2_het H7 s0] test speak 1.0000 think 0.9417 think4 0.9343 act 0.9503 macro 0.9640 | params 4317900 train 106.8s ckpt moe_me_ckpt_moe2_het_s0.pt
+=== final moe2_het H=7 seed=1 ===
+[moe2_het H7 s1] step 1/1000 loss 7.7314 (s 2.576 a 1.531 t 2.412 t4 2.383 aux 1.0393) elapsed 0.1s
+[moe2_het H7 s1] step 200/1000 loss 1.2686 (s 0.002 a 0.428 t 0.537 t4 0.562 aux 1.0512) elapsed 20.3s
+[moe2_het H7 s1] step 400/1000 loss 0.7631 (s 0.001 a 0.253 t 0.307 t4 0.363 aux 1.0426) elapsed 42.0s
+[moe2_het H7 s1] step 600/1000 loss 0.4612 (s 0.000 a 0.159 t 0.167 t4 0.229 aux 1.0269) elapsed 63.4s
+[moe2_het H7 s1] step 800/1000 loss 0.2238 (s 0.000 a 0.076 t 0.066 t4 0.123 aux 1.0147) elapsed 83.9s
+[moe2_het H7 s1] step 1000/1000 loss 0.1094 (s 0.000 a 0.036 t 0.020 t4 0.065 aux 1.0101) elapsed 105.0s
+[moe2_het H7 s1] test speak 1.0000 think 0.9317 think4 0.9193 act 0.9437 macro 0.9584 | params 4317900 train 105.1s ckpt moe_me_ckpt_moe2_het_s1.pt
+=== final moe2_het H=7 seed=2 ===
+[moe2_het H7 s2] step 1/1000 loss 7.5137 (s 2.259 a 1.540 t 2.413 t4 2.562 aux 1.0450) elapsed 0.1s
+[moe2_het H7 s2] step 200/1000 loss 1.3651 (s 0.001 a 0.469 t 0.568 t4 0.611 aux 1.0296) elapsed 21.6s
+[moe2_het H7 s2] step 400/1000 loss 0.7655 (s 0.000 a 0.266 t 0.299 t4 0.360 aux 1.0231) elapsed 42.5s
+[moe2_het H7 s2] step 600/1000 loss 0.4460 (s 0.000 a 0.153 t 0.162 t4 0.222 aux 1.0144) elapsed 62.1s
+[moe2_het H7 s2] step 800/1000 loss 0.2368 (s 0.000 a 0.084 t 0.069 t4 0.127 aux 1.0094) elapsed 83.4s
+[moe2_het H7 s2] step 1000/1000 loss 0.1226 (s 0.000 a 0.041 t 0.025 t4 0.072 aux 1.0096) elapsed 102.8s
+[moe2_het H7 s2] test speak 1.0000 think 0.9313 think4 0.9187 act 0.9440 macro 0.9584 | params 4317900 train 103.0s ckpt moe_me_ckpt_moe2_het_s2.pt
+saved summary E:\file\ai\survive\arch_test\moe_multiexit_summary.json (9 runs)
+done; runs file moe_multiexit_final_b_runs.json (9 records)

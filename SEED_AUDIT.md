@@ -112,3 +112,13 @@
 | #3 tiny 3-14 | `tiny_more_314.json` | **3 seeds** | token/old/direct；quiet timing/trainbench 补齐；shared 旧数仅对照 |
 
 - **R25 明确不是 3 seeds 的**：harder-long（s0）、harder pilot（s0）、legacy replica（s0；原日志 3 seeds）、WEAK25 RL（1 seed）/步数曲线（seed0；100/500 外/内）、WEAK50（1 seed，未 RL）、D2 3000 步 pilot（1 seed）/deep 12000（post-hoc exploratory，若做）、C2/C3 31.6M（s0）、A6（未完成）、replica R9（未跑）、tiny mul（未做）。**已完成 3 seeds**：5-06/harder2、D10、D3、D5、D4、D2 6000、F1–F4/F3 全量、gateft10、rank128、shared、RL T2/T3/WEAK100、B1/B2/B3/B1-short、tiny 3-12/3-13/3-14、JEPA 各组。报告按实际 seeds 标注，不把单 seed 写成 3 seeds。
+
+
+## R25 追加（2026-12-23 19:07–20:20）：MoE 宽度 × 多出口 × 异步
+
+| 项 | 文件 | seeds | 备注 |
+|---|---|---|---|
+| MoE×多出口（6 变体） | `moe_multiexit_runs.json`、`moe_multiexit_summary.json` | **3 seeds × 6 变体（18/18）** | `moe1_het`/`moe2_het`/`moe1_hom`/`dense_het`/`densewide_het`/`dense_hom`；H=7（pilot fallback）；质量/FLOPs 3-seed mean±sd |
+| MoE×多出口异步墙钟 | `moe_multiexit_bench.json`、`.md` | **3 seeds × {moe1_het,moe1_hom,dense_het}**（另 3 变体 ckpt 未计时） | 干净独占 20:07–20:10；`shared_gpu=False`；B=1(32)/32(1024)/128(2048)；5 轮 interleaved |
+| MoE gate/route | `moe_multiexit_summary.json` | 3 seeds | val 选 τ；test stop 92.9%；路由 usage≈.25、entropy 1.371；非显著 |
+| 未做 | — | — | 真工具/闭环/多轮异步/多卡/真实 LLM/更多 E、aux、H、超参；`moe2/densewide/dense_hom` 未进 bench |

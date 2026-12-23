@@ -1,0 +1,351 @@
+{
+ "created": "2026-12-23 20:17:44",
+ "note": "CPU-only post-hoc verification of moe_multiexit (runs/summary/flops/ckpts/report/pilot + CPU fused-vs-serial); no GPU/training.",
+ "checks": [
+  {
+   "name": "runs file: 18 runs = 6 variants x seeds 0,1,2 at H=7",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "each run: branch_depths / params / think4_depth / ffn_type match variant spec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "each run: 12 test metrics present (speak, think, act, think4, macro), speak==1.0, macro==mean(speak,think,act)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "MoE runs have routing stats + aux; dense runs have route=None and aux_test=None",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "18 final ckpt files exist with expected names moe_me_ckpt_{variant}_s{seed}.pt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ckpt metadata/state_dict param counts/test_acc match runs for all 18 ckpts",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "flops cache: all 6 variants present; every run's flops == measured cache; params match",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "FLOPs: speak_only + act_only == speak_act (within 0.1M) for het variants",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "FLOPs: het full == trunk-shared: dense 100.3M, moe1 100.6M; hom full 158.0/158.5M",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "FLOPs ratios: moe1/densewide=0.419, moe2/densewide=0.596, het/hom=0.635 (dense & moe1)",
+   "pass": true,
+   "detail": "0.419, 0.596, 0.635, 0.635"
+  },
+  {
+   "name": "summary: 18 runs / H=7 / 6 variants x 3 seeds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "summary quality/train_s/gate/params/flops match recomputation from 18 runs",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "summary route stats (usage, usage_max, entropies, kept_gate, aux) match runs",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "summary conf/selective stats match runs",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H1: moe1_het macro > densewide_het by >0.5pp; think > by >1pp (3/3 seeds moe1 macro > every densewide seed)",
+   "pass": true,
+   "detail": "Δmacro=+0.72pp, Δthink=+1.19pp, moe1 macros=['0.9581', '0.9586', '0.9599'] vs densewide=['0.9501', '0.9507', '0.9541']"
+  },
+  {
+   "name": "H1: moe1_het active FLOPs ~42% of densewide & params ~93% (matched-params, much lower active)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "H1: moe1_het macro > dense_het by >0.4pp & think by >0.8pp; active FLOPs within 1% of dense_het; params 2.23x",
+   "pass": true,
+   "detail": "Δmacro=+0.49pp, Δthink=+0.99pp"
+  },
+  {
+   "name": "H1: dense widening (densewide vs dense_het) gives NO gain: macro lower, think lower, FLOPs/params 2.4x",
+   "pass": true,
+   "detail": "Δmacro=-0.23pp"
+  },
+  {
+   "name": "H1: moe2_het vs moe1_het: small macro gain (+0.05..+0.3pp), think within ±0.1pp; active FLOPs 1.42x; same params",
+   "pass": true,
+   "detail": "Δmacro=+0.14pp, Δthink=-0.03pp"
+  },
+  {
+   "name": "H1: moe2_het > densewide by >0.5pp macro at 60% active FLOPs; active 1.42x moe1",
+   "pass": true,
+   "detail": "Δmacro=+0.87pp"
+  },
+  {
+   "name": "H1: hom: moe1_hom vs dense_hom tie (|Δmacro|<0.1pp, |Δthink|<0.3pp) at same active FLOPs & 2.09x params -> MoE no gain at full depth",
+   "pass": true,
+   "detail": "Δmacro=-0.03pp"
+  },
+  {
+   "name": "H1 routing moe1_het: usage sums to 1, usage_max<=0.35 (no collapse), usage_entropy>1.3, aux<1.02, kept_gate in (0,1]",
+   "pass": true,
+   "detail": "usage=['0.242', '0.230', '0.268', '0.259'], max=0.299, ent=1.371, aux=1.0069"
+  },
+  {
+   "name": "H1 routing moe2_het: usage sums to 1, usage_max<=0.35 (no collapse), usage_entropy>1.3, aux<1.02, kept_gate in (0,1]",
+   "pass": true,
+   "detail": "usage=['0.253', '0.244', '0.246', '0.256'], max=0.284, ent=1.378, aux=1.0079"
+  },
+  {
+   "name": "H1 routing moe1_hom: usage sums to 1, usage_max<=0.35 (no collapse), usage_entropy>1.3, aux<1.02, kept_gate in (0,1]",
+   "pass": true,
+   "detail": "usage=['0.241', '0.249', '0.262', '0.249'], max=0.292, ent=1.374, aux=1.0055"
+  },
+  {
+   "name": "H2: dense het vs hom: macro cost -1.06pp (within -0.8..-1.3pp), think -1.22pp, act -1.95pp; full FLOPs 0.635x",
+   "pass": true,
+   "detail": "Δmacro=-1.06pp, Δthink=-1.22pp, Δact=-1.94pp"
+  },
+  {
+   "name": "H2: moe1 het vs hom: macro cost -0.53pp (within -0.3..-0.8pp), think ~-0.11pp, act -1.50pp; full FLOPs 0.635x",
+   "pass": true,
+   "detail": "Δmacro=-0.54pp, Δthink=-0.11pp, Δact=-1.50pp"
+  },
+  {
+   "name": "H2: het saves 36.5% full FLOPs; speak_only ~0.20x hom full, act_only ~0.27x, think8_only ~0.42x",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "H2: early-exit penalty is smaller under MoE (-0.53pp) than dense (-1.06pp) macro; het ranking: moe2_het > moe1_het > dense_het > densewide_het, moe2 best het by macro (+0.14pp) at 1.42x moe1 active FLOPs -> moe1 best per-FLOP het",
+   "pass": true,
+   "detail": "moe1_het=0.9589, moe2_het=0.9603, dense_het=0.9539, densewide=0.9516"
+  },
+  {
+   "name": "H3: every run satisfies val gated>=val think8-0.5pp (tau chosen on val), tau in grid, mean_depth=4*stop+8*(1-stop)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H3: het variants stop 89-95% at depth4; test gated within 0.2-0.4pp of think8 (mean delta -0.2..-0.45pp)",
+   "pass": true,
+   "detail": "{'dense_het': (0.909, -0.2), 'densewide_het': (0.893, -0.39), 'moe1_het': (0.929, -0.39), 'moe2_het': (0.947, -0.32)}"
+  },
+  {
+   "name": "H3: all runs delta within -1.0pp..+0.4pp; mean delta negative for every variant (not free)",
+   "pass": true,
+   "detail": "{'dense_het': -0.2, 'densewide_het': -0.39, 'moe1_het': -0.39, 'moe2_het': -0.32, 'dense_hom': -0.33, 'moe1_hom': -0.31}"
+  },
+  {
+   "name": "H3: fixed tau=.9 (no val tuning): het stop 81-87%, |gated - think8| <= 0.2pp",
+   "pass": true,
+   "detail": "{'dense_het': (0.837, 0.9257), 'densewide_het': (0.816, 0.9232), 'moe1_het': (0.864, 0.9343), 'moe2_het': (0.865, 0.9349)}"
+  },
+  {
+   "name": "H3 derived: het think-only rel 0.67-0.69, gated full rel 0.784-0.796; hom aux-only 0.70-0.70 / 0.876-0.877",
+   "pass": true,
+   "detail": "{'dense_het': (np.float64(0.681), np.float64(0.791), np.float64(79.3)), 'densewide_het': (np.float64(0.689), np.float64(0.796), np.float64(191.1)), 'moe1_het': (np.float64(0.674), np.float64(0.786), np.float64(79.1)), 'moe2_het': (np.float64(0.673), np.float64(0.784), np.float64(112.3)), 'dense_hom': (np.float64(0.704), np.float64(0.877), np.float64(138.6)), 'moe1_hom': (np.float64(0.701), np.float64(0.876), np.float64(138.8))}"
+  },
+  {
+   "name": "H3: think@4 accuracy is well above chance (.125) for all variants (early-exit head usable): .905-.924",
+   "pass": true,
+   "detail": "{'dense_het': 0.9108, 'densewide_het': 0.9049, 'moe1_het': 0.9228, 'moe2_het': 0.9241, 'dense_hom': 0.9061, 'moe1_hom': 0.9064}"
+  },
+  {
+   "name": "H3: gate's test_think8_acc equals test think accuracy for all variants (same think@8 head)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "moe_multiexit.md: every variant macro/think/think4/act mean±sd, params, full FLOPs, per-seed think&macro present & match JSON",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "moe_multiexit.md: gate table numbers (stop±sd, gated±sd, delta, depth, rel FLOPs, abs gated FLOPs, fixed tau.9) match JSON",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "moe_multiexit.md: route stats (usage list, usage_max±sd, router_entropy, kept_gate, aux, usage_entropy) match JSON",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "moe_multiexit.md: key FLOPs/params ratios present (0.419,0.596,0.635,0.928,2.227,1.422,2.089,1.003,2.394)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "moe_multiexit_prereg.md §P: all pilot think/macro values match pilot JSON",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "moe_multiexit_prereg.md §P: states no H in [.65,.92], explicit fallback (lowest dense think / max headroom) -> H=7, not chosen by MoE; train_s 136.6 vs 42.2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "data: gen_data_hops(H=5) == fork_exits.gen_data(act_mode='think') bitwise (X, speak, think, act)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "data: gen_data_hops(H=7) think == manual v^7(q) iteration & act == digitize(think,[2,5,7])",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "CPU tiny models: fused_full_forward == model.forward (max|Δ|<1e-4); forward_single_exit/exit_logits == forward (<1e-5) for dense_het/moe1_het/moe2_het/dense_hom",
+   "pass": true,
+   "detail": "{'dense_het': ('0.0e+00', '0.0e+00', '0.0e+00'), 'moe1_het': ('3.0e-07', '0.0e+00', '0.0e+00'), 'moe2_het': ('0.0e+00', '0.0e+00', '0.0e+00'), 'dense_hom': ('0.0e+00', '0.0e+00', '0.0e+00')}"
+  },
+  {
+   "name": "stage plan het: branches [0,2,1] layers 0-1 / [2,1] 2-3 / [1] 4-7 (speak, act+think4, think); hom plan depths 8",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "async bench: moe_multiexit_bench.md final (clean rerun, shared_gpu=False/other_work=none in log) contains the cited wall/event/ratio numbers & 'no stable stream gain' verdict; early 0.85x noted as isolated noise",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "moe_multiexit.md §6: async/wall summary cites final bench numbers & flags (no stable stream gain; fused vs serial 0.67x wall / T_act 0.80x; vs hom_batched T_speak 0.47-0.49x but wall ~flat; naive MoE 2.1-3.1x slower than dense; tool sim analytic only)",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "n_checks": 47,
+ "n_pass": 47,
+ "all_checks_pass": true,
+ "headline": {
+  "H": 7,
+  "variants": {
+   "dense_het": {
+    "params": 1938588,
+    "macro": 0.9539,
+    "think": 0.9253,
+    "act": 0.9364,
+    "think4": 0.9108,
+    "full_flops_M": 100.3
+   },
+   "densewide_het": {
+    "params": 4651164,
+    "macro": 0.9516,
+    "think": 0.9233,
+    "act": 0.9316,
+    "think4": 0.9049,
+    "full_flops_M": 240.1
+   },
+   "moe1_het": {
+    "params": 4317900,
+    "macro": 0.9589,
+    "think": 0.9352,
+    "act": 0.9413,
+    "think4": 0.9228,
+    "full_flops_M": 100.6
+   },
+   "moe2_het": {
+    "params": 4317900,
+    "macro": 0.9603,
+    "think": 0.9349,
+    "act": 0.946,
+    "think4": 0.9241,
+    "full_flops_M": 143.1
+   },
+   "dense_hom": {
+    "params": 2184348,
+    "macro": 0.9645,
+    "think": 0.9376,
+    "act": 0.9559,
+    "think4": 0.9061,
+    "full_flops_M": 158.0
+   },
+   "moe1_hom": {
+    "params": 4563660,
+    "macro": 0.9642,
+    "think": 0.9363,
+    "act": 0.9563,
+    "think4": 0.9064,
+    "full_flops_M": 158.5
+   }
+  },
+  "H1_deltas_pp": {
+   "moe1-densewide_macro": 0.72,
+   "moe1-dense_het_macro": 0.49,
+   "moe2-moe1_macro": 0.14,
+   "moe1_hom-dense_hom_macro": -0.03
+  },
+  "H2_deltas_pp": {
+   "dense_het-dense_hom_macro": -1.06,
+   "moe1_het-moe1_hom_macro": -0.54
+  },
+  "H3_gate": {
+   "dense_het": {
+    "stop": 0.909,
+    "think_only_rel": 0.681,
+    "full_rel": 0.791,
+    "full_M": 79.3,
+    "delta_pp": -0.2
+   },
+   "densewide_het": {
+    "stop": 0.893,
+    "think_only_rel": 0.689,
+    "full_rel": 0.796,
+    "full_M": 191.1,
+    "delta_pp": -0.39
+   },
+   "moe1_het": {
+    "stop": 0.929,
+    "think_only_rel": 0.674,
+    "full_rel": 0.786,
+    "full_M": 79.1,
+    "delta_pp": -0.39
+   },
+   "moe2_het": {
+    "stop": 0.947,
+    "think_only_rel": 0.673,
+    "full_rel": 0.784,
+    "full_M": 112.3,
+    "delta_pp": -0.32
+   },
+   "dense_hom": {
+    "stop": 0.842,
+    "think_only_rel": 0.704,
+    "full_rel": 0.877,
+    "full_M": 138.6,
+    "delta_pp": -0.33
+   },
+   "moe1_hom": {
+    "stop": 0.851,
+    "think_only_rel": 0.701,
+    "full_rel": 0.876,
+    "full_M": 138.8,
+    "delta_pp": -0.31
+   }
+  }
+ }
+}

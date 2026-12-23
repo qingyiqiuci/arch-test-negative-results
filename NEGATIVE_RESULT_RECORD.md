@@ -217,3 +217,13 @@
 ---
 
 **收尾建议**：以这篇负结果记录 + `FINAL_VERDICT.md` + `SEED_AUDIT.md` + `ANOMALY_67_AUDIT.md` 作为本轮最终交付；不再追加实验，除非先明确并验证新的省算力机制。
+
+---
+
+## R25 追加（2026-12-23 19:07–20:20）：MoE 宽度 × 共享主干多出口 × 异步（修正“MoE+多出口没测/异步收益没测”）
+
+> 用户后续明确要求验证该组合。新预注册 `moe_multiexit_prereg.md`；详见 `MOE_MULTIEXIT_SUMMARY.md`、`moe_multiexit.md`、`moe_multiexit_bench.md`。toy 8-key 表 H=7；3 seeds×6 变体。
+
+- **条件性正（MoE 宽度）**：`moe1_het`（稀疏 top-1 E4；4.32M）macro .9589/think .9352 vs 同 active `dense_het` .9539/.9253（+0.50/+0.99pp，3/3 方向，100.6 vs 100.3M）；vs 参数匹配 `densewide_het` .9516/.9233（+0.73/+1.19pp，active 41.9%）。**但不是 MoE 普适胜**：`dense_hom`（2.18M）macro .9645 > .9589；同深度 moe1_hom .9642≈dense_hom .9645（无增益）；top2 +0.14pp/active +42%；dense 加宽 −0.23pp；MoE 训练 wall 3.2×、naive 推理 wall 2.1× dense；3 seeds 无显著性。
+- **多出口与继续思考：非无损**。het vs hom：FLOPs 0.635×（−36.5%），act −1.50pp、macro −0.53pp、think −0.11pp（moe1）；dense 代价更大。继续思考 gate（moe1）：stop 92.9%、gated .9313 vs .9352（−0.39pp 均值，逐 seed 最大 −0.77pp）、full FLOPs 0.786×；固定 τ=.9 −0.09pp；**不是无损**。
+- **异步：只有首输出/行动提前，无总吞吐收益**。真 CUDA stream R5 B1/32/128 全 no gain（stream≈serial）；同步 het_fused_batch vs hom_batched：T_speak .47–.49×、T_act .64–.68×、T_all ~1.00×、wall .95–1.03×；行动窗口 B1 ~6.9ms；工具重叠仅模拟。**FLOPs 更便宜≠墙钟更便宜**：naive sparse MoE fused 16.99ms vs dense 7.98ms（2.13× 慢，FLOPs 同）→ 需 fused kernel；不外推 LLM/AGI。

@@ -1,0 +1,42 @@
+=== pilot dense_het H=5 seed=0 ===
+[dense_het H5 s0] step 1/1000 loss 7.1029 (s 2.429 a 1.348 t 2.181 t4 2.291 aux 0.0000) elapsed 1.0s
+[dense_het H5 s0] step 200/1000 loss 1.5028 (s 0.002 a 0.510 t 0.653 t4 0.677 aux 0.0000) elapsed 9.1s
+[dense_het H5 s0] step 400/1000 loss 0.8099 (s 0.004 a 0.273 t 0.335 t4 0.397 aux 0.0000) elapsed 17.2s
+[dense_het H5 s0] step 600/1000 loss 0.1990 (s 0.000 a 0.069 t 0.075 t4 0.110 aux 0.0000) elapsed 25.3s
+[dense_het H5 s0] step 800/1000 loss 0.0389 (s 0.000 a 0.015 t 0.012 t4 0.023 aux 0.0000) elapsed 33.4s
+[dense_het H5 s0] step 1000/1000 loss 0.0055 (s 0.000 a 0.001 t 0.001 t4 0.005 aux 0.0000) elapsed 41.6s
+[dense_het H5 s0] test speak 1.0000 think 0.9970 think4 0.9970 act 0.9987 macro 0.9986 | params 1938588 train 41.8s ckpt moe_me_ckpt_pilot_dense_het_H5_s0.pt
+=== pilot dense_het H=7 seed=0 ===
+[dense_het H7 s0] step 1/1000 loss 7.1028 (s 2.429 a 1.349 t 2.172 t4 2.307 aux 0.0000) elapsed 0.0s
+[dense_het H7 s0] step 200/1000 loss 1.3246 (s 0.001 a 0.454 t 0.567 t4 0.607 aux 0.0000) elapsed 8.2s
+[dense_het H7 s0] step 400/1000 loss 0.8022 (s 0.000 a 0.279 t 0.329 t4 0.389 aux 0.0000) elapsed 17.0s
+[dense_het H7 s0] step 600/1000 loss 0.4598 (s 0.000 a 0.161 t 0.169 t4 0.258 aux 0.0000) elapsed 25.5s
+[dense_het H7 s0] step 800/1000 loss 0.2267 (s 0.000 a 0.085 t 0.067 t4 0.149 aux 0.0000) elapsed 33.8s
+[dense_het H7 s0] step 1000/1000 loss 0.1312 (s 0.000 a 0.051 t 0.029 t4 0.102 aux 0.0000) elapsed 41.9s
+[dense_het H7 s0] test speak 1.0000 think 0.9303 think4 0.9123 act 0.9370 macro 0.9558 | params 1938588 train 42.2s ckpt moe_me_ckpt_pilot_dense_het_H7_s0.pt
+=== pilot dense_het H=8 seed=0 ===
+[dense_het H8 s0] step 1/1000 loss 7.1807 (s 2.429 a 1.363 t 2.201 t4 2.375 aux 0.0000) elapsed 0.1s
+[dense_het H8 s0] step 200/1000 loss 1.2110 (s 0.002 a 0.418 t 0.520 t4 0.543 aux 0.0000) elapsed 8.1s
+[dense_het H8 s0] step 400/1000 loss 0.7036 (s 0.001 a 0.239 t 0.294 t4 0.340 aux 0.0000) elapsed 16.0s
+[dense_het H8 s0] step 600/1000 loss 0.4262 (s 0.000 a 0.144 t 0.168 t4 0.228 aux 0.0000) elapsed 24.2s
+[dense_het H8 s0] step 800/1000 loss 0.2143 (s 0.000 a 0.073 t 0.074 t4 0.133 aux 0.0000) elapsed 32.3s
+[dense_het H8 s0] step 1000/1000 loss 0.1219 (s 0.000 a 0.043 t 0.031 t4 0.095 aux 0.0000) elapsed 40.5s
+[dense_het H8 s0] test speak 1.0000 think 0.9313 think4 0.9190 act 0.9383 macro 0.9566 | params 1938588 train 40.7s ckpt moe_me_ckpt_pilot_dense_het_H8_s0.pt
+done; runs file moe_multiexit_pilot_a_runs.json (3 records)
+=== pilot dense_het H=9 seed=0 ===
+[dense_het H9 s0] step 1/1000 loss 7.1494 (s 2.429 a 1.363 t 2.187 t4 2.341 aux 0.0000) elapsed 1.0s
+[dense_het H9 s0] step 200/1000 loss 1.2929 (s 0.002 a 0.438 t 0.562 t4 0.580 aux 0.0000) elapsed 9.5s
+[dense_het H9 s0] step 400/1000 loss 0.6110 (s 0.000 a 0.208 t 0.254 t4 0.299 aux 0.0000) elapsed 18.5s
+[dense_het H9 s0] step 600/1000 loss 0.3235 (s 0.000 a 0.116 t 0.120 t4 0.175 aux 0.0000) elapsed 27.4s
+[dense_het H9 s0] step 800/1000 loss 0.1390 (s 0.000 a 0.055 t 0.037 t4 0.092 aux 0.0000) elapsed 36.9s
+[dense_het H9 s0] step 1000/1000 loss 0.0746 (s 0.000 a 0.027 t 0.018 t4 0.060 aux 0.0000) elapsed 46.3s
+[dense_het H9 s0] test speak 1.0000 think 0.9517 think4 0.9457 act 0.9580 macro 0.9699 | params 1938588 train 46.6s ckpt moe_me_ckpt_pilot_dense_het_H9_s0.pt
+=== pilot dense_het H=10 seed=0 ===
+[dense_het H10 s0] step 1/1000 loss 7.1607 (s 2.429 a 1.357 t 2.191 t4 2.367 aux 0.0000) elapsed 0.1s
+[dense_het H10 s0] step 200/1000 loss 1.5889 (s 0.002 a 0.535 t 0.699 t4 0.706 aux 0.0000) elapsed 9.8s
+[dense_het H10 s0] step 400/1000 loss 0.7091 (s 0.001 a 0.246 t 0.288 t4 0.350 aux 0.0000) elapsed 18.9s
+[dense_het H10 s0] step 600/1000 loss 0.3712 (s 0.000 a 0.133 t 0.138 t4 0.201 aux 0.0000) elapsed 28.7s
+[dense_het H10 s0] step 800/1000 loss 0.1330 (s 0.000 a 0.049 t 0.041 t4 0.087 aux 0.0000) elapsed 37.9s
+[dense_het H10 s0] step 1000/1000 loss 0.0619 (s 0.000 a 0.022 t 0.014 t4 0.052 aux 0.0000) elapsed 47.4s
+[dense_het H10 s0] test speak 1.0000 think 0.9483 think4 0.9423 act 0.9587 macro 0.9690 | params 1938588 train 47.7s ckpt moe_me_ckpt_pilot_dense_het_H10_s0.pt
+done; runs file moe_multiexit_pilot_a_runs.json (5 records)
