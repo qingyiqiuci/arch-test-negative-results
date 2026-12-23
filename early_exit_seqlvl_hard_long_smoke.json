@@ -1,0 +1,603 @@
+{
+ "meta": {
+  "script": "early_exit_seqlvl_hard_long.py",
+  "started": "2026-12-23T08:31:06+08:00",
+  "argv": [
+   "early_exit_seqlvl_hard_long.py",
+   "--stage",
+   "all",
+   "--device",
+   "cpu",
+   "--steps_total",
+   "4",
+   "--check_steps",
+   "2,4",
+   "--n_train",
+   "24",
+   "--n_val",
+   "8",
+   "--n_test",
+   "8",
+   "--bs",
+   "4",
+   "--log_every",
+   "1",
+   "--resume_every",
+   "2",
+   "--ckpt_dir",
+   "early_exit_seqlvl_hard_long_smoke_ckpts",
+   "--out",
+   "early_exit_seqlvl_hard_long_smoke.json",
+   "--ood_seeds",
+   "999",
+   "--flops_batch",
+   "4"
+  ],
+  "torch": "2.9.1+cu128",
+  "device": "cpu",
+  "gpu": null,
+  "prereg": "early_exit_seqlvl_hard_long_prereg.md (2026-12-23 08:30, before run)",
+  "task": "harder_4term_75pct",
+  "model": "EarlyExitLM 7,937,892 params T=64 L=10 d=256",
+  "finished": "2026-12-23T08:31:08+08:00"
+ },
+ "config": {
+  "stage": "all",
+  "seed": 0,
+  "steps_total": 4,
+  "check_steps": "2,4",
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "bs": 4,
+  "aux_w": 0.5,
+  "n_train": 24,
+  "n_val": 8,
+  "n_test": 8,
+  "log_every": 1,
+  "resume_every": 2,
+  "resume": false,
+  "ckpt_dir": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke_ckpts",
+  "ckpt": null,
+  "conv_acc": 0.95,
+  "conv_hard": 0.9,
+  "tol_pp": 0.5,
+  "n_bins": 10,
+  "ood": true,
+  "ood_seeds": "999",
+  "flops_batch": 4,
+  "bench": false,
+  "compile": true,
+  "exclusive_slot": false,
+  "bench_batches": "1,32,128",
+  "n_time": 1024,
+  "n_time_small": 128,
+  "reps": 5,
+  "reps_small": 1,
+  "bench_warmup": 2,
+  "device": "cpu"
+ },
+ "prereg": {
+  "total_steps": 12000,
+  "check_steps": [
+   8000,
+   10000,
+   12000
+  ],
+  "stopping": "stop at first checkpoint with full>=.95 & hard>=.90; else stop at 12000 (not_converged, no tuning)",
+  "schedule": "fresh cosine 1.5e-3->1e-4, warmup 100, 12000 horizon; same recipe as 1600-step harder pilot",
+  "eval_protocol": "5-06 same protocol; val seed303 selects tau*; test seed202 n=2000; OOD 999/777 secondary; FLOPs B=64; wall-clock only exclusive"
+ },
+ "hard_long": {
+  "train": {
+   "s0": {
+    "seed": 0,
+    "task": "harder_4term_75pct",
+    "params": 7937892,
+    "steps_total": 4,
+    "steps_completed": 4,
+    "check_steps": [
+     2,
+     4
+    ],
+    "checkpoints": {
+     "2": {
+      "step": 2,
+      "full_acc": 0.13181817531585693,
+      "easy": 0.2232142984867096,
+      "hard": 0.10060974955558777,
+      "converged": false,
+      "checkpoint": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke_ckpts\\exit_seqlvl_hard_long_s0_step2.pt",
+      "loss_mean_last50": 3.65724778175354
+     },
+     "4": {
+      "step": 4,
+      "full_acc": 0.20454545319080353,
+      "easy": 0.4910714626312256,
+      "hard": 0.10670731961727142,
+      "converged": false,
+      "checkpoint": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke_ckpts\\exit_seqlvl_hard_long_s0_step4.pt",
+      "loss_mean_last50": 3.6276038885116577
+     }
+    },
+    "selected_step": 4,
+    "selected_ckpt": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke_ckpts\\exit_seqlvl_hard_long_s0_step4.pt",
+    "converged": false,
+    "converged_at_step": null,
+    "train_seconds_shared": 0.535008430480957,
+    "final_loss_mean_last50": 3.6276038885116577,
+    "loss_at_steps": {
+     "2": 3.65724778175354,
+     "4": 3.6276038885116577
+    },
+    "recipe": {
+     "lr": 0.0015,
+     "lr_min": 0.0001,
+     "warmup": 100,
+     "wd": 0.01,
+     "bs": 4,
+     "aux_w": 0.5,
+     "n_train": 24
+    },
+    "note": "shared GPU unless noted; train seconds only wall reference, not a timing result; fresh 12000-step cosine (same recipe as 1600-step harder pilot), early stop at first converged checkpoint per prereg."
+   }
+  },
+  "eval": {
+   "s0": {
+    "seed": 0,
+    "ckpt": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke_ckpts\\exit_seqlvl_hard_long_s0_step4.pt",
+    "meta": {
+     "path": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke_ckpts\\exit_seqlvl_hard_long_s0_step4.pt",
+     "seed": 0,
+     "d": 256,
+     "L": 10,
+     "n_heads": 8,
+     "d_ff": 1024,
+     "T": 64,
+     "n_params": 7937892
+    },
+    "converged": false,
+    "convergence_rule": {
+     "full_acc_min": 0.95,
+     "hard_acc_min": 0.9
+    },
+    "full": {
+     "acc": 0.20454545319080353,
+     "easy": 0.4910714626312256,
+     "hard": 0.10670731961727142
+    },
+    "full_ece_raw": {
+     "ece": 0.013409921594641412,
+     "mce": 0.4091983884572983,
+     "n": 440,
+     "n_bins": 10,
+     "mean_conf": 0.2006854869425297,
+     "mean_acc": 0.20454545454545456,
+     "bins": [
+      {
+       "lo": 0.0,
+       "hi": 0.1,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "count": 250,
+       "conf_mean": 0.17170610117912294,
+       "acc_mean": 0.18,
+       "abs_gap": 0.008293898820877055
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.30000000000000004,
+       "count": 178,
+       "conf_mean": 0.2318769611334533,
+       "acc_mean": 0.24157303370786518,
+       "abs_gap": 0.00969607257441188
+      },
+      {
+       "lo": 0.30000000000000004,
+       "hi": 0.4,
+       "count": 10,
+       "conf_mean": 0.3282593101263046,
+       "acc_mean": 0.2,
+       "abs_gap": 0.1282593101263046
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.5,
+       "count": 2,
+       "conf_mean": 0.4091983884572983,
+       "acc_mean": 0.0,
+       "abs_gap": 0.4091983884572983
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.6000000000000001,
+       "hi": 0.7000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.7000000000000001,
+       "hi": 0.8,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.9,
+       "hi": 1.0,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      }
+     ]
+    },
+    "layer0_hard_acc": 0.06402438879013062,
+    "layer0_insufficient": true,
+    "layer_acc": {
+     "all": [
+      0.06590908765792847,
+      0.10000000149011612,
+      0.10227272659540176,
+      0.0886363610625267,
+      0.05681817978620529,
+      0.10454544425010681,
+      0.08636364340782166,
+      0.12727272510528564,
+      0.11136363446712494,
+      0.20454545319080353
+     ],
+     "easy": [
+      0.0714285746216774,
+      0.098214291036129,
+      0.098214291036129,
+      0.098214291036129,
+      0.0357142873108387,
+      0.0892857164144516,
+      0.0714285746216774,
+      0.1696428656578064,
+      0.1428571492433548,
+      0.4910714626312256
+     ],
+     "hard": [
+      0.06402438879013062,
+      0.10060975700616837,
+      0.103658527135849,
+      0.08536584675312042,
+      0.06402438879013062,
+      0.10975609719753265,
+      0.09146340936422348,
+      0.11280487477779388,
+      0.10060974955558777,
+      0.10670731961727142
+     ]
+    },
+    "val_selection": {
+     "tau": 0.2283947467803955,
+     "avgL": 9.75,
+     "val_acc": 0.14545453898608685,
+     "n_candidates": 73,
+     "eligible": true,
+     "fallback_all_last": false,
+     "n_eligible": 3
+    },
+    "tau_star": 0.2283947467803955,
+    "test_seq": {
+     "acc": 0.16363635659217834,
+     "easy": 0.3214285969734192,
+     "hard": 0.10975609719753265,
+     "avgL": 8.75,
+     "exit_counts": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      5
+     ],
+     "exit_frac": [
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.625
+     ],
+     "quality_loss_pp": 4.090909659862518
+    },
+    "ece_raw": {
+     "ece": 0.04896309792318127,
+     "mce": 0.4351012408733368,
+     "n": 440,
+     "n_bins": 10,
+     "mean_conf": 0.2125994615595449,
+     "mean_acc": 0.16363636363636364,
+     "bins": [
+      {
+       "lo": 0.0,
+       "hi": 0.1,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "count": 212,
+       "conf_mean": 0.17349544287009058,
+       "acc_mean": 0.16037735849056603,
+       "abs_gap": 0.013118084379524553
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.30000000000000004,
+       "count": 201,
+       "conf_mean": 0.2371173016170957,
+       "acc_mean": 0.1791044776119403,
+       "abs_gap": 0.05801282400515542
+      },
+      {
+       "lo": 0.30000000000000004,
+       "hi": 0.4,
+       "count": 25,
+       "conf_mean": 0.32927796363830564,
+       "acc_mean": 0.08,
+       "abs_gap": 0.24927796363830562
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.5,
+       "count": 2,
+       "conf_mean": 0.4351012408733368,
+       "acc_mean": 0.0,
+       "abs_gap": 0.4351012408733368
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.6000000000000001,
+       "hi": 0.7000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.7000000000000001,
+       "hi": 0.8,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.9,
+       "hi": 1.0,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      }
+     ]
+    },
+    "ece_temp": {
+     "temperature": 3.097309708993281,
+     "nll_val_raw": 2.347515106201172,
+     "nll_val_scaled": 2.289034843444824,
+     "nll_test_raw": 2.3199315071105957,
+     "ece_val_scaled": 0.01573807089166207,
+     "mce_val_scaled": 0.01573807089166207,
+     "ece_test_scaled": 0.03282029791311783,
+     "mce_test_scaled": 0.03282029791311783,
+     "mean_conf_test_scaled": 0.1308160657232458,
+     "nll_test_scaled": 2.2783756256103516,
+     "bins_test_scaled": [
+      {
+       "lo": 0.0,
+       "hi": 0.1,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "count": 440,
+       "conf_mean": 0.1308160657232458,
+       "acc_mean": 0.16363636363636364,
+       "abs_gap": 0.03282029791311783
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.30000000000000004,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.30000000000000004,
+       "hi": 0.4,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.5,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.6000000000000001,
+       "hi": 0.7000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.7000000000000001,
+       "hi": 0.8,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.9,
+       "hi": 1.0,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      }
+     ]
+    },
+    "token_active_v2": {
+     "acc": 0.20454545319080353,
+     "easy": 0.4910714328289032,
+     "hard": 0.10670731961727142,
+     "avg_layers_eval": 9.993182182312012,
+     "avg_layers_all": 9.994047164916992,
+     "frac_exit_before_last": 0.0019841270986944437,
+     "loss_pp": 0.0,
+     "hard_diff_pp": 0.0
+    },
+    "flops": {
+     "batch": 4,
+     "full_mflops_per_seq": 991.22688,
+     "token_active_v2_mflops_per_seq": 1034.77248,
+     "seqlvl_mflops_per_seq": 944.423424,
+     "seqlvl_vs_full_ratio": 0.9527822974292223,
+     "token_vs_full_ratio": 1.0439310120403515,
+     "seqlvl_saved_pct": 4.7217702570777735
+    },
+    "online_check": {
+     "exit_layer_match_frac": 1.0,
+     "exit_mismatch": 0,
+     "logits_max_abs_diff_vs_offline": 4.76837158203125e-07,
+     "online_metrics": {
+      "acc": 0.16363635659217834,
+      "easy": 0.3214285671710968,
+      "hard": 0.10975609719753265,
+      "avgL": 8.75,
+      "exit_counts": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       5
+      ]
+     },
+     "acc_online_vs_offline_diff": 0.0
+    },
+    "ood": {
+     "999": {
+      "full_acc": 0.17045453190803528,
+      "full_hard": 0.09146340936422348,
+      "seq": {
+       "acc": 0.14772726595401764,
+       "easy": 0.2946428656578064,
+       "hard": 0.09756097197532654,
+       "avgL": 8.75,
+       "exit_counts": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        5
+       ],
+       "loss_pp": 2.272726595401764,
+       "exit_match_frac": 1.0
+      },
+      "seq_ece_raw": 0.06476862477985294,
+      "seq_ece_valT": 0.01698669173162093,
+      "full_ece_raw": 0.028217389976436434
+     }
+    },
+    "task": "harder_4term_75pct",
+    "note": "shared GPU; FLOPs deterministic; wall-clock only if separate exclusive bench run.",
+    "verdict": "not_converged (full<.95 or hard<.90 at selected/final checkpoint; per prereg stop, no tuning; seq numbers exploratory only)"
+   }
+  }
+ }
+}

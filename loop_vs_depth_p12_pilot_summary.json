@@ -1,0 +1,65 @@
+{
+ "tag": "p12_long",
+ "config": {
+  "variants": "deep",
+  "seeds": "0",
+  "steps": 3000,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "p": 12,
+  "D": 8,
+  "cycle_mode": "single",
+  "d": 128,
+  "n_heads": 4,
+  "d_ff": 256,
+  "experts": 4,
+  "aux_w": 0.02,
+  "step_mode": "learned",
+  "n_rows": 40000,
+  "n_test": 2000,
+  "data_seed": 0,
+  "eval_at": "300,600,900,1200,1800,2400,3000",
+  "out": "loop_vs_depth_p12_pilot_runs.json",
+  "tag": "p12_long"
+ },
+ "aggregate": {
+  "deep": {
+   "n_seeds": 1,
+   "steps": [
+    300,
+    600,
+    900,
+    1200,
+    1800,
+    2400,
+    3000
+   ],
+   "acc_curve_mean": [
+    0.09700000286102295,
+    0.10650000721216202,
+    0.11250000447034836,
+    0.12000000476837158,
+    0.164000004529953,
+    0.20800000429153442,
+    0.23800000548362732
+   ],
+   "acc_curve_sd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "acc_final_mean": 0.23800000548362732,
+   "acc_final_sd": 0.0,
+   "params": 2650668,
+   "flops_per_seq": 139299840.0,
+   "peak_cuda_mb_mean": 462.3744,
+   "train_seconds_mean": 438.49348974227905
+  }
+ }
+}

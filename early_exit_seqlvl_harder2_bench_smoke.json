@@ -1,0 +1,163 @@
+{
+ "meta": {
+  "script": "early_exit_seqlvl_harder2_bench.py",
+  "time": "2026-12-23T11:23:10+08:00",
+  "argv": [
+   "early_exit_seqlvl_harder2_bench.py",
+   "--device",
+   "cpu",
+   "--no-compile",
+   "--seeds",
+   "0",
+   "--bench_batches",
+   "1",
+   "--n_time_small",
+   "4",
+   "--reps_small",
+   "1",
+   "--warmup",
+   "1",
+   "--out",
+   "early_exit_seqlvl_harder2_bench_smoke.json"
+  ],
+  "task": "hard3_50",
+  "criterion": "mean_conf",
+  "exclusive_slot": false,
+  "device": "cpu",
+  "gpu": null,
+  "torch": "2.9.1+cu128",
+  "note": "EXCLUSIVE wall-clock bench; B=1 n=128 reps=3, B=32/128 n=1024 reps=5, warmup=2; compiled=default dynamic=True, correctness-gated; ms/seq = median of reps. Only valid if run in an exclusive GPU slot."
+ },
+ "config": {
+  "seeds": "0",
+  "n_test": 2000,
+  "bench_batches": "1",
+  "n_time": 1024,
+  "n_time_small": 4,
+  "reps": 5,
+  "reps_small": 1,
+  "warmup": 1,
+  "compile": false,
+  "exclusive_slot": false,
+  "device": "cpu"
+ },
+ "seeds": {
+  "s0": {
+   "seed": 0,
+   "task": "hard3_50",
+   "ckpt": "E:\\file\\ai\\survive\\arch_test\\exit_seqlvl_harder2_s0_hard3_50.pt",
+   "tau": 0.9790678024291992,
+   "criterion": "mean_conf",
+   "expected": {
+    "avgL": 6.2685,
+    "seq_acc": 0.9839181900024414,
+    "seq_loss_pp": 0.49454569816589355,
+    "full_acc": 0.9888636469841003,
+    "full_hard": 0.9773149490356445,
+    "layer0_hard": 0.9344630837440491
+   },
+   "compile": {},
+   "B": {
+    "B1": {
+     "timing": {
+      "B": 1,
+      "n": 4,
+      "n_requested": 4,
+      "reps": 1,
+      "ms_per_seq": {
+       "eager_full": 11.473900000055437,
+       "eager_active_v2": 20.184824999887496,
+       "eager_seqlvl": 12.919350001538987
+      },
+      "peak_alloc_mib": {
+       "eager_full": 0.0,
+       "eager_active_v2": 0.0,
+       "eager_seqlvl": 0.0
+      },
+      "peak_reserved_mib": {
+       "eager_full": 0.0,
+       "eager_active_v2": 0.0,
+       "eager_seqlvl": 0.0
+      },
+      "raw_ms_per_seq": {
+       "eager_full": [
+        11.473900000055437
+       ],
+       "eager_active_v2": [
+        20.184824999887496
+       ],
+       "eager_seqlvl": [
+        12.919350001538987
+       ]
+      },
+      "errors": {},
+      "speedups": {
+       "best_full_name": "eager_full",
+       "best_full_ms": 11.473900000055437,
+       "best_seqlvl_name": "eager_seqlvl",
+       "best_seqlvl_ms": 12.919350001538987,
+       "seqlvl_speedup_vs_best_full": 0.8881174361472238,
+       "best_token_name": "eager_active_v2",
+       "best_token_ms": 20.184824999887496,
+       "token_speedup_vs_best_full": 0.5684418864230624,
+       "eager_speedup_full_over_seqlvl": 0.8881174361472238,
+       "eager_seqlvl_speedup_vs_eager_full": 0.8881174361472238
+      }
+     },
+     "variants": {
+      "eager_full": "full",
+      "eager_active_v2": "token",
+      "eager_seqlvl": "seqlvl"
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "per_B": {
+   "B1": {
+    "per_seed": {
+     "s0": {
+      "ms_per_seq": {
+       "eager_full": 11.473900000055437,
+       "eager_active_v2": 20.184824999887496,
+       "eager_seqlvl": 12.919350001538987
+      },
+      "speedups": {
+       "best_full_name": "eager_full",
+       "best_full_ms": 11.473900000055437,
+       "best_seqlvl_name": "eager_seqlvl",
+       "best_seqlvl_ms": 12.919350001538987,
+       "seqlvl_speedup_vs_best_full": 0.8881174361472238,
+       "best_token_name": "eager_active_v2",
+       "best_token_ms": 20.184824999887496,
+       "token_speedup_vs_best_full": 0.5684418864230624,
+       "eager_speedup_full_over_seqlvl": 0.8881174361472238,
+       "eager_seqlvl_speedup_vs_eager_full": 0.8881174361472238
+      },
+      "peak_alloc_mib": {
+       "eager_full": 0.0,
+       "eager_active_v2": 0.0,
+       "eager_seqlvl": 0.0
+      }
+     }
+    },
+    "variant_mean_ms": {
+     "eager_active_v2": 20.184824999887496,
+     "eager_full": 11.473900000055437,
+     "eager_seqlvl": 12.919350001538987
+    },
+    "n_seeds": 1,
+    "seqlvl_speedup_vs_best_full_mean": 0.8881174361472238,
+    "seqlvl_speedup_vs_best_full_min": 0.8881174361472238,
+    "seqlvl_speedup_vs_best_full_max": 0.8881174361472238,
+    "all_seeds_seqlvl_faster_than_best_full": false,
+    "any_seed_seqlvl_faster_than_best_full": false,
+    "token_speedup_vs_best_full_mean": 0.5684418864230624,
+    "token_speedup_vs_best_full_min": 0.5684418864230624,
+    "token_speedup_vs_best_full_max": 0.5684418864230624,
+    "token_all_seeds_faster_than_best_full": false
+   }
+  }
+ }
+}

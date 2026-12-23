@@ -1,0 +1,107 @@
+PASS  D4: 18 runs = 6 configs x seeds {0,1,2} | n=18
+PASS  D4: summary covers all 6 configs, 3 seeds each
+PASS  D4: config steps=3000, bs=128, p=8, kmax=12, d=160, lr=1.5e-3, aux_w=.02, data_seed=0
+PASS  D4: 18 checkpoint files exist | found 18/18
+PASS  D4: all runs eval 12 cycles, 3000 steps, device cuda
+PASS  D4: all runs have 12 NLL values too
+PASS  D4: test rows per K: K=11 -> 190, K=12 -> 210; K=1..10 sum to 2000 | {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+PASS  D4 fixed3: acc_std_mean/sd/per_seed match runs
+PASS  D4 fixed3: best_t_per_seed == argmax(+1) per seed
+PASS  D4 fixed3: peak_t/peak_acc match mean curve
+PASS  D4 fixed3: acc_kembctrl_mean/sd/per_seed match runs
+PASS  D4 fixed3: kembctrl best_t/peak recomputed
+PASS  D4 fixed3: peak_t_mean == trainK and kembctrl does not move peak
+PASS  D4 fixed3: at t=trainK std == kembctrl (same k_emb by definition)
+PASS  D4 fixed3: fixed n_params=441196, kemb_mode=learned
+PASS  D4 fixed6: acc_std_mean/sd/per_seed match runs
+PASS  D4 fixed6: best_t_per_seed == argmax(+1) per seed
+PASS  D4 fixed6: peak_t/peak_acc match mean curve
+PASS  D4 fixed6: acc_kembctrl_mean/sd/per_seed match runs
+PASS  D4 fixed6: kembctrl best_t/peak recomputed
+PASS  D4 fixed6: peak_t_mean == trainK and kembctrl does not move peak
+PASS  D4 fixed6: at t=trainK std == kembctrl (same k_emb by definition)
+PASS  D4 fixed6: fixed n_params=441196, kemb_mode=learned
+PASS  D4 fixed9: acc_std_mean/sd/per_seed match runs
+PASS  D4 fixed9: best_t_per_seed == argmax(+1) per seed
+PASS  D4 fixed9: peak_t/peak_acc match mean curve
+PASS  D4 fixed9: acc_kembctrl_mean/sd/per_seed match runs
+PASS  D4 fixed9: kembctrl best_t/peak recomputed
+PASS  D4 fixed9: peak_t_mean == trainK and kembctrl does not move peak
+PASS  D4 fixed9: at t=trainK std == kembctrl (same k_emb by definition)
+PASS  D4 fixed9: fixed n_params=441196, kemb_mode=learned
+PASS  D4 random_learned: acc_std_mean/sd/per_seed match runs
+PASS  D4 random_learned: best_t_per_seed == argmax(+1) per seed
+PASS  D4 random_learned: peak_t/peak_acc match mean curve
+PASS  D4 random_learned: mean_acc_6_10 / mean_acc_11_12 / per-seed recomputed
+PASS  D4 random_learned: extrap_ok recomputed == summary (False) and == prereg rule
+PASS  D4 random_sin: acc_std_mean/sd/per_seed match runs
+PASS  D4 random_sin: best_t_per_seed == argmax(+1) per seed
+PASS  D4 random_sin: peak_t/peak_acc match mean curve
+PASS  D4 random_sin: mean_acc_6_10 / mean_acc_11_12 / per-seed recomputed
+PASS  D4 random_sin: extrap_ok recomputed == summary (False) and == prereg rule
+PASS  D4 random_allk: acc_std_mean/sd/per_seed match runs
+PASS  D4 random_allk: best_t_per_seed == argmax(+1) per seed
+PASS  D4 random_allk: peak_t/peak_acc match mean curve
+PASS  D4 random_allk: mean_acc_6_10 / mean_acc_11_12 / per-seed recomputed
+PASS  D4 random_allk: extrap_ok recomputed == summary (True) and == prereg rule
+PASS  D4: n_params: sin=464876 (+25,760), others=441196
+PASS  D4: n_train: fixed 3805; random_learned/sin 38000; random_allk 45600
+PASS  D4 prereg: random_learned NOT extrapolated (<.90 and < mean6_10-.03)
+PASS  D4 prereg: random_sin NOT extrapolated (<.90 and < mean6_10-.03)
+PASS  D4 prereg: sin (no learned k_emb OOD) is NOT higher than learned -> bottleneck is not k_emb OOD only | sin=0.1850 learned=0.3355
+PASS  D4: random_allk (K=1..12 in-distribution reference) reaches t=11,12 acc 1.0, extrap_ok=True
+PASS  D4 repro fixed3 @t=trainK: Round-22 old == new per seed (max|diff|<=1e-6) | max|diff|=0.000e+00; per_seed=[0.61376, 0.6455, 0.64021]
+PASS  D4 repro fixed6 @t=trainK: Round-22 old == new per seed (max|diff|<=1e-6) | max|diff|=0.000e+00; per_seed=[0.63677, 0.55605, 0.57848]
+PASS  D4 repro fixed9 @t=trainK: Round-22 old == new per seed (max|diff|<=1e-6) | max|diff|=0.000e+00; per_seed=[1.0, 0.70202, 0.97475]
+PASS  D4 repro random_learned K=1..10: Round-22 old == new per seed/seam (max|diff|<=1e-6) | max|diff|=0.000e+00
+PASS  D4 loop_extrap_tables.md: has 9 model rows x 12 t columns
+PASS  D4 tables.md fixed3 (std) matches summary means rounded 3dp
+PASS  D4 tables.md fixed3 (kemb=trainK) matches summary means rounded 3dp
+PASS  D4 tables.md fixed6 (std) matches summary means rounded 3dp
+PASS  D4 tables.md fixed6 (kemb=trainK) matches summary means rounded 3dp
+PASS  D4 tables.md fixed9 (std) matches summary means rounded 3dp
+PASS  D4 tables.md fixed9 (kemb=trainK) matches summary means rounded 3dp
+PASS  D4 tables.md random_learned (std) matches summary means rounded 3dp
+PASS  D4 tables.md random_sin (std) matches summary means rounded 3dp
+PASS  D4 tables.md random_allk (std) matches summary means rounded 3dp
+PASS  D4 loop_more2.md 3b.2 table: 9 rows, equals JSON means (rounded 3dp) and equals tables.md
+PASS  D4 loop_more2.md: 3b.3 headline mean±sd values (K=11,12 and K=6..10) present & match JSON | missing=[]
+PASS  D4 loop_more2.md: fixed3 peak acc±sd token .6332±.0170 present
+PASS  D4 loop_more2.md: fixed6 peak acc±sd token .5904±.0417 present
+PASS  D4 loop_more2.md: fixed9 peak acc±sd token .8923±.1652 present
+PASS  D4 loop_more2.md: fixed3 best_t std/kctrl [[3, 3, 3]] and peak_t 3 mentioned
+PASS  D4 loop_more2.md: fixed6 best_t std/kctrl [[6, 6, 6]] and peak_t 6 mentioned
+PASS  D4 loop_more2.md: fixed9 best_t std/kctrl [[9, 9, 9]] and peak_t 9 mentioned
+PASS  D4 loop_more2.md: states 18/18 complete and '未外推' verdict for learned & sin
+PASS  D4 loop_more2.md: exact-reproduction max|Δ|=0.0 stated
+PASS  D2: loop_more2.md has D4 section before ## 4. D2 and a D2 section
+PASS  D2 6000: 9 runs = 3 variants x seeds {0,1,2} | n=9; got=[('deep', 0), ('deep', 1), ('deep', 2), ('loop_all', 0), ('loop_all', 1), ('loop_all', 2), ('loop_mid', 0), ('loop_mid', 1), ('loop_mid', 2)]
+PASS  D2 6000: all runs steps=6000, p=12, D=8, d=128, cycle single, tag p12_6000
+PASS  D2 6000: each run has 12-point curve at eval_at steps 300..6000
+PASS  D2 6000 pilot deep s0 final acc 0.8210 (>= prereg learnability 0.80) and curve matches | final=0.8210
+PASS  D2 6000 pilot: params 2,650,668; FLOPs 139.30M; peak 462.4MB; cover 0.084->0.821
+PASS  D2 old pilots: 3000-step d=128 deep s0 final .2380; 3000-step d=192 deep s0 final .1330 | d128=0.2380, d192=0.1330
+PASS  D2 LR-horizon note: 6000-run at step 3000 (.507) != 3000-pilot final (.238) (cosine horizon differs); both from JSON
+PASS  D2 6000: summary covers 3 variants with n_seeds=3
+PASS  D2 deep: acc_curve_mean/sd, acc_final_mean/sd match runs
+PASS  D2 deep: params constant across seeds (2650668), FLOPs equal (139.30M)
+PASS  D2 deep: summary params/flops match runs
+PASS  D2 loop_mid: acc_curve_mean/sd, acc_final_mean/sd match runs
+PASS  D2 loop_mid: params constant across seeds (999064), FLOPs equal (139.30M)
+PASS  D2 loop_mid: summary params/flops match runs
+PASS  D2 loop_all: acc_curve_mean/sd, acc_final_mean/sd match runs
+PASS  D2 loop_all: params constant across seeds (338320), FLOPs equal (139.30M)
+PASS  D2 loop_all: summary params/flops match runs
+PASS  D2 6000: equal FLOPs across deep/loop_mid/loop_all (139.30M/seq) | [139299840.0]
+PASS  D2 loop_more2.md: per-variant final mean and per-seed finals present & match JSON | missing=[]
+PASS  D2 loop_more2.md: selected curve points (300/3000/3600/4200/4800/5400/6000) present & match JSON | missing=[]
+PASS  D2 loop_more2.md: deep s0 pilot 0.8210 / learnable statement present
+PASS  D2 exploratory 12000: 3 runs (deep x seeds 0,1,2) | [('deep', 0), ('deep', 1), ('deep', 2)]
+PASS  D2 exploratory 12000: tag p12_12000, steps 12000, 17 eval points at 300..12000
+PASS  D2 exploratory 12000: summary mean/sd/final match runs; n_seeds=3
+PASS  D2 exploratory 12000: params 2,650,668 / FLOPs 139.30M / peak 462.4MB same as 6000-step deep
+PASS  D2 exploratory 12000: per-seed finals .9920/.9985/.9995 and mean .9967±.0041 | finals=[0.992, 0.9985, 0.9995] mean=0.996667 sd=0.004072
+PASS  D2 loop_more2.md 4.4: 12000-step mean/sd/per-seed/curve numbers present & match JSON | missing=[]
+PASS  D2 loop_more2.md 4.4: labeled post-hoc exploratory; compares to loop_mid/loop_all; says main verdict unchanged
+
+VERIFY: 105/105 checks passed; all_checks_pass=True

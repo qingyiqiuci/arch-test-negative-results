@@ -1,0 +1,20 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 72518.22it/s]
+LoRA tensors 336, params 17596416; device=cuda
+loaded mined pool from arch_test/weak_rl_mine_s2.json: mixed 34
+train_pool=34 mixed prompts; bs_eff=4; steps=20; kl_beta=0.0; clip_eps=0.2; ppo_epochs=2; ppo_minibatch=12; lr=1e-05
+[rl] step 1/20 trainR 0.417 mixed 1.00 loss -0.0082 kl1 0.00000 kl3 0.00000 clip 0.0345/0.0337 grad 0.992 35.7s
+[rl] step 2/20 trainR 0.458 mixed 0.50 loss -0.0053 kl1 0.00000 kl3 0.00000 clip 0.0199/0.0159 grad 0.891 35.4s
+[rl] step 3/20 trainR 0.625 mixed 0.75 loss -0.0040 kl1 0.00000 kl3 0.00000 clip 0.0102/0.0102 grad 1.083 34.4s
+[rl] step 4/20 trainR 0.750 mixed 1.00 loss -0.0046 kl1 0.00000 kl3 0.00000 clip 0.0104/0.0098 grad 1.688 34.6s
+[rl] step 5/20 trainR 0.583 mixed 0.75 loss -0.0021 kl1 0.00000 kl3 0.00000 clip 0.0058/0.0052 grad 0.852 36.9s
+[rl] step 6/20 trainR 0.750 mixed 0.75 loss -0.0027 kl1 0.00000 kl3 0.00000 clip 0.0076/0.0027 grad 1.333 32.8s
+[rl] step 7/20 trainR 0.667 mixed 0.25 loss -0.0015 kl1 0.00000 kl3 0.00000 clip 0.0065/0.0032 grad 0.358 33.8s
+[rl] step 8/20 trainR 0.958 mixed 0.25 loss -0.0006 kl1 0.00000 kl3 0.00000 clip 0.0013/0.0013 grad 0.185 33.3s
+[rl] step 9/20 trainR 0.833 mixed 0.25 loss -0.0002 kl1 0.00000 kl3 0.00000 clip 0.0120/0.0041 grad 0.701 35.4s
+[rl] step 10/20 trainR 0.750 mixed 0.50 loss -0.0011 kl1 0.00000 kl3 0.00000 clip 0.0082/0.0044 grad 1.113 33.6s
+[rl] step 11/20 trainR 0.750 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0017/0.0000 grad 0.000 36.8s

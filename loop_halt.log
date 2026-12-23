@@ -1,0 +1,81 @@
+device=cuda modes=['standard', 'anytime'] seeds=[0, 1, 2]
+main test 2000; calA(head) 3000; calB(threshold) 1500
+=== halt standard seed 0 ===
+[halt standard s0] step 1/3000 loss 2.1744 elapsed 1.4s
+[halt standard s0] step 300/3000 loss 1.7798 elapsed 38.6s
+[halt standard s0] step 600/3000 loss 1.1976 elapsed 79.6s
+[halt standard s0] step 900/3000 loss 1.0555 elapsed 129.7s
+[halt standard s0] step 1200/3000 loss 0.9660 elapsed 180.0s
+[halt standard s0] step 1500/3000 loss 0.8733 elapsed 230.1s
+[halt standard s0] step 1800/3000 loss 0.6517 elapsed 280.2s
+[halt standard s0] step 2100/3000 loss 0.4368 elapsed 322.1s
+[halt standard s0] step 2400/3000 loss 0.3422 elapsed 364.0s
+[halt standard s0] step 2700/3000 loss 0.3196 elapsed 407.0s
+[halt standard s0] step 3000/3000 loss 0.3078 elapsed 448.8s
+[standard s0] saved halt_ckpt_standard_s0.pt; train_s=448.8 loss=0.3078 params=440876
+[standard s0] test full10 0.512 K@K 0.888 alwaysK 0.885 | conf: thr=0.95 acc=0.407 loops=2.58 | stab: thr=0.8 acc=0.544 loops=2.78 | head: thr=0.8 acc=0.666 loops=6.69 | ms full=71.57 K=61.24
+=== halt standard seed 1 ===
+[halt standard s1] step 1/3000 loss 2.3449 elapsed 0.1s
+[halt standard s1] step 300/3000 loss 1.6296 elapsed 42.1s
+[halt standard s1] step 600/3000 loss 1.2291 elapsed 85.1s
+[halt standard s1] step 900/3000 loss 0.9646 elapsed 128.2s
+[halt standard s1] step 1200/3000 loss 0.6953 elapsed 166.1s
+[halt standard s1] step 1500/3000 loss 0.5632 elapsed 207.8s
+[halt standard s1] step 1800/3000 loss 0.5044 elapsed 251.3s
+[halt standard s1] step 2100/3000 loss 0.4700 elapsed 293.1s
+[halt standard s1] step 2400/3000 loss 0.4430 elapsed 334.8s
+[halt standard s1] step 2700/3000 loss 0.4103 elapsed 376.5s
+[halt standard s1] step 3000/3000 loss 0.4017 elapsed 418.2s
+[standard s1] saved halt_ckpt_standard_s1.pt; train_s=418.2 loss=0.4017 params=440876
+[standard s1] test full10 0.640 K@K 0.856 alwaysK 0.854 | conf: thr=0.999 acc=0.500 loops=3.95 | stab: thr=0.98 acc=0.720 loops=5.23 | head: thr=0.9 acc=0.687 loops=6.79 | ms full=65.97 K=57.50
+=== halt standard seed 2 ===
+[halt standard s2] step 1/3000 loss 2.2755 elapsed 0.1s
+[halt standard s2] step 300/3000 loss 1.7069 elapsed 41.8s
+[halt standard s2] step 600/3000 loss 1.2142 elapsed 83.7s
+[halt standard s2] step 900/3000 loss 1.0093 elapsed 126.5s
+[halt standard s2] step 1200/3000 loss 0.9032 elapsed 169.5s
+[halt standard s2] step 1500/3000 loss 0.8295 elapsed 212.6s
+[halt standard s2] step 1800/3000 loss 0.7194 elapsed 255.8s
+[halt standard s2] step 2100/3000 loss 0.5515 elapsed 299.1s
+[halt standard s2] step 2400/3000 loss 0.4447 elapsed 342.5s
+[halt standard s2] step 2700/3000 loss 0.4222 elapsed 385.9s
+[halt standard s2] step 3000/3000 loss 0.4004 elapsed 429.3s
+[standard s2] saved halt_ckpt_standard_s2.pt; train_s=429.3 loss=0.4004 params=440876
+[standard s2] test full10 0.587 K@K 0.831 alwaysK 0.831 | conf: thr=0.999 acc=0.595 loops=5.36 | stab: thr=0.95 acc=0.665 loops=4.16 | head: thr=0.7 acc=0.714 loops=5.19 | ms full=68.46 K=59.67
+=== halt anytime seed 0 ===
+[halt anytime s0] step 1/3000 loss 2.1657 elapsed 0.2s
+[halt anytime s0] step 300/3000 loss 1.4897 elapsed 46.1s
+[halt anytime s0] step 600/3000 loss 1.1201 elapsed 91.9s
+[halt anytime s0] step 900/3000 loss 0.9849 elapsed 137.7s
+[halt anytime s0] step 1200/3000 loss 0.9015 elapsed 183.8s
+[halt anytime s0] step 1500/3000 loss 0.7083 elapsed 228.4s
+[halt anytime s0] step 1800/3000 loss 0.5610 elapsed 272.6s
+[halt anytime s0] step 2100/3000 loss 0.4483 elapsed 312.7s
+[halt anytime s0] step 2400/3000 loss 0.3978 elapsed 356.7s
+[halt anytime s0] step 2700/3000 loss 0.3686 elapsed 396.0s
+[halt anytime s0] step 3000/3000 loss 0.3607 elapsed 447.1s
+[anytime s0] saved halt_ckpt_anytime_s0.pt; train_s=447.1 loss=0.3607 params=440876
+[anytime s0] test full10 0.962 K@K 0.809 alwaysK 0.809 | conf: thr=0.9 acc=0.960 loops=4.00 | stab: thr=0.95 acc=0.959 loops=4.52 | head: thr=0.95 acc=0.961 loops=3.89 | ms full=79.77 K=73.40
+=== halt anytime seed 1 ===
+[halt anytime s1] step 1/3000 loss 2.3396 elapsed 0.2s
+[halt anytime s1] step 300/3000 loss 1.3505 elapsed 59.6s
+[halt anytime s1] step 600/3000 loss 1.0072 elapsed 119.0s
+[halt anytime s1] step 900/3000 loss 0.6996 elapsed 178.5s
+[halt anytime s1] step 1200/3000 loss 0.5684 elapsed 238.0s
+[halt anytime s1] step 1500/3000 loss 0.5029 elapsed 297.5s
+[halt anytime s1] step 1800/3000 loss 0.4624 elapsed 356.9s
+[halt anytime s1] step 2100/3000 loss 0.4397 elapsed 416.4s
+[halt anytime s1] step 2400/3000 loss 0.4203 elapsed 476.0s
+[halt anytime s1] step 2700/3000 loss 0.4051 elapsed 535.6s
+[halt anytime s1] step 3000/3000 loss 0.3852 elapsed 589.7s
+[anytime s1] saved halt_ckpt_anytime_s1.pt; train_s=589.7 loss=0.3852 params=440876
+[anytime s1] test full10 0.919 K@K 0.790 alwaysK 0.790 | conf: thr=0.9 acc=0.918 loops=4.25 | stab: thr=0.99 acc=0.912 loops=5.30 | head: thr=0.9 acc=0.911 loops=3.91 | ms full=69.75 K=63.02
+=== halt anytime seed 2 ===
+[halt anytime s2] step 1/3000 loss 2.2399 elapsed 0.2s
+[halt anytime s2] step 300/3000 loss 1.3908 elapsed 49.3s
+[halt anytime s2] step 600/3000 loss 0.8635 elapsed 65.8s
+[halt anytime s2] step 900/3000 loss 0.7043 elapsed 78.3s
+[halt anytime s2] step 1200/3000 loss 0.5916 elapsed 90.6s
+[halt anytime s2] step 1500/3000 loss 0.5738 elapsed 103.7s
+[halt anytime s2] step 1800/3000 loss 0.5103 elapsed 116.7s
+[halt anytime s2] step 2100/3000 loss 0.4780 elapsed 128.1s

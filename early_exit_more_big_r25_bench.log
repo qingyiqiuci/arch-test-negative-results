@@ -1,0 +1,18 @@
+[bench] seeds=[0] weight_source=trained (using existing trained checkpoints (quality_status per checkpoint; non-converged checkpoints are timing-only); missing seeds skipped)
+[bench s0] source=trained full_acc 0.6792 quality_status not_converged
+  [bench s0] proj@0.5: acc 0.6219 easy 0.9996 hard 0.2302 avgL eval 5.40 all 5.98
+  [bench s0] proj@0.7: acc 0.6218 easy 0.9996 hard 0.2299 avgL eval 5.42 all 6.00
+  [bench s0] proj@0.9: acc 0.6218 easy 0.9996 hard 0.2299 avgL eval 5.42 all 6.00
+[bench s0] FLOPs MFLOPs/seq full 4045.55 active_base 2685.30 active_v2 2685.30 ratio_v2 0.664
+[bench s0] dense forward_early vs active_v2 (n=128): logit max|d| 9.97e-05 exit_match 1.0000 acc_diff 0.0000
+[bench s0] DROP compiled_full: correctness failed {'vs': 'eager_full', 'logits': {'shape_ok': True, 'max_abs_diff': 0.003860950469970703, 'mean_abs_diff': 2.9682094009331195e-06, 'argmax_match_frac': 1.0, 'n_elements': 161280}, 'metrics': {'acc': 0.6779119372367859, 'easy': 0.9997209906578064, 'hard': 0.3441840410232544}, 'ref_acc': 0.6779119372367859, 'valid': False}
+[bench s0] compile info: compiled_full=ok:True/9.175s compiled_active_v2=ok:True/1.384s
+[bench s0] B1 eager_full=2.8770 eager_active=11.8603 eager_active_v2=12.7877 compiled_active_v2=12.5411 | best full eager_full=2.8770 best active eager_active=11.8603 speedup 0.243x
+[bench s0] B32 eager_full=0.2069 eager_active=0.7861 eager_active_v2=0.7802 compiled_active_v2=0.7595 | best full eager_full=0.2069 best active compiled_active_v2=0.7595 speedup 0.272x
+[bench s0] B128 eager_full=0.1565 eager_active=0.6168 eager_active_v2=0.6142 compiled_active_v2=0.6111 | best full eager_full=0.1565 best active compiled_active_v2=0.6111 speedup 0.256x
+[bench s0] done in 46.4s
+
+[bench] saved early_exit_more_big_r25_bench.json
+SUMMARY B1 seed 0 (trained): best_speedup 0.24257752032337188 (eager_active vs eager_full)
+SUMMARY B32 seed 0 (trained): best_speedup 0.27240178855818753 (compiled_active_v2 vs eager_full)
+SUMMARY B128 seed 0 (trained): best_speedup 0.25612283249997914 (compiled_active_v2 vs eager_full)

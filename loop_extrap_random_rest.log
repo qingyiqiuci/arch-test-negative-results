@@ -1,0 +1,38 @@
+device=cuda configs=['random_allk'] seeds=[1, 2]
+test rows per K: {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+=== extrap random_allk seed 1 ===
+[extrap random_allk s1] step 1/3000 loss 2.3684 elapsed 1.2s
+[extrap random_allk s1] step 300/3000 loss 1.7151 elapsed 20.4s
+[extrap random_allk s1] step 600/3000 loss 1.2748 elapsed 41.9s
+[extrap random_allk s1] step 900/3000 loss 1.0513 elapsed 63.4s
+[extrap random_allk s1] step 1200/3000 loss 0.9155 elapsed 84.3s
+[extrap random_allk s1] step 1500/3000 loss 0.7567 elapsed 105.5s
+[extrap random_allk s1] step 1800/3000 loss 0.6408 elapsed 126.6s
+[extrap random_allk s1] step 2100/3000 loss 0.5294 elapsed 147.6s
+[extrap random_allk s1] step 2400/3000 loss 0.4672 elapsed 168.6s
+[extrap random_allk s1] step 2700/3000 loss 0.3896 elapsed 189.4s
+[extrap random_allk s1] step 3000/3000 loss 0.3824 elapsed 210.6s
+[random_allk s1] saved; train_s=210.6 loss=0.3824 params=441196
+[random_allk s1] acc_std 0.325 0.653 0.566 0.586 1.000 0.915 1.000 0.953 1.000 1.000 1.000 1.000
+=== extrap random_allk seed 2 ===
+[extrap random_allk s2] step 1/3000 loss 2.3539 elapsed 0.1s
+[extrap random_allk s2] step 300/3000 loss 1.6701 elapsed 21.4s
+[extrap random_allk s2] step 600/3000 loss 0.9952 elapsed 42.4s
+[extrap random_allk s2] step 900/3000 loss 0.8258 elapsed 63.5s
+[extrap random_allk s2] step 1200/3000 loss 0.7646 elapsed 84.7s
+[extrap random_allk s2] step 1500/3000 loss 0.6561 elapsed 105.7s
+[extrap random_allk s2] step 1800/3000 loss 0.4553 elapsed 126.6s
+[extrap random_allk s2] step 2100/3000 loss 0.3480 elapsed 147.3s
+[extrap random_allk s2] step 2400/3000 loss 0.2994 elapsed 168.1s
+[extrap random_allk s2] step 2700/3000 loss 0.2735 elapsed 189.4s
+[extrap random_allk s2] step 3000/3000 loss 0.2628 elapsed 210.5s
+[random_allk s2] saved; train_s=210.5 loss=0.2628 params=441196
+[random_allk s2] acc_std 0.378 0.688 0.672 1.000 1.000 0.996 1.000 1.000 1.000 1.000 1.000 1.000
+### D4 K>10 外推 + k_emb OOD 对照（acc by readout cycle t；3 seeds 均值）
+
+| model | t=1 | t=2 | t=3 | t=4 | t=5 | t=6 | t=7 | t=8 | t=9 | t=10 | t=11 | t=12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| random_allk (std) | 0.276 | 0.517 | 0.603 | 0.841 | 0.995 | 0.970 | 1.000 | 0.979 | 0.981 | 0.997 | 1.000 | 1.000 |
+
+reproduction at trainK: {"source": "loop_more_chase_summary.json -> fixed_sweep.rows[*].acc_per_seed", "per_name": {}, "random_learned_at_K1_10": {"old_acc_per_seed": [[0.339712917804718, 0.5445544719696045, 0.9999999403953552, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.3349282145500183, 0.5346534848213196, 0.8042327761650085, 0.8900523781776428, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.35406696796417236, 0.6782178282737732, 0.5661375522613525, 0.8638743758201599, 0.9781420230865479, 1.0, 1.0, 0.9894737005233765, 0.8838383555412292, 0.9953051805496216]], "new_acc_per_seed": [[0.339712917804718, 0.5445544719696045, 0.9999999403953552, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.3349282145500183, 0.5346534848213196, 0.8042327761650085, 0.8900523781776428, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.35406696796417236, 0.6782178282737732, 0.5661375522613525, 0.8638743758201599, 0.9781420230865479, 1.0, 1.0, 0.9894737005233765, 0.8838383555412292, 0.9953051805496216]], "max_abs_diff": 0.0, "match_1e-6": true}}
+saved E:\file\ai\survive\arch_test\loop_extrap_random_runs.json E:\file\ai\survive\arch_test\loop_extrap_random_summary.json E:\file\ai\survive\arch_test\loop_extrap_random_tables.md

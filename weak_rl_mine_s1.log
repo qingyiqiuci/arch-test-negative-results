@@ -1,0 +1,13 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 38663.32it/s]
+LoRA tensors 336, params 17596416; device=cuda
+[mine:initial] 25/1074 rows, mixed=8, elapsed 178.0s
+[mine:initial] 50/1074 rows, mixed=18, elapsed 383.0s
+[mine:initial] 60/1074 rows, mixed=21, elapsed 455.9s
+mine done: {'mixed': 21, 'all_wrong': 14, 'all_right': 25, 'mined': 60, 'candidates_initial': 60, 'extended': 0}; in_train=True, mixed��test=0, 455.9s
+saved mined pool -> E:\file\ai\survive\arch_test\weak_rl_mine_s1.json
+mine_only done; mixed 21; total 457.3s

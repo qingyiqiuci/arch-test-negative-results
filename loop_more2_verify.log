@@ -1,0 +1,55 @@
+
+=== D1 (D10/p8 3 seeds x 3 variants) ===
+PASS  D1 9 runs complete
+PASS  D1 deep: curve mean matches runs
+PASS  D1 deep: curve step order
+PASS  D1 deep: final acc all 1.0
+PASS  D1 deep: FLOPs 119.81M in runs
+PASS  D1 loop_mid: curve mean matches runs
+PASS  D1 loop_mid: curve step order
+PASS  D1 loop_mid: final acc all 1.0
+PASS  D1 loop_mid: FLOPs 119.81M in runs
+PASS  D1 loop_all: curve mean matches runs
+PASS  D1 loop_all: curve step order
+PASS  D1 loop_all: final acc all 1.0
+PASS  D1 loop_all: FLOPs 119.81M in runs
+PASS  D1 equal FLOPs across all 9 runs
+PASS  D1 deep leads mean acc at steps 200/300/450/600 | {200: (0.621, 0.584, 0.602), 300: (0.851, 0.737, 0.746), 450: (0.989, 0.856, 0.957), 600: (0.995, 0.959, 0.989)}
+PASS  D1 params (deep/loop_mid/loop_all)
+PASS  D1 training peak memory loop variants < deep | {'deep': 421.5, 'loop_mid': 384.5, 'loop_all': 374.2}
+
+=== D3 (adaptive halt) ===
+PASS  D3 6 runs complete (standard/anytime x seeds 0,1,2)
+PASS  D3 standard K@K reproduces #1b baseline per seed (<=1e-6) | maxdiff=5.96e-09
+PASS  D3 standard: all criteria invalid on calB
+PASS  D3 anytime: all criteria valid on calB
+PASS  D3 primary verdict recomputed == summary | effective=True criteria=['stab']
+PASS  D3 effective criteria == ['stab']
+PASS  D3 stab per-seed strict pass count == 1/3 (honest caveat) | 1/3
+PASS  D3 secondary vs full10: all three pass (acc/loops/wall) | {'conf': True, 'stab': True, 'head': True}
+PASS  D3 timing vs_always_K consistency (conf) | 0.995
+PASS  D3 timing vs_always_K consistency (stab) | 0.879
+PASS  D3 timing vs_always_K consistency (head) | 1.010
+
+=== D5 (routing sensitivity) ===
+PASS  D5 18 runs complete (6 configs x 3 seeds)
+PASS  D5 top1_e4: gap mean matches | gap=+0.0525 pos=3/3 jac12=0.582 usage_max=0.261
+PASS  D5 e2_top1: gap mean matches | gap=+0.0121 pos=3/3 jac12=0.880 usage_max=0.505
+PASS  D5 e2_top2: gap mean matches | gap=+0.0000 pos=0/3 jac12=1.000 usage_max=1.000
+PASS  D5 e8_top2: gap mean matches | gap=+0.0791 pos=3/3 jac12=0.613 usage_max=0.262
+PASS  D5 aux0_e4: gap mean matches | gap=+0.0436 pos=3/3 jac12=0.756 usage_max=0.626
+PASS  D5 aux10_e4: gap mean matches | gap=+0.0491 pos=3/3 jac12=0.740 usage_max=0.517
+PASS  D5 baseline matches existing loop_routing_sum (gap .0523) | +0.0523
+PASS  D5 verdict.robust_direction[top1_e4] recomputed
+PASS  D5 verdict.robust_direction[e2_top1] recomputed
+PASS  D5 verdict.robust_direction[e2_top2] recomputed
+PASS  D5 verdict.robust_direction[e8_top2] recomputed
+PASS  D5 verdict.robust_direction[aux0_e4] recomputed
+PASS  D5 verdict.robust_direction[aux10_e4] recomputed
+
+=== D2 p=12/D8 pilots ===
+  loop_vs_depth_p12_pilot_summary.json: {'steps': 3000, 'd': 128, 'acc_final': 0.238, 'params': 2650668}
+  loop_vs_depth_p12_d192_summary.json: {'steps': 3000, 'd': 192, 'acc_final': 0.133, 'params': 4365100}
+
+VERIFY: 42/42 checks passed; all_checks_pass=True
+saved loop_more2_verify.json

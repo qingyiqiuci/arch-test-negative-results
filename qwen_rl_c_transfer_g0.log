@@ -1,0 +1,9 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   6%|��         | 18/290 [00:00<00:01, 170.62it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1768.30it/s]
+loaded adapter arch_test/qwen_rl_g.pt on cuda in 1.4s
+[transfer g0] svamp all 125/300 le64 121/287 in 108.3s
+[transfer g0] multiarith all 136/180 clean 127/170 overlap {'multiarith_test_intersect_mawps_train': 6, 'multiarith_test_intersect_mawps_test': 4} in 54.0s
+[transfer g0] done -> E:\file\ai\survive\arch_test\qwen_rl_c_transfer_g0.json

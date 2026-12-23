@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 372, in __getattr__
+    config = self._config[name]
+             ~~~~~~~~~~~~^^^^^^
+KeyError: 'triton.use_static_cuda_launcher'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\early_exit_more_c4_probe.py", line 234, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\file\ai\survive\arch_test\early_exit_more_c4_probe.py", line 126, in main
+    "use_static_cuda_launcher": bool(ind_cfg.triton.use_static_cuda_launcher),
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 783, in __getattr__
+    return self._config.__getattr__(self._prefix + name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 404, in __getattr__
+    raise AttributeError(f"{self.__name__}.{name} does not exist") from e
+AttributeError: torch._inductor.config.triton.use_static_cuda_launcher does not exist

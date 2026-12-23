@@ -1,0 +1,20 @@
+366 MiB, 0 %
+[start] GPU: 595 MiB, 16303 MiB, 0 %
+[s0] B1 ms/sample: token=3.5922, latent_old=4.0506, latent_direct=3.3533
+[s0] full3000 ms/sample: token=0.00499, latent_old=0.02192, latent_direct=0.01574
+[s1] B1 ms/sample: token=3.5562, latent_old=3.9999, latent_direct=3.3222
+[s1] full3000 ms/sample: token=0.00483, latent_old=0.01540, latent_direct=0.01275
+[s2] B1 ms/sample: token=3.5432, latent_old=3.9846, latent_direct=3.3177
+[s2] full3000 ms/sample: token=0.00483, latent_old=0.01539, latent_direct=0.01290
+
+=== RERUN AGGREGATE (mean��sd ms/sample) ===
+B1_ms_per_sample {'token': (3.56386, 0.02535), 'latent_old': (4.01171, 0.03454), 'latent_direct': (3.33107, 0.01942)}
+B32_ms_per_sample {'token': (0.13039, 0.02444), 'latent_old': (0.14557, 0.02875), 'latent_direct': (0.12123, 0.0225)}
+B128_ms_per_sample {'token': (0.03234, 0.00719), 'latent_old': (0.03562, 0.00741), 'latent_direct': (0.02977, 0.00641)}
+full3000_ms_per_sample {'token': (0.00488, 9e-05), 'latent_old': (0.01757, 0.00377), 'latent_direct': (0.01379, 0.00169)}
+B1_ms_per_sample: direct/old=0.830  direct/token=0.935
+B32_ms_per_sample: direct/old=0.833  direct/token=0.930
+B128_ms_per_sample: direct/old=0.836  direct/token=0.921
+full3000_ms_per_sample: direct/old=0.785  direct/token=2.825
+GPU end: 696 MiB, 16303 MiB, 46 %
+updated tiny_more_314.json under 'timing_rerun'

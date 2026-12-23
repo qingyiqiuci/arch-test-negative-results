@@ -1,0 +1,12 @@
+[08:37:59] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica | dev=cuda | R=[1, 2, 3, 4, 6, 8, 5, 7, 9, 10] seeds=[0] steps=3000 smoke=False
+[08:37:59] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 904.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 904, 16303, 0'}
+[08:37:59] MEM GATE R=1: used=0.88GB + est_peak=7.24GB + margin=0.65GB = 8.77GB <= cap 12.40GB -> True
+[08:38:00] START L0_R1_s0_replica params=24.61M R=1 eff_depth=3 d=384 heads=6 seq=512 bs=32 steps=3000 dev=cuda
+[08:38:01] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=1, step0)
+[08:38:01] [L0_R1_s0_replica] step 0/3000 loss=10.8761 lr=1.50e-05 tok/s=15122 wall=1s
+[08:38:21] [L0_R1_s0_replica] step 250/3000 loss=2.5506 lr=3.00e-03 tok/s=197969 wall=21s
+[08:38:42] [L0_R1_s0_replica] step 499 VAL loss=2.16698 | best_round_by_ce=1 ce=[2.8927] acc=[0.394098]
+[08:38:42] [L0_R1_s0_replica] step 500/3000 loss=2.1480 lr=2.92e-03 tok/s=198678 wall=41s
+[08:39:02] [L0_R1_s0_replica] step 750/3000 loss=2.0293 lr=2.75e-03 tok/s=201008 wall=61s
+[08:39:25] [L0_R1_s0_replica] step 999 VAL loss=1.90682 | best_round_by_ce=1 ce=[2.71243] acc=[0.413251]
+[08:39:25] [L0_R1_s0_replica] step 1000/3000 loss=1.9525 lr=2.49e-03 tok/s=193303 wall=85s

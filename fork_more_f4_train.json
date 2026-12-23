@@ -1,0 +1,83 @@
+[
+ {
+  "variant": "lora",
+  "R": 8,
+  "seed": 0,
+  "n_params": 1937556,
+  "branch_depths": [
+   2,
+   8,
+   4
+  ],
+  "lora_r": 16,
+  "act_classes": 4,
+  "train_seconds": 129.11604762077332,
+  "final_train_loss": 0.004374540459830314,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9926666617393494,
+   "act": 0.9909999966621399,
+   "macro": 0.9945555528004965
+  },
+  "ckpt": "fork_more_f4_ckpt_het_R8_s0.pt",
+  "depths": {
+   "speak": 2,
+   "act": 4,
+   "think": 8
+  }
+ },
+ {
+  "variant": "lora",
+  "R": 8,
+  "seed": 1,
+  "n_params": 1937556,
+  "branch_depths": [
+   2,
+   8,
+   4
+  ],
+  "lora_r": 16,
+  "act_classes": 4,
+  "train_seconds": 128.12176895141602,
+  "final_train_loss": 0.0015807708096690475,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9940000176429749,
+   "act": 0.9943333268165588,
+   "macro": 0.9961111148198446
+  },
+  "ckpt": "fork_more_f4_ckpt_het_R8_s1.pt",
+  "depths": {
+   "speak": 2,
+   "act": 4,
+   "think": 8
+  }
+ },
+ {
+  "variant": "lora",
+  "R": 8,
+  "seed": 2,
+  "n_params": 1937556,
+  "branch_depths": [
+   2,
+   8,
+   4
+  ],
+  "lora_r": 16,
+  "act_classes": 4,
+  "train_seconds": 148.49422669410706,
+  "final_train_loss": 0.010116605451330543,
+  "test_acc": {
+   "speak": 1.0,
+   "think": 0.9940000176429749,
+   "act": 0.9779999852180481,
+   "macro": 0.990666667620341
+  },
+  "ckpt": "fork_more_f4_ckpt_het_R8_s2.pt",
+  "depths": {
+   "speak": 2,
+   "act": 4,
+   "think": 8
+  }
+ }
+]

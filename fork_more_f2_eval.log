@@ -1,0 +1,109 @@
+[F2 base lora s0 r5] raw 0.0000 cal 0.0000 valopt 0.0007 gate 0.0000 | r10 raw 0.0010 cal 0.0000 gate 0.0000 | macro4 0.9999
+[F2 base lora s1 r5] raw 0.0007 cal 0.0003 valopt 0.0007 gate 0.0017 | r10 raw 0.0013 cal 0.0003 gate 0.0033 | macro4 0.9992
+[F2 base lora s2 r5] raw 0.0023 cal 0.0033 valopt 0.0033 gate 0.0033 | r10 raw 0.0023 cal 0.0037 gate 0.0067 | macro4 0.9994
+[F2 base full s0 r5] raw 0.0543 cal 0.0537 valopt 0.0577 gate 0.0650 | r10 raw 0.0817 cal 0.0783 gate 0.1300 | macro4 0.9914
+[F2 base full s1 r5] raw 0.0100 cal 0.0090 valopt 0.0090 gate 0.0133 | r10 raw 0.0163 cal 0.0173 gate 0.0267 | macro4 0.9984
+[F2 base full s2 r5] raw 0.1327 cal 0.1283 valopt 0.1313 gate 0.1600 | r10 raw 0.1853 cal 0.1750 gate 0.3027 | macro4 0.9848
+[F2 act5 lora s0 r5] cost 0.6797 cov 0.337 sel_err 0.0099 act4 0.6007 decision 0.3337 macro4 0.8659 abst_on_err 0.99 ece4 0.3116 ece5 0.6656
+[F2 act5 lora s1 r5] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.3730 decision 0.0000 macro4 0.7892 abst_on_err 1.00 ece4 0.4247 ece5 1.0000
+[F2 act5 lora s2 r5] cost 0.8337 cov 0.203 sel_err 0.0361 act4 0.6340 decision 0.1957 macro4 0.8722 abst_on_err 0.98 ece4 0.2795 ece5 0.8036
+[F2 act5 lora s0 r10] cost 0.7733 cov 0.240 sel_err 0.0056 act4 0.5877 decision 0.2387 macro4 0.8617 abst_on_err 1.00 ece4 0.2494 ece5 0.7602
+[F2 act5 lora s1 r10] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.3257 decision 0.0000 macro4 0.7741 abst_on_err 1.00 ece4 0.4484 ece5 1.0000
+[F2 act5 lora s2 r10] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.4253 decision 0.0000 macro4 0.7969 abst_on_err 1.00 ece4 0.3127 ece5 1.0000
+[F2 act5 full s0 r5] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.2697 decision 0.0000 macro4 0.7549 abst_on_err 1.00 ece4 0.2332 ece5 1.0000
+[F2 act5 full s1 r5] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.3313 decision 0.0000 macro4 0.7770 abst_on_err 1.00 ece4 0.1894 ece5 1.0000
+[F2 act5 full s2 r5] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.2567 decision 0.0000 macro4 0.7516 abst_on_err 1.00 ece4 0.1779 ece5 1.0000
+[F2 act5 full s0 r10] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.2707 decision 0.0000 macro4 0.7534 abst_on_err 1.00 ece4 0.2830 ece5 1.0000
+[F2 act5 full s1 r10] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.3100 decision 0.0000 macro4 0.7689 abst_on_err 1.00 ece4 0.2365 ece5 1.0000
+[F2 act5 full s2 r10] cost 1.0000 cov 0.000 sel_err 0.0000 act4 0.2507 decision 0.0000 macro4 0.7498 abst_on_err 1.00 ece4 0.2177 ece5 1.0000
+saved fork_more_f2.json
+{
+ "lora": {
+  "r5": {
+   "baselines": {
+    "always_act": 0.0016666667070239782,
+    "raw_bayes": 0.0009999999698872368,
+    "cal_bayes": 0.0012222222479370732,
+    "val_opt_cal": 0.0015555555777003367,
+    "frozen_gate": 0.0016666667070239782,
+    "e2e_gate": 0.0011111111380159855
+   },
+   "best_baseline_name": "raw_bayes",
+   "best_baseline_cost": 0.0009999999698872368,
+   "act5_cost_mean": 0.8377777735392252,
+   "act5_cost_sd": 0.16020624658961669,
+   "abs_diff": -0.836777773569338,
+   "rel_diff": -836.7777987670297,
+   "macro4_4class": 0.9995185269249811,
+   "macro4_act5": 0.8424444430404239,
+   "speak_act5": 1.0,
+   "macro_ok": false,
+   "verdict": "negative"
+  },
+  "r10": {
+   "baselines": {
+    "always_act": 0.0033333334140479565,
+    "raw_bayes": 0.0015555555388952296,
+    "cal_bayes": 0.0013333332996505003,
+    "val_opt_cal": 0.0026666667157163224,
+    "frozen_gate": 0.0033333334140479565,
+    "e2e_gate": 0.002222222276031971
+   },
+   "best_baseline_name": "cal_bayes",
+   "best_baseline_cost": 0.0013333332996505003,
+   "act5_cost_mean": 0.9244444370269775,
+   "act5_cost_sd": 0.13086607386374471,
+   "abs_diff": -0.9231111037273271,
+   "rel_diff": -692.3333452853067,
+   "macro4_4class": 0.9995185269249811,
+   "macro4_act5": 0.8108888930744595,
+   "speak_act5": 1.0,
+   "macro_ok": false,
+   "verdict": "negative"
+  }
+ },
+ "full": {
+  "r5": {
+   "baselines": {
+    "always_act": 0.07944444256524245,
+    "raw_bayes": 0.06566666501263778,
+    "cal_bayes": 0.06366666530569394,
+    "val_opt_cal": 0.06600000088413556,
+    "frozen_gate": 0.07944444256524245,
+    "e2e_gate": 0.07722222122053306
+   },
+   "best_baseline_name": "cal_bayes",
+   "best_baseline_cost": 0.06366666530569394,
+   "act5_cost_mean": 1.0,
+   "act5_cost_sd": 0.0,
+   "abs_diff": -0.936333334694306,
+   "rel_diff": -14.706806618479613,
+   "macro4_4class": 0.9915555583106147,
+   "macro4_act5": 0.7611481547355652,
+   "speak_act5": 1.0,
+   "macro_ok": false,
+   "verdict": "negative"
+  },
+  "r10": {
+   "baselines": {
+    "always_act": 0.1588888851304849,
+    "raw_bayes": 0.09444444129864375,
+    "cal_bayes": 0.09022222086787224,
+    "val_opt_cal": 0.09188889029125373,
+    "frozen_gate": 0.15311110888918242,
+    "e2e_gate": 0.15000000223517418
+   },
+   "best_baseline_name": "cal_bayes",
+   "best_baseline_cost": 0.09022222086787224,
+   "act5_cost_mean": 1.0,
+   "act5_cost_sd": 0.0,
+   "abs_diff": -0.9097777791321278,
+   "rel_diff": -10.083744008745587,
+   "macro4_4class": 0.9915555583106147,
+   "macro4_act5": 0.7573703659905328,
+   "speak_act5": 1.0,
+   "macro_ok": false,
+   "verdict": "negative"
+  }
+ }
+}

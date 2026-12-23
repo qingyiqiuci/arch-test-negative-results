@@ -1,0 +1,26 @@
+[seqlvl] device=NVIDIA GeForce RTX 5080; alloc used before start: 0.0 MiB
+
+===== 5-06 analyze seed 0: E:\file\ai\survive\arch_test\exit_scaled_s0.pt =====
+[s0] mean_conf: tau*=0.681720 val acc 0.99503 avgL 1.984 | test acc 0.99653 (loss +0.347pp) easy 1.0000 hard 0.9929 avgL 1.989 exit_counts [22, 1978, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00097 | online exit_match 0.9965000152587891 logits_diff 15.334209442138672
+[s0] min_conf: tau*=0.218462 val acc 0.99504 avgL 1.986 | test acc 0.99675 (loss +0.325pp) easy 1.0000 hard 0.9934 avgL 1.991 exit_counts [18, 1982, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00090
+[s0] margin_mean: tau*=0.592185 val acc 0.99501 avgL 1.984 | test acc 0.99683 (loss +0.317pp) easy 1.0000 hard 0.9935 avgL 1.990 exit_counts [20, 1980, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00096
+[s0] last_conf: tau*=0.999955 val acc 0.99517 avgL 2.494 | test acc 0.99395 (loss +0.605pp) easy 1.0000 hard 0.9877 avgL 2.510 exit_counts [33, 1496, 119, 225, 71, 10, 44, 2, 0, 0] | ECE 0.00097
+
+===== 5-06 analyze seed 1: E:\file\ai\survive\arch_test\exit_scaled_s1.pt =====
+[s1] mean_conf: tau*=0.975531 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573 | online exit_match 1.0 logits_diff 1.71661376953125e-05
+[s1] min_conf: tau*=0.452421 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573
+[s1] margin_mean: tau*=0.956974 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573
+[s1] last_conf: tau*=0.921268 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573
+
+===== 5-06 analyze seed 2: E:\file\ai\survive\arch_test\exit_scaled_s2.pt =====
+[s2] mean_conf: tau*=0.992994 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.001 exit_counts [1998, 2, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206 | online exit_match 1.0 logits_diff 1.621246337890625e-05
+[s2] min_conf: tau*=0.732133 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.000 exit_counts [1999, 1, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206
+[s2] margin_mean: tau*=0.987015 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.001 exit_counts [1998, 2, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206
+[s2] last_conf: tau*=0.993796 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.002 exit_counts [1997, 3, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206
+
+[pooled] tau* / val acc / val avgL / test acc / test avgL / loss pp / ECE raw / ECE(Tval):
+  mean_conf: tau*=0.669243 val 0.99504/1.318 test 0.99522/1.319 loss +0.478pp ECE 0.00302/0.00027
+  min_conf: tau*=0.216752 val 0.99504/1.319 test 0.99611/1.323 loss +0.389pp ECE 0.00300/0.00025
+  margin_mean: tau*=0.575503 val 0.99504/1.318 test 0.99521/1.319 loss +0.479pp ECE 0.00302/0.00027
+  last_conf: tau*=0.999951 val 0.99501/1.834 test 0.99423/1.833 loss +0.577pp ECE 0.00185/0.00035
+[seqlvl] analysis saved to early_exit_seqlvl.json

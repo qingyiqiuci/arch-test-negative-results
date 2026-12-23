@@ -1,0 +1,42 @@
+device=cpu configs=['fixed3', 'fixed6', 'fixed9', 'random_learned', 'random_sin', 'random_allk'] seeds=[0]
+test rows per K: {1: 11, 2: 17, 3: 9, 4: 14, 5: 9, 6: 8, 7: 13, 8: 16, 9: 14, 10: 9, 11: 13, 12: 11}
+=== extrap fixed3 seed 0 ===
+[extrap fixed3 s0] step 1/1 loss 2.3766 elapsed 0.1s
+[fixed3 s0] saved; train_s=0.1 loss=2.3766 params=10100
+[fixed3 s0] acc_std 0.000 0.118 0.222 0.000 0.000 0.000 0.154 0.125 0.000 0.222 0.077 0.091 | kembctrl 0.000 0.118 0.222 0.000 0.222 0.125 0.154 0.188 0.286 0.111 0.154 0.091
+=== extrap fixed6 seed 0 ===
+[extrap fixed6 s0] step 1/1 loss 2.1168 elapsed 0.1s
+[fixed6 s0] saved; train_s=0.1 loss=2.1168 params=10100
+[fixed6 s0] acc_std 0.000 0.118 0.222 0.071 0.000 0.000 0.154 0.125 0.000 0.222 0.077 0.091 | kembctrl 0.000 0.059 0.000 0.071 0.000 0.000 0.154 0.125 0.000 0.222 0.077 0.091
+=== extrap fixed9 seed 0 ===
+[extrap fixed9 s0] step 1/1 loss 2.1071 elapsed 0.1s
+[fixed9 s0] saved; train_s=0.1 loss=2.1071 params=10100
+[fixed9 s0] acc_std 0.000 0.118 0.222 0.000 0.000 0.125 0.154 0.125 0.143 0.222 0.077 0.000 | kembctrl 0.273 0.059 0.222 0.143 0.111 0.375 0.077 0.000 0.143 0.333 0.000 0.091
+=== extrap random_learned seed 0 ===
+[extrap random_learned s0] step 1/1 loss 2.1692 elapsed 0.1s
+[random_learned s0] saved; train_s=0.1 loss=2.1692 params=10100
+[random_learned s0] acc_std 0.000 0.118 0.222 0.000 0.000 0.125 0.154 0.125 0.000 0.222 0.077 0.091
+=== extrap random_sin seed 0 ===
+[extrap random_sin s0] step 1/1 loss 2.1895 elapsed 0.1s
+[random_sin s0] saved; train_s=0.1 loss=2.1895 params=10388
+[random_sin s0] acc_std 0.000 0.059 0.000 0.000 0.222 0.000 0.154 0.125 0.000 0.222 0.077 0.091
+=== extrap random_allk seed 0 ===
+[extrap random_allk s0] step 1/1 loss 2.2099 elapsed 0.1s
+[random_allk s0] saved; train_s=0.1 loss=2.2099 params=10100
+[random_allk s0] acc_std 0.000 0.118 0.222 0.000 0.000 0.125 0.154 0.125 0.000 0.222 0.077 0.091
+### D4 K>10 外推 + k_emb OOD 对照（acc by readout cycle t；3 seeds 均值）
+
+| model | t=1 | t=2 | t=3 | t=4 | t=5 | t=6 | t=7 | t=8 | t=9 | t=10 | t=11 | t=12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fixed3 (std) | 0.000 | 0.118 | 0.222 | 0.000 | 0.000 | 0.000 | 0.154 | 0.125 | 0.000 | 0.222 | 0.077 | 0.091 |
+| fixed3 (kemb=trainK) | 0.000 | 0.118 | 0.222 | 0.000 | 0.222 | 0.125 | 0.154 | 0.188 | 0.286 | 0.111 | 0.154 | 0.091 |
+| fixed6 (std) | 0.000 | 0.118 | 0.222 | 0.071 | 0.000 | 0.000 | 0.154 | 0.125 | 0.000 | 0.222 | 0.077 | 0.091 |
+| fixed6 (kemb=trainK) | 0.000 | 0.059 | 0.000 | 0.071 | 0.000 | 0.000 | 0.154 | 0.125 | 0.000 | 0.222 | 0.077 | 0.091 |
+| fixed9 (std) | 0.000 | 0.118 | 0.222 | 0.000 | 0.000 | 0.125 | 0.154 | 0.125 | 0.143 | 0.222 | 0.077 | 0.000 |
+| fixed9 (kemb=trainK) | 0.273 | 0.059 | 0.222 | 0.143 | 0.111 | 0.375 | 0.077 | 0.000 | 0.143 | 0.333 | 0.000 | 0.091 |
+| random_learned (std) | 0.000 | 0.118 | 0.222 | 0.000 | 0.000 | 0.125 | 0.154 | 0.125 | 0.000 | 0.222 | 0.077 | 0.091 |
+| random_sin (std) | 0.000 | 0.059 | 0.000 | 0.000 | 0.222 | 0.000 | 0.154 | 0.125 | 0.000 | 0.222 | 0.077 | 0.091 |
+| random_allk (std) | 0.000 | 0.118 | 0.222 | 0.000 | 0.000 | 0.125 | 0.154 | 0.125 | 0.000 | 0.222 | 0.077 | 0.091 |
+
+reproduction at trainK: {"source": "loop_more_chase_summary.json -> fixed_sweep.rows[*].acc_per_seed", "per_name": {"fixed3": {"old_acc_at_trainK": [0.6137565970420837, 0.6455026268959045, 0.6402116417884827], "new_acc_at_trainK": [0.2222222238779068], "max_abs_diff": null, "match_1e-6": false}, "fixed6": {"old_acc_at_trainK": [0.6367713212966919, 0.5560538172721863, 0.5784753561019897], "new_acc_at_trainK": [0.0], "max_abs_diff": null, "match_1e-6": false}, "fixed9": {"old_acc_at_trainK": [1.0, 0.7020202279090881, 0.9747474789619446], "new_acc_at_trainK": [0.1428571492433548], "max_abs_diff": null, "match_1e-6": false}}}
+saved E:\file\ai\survive\arch_test\loop_more_smoke\extrap_smoke_runs.json E:\file\ai\survive\arch_test\loop_more_smoke\extrap_smoke_summary.json E:\file\ai\survive\arch_test\loop_more_smoke\extrap_smoke_tables.md

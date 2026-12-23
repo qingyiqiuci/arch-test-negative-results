@@ -1,0 +1,42 @@
+[more] device=NVIDIA GeForce RTX 5080 alloc_before=0MiB
+
+===== item 1: difficulty stratification / slowest-token / hard-fraction resampling =====
+[s0] primary acc 0.99653 loss +0.347pp avgL 1.989 | token active acc 0.99964 avgL 1.462 | oracle token 1.352 seq-oracle 2.000 | k0_hard mean 19.35 exit0 k0 17.363636363636363 exit1 k0 19.372598584428715 | hardmc tau 0.3523 loss +0.347pp avgL 1.989 | 2.19s
+   strata: all: n=2000 k0=19.4 seqAcc=0.9965 avgL=1.99 exit0=22 | hardest_top25_k0_hard: n=500 k0=22.2 seqAcc=1.0000 avgL=2.00 exit0=0 | hardest_top50_k0_hard: n=1000 k0=21.2 seqAcc=0.9981 avgL=2.00 exit0=5 | easiest_top25_k0_hard: n=500 k0=16.3 seqAcc=0.9919 avgL=1.97 exit0=14 | hardest_top25_e0_all: n=500 k0=22.2 seqAcc=1.0000 avgL=2.00 exit0=0 | hardest_top50_e0_all: n=1000 k0=21.2 seqAcc=0.9981 avgL=2.00 exit0=5 | layer0_has_error: n=2000 k0=19.4 seqAcc=0.9965 avgL=1.99 exit0=22 | exit_layer0: n=22 k0=17.4 seqAcc=0.6843 avgL=1.00 exit0=22 | exit_layer1: n=1978 k0=19.4 seqAcc=1.0000 avgL=2.00 exit0=0
+   reweight rows (rho: avgL/acc/loss): 0.00:1.00/1.0000/+0.000 0.20:1.93/0.9950/+0.497 0.35:1.96/0.9947/+0.528 0.49:1.98/0.9950/+0.504 0.60:1.98/0.9953/+0.467 0.75:1.99/0.9949/+0.505 0.90:1.99/0.9951/+0.486 1.00:1.99/0.9938/+0.623
+[s1] primary acc 0.99979 loss +0.021pp avgL 1.000 | token active acc 0.99984 avgL 1.000 | oracle token 1.000 seq-oracle 1.012 | k0_hard mean 0.01 exit0 k0 0.0105 exit1 k0 None | hardmc tau 0.9715 loss +0.020pp avgL 1.000 | 1.36s
+   strata: all: n=2000 k0=0.0 seqAcc=0.9998 avgL=1.00 exit0=2000 | hardest_top25_k0_hard: n=500 k0=0.0 seqAcc=0.9992 avgL=1.00 exit0=500 | hardest_top50_k0_hard: n=1000 k0=0.0 seqAcc=0.9996 avgL=1.00 exit0=1000 | easiest_top25_k0_hard: n=500 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=500 | hardest_top25_e0_all: n=500 k0=0.0 seqAcc=0.9992 avgL=1.00 exit0=500 | hardest_top50_e0_all: n=1000 k0=0.0 seqAcc=0.9996 avgL=1.00 exit0=1000 | layer0_all_correct: n=1977 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=1977 | layer0_has_error: n=23 k0=0.9 seqAcc=0.9818 avgL=1.00 exit0=23 | exit_layer0: n=2000 k0=0.0 seqAcc=0.9998 avgL=1.00 exit0=2000
+   reweight rows (rho: avgL/acc/loss): 0.00:1.00/1.0000/+0.003 0.20:1.00/0.9999/+0.011 0.35:1.00/0.9998/+0.017 0.49:1.00/0.9998/+0.018 0.60:1.00/0.9998/+0.024 0.75:1.00/0.9997/+0.029 0.90:1.00/0.9996/+0.037 1.00:1.00/0.9996/+0.040
+[s2] primary acc 1.00000 loss +0.000pp avgL 1.001 | token active acc 1.00000 avgL 1.000 | oracle token 1.000 seq-oracle 1.000 | k0_hard mean 0.00 exit0 k0 0.0 exit1 k0 0.0 | hardmc tau 0.9875 loss +0.000pp avgL 1.002 | 1.67s
+   strata: all: n=2000 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=1998 | hardest_top25_k0_hard: n=500 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=498 | hardest_top50_k0_hard: n=1000 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=998 | easiest_top25_k0_hard: n=500 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=500 | hardest_top25_e0_all: n=500 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=498 | hardest_top50_e0_all: n=1000 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=998 | layer0_all_correct: n=2000 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=1998 | exit_layer0: n=1998 k0=0.0 seqAcc=1.0000 avgL=1.00 exit0=1998 | exit_layer1: n=2 k0=0.0 seqAcc=1.0000 avgL=2.00 exit0=0
+   reweight rows (rho: avgL/acc/loss): 0.00:1.00/1.0000/+0.000 0.20:1.00/1.0000/+0.000 0.35:1.00/1.0000/+0.000 0.49:1.00/1.0000/+0.000 0.60:1.00/1.0000/+0.000 0.75:1.00/1.0000/+0.000 0.90:1.00/1.0000/+0.000 1.00:1.00/1.0000/+0.000
+
+===== item 2: OOD / alternate test seeds (fixed val tau*) =====
+[s0] OOD seed 999: full acc 1.00000 hard 1.0000 | seq acc 0.99598 loss +0.402pp avgL 1.987 exit [26, 1974, 0] | ECE full raw 0.00006 seq raw 0.00103 seq valT 0.00041 | token acc 0.99954 avgL 1.462 | online match 1.0000 diff 0.00e+00
+[s0] OOD seed 777: full acc 1.00000 hard 1.0000 | seq acc 0.99589 loss +0.411pp avgL 1.987 exit [26, 1974, 0] | ECE full raw 0.00006 seq raw 0.00106 seq valT 0.00048 | token acc 0.99963 avgL 1.463 | online match 1.0000 diff 0.00e+00
+[s1] OOD seed 999: full acc 1.00000 hard 1.0000 | seq acc 0.99987 loss +0.013pp avgL 1.000 exit [2000, 0, 0] | ECE full raw 0.00005 seq raw 0.00573 seq valT 0.00009 | token acc 0.99987 avgL 1.000 | online match 1.0000 diff 0.00e+00
+[s1] OOD seed 777: full acc 1.00000 hard 1.0000 | seq acc 0.99975 loss +0.025pp avgL 1.000 exit [2000, 0, 0] | ECE full raw 0.00005 seq raw 0.00570 seq valT 0.00008 | token acc 0.99976 avgL 1.000 | online match 1.0000 diff 0.00e+00
+[s2] OOD seed 999: full acc 1.00000 hard 1.0000 | seq acc 1.00000 loss +0.000pp avgL 1.001 exit [1998, 2, 0] | ECE full raw 0.00005 seq raw 0.00206 seq valT 0.00000 | token acc 1.00000 avgL 1.000 | online match 1.0000 diff 4.77e-06
+[s2] OOD seed 777: full acc 1.00000 hard 1.0000 | seq acc 1.00000 loss +0.000pp avgL 1.000 exit [2000, 0, 0] | ECE full raw 0.00005 seq raw 0.00204 seq valT 0.00000 | token acc 1.00000 avgL 1.000 | online match 1.0000 diff 0.00e+00
+
+===== item 3: zero-shot T / length change =====
+[T=80] not runnable: pos_emb=66, input_len=79; CPU probe rc=1: IndexError: index out of range in self
+[T=32 s0] tau 0.65454 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 0.99539 loss +0.461pp avgL 1.988 exit [25, 1975, 0, 0] | ECE raw 0.00139 valT 0.00071 | T64tau acc 0.99911 avgL 1.998
+[T=32 s1] tau 0.94397 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 0.99952 loss +0.048pp avgL 1.000 exit [2000, 0, 0, 0] | ECE raw 0.01035 valT 0.00014 | T64tau acc 0.99980 avgL 1.022
+[T=32 s2] tau 0.98452 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 1.00000 loss +0.000pp avgL 1.000 exit [2000, 0, 0, 0] | ECE raw 0.00257 valT 0.00000 | T64tau acc 1.00000 avgL 1.012
+[T=48 s0] tau 0.67023 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 0.99672 loss +0.328pp avgL 1.991 exit [18, 1982, 0, 0] | ECE raw 0.00119 valT 0.00058 | T64tau acc 0.99868 avgL 1.996
+[T=48 s1] tau 0.96625 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 0.99971 loss +0.029pp avgL 1.000 exit [2000, 0, 0, 0] | ECE raw 0.00729 valT 0.00009 | T64tau acc 0.99971 avgL 1.000
+[T=48 s2] tau 0.99054 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 1.00000 loss +0.000pp avgL 1.000 exit [2000, 0, 0, 0] | ECE raw 0.00227 valT 0.00000 | T64tau acc 1.00000 avgL 1.000
+[T=64 s0] tau 0.68172 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 0.99653 loss +0.347pp avgL 1.989 exit [22, 1978, 0, 0] | ECE raw 0.00097 valT 0.00041 | T64tau acc 0.99653 avgL 1.989
+[T=64 s1] tau 0.97553 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 0.99979 loss +0.021pp avgL 1.000 exit [2000, 0, 0, 0] | ECE raw 0.00573 valT 0.00005 | T64tau acc 0.99979 avgL 1.000
+[T=64 s2] tau 0.99299 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 1.00000 loss +0.000pp avgL 1.001 exit [1998, 2, 0, 0] | ECE raw 0.00206 valT 0.00000 | T64tau acc 1.00000 avgL 1.001
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\early_exit_seqlvl_more.py", line 933, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\file\ai\survive\arch_test\early_exit_seqlvl_more.py", line 917, in main
+    analyze_length(paths, labels, args, device, base5, out, save)
+  File "E:\file\ai\survive\arch_test\early_exit_seqlvl_more.py", line 649, in analyze_length
+    "full_easy_trained": float(et[L - 1][:, mtr].mean()),
+                               ~~~~~~~~~^^^^^^^^
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed

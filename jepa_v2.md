@@ -4,6 +4,8 @@
 > 任务：合成查表（8 项 key→value 表 + query + SEP = 18 tokens）；固定 4 层 causal Transformer 主干（d=128，4 heads，d_ff=256，+CLS）；压缩比 c=6（M=3）与 c=9（M=2）；3 seeds。  
 > 性质：toy proxy；JEPA-v2 是**受控代理**（EMA target + 多块 mask + 更深 predictor），不是完整 I-JEPA / 真实 teacher / 多模态前端；不宣称 AGI。  
 > 本轮只新建文件：`jepa_v2.py`、`jepa_cost.py`、`jepa_v2.md` 及 `jepa_v2_*` / `jepa_cost*` 产物；未修改任何已有文件。
+>
+> **Round-25 扩展（2026-12-23）见 [`jepa_v3.md`](jepa_v3.md)**：perceiver3 深度、原 perceiver 同脚本复现、values4/predictor/pre 步数归因、JEPA c9、3-hop 原 perceiver 与 4800 步延长、纯训练峰值显存修正（`jepa_mem.py`）、成本摊销。本文件 §4–§5 的 33-run 核心结论不变。
 
 ---
 
@@ -314,7 +316,7 @@ python arch_test\jepa_v2.py --part hard --settings perceiver:6 --seeds 0,1,2 --s
 | `sup_short` | 1800 | 5.969 T | .9986 ± .0014 | .9990/.9997/.9970 | .0051 | — | 50.3/51.7/50.8 |
 | `sup_long`（Part A） | 3600 | 11.937 T | **1.0000 ± .0000** | 1.0000/1.0000/1.0000 | .0002 | — | 50.9/50.4/64.1 |
 | `sup_matched`（FLOPs 对齐） | **4887** | **16.205 T** | .9973 ± .0046 | 1.0000/1.0000/.9920 | .0089 | — | 158.2/186.3/179.6 |
-| **`jepa_ft`**（3000 pre + 1800 ft） | 4800 | **16.205 T** | **.9989 ± .0019** | 1.0000/.9967/1.0000 | .0049 | .3101/.3232/.3081（.3140±.0082） | 315.8/82.8/111.5 |
+| **`jepa_ft`**（3000 pre + 1800 ft） | 4800 | **16.205 T** | **.9989 ± .0019** | 1.0000/.9967/1.0000 | .0049 | .3101/.3232/.3081（.3138±.0082） | 315.8/82.8/111.5 |
 | **`jepa_frozen`**（3000 pre + 1800 冻结 ft） | 4800 | ≤16.205 T（上界；冻结前端反向更少，未单测） | **.8231 ± .0871** | .9223/.7590/.7880 | .5142 | 同 seed 的 pre MSE | 103.4/112.9/122.2 |
 
 - 参数：model 932,488；`jepa_ft`/`jepa_frozen` 另有 predictor 282,880（推理时丢弃）；`jepa_frozen` 下游 trainable params **530,696**（56.9%），其余冻结。

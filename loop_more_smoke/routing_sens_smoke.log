@@ -1,0 +1,27 @@
+device=cpu configs=['top1_e4', 'e2_top2'] seeds=[0]
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 0 ===
+[routing_more s0] step 1/2 loss 1.9095 lr 1.50e-03 elapsed 0.0s
+[top1_e4 s0] saved; train_s=0.1 loss=1.9231 params=9378
+[top1_e4 s0] natural A510 0.1900 forced A510 0.2183 gap -0.0283 jac12 0.990 usage_max 0.432
+=== routing_sens e2_top2 (E=2 topk=2 aux=0.02) seed 0 ===
+[routing_more s0] step 1/2 loss 1.8505 lr 1.50e-03 elapsed 0.0s
+[e2_top2 s0] saved; train_s=0.1 loss=1.8349 params=6144
+[e2_top2 s0] natural A510 0.2000 forced A510 0.2000 gap +0.0000 jac12 1.000 usage_max 1.000
+### D5 routing sensitivity（train A_{5..10}；3 seeds 均值±sd）
+
+| config | E | topk | aux | natural A510 | forced A510 | gap | gap per seed (pos) | Jaccard 1→2 | usage max | params |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| base_e4_top2_aux02 | 4 | 2 | .02 | 1.0000±0.0000 | 0.9477±0.0078 | +0.0523±0.0078 | [0.0585, 0.0548, 0.0435] (3/3) | 0.748 | 0.510 | 549967 |
+| top1_e4 | 4 | 1 | 0.02 | 0.1900±0.0000 | 0.2183±0.0000 | -0.0283±0.0000 | [-0.0283] (0/1) | 0.990 | 0.432 | 9378 |
+| e2_top2 | 2 | 2 | 0.02 | 0.2000±0.0000 | 0.2000±0.0000 | +0.0000±0.0000 | [0.0] (0/1) | 1.000 | 1.000 | 6144 |
+
+natural acc by K (mean):
+
+| config | K=1 | K=2 | K=3 | K=4 | K=5 | K=6 | K=7 | K=8 | K=9 | K=10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 0.175 | 0.606 | 0.941 | 0.999 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| top1_e4 | 0.120 | 0.100 | 0.140 | 0.170 | 0.170 | 0.170 | 0.170 | 0.180 | 0.240 | 0.210 |
+| e2_top2 | 0.180 | 0.200 | 0.200 | 0.200 | 0.200 | 0.200 | 0.200 | 0.200 | 0.200 | 0.200 |
+
+verdict: {"robust_direction": {"top1_e4": false, "e2_top2": false, "base_e4_top2_aux02": true}, "collapsed": ["e2_top2"], "all_new_robust": false}
+saved E:\file\ai\survive\arch_test\loop_more_smoke\routing_sens_smoke_runs.json E:\file\ai\survive\arch_test\loop_more_smoke\routing_sens_smoke_summary.json E:\file\ai\survive\arch_test\loop_more_smoke\routing_sens_smoke_tables.md

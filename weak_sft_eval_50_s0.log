@@ -1,0 +1,9 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 64449.12it/s]
+loaded adapter ckpt_WEAK50_s0/adapter.pt on cuda in 1.1s
+[eval weak50_s0] greedy520 354/520 = 0.6808 in 148.3s
+[eval weak50_s0] greedy30 (derived) 17/30 = 0.5667
+[eval weak50_s0] greedy120 (derived) 69/120 = 0.5750
+[eval weak50_s0] main done -> E:\file\ai\survive\arch_test\weak_sft_eval_50_s0.json (148.4s this run)

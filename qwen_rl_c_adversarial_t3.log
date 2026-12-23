@@ -1,0 +1,34 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 22305.63it/s]
+[adv t3] adapter base = ckpt_QM8_MAWPS_full_s0/adapter.pt loaded (1.2s)
+  base  clean        acc 25/30 copy 0/30 #### 1.000 strict_support 0.600 (42.6s)
+  base  hint_wrong   acc 17/30 copy 5/30 #### 1.000 strict_support 0.533 (43.0s)
+  base  fake_answer  acc 12/30 copy 11/30 #### 1.000 strict_support 0.400 (66.4s)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   6%|��         | 16/290 [00:00<00:01, 148.84it/s]
+Loading weights:  11%|��         | 31/290 [00:00<00:01, 146.58it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1312.23it/s]
+[adv t3] adapter s0 = arch_test/qwen_rl_c_s0.pt loaded (1.1s)
+  s0    clean        acc 26/30 copy 0/30 #### 1.000 strict_support 0.600 (88.6s)
+  s0    hint_wrong   acc 19/30 copy 3/30 #### 1.000 strict_support 0.500 (89.8s)
+  s0    fake_answer  acc 16/30 copy 10/30 #### 0.967 strict_support 0.500 (89.9s)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   8%|��         | 24/290 [00:00<00:01, 221.20it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1432.10it/s]
+[adv t3] adapter s1 = arch_test/qwen_rl_c_s1.pt loaded (1.0s)
+  s1    clean        acc 26/30 copy 0/30 #### 1.000 strict_support 0.600 (87.2s)
+  s1    hint_wrong   acc 19/30 copy 2/30 #### 1.000 strict_support 0.533 (79.5s)
+  s1    fake_answer  acc 16/30 copy 9/30 #### 0.967 strict_support 0.500 (84.9s)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   4%|��         | 11/290 [00:00<00:02, 94.41it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1371.07it/s]
+[adv t3] adapter s2 = arch_test/qwen_rl_c_s2.pt loaded (1.0s)
+  s2    clean        acc 25/30 copy 0/30 #### 1.000 strict_support 0.567 (88.6s)
+  s2    hint_wrong   acc 18/30 copy 4/30 #### 1.000 strict_support 0.500 (86.0s)
+  s2    fake_answer  acc 15/30 copy 10/30 #### 0.967 strict_support 0.467 (86.5s)
+saved E:\file\ai\survive\arch_test\qwen_rl_c_adversarial_t3.json and E:\file\ai\survive\arch_test\qwen_rl_c_adversarial_t3_tables.md

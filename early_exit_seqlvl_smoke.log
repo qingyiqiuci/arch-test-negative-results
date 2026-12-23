@@ -1,0 +1,13 @@
+
+===== 5-06 analyze seed 0: exit_scaled_s0.pt =====
+[s0] mean_conf: tau*=0.998899 val acc 1.00000 avgL 2.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 2.167 exit_counts [0, 20, 4, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00063 | online exit_match 1.0 logits_diff 3.814697265625e-06
+[s0] min_conf: tau*=0.982761 val acc 1.00000 avgL 2.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 2.292 exit_counts [0, 19, 4, 0, 1, 0, 0, 0, 0, 0] | ECE 0.00058
+[s0] margin_mean: tau*=0.997916 val acc 1.00000 avgL 2.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 2.167 exit_counts [0, 20, 4, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00063
+[s0] last_conf: tau*=0.999957 val acc 1.00000 avgL 2.375 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 2.917 exit_counts [0, 14, 1, 6, 3, 0, 0, 0, 0, 0] | ECE 0.00052
+
+[pooled] tau* / val acc / val avgL / test acc / test avgL / loss pp / ECE raw / ECE(Tval):
+  mean_conf: tau*=0.998899 val 1.00000/2.000 test 1.00000/2.167 loss +0.000pp ECE 0.00063/0.00000
+  min_conf: tau*=0.982761 val 1.00000/2.000 test 1.00000/2.292 loss +0.000pp ECE 0.00058/0.00000
+  margin_mean: tau*=0.997916 val 1.00000/2.000 test 1.00000/2.167 loss +0.000pp ECE 0.00063/0.00000
+  last_conf: tau*=0.999957 val 1.00000/2.375 test 1.00000/2.917 loss +0.000pp ECE 0.00052/0.00000
+[seqlvl] analysis saved to early_exit_seqlvl_smoke.json

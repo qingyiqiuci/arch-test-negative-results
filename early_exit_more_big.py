@@ -63,6 +63,12 @@ def quality_status(full_acc):
     return "not_converged"
 
 
+def ckpt_path_for(tag, seed):
+    """Round-25 optional tag: '' keeps exit_big_s{seed}.pt; 'r25' -> exit_big_r25_s{seed}.pt."""
+    tag = (tag or "").strip()
+    return os.path.join(HERE, f"exit_big_{tag}_s{seed}.pt") if tag else os.path.join(HERE, f"exit_big_s{seed}.pt")
+
+
 @torch.no_grad()
 def evaluate_model(model, Xte, types, args, thresholds, device):
     """Per-layer full-depth acc + active_v2 proj metrics at each threshold (same eval positions as #5d)."""
@@ -199,7 +205,7 @@ def train_one(args, seed, device):
         rec["quality_status"] = "not_trained"
         return rec, None
     model.eval()
-    ckpt_path = os.path.join(HERE, f"exit_big_s{seed}.pt")
+    ckpt_path = ckpt_path_for(getattr(args, "ckpt_tag", ""), seed)
     torch.save({"state_dict": model.state_dict(), "config": cfg, "seed": seed,
                 "train_record": {k: v for k, v in rec.items() if k != "train_loss_trace"},
                 "created": now_iso()}, ckpt_path)
@@ -230,7 +236,7 @@ def run_train(args, device):
     seeds = [int(x) for x in args.seeds.split(",")]
     skipped = []
     for idx, seed in enumerate(seeds):
-        ckpt_path = os.path.join(HERE, f"exit_big_s{seed}.pt")
+        ckpt_path = ckpt_path_for(getattr(args, "ckpt_tag", ""), seed)
         old = next((r for r in runs if r.get("seed") == seed), None)
         if (old is not None and old.get("status") == "completed" and args.resume
                 and os.path.exists(ckpt_path)):
@@ -337,7 +343,7 @@ def run_bench(args, device):
     N = Xte.shape[0]
     Xin = Xte[:, :-1].contiguous()
     seeds = [int(x) for x in args.seeds.split(",")]
-    ckpts = {s: os.path.join(HERE, f"exit_big_s{s}.pt") for s in seeds}
+    ckpts = {s: ckpt_path_for(getattr(args, "ckpt_tag", ""), s) for s in seeds}
     if args.weights == "auto":
         use_seeds = [s for s in seeds if os.path.exists(ckpts[s])]
         if not use_seeds:
@@ -666,6 +672,7 @@ def main():
     ap.add_argument("--auto_second_seed", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--second_seed_limit_seconds", type=float, default=300.0)
     ap.add_argument("--reuse_ckpt", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--ckpt_tag", default="", help="optional tag for checkpoints: 'r25' -> exit_big_r25_s{seed}.pt; empty = exit_big_s{seed}.pt")
     ap.add_argument("--overwrite_ckpt", action="store_true")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--weights", choices=["auto", "trained", "random"], default="auto")

@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "script": "early_exit_more_triton.py",
+  "started": "2026-12-22T23:16:16+08:00",
+  "argv": [
+   "early_exit_more_triton.py",
+   "--stage",
+   "all",
+   "--seeds",
+   "0,1,2",
+   "--bs",
+   "64,128",
+   "--n_test",
+   "2000",
+   "--n_time",
+   "1024",
+   "--threshold",
+   "0.5",
+   "--reps",
+   "5"
+  ],
+  "torch": "2.9.1+cu128",
+  "triton": "3.9.0",
+  "triton_import_error": null,
+  "cuda_available": true,
+  "cuda_device": "NVIDIA GeForce RTX 5080",
+  "cuda_capability": [
+   12,
+   0
+  ],
+  "allow_tf32_matmul": false,
+  "finished": "2026-12-22T23:16:18+08:00"
+ },
+ "config": {
+  "stage": "all",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "bs": [
+   64,
+   128
+  ],
+  "n_test": 2000,
+  "n_time": 1024,
+  "threshold": 0.5,
+  "reps": 5,
+  "out": "E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.json",
+  "T": 64
+ },
+ "kernel": {
+  "name": "_fused_mlp_kernel",
+  "d": 256,
+  "d_ff": 1024,
+  "block_m": 32,
+  "block_ff": 32,
+  "num_warps": 8,
+  "num_stages": 2,
+  "dot_precision": "ieee",
+  "tolerances": {
+   "kernel_max_abs_diff": 0.001,
+   "forward_logits_max_abs_diff": 0.001,
+   "argmax_match_min": 0.999,
+   "exit_layer_match_min": 0.99,
+   "eval_acc_abs_delta_max": 0.001
+  }
+ },
+ "status": "failed",
+ "error": null,
+ "models": {
+  "0": {
+   "status": "failed",
+   "checkpoint": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+   "error": "OutOfResources(102400, 101376, 'shared memory')",
+   "traceback": "Traceback (most recent call last):\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 285, in _run\n    kc = kernel_check(model, device); rec[\"kernel_check\"] = kc\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\utils\\_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 159, in kernel_check\n    out = fused_mlp_triton(x, *w, eps=eps); d = (out - pytorch_mlp(x, *w, eps=eps)).abs()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 91, in fused_mlp_triton\n    _fused_mlp_kernel[(triton.cdiv(na, BLOCK_M),)](\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\runtime\\jit.py\", line 375, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\runtime\\jit.py\", line 785, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 501, in launch_metadata\n    self._init_handles()\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 472, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 464, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 102400, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.\n"
+  },
+  "1": {
+   "status": "failed",
+   "checkpoint": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s1.pt",
+   "error": "OutOfResources(102400, 101376, 'shared memory')",
+   "traceback": "Traceback (most recent call last):\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 285, in _run\n    kc = kernel_check(model, device); rec[\"kernel_check\"] = kc\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\utils\\_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 159, in kernel_check\n    out = fused_mlp_triton(x, *w, eps=eps); d = (out - pytorch_mlp(x, *w, eps=eps)).abs()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 91, in fused_mlp_triton\n    _fused_mlp_kernel[(triton.cdiv(na, BLOCK_M),)](\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\runtime\\jit.py\", line 375, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\runtime\\jit.py\", line 785, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 501, in launch_metadata\n    self._init_handles()\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 472, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 464, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 102400, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.\n"
+  },
+  "2": {
+   "status": "failed",
+   "checkpoint": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s2.pt",
+   "error": "OutOfResources(102400, 101376, 'shared memory')",
+   "traceback": "Traceback (most recent call last):\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 285, in _run\n    kc = kernel_check(model, device); rec[\"kernel_check\"] = kc\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\utils\\_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 159, in kernel_check\n    out = fused_mlp_triton(x, *w, eps=eps); d = (out - pytorch_mlp(x, *w, eps=eps)).abs()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\file\\ai\\survive\\arch_test\\early_exit_more_triton.py\", line 91, in fused_mlp_triton\n    _fused_mlp_kernel[(triton.cdiv(na, BLOCK_M),)](\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\runtime\\jit.py\", line 375, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\runtime\\jit.py\", line 785, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 501, in launch_metadata\n    self._init_handles()\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 472, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"D:\\python1123\\Lib\\site-packages\\triton\\compiler\\compiler.py\", line 464, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 102400, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.\n"
+  }
+ }
+}

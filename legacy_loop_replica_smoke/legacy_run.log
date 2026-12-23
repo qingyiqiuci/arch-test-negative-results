@@ -1,0 +1,138 @@
+[06:50:58] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_smoke | dev=cpu | R=[1, 2, 3, 4, 5, 6] seeds=[0] steps=8 smoke=True
+[06:50:58] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 8890.0, 'total_mib': 16303.0, 'util_pct': 83.0, 'raw': 'NVIDIA GeForce RTX 5080, 8890, 16303, 83'}
+[06:50:58] SMOKE trace-equiv: |model.forward - trace| = 0.000e+00 (must be tiny)
+[06:50:58] SMOKE eval-equiv: lm_train.evaluate=10.814342 vs eval_with_rounds=10.814340 (diff 2.50e-06)
+[06:50:58] SMOKE RNG state identical after evaluate: True
+[06:50:58] SMOKE round readout CE=[10.81738, 10.81632, 10.81555, 10.81541] acc=[0.0, 0.0, 0.0, 0.0] | hidden lags_centered={'1': 0.991441, '2': 0.966917, '3': 0.92915} | period_excess={'period2_level_centered': {'c_p': 0.966917, 'neighbors': [0.991441, 0.92915], 'excess': -0.024524}}
+[06:50:59] START smoke_R1_s0_replica params=3.36M R=1 eff_depth=3 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:50:59] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=1, step0)
+[06:50:59] [smoke_R1_s0_replica] step 0/8 loss=10.8355 lr=1.50e-03 tok/s=6095 wall=0s
+[06:50:59] [smoke_R1_s0_replica] step 3 VAL loss=10.43139 | best_round_by_ce=1 ce=[10.53147] acc=[0.027344]
+[06:50:59] [smoke_R1_s0_replica] step 7/8 loss=10.0988 lr=4.81e-04 tok/s=5970 wall=0s
+[06:50:59] [smoke_R1_s0_replica] step 7 VAL loss=9.99047 | best_round_by_ce=1 ce=[10.06307] acc=[0.101562]
+[06:50:59] DONE smoke_R1_s0_replica final_val=10.01781 best_round_ce=1 wall=0.3s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R1_s0.pt
+[06:51:00] START smoke_R2_s0_replica params=3.36M R=2 eff_depth=4 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:51:00] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=2, step0)
+[06:51:00] [smoke_R2_s0_replica] step 0/8 loss=10.8356 lr=1.50e-03 tok/s=5689 wall=0s
+[06:51:00] [smoke_R2_s0_replica] step 3 VAL loss=10.41163 | best_round_by_ce=2 ce=[10.51614, 10.45356] acc=[0.03125, 0.058594]
+[06:51:00] [smoke_R2_s0_replica] step 7/8 loss=10.0817 lr=4.81e-04 tok/s=4267 wall=0s
+[06:51:00] [smoke_R2_s0_replica] step 7 VAL loss=9.96334 | best_round_by_ce=2 ce=[10.01751, 9.99784] acc=[0.101562, 0.09375]
+[06:51:00] DONE smoke_R2_s0_replica final_val=9.99300 best_round_ce=2 wall=0.3s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R2_s0.pt
+[06:51:00] START smoke_R3_s0_replica params=3.36M R=3 eff_depth=5 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:51:00] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=3, step0)
+[06:51:00] [smoke_R3_s0_replica] step 0/8 loss=10.8366 lr=1.50e-03 tok/s=4741 wall=0s
+[06:51:00] [smoke_R3_s0_replica] step 3 VAL loss=10.41287 | best_round_by_ce=3 ce=[10.51754, 10.4508, 10.43448] acc=[0.03125, 0.046875, 0.058594]
+[06:51:00] [smoke_R3_s0_replica] step 7/8 loss=10.0715 lr=4.81e-04 tok/s=4708 wall=0s
+[06:51:00] [smoke_R3_s0_replica] step 7 VAL loss=9.94996 | best_round_by_ce=3 ce=[9.99883, 9.97003, 9.96769] acc=[0.085938, 0.089844, 0.078125]
+[06:51:00] DONE smoke_R3_s0_replica final_val=9.97792 best_round_ce=3 wall=0.3s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R3_s0.pt
+[06:51:00] START smoke_R4_s0_replica params=3.36M R=4 eff_depth=6 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:51:00] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=4, step0)
+[06:51:00] [smoke_R4_s0_replica] step 0/8 loss=10.8380 lr=1.50e-03 tok/s=3160 wall=0s
+[06:51:01] [smoke_R4_s0_replica] step 3 VAL loss=10.41114 | best_round_by_ce=4 ce=[10.51317, 10.44455, 10.42809, 10.42287] acc=[0.03125, 0.046875, 0.039062, 0.042969]
+[06:51:01] [smoke_R4_s0_replica] step 7/8 loss=10.0714 lr=4.81e-04 tok/s=3765 wall=0s
+[06:51:01] [smoke_R4_s0_replica] step 7 VAL loss=9.95174 | best_round_by_ce=4 ce=[9.99872, 9.96555, 9.96129, 9.96055] acc=[0.082031, 0.101562, 0.09375, 0.085938]
+[06:51:01] DONE smoke_R4_s0_replica final_val=9.98073 best_round_ce=4 wall=0.5s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R4_s0.pt
+[06:51:01] START smoke_R5_s0_replica params=3.36M R=5 eff_depth=7 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:51:01] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=5, step0)
+[06:51:01] [smoke_R5_s0_replica] step 0/8 loss=10.8394 lr=1.50e-03 tok/s=3821 wall=0s
+[06:51:01] [smoke_R5_s0_replica] step 3 VAL loss=10.42071 | best_round_by_ce=5 ce=[10.53365, 10.45564, 10.43264, 10.42678, 10.42579] acc=[0.023438, 0.039062, 0.03125, 0.03125, 0.035156]
+[06:51:01] [smoke_R5_s0_replica] step 7/8 loss=10.0766 lr=4.81e-04 tok/s=3277 wall=0s
+[06:51:01] [smoke_R5_s0_replica] step 7 VAL loss=9.95582 | best_round_by_ce=4 ce=[10.00689, 9.96615, 9.96166, 9.96102, 9.96118] acc=[0.074219, 0.085938, 0.082031, 0.078125, 0.078125]
+[06:51:02] DONE smoke_R5_s0_replica final_val=9.98013 best_round_ce=5 wall=0.5s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R5_s0.pt
+[06:51:02] START smoke_R6_s0_replica params=3.36M R=6 eff_depth=8 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:51:02] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=6, step0)
+[06:51:02] [smoke_R6_s0_replica] step 0/8 loss=10.8406 lr=1.50e-03 tok/s=3325 wall=0s
+[06:51:02] [smoke_R6_s0_replica] step 3 VAL loss=10.34425 | best_round_by_ce=6 ce=[10.50132, 10.41384, 10.37036, 10.34983, 10.34652, 10.34609] acc=[0.023438, 0.015625, 0.015625, 0.027344, 0.023438, 0.015625]
+[06:51:02] [smoke_R6_s0_replica] step 7/8 loss=10.0635 lr=4.81e-04 tok/s=2705 wall=0s
+[06:51:02] [smoke_R6_s0_replica] step 7 VAL loss=9.93999 | best_round_by_ce=5 ce=[9.97973, 9.94897, 9.94507, 9.94422, 9.94407, 9.94413] acc=[0.078125, 0.078125, 0.074219, 0.074219, 0.074219, 0.074219]
+[06:51:02] DONE smoke_R6_s0_replica final_val=9.96402 best_round_ce=6 wall=0.6s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R6_s0.pt
+[06:51:02] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_smoke\legacy_summary_smoke.json
+[06:51:02]   seed0 E1_fidelity=[]
+[06:51:02]   seed0 E2_final={'best_R': 6, 'best_val_loss': 9.96402, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[06:51:02]   seed0 E3_readout: n_models=3 n_ce_peak23=0 n_acc_peak23=1 supported=False
+[06:51:02]       R=4 best_round_ce=4 (False) acc=2 | ce=[10.03009, 9.99738, 9.99278, 9.99141]
+[06:51:02]       R=5 best_round_ce=5 (False) acc=2 | ce=[10.03579, 9.99345, 9.98758, 9.98621, 9.98596]
+[06:51:02]       R=6 best_round_ce=6 (False) acc=2 | ce=[10.01559, 9.97682, 9.97054, 9.96899, 9.96854, 9.96846]
+[06:51:02]   seed0 E4_hidden: n_models=2 p2=0 p3=0 supported p2=False p3=False
+[06:51:02]       R=5 lags_centered={'1': 0.988386, '2': 0.962175, '3': 0.92181, '4': 0.858533} delta_lags={'1': 0.999593, '2': 0.998824, '3': 0.997375} period_signals={'period2': (-0.026211, -0.000769, False)}
+[06:51:02]       R=6 lags_centered={'1': 0.993024, '2': 0.980306, '3': 0.962606, '4': 0.936484, '5': 0.892199} delta_lags={'1': 0.999749, '2': 0.999381, '3': 0.998863, '4': 0.997846} period_signals={'period2': (-0.012718, -0.000368, False), 'period3': (-0.0177, -0.000518, False)}
+[06:51:02]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[06:51:02]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[06:51:12] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_smoke | dev=cpu | R=[1, 2, 3, 4, 5, 6] seeds=[0] steps=8 smoke=True
+[06:51:12] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 8890.0, 'total_mib': 16303.0, 'util_pct': 82.0, 'raw': 'NVIDIA GeForce RTX 5080, 8890, 16303, 82'}
+[06:51:12] SMOKE trace-equiv: |model.forward - trace| = 0.000e+00 (must be tiny)
+[06:51:12] SMOKE eval-equiv: lm_train.evaluate=10.814342 vs eval_with_rounds=10.814340 (diff 2.50e-06)
+[06:51:12] SMOKE RNG state identical after evaluate: True
+[06:51:12] SMOKE round readout CE=[10.81738, 10.81632, 10.81555, 10.81541] acc=[0.0, 0.0, 0.0, 0.0] | hidden lags_centered={'1': 0.991441, '2': 0.966917, '3': 0.92915} | period_excess={'period2_level_centered': {'c_p': 0.966917, 'neighbors': [0.991441, 0.92915], 'excess': -0.024524}}
+[06:51:12] SKIP (metrics exists) legacy_smoke_R1_s0.metrics.json
+[06:51:12] SKIP (metrics exists) legacy_smoke_R2_s0.metrics.json
+[06:51:12] SKIP (metrics exists) legacy_smoke_R3_s0.metrics.json
+[06:51:12] SKIP (metrics exists) legacy_smoke_R4_s0.metrics.json
+[06:51:12] SKIP (metrics exists) legacy_smoke_R5_s0.metrics.json
+[06:51:12] SKIP (metrics exists) legacy_smoke_R6_s0.metrics.json
+[06:51:12] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_smoke\legacy_summary_smoke.json
+[06:51:12]   seed0 E1_fidelity=[]
+[06:51:12]   seed0 E2_final={'best_R': 6, 'best_val_loss': 9.96402, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[06:51:12]   seed0 E3_readout: n_models=3 n_ce_peak23=0 n_acc_peak23=1 supported=False
+[06:51:12]       R=4 best_round_ce=4 (False) acc=2 | ce=[10.03009, 9.99738, 9.99278, 9.99141]
+[06:51:12]       R=5 best_round_ce=5 (False) acc=2 | ce=[10.03579, 9.99345, 9.98758, 9.98621, 9.98596]
+[06:51:12]       R=6 best_round_ce=6 (False) acc=2 | ce=[10.01559, 9.97682, 9.97054, 9.96899, 9.96854, 9.96846]
+[06:51:12]   seed0 E4_hidden: n_models=2 p2=0 p3=0 supported p2=False p3=False
+[06:51:12]       R=5 lags_centered={'1': 0.988386, '2': 0.962175, '3': 0.92181, '4': 0.858533} delta_lags={'1': 0.999593, '2': 0.998824, '3': 0.997375} period_signals={'period2': (-0.026211, -0.000769, False)}
+[06:51:12]       R=6 lags_centered={'1': 0.993024, '2': 0.980306, '3': 0.962606, '4': 0.936484, '5': 0.892199} delta_lags={'1': 0.999749, '2': 0.999381, '3': 0.998863, '4': 0.997846} period_signals={'period2': (-0.012718, -0.000368, False), 'period3': (-0.0177, -0.000518, False)}
+[06:51:12]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[06:51:12]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[06:52:45] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_smoke | dev=cpu | R=[1, 2, 3, 4, 5, 6] seeds=[0] steps=8 smoke=True
+[06:52:46] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 10381.0, 'total_mib': 16303.0, 'util_pct': 84.0, 'raw': 'NVIDIA GeForce RTX 5080, 10381, 16303, 84'}
+[06:52:46] SMOKE trace-equiv: |model.forward - trace| = 0.000e+00 (must be tiny)
+[06:52:46] SMOKE eval-equiv: lm_train.evaluate=10.814342 vs eval_with_rounds=10.814340 (diff 2.50e-06)
+[06:52:46] SMOKE RNG state identical after evaluate: True
+[06:52:46] SMOKE round readout CE=[10.81738, 10.81632, 10.81555, 10.81541] acc=[0.0, 0.0, 0.0, 0.0] | hidden lags_centered={'1': 0.991441, '2': 0.966917, '3': 0.92915} | period_excess={'period2_level_centered': {'c_p': 0.966917, 'neighbors': [0.991441, 0.92915], 'excess': -0.024524}}
+[06:52:47] START smoke_R1_s0_replica params=3.36M R=1 eff_depth=3 d=64 heads=2 seq=32 bs=4 steps=8 dev=cpu
+[06:52:47] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=1, step0)
+[06:52:47] [smoke_R1_s0_replica] step 0/8 loss=10.8355 lr=1.50e-03 tok/s=5120 wall=0s
+[06:52:47] [smoke_R1_s0_replica] step 3 VAL loss=10.43139 | best_round_by_ce=1 ce=[10.53147] acc=[0.027344]
+[06:52:47] [smoke_R1_s0_replica] step 7/8 loss=10.0988 lr=4.81e-04 tok/s=4665 wall=0s
+[06:52:47] [smoke_R1_s0_replica] step 7 VAL loss=9.99047 | best_round_by_ce=1 ce=[10.06307] acc=[0.101562]
+[06:52:47] DONE smoke_R1_s0_replica final_val=10.01781 best_round_ce=1 wall=0.3s peak_alloc=NoneGB peak_res=NoneGB ckpt=legacy_smoke_R1_s0.pt
+[06:52:47] SKIP (metrics exists) legacy_smoke_R2_s0.metrics.json
+[06:52:47] SKIP (metrics exists) legacy_smoke_R3_s0.metrics.json
+[06:52:47] SKIP (metrics exists) legacy_smoke_R4_s0.metrics.json
+[06:52:47] SKIP (metrics exists) legacy_smoke_R5_s0.metrics.json
+[06:52:47] SKIP (metrics exists) legacy_smoke_R6_s0.metrics.json
+[06:52:47] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_smoke\legacy_summary_smoke.json
+[06:52:47]   seed0 E1_fidelity=[]
+[06:52:47]   seed0 E2_final={'best_R': 6, 'best_val_loss': 9.96402, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[06:52:47]   seed0 E3_readout: n_models=3 n_ce_peak23=0 n_acc_peak23=1 supported=False
+[06:52:47]       R=4 best_round_ce=4 (False) acc=2 | ce=[10.03009, 9.99738, 9.99278, 9.99141]
+[06:52:47]       R=5 best_round_ce=5 (False) acc=2 | ce=[10.03579, 9.99345, 9.98758, 9.98621, 9.98596]
+[06:52:47]       R=6 best_round_ce=6 (False) acc=2 | ce=[10.01559, 9.97682, 9.97054, 9.96899, 9.96854, 9.96846]
+[06:52:47]   seed0 E4_hidden: n_models=2 p2=0 p3=0 supported p2=False p3=False
+[06:52:47]       R=5 lags_centered={'1': 0.988386, '2': 0.962175, '3': 0.92181, '4': 0.858533} delta_lags={'1': 0.999593, '2': 0.998824, '3': 0.997375} period_signals={'period2': (-0.026211, -0.000769, False)}
+[06:52:47]       R=6 lags_centered={'1': 0.993024, '2': 0.980306, '3': 0.962606, '4': 0.936484, '5': 0.892199} delta_lags={'1': 0.999749, '2': 0.999381, '3': 0.998863, '4': 0.997846} period_signals={'period2': (-0.012718, -0.000368, False), 'period3': (-0.0177, -0.000518, False)}
+[06:52:47]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[06:52:47]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[08:41:18] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_smoke | dev=cpu | R=[1, 2, 3, 4, 5, 6] seeds=[0] steps=8 smoke=True
+[08:41:18] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 1747.0, 'total_mib': 16303.0, 'util_pct': 38.0, 'raw': 'NVIDIA GeForce RTX 5080, 1747, 16303, 38'}
+[08:41:18] SMOKE trace-equiv: |model.forward - trace| = 0.000e+00 (must be tiny)
+[08:41:18] SMOKE eval-equiv: lm_train.evaluate=10.814342 vs eval_with_rounds=10.814340 (diff 2.50e-06)
+[08:41:18] SMOKE RNG state identical after evaluate: True
+[08:41:18] SMOKE round readout CE=[10.81738, 10.81632, 10.81555, 10.81541] acc=[0.0, 0.0, 0.0, 0.0] | hidden lags_centered={'1': 0.991441, '2': 0.966917, '3': 0.92915} | period_excess={'period2_level_centered': {'c_p': 0.966917, 'neighbors': [0.991441, 0.92915], 'excess': -0.024524}}
+[08:41:18] SKIP (metrics exists) legacy_smoke_R1_s0.metrics.json
+[08:41:18] SKIP (metrics exists) legacy_smoke_R2_s0.metrics.json
+[08:41:18] SKIP (metrics exists) legacy_smoke_R3_s0.metrics.json
+[08:41:18] SKIP (metrics exists) legacy_smoke_R4_s0.metrics.json
+[08:41:18] SKIP (metrics exists) legacy_smoke_R5_s0.metrics.json
+[08:41:18] SKIP (metrics exists) legacy_smoke_R6_s0.metrics.json
+[08:41:18] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_smoke\legacy_summary_smoke.json
+[08:41:18]   seed0 E1_fidelity=[]
+[08:41:18]   seed0 E2_final={'best_R': 6, 'best_val_loss': 9.96402, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[08:41:18]   seed0 E3_readout: n_models=3 n_ce_peak23=0 n_acc_peak23=1 supported=False
+[08:41:18]       R=4 best_round_ce=4 (False) acc=2 | ce=[10.03009, 9.99738, 9.99278, 9.99141]
+[08:41:18]       R=5 best_round_ce=5 (False) acc=2 | ce=[10.03579, 9.99345, 9.98758, 9.98621, 9.98596]
+[08:41:18]       R=6 best_round_ce=6 (False) acc=2 | ce=[10.01559, 9.97682, 9.97054, 9.96899, 9.96854, 9.96846]
+[08:41:18]   seed0 E4_hidden: n_models=2 p2=0 p3=0 supported p2=False p3=False
+[08:41:18]       R=5 lags_centered={'1': 0.988386, '2': 0.962175, '3': 0.92181, '4': 0.858533} delta_lags={'1': 0.999593, '2': 0.998824, '3': 0.997375} period_signals={'period2': (-0.026211, -0.000769, False)}
+[08:41:18]       R=6 lags_centered={'1': 0.993024, '2': 0.980306, '3': 0.962606, '4': 0.936484, '5': 0.892199} delta_lags={'1': 0.999749, '2': 0.999381, '3': 0.998863, '4': 0.997846} period_signals={'period2': (-0.012718, -0.000368, False), 'period3': (-0.0177, -0.000518, False)}
+[08:41:18]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[08:41:18]   seed0 escalation_triggered_seed0=False overall_H_supported=False

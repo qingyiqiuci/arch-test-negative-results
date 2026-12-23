@@ -1,0 +1,42 @@
+=== qwen_latent_v3_bptt | tag=fullbptt_lora | n=30 | seeds=1,2 | device=cuda | 2026-12-23 12:19:29 ===
+[config] train_lora=True chunk=24 s0_prob=1 steps=60 chunks_per_step=2 lr=2e-05 lr_lora=2e-05 mse_w=0.5 eval_every=20 eval_only=False
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+
+=== fullbptt_lora seed 1 ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 3999.61it/s]
+[load] Qwen+adapter+tokenizer in 1.4s on cuda
+[seed 1] trainable: P=920704 params, LoRA=336 tensors (17596416 params)
+[fullbptt_lora seed 1] EVAL step 0: 16/30 = 0.533 in 60.5s
+[seed 1] train rows=1074; training ...
+[fullbptt_lora seed 1] step 1/60 ce 0.00001 mse 0.0000016 grad 0.001 elapsed 8.2s
+[fullbptt_lora seed 1] step 10/60 ce 0.00008 mse 0.0000039 grad 0.020 elapsed 70.3s
+[fullbptt_lora seed 1] step 20/60 ce 0.00001 mse 0.0000063 grad 0.001 elapsed 143.8s
+[fullbptt_lora seed 1] EVAL step 20: 17/30 = 0.567 in 56.2s (elapsed 200.0s)
+[fullbptt_lora seed 1] new best 17/30 at step 20 -> saved
+[fullbptt_lora seed 1] step 30/60 ce 0.00003 mse 0.0000064 grad 0.004 elapsed 272.4s
+[fullbptt_lora seed 1] step 40/60 ce 0.40937 mse 0.0000307 grad 71.107 elapsed 344.4s
+[fullbptt_lora seed 1] EVAL step 40: 16/30 = 0.533 in 27.2s (elapsed 371.6s)
+[fullbptt_lora seed 1] step 50/60 ce 0.00006 mse 0.0000076 grad 0.006 elapsed 410.7s
+[fullbptt_lora seed 1] step 60/60 ce 0.00006 mse 0.0000082 grad 0.006 elapsed 445.4s
+[fullbptt_lora seed 1] EVAL step 60: 16/30 = 0.533 in 20.3s (elapsed 465.7s)
+[fullbptt_lora seed 1] FINAL step 60: 16/30; best 17@step20; train 465.9s
+
+=== fullbptt_lora seed 2 ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  12%|#2        | 35/290 [00:00<00:00, 278.88it/s]Loading weights:  92%|#########2| 268/290 [00:00<00:00, 1367.15it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 1283.19it/s]
+[load] Qwen+adapter+tokenizer in 1.0s on cuda
+[seed 2] trainable: P=920704 params, LoRA=336 tensors (17596416 params)
+[fullbptt_lora seed 2] EVAL step 0: 13/30 = 0.433 in 21.0s
+[seed 2] train rows=1074; training ...
+[fullbptt_lora seed 2] step 1/60 ce 0.00001 mse 0.0000023 grad 0.001 elapsed 3.4s
+[fullbptt_lora seed 2] step 10/60 ce 0.00002 mse 0.0000036 grad 0.004 elapsed 36.1s
+[fullbptt_lora seed 2] step 20/60 ce 0.00001 mse 0.0000055 grad 0.001 elapsed 75.8s
+[fullbptt_lora seed 2] EVAL step 20: 15/30 = 0.500 in 23.1s (elapsed 98.8s)
+[fullbptt_lora seed 2] new best 15/30 at step 20 -> saved
+[fullbptt_lora seed 2] step 30/60 ce 0.00008 mse 0.0000103 grad 0.007 elapsed 135.8s
+[fullbptt_lora seed 2] step 40/60 ce 0.00002 mse 0.0000096 grad 0.002 elapsed 175.6s
+[fullbptt_lora seed 2] EVAL step 40: 15/30 = 0.500 in 31.4s (elapsed 206.9s)
+[fullbptt_lora seed 2] step 50/60 ce 0.00038 mse 0.0000156 grad 0.067 elapsed 246.9s
+[fullbptt_lora seed 2] step 60/60 ce 0.00001 mse 0.0000079 grad 0.001 elapsed 288.1s
+[fullbptt_lora seed 2] EVAL step 60: 15/30 = 0.500 in 35.7s (elapsed 323.8s)
+[fullbptt_lora seed 2] FINAL step 60: 15/30; best 15@step20; train 324.0s
+[done] tag=fullbptt_lora n=30 final=[16, 15] mean=15.500 best=[17, 15] mean=16.000 total=874.5s -> arch_test\qwen_latent_v3_fullbptt_lora_s12_30.json

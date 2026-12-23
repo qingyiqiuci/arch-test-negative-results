@@ -1,0 +1,69 @@
+
+===== jepa_v2.py start 2026-12-23 10:07:15 part=hard smoke=False torch=2.9.1+cu128 dev=cuda =====
+[selftest] PASS hop2_data_equal 
+[selftest] PASS hop3_data_differs hop3_acc_vs_hop2=0.293
+[selftest] PASS hop3_not_trivial agree_with_hop2=0.293 majority=0.148
+[selftest] PASS hop3_semantics 
+[selftest] PASS equiv_none_c1 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_avgpool_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c6 maxdiff=0.00e+00
+[selftest] PASS equiv_learned_c9 maxdiff=0.00e+00
+[selftest] PASS equiv_perceiver_c6 maxdiff=5.96e-07
+[selftest] PASS equiv_perceiver_c9 maxdiff=7.15e-07
+[selftest] PASS perceiver2_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver2_c6_compressor_subset front_params=401792 total=932488
+[selftest] PASS perceiver2_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver2_c9_compressor_subset front_params=401664 total=932232
+[selftest] PASS perceiver3_c6_shapes z=(8, 3, 128) out=(8, 8)
+[selftest] PASS perceiver3_c6_compressor_subset front_params=600576 total=1131272
+[selftest] PASS perceiver3_c9_shapes z=(8, 2, 128) out=(8, 8)
+[selftest] PASS perceiver3_c9_compressor_subset front_params=600448 total=1131016
+[selftest] PASS mask_span_table_only 
+[selftest] PASS mask_span_count K=512 counts 4-8 mean 5.91
+[selftest] PASS mask_values4_table_only 
+[selftest] PASS mask_values4_count K=70 counts [4]
+[selftest] PASS mask_values4_value_slots 
+[selftest] PASS mask_q_sep_untouched 
+[selftest] PASS mask_values_replaced 
+[selftest] PASS predictor_shape 
+[selftest] overall PASS
+  [sup perceiver2 c6 sup_long s0] step 1/4800 loss 2.2284 elapsed 0.4s
+  [sup perceiver2 c6 sup_long s0] step 600/4800 loss 0.8565 elapsed 26.4s
+  [sup perceiver2 c6 sup_long s0] step 1200/4800 loss 0.5006 elapsed 61.8s
+  [sup perceiver2 c6 sup_long s0] step 1800/4800 loss 0.2827 elapsed 99.3s
+  [sup perceiver2 c6 sup_long s0] step 2400/4800 loss 0.1729 elapsed 134.2s
+  [sup perceiver2 c6 sup_long s0] step 3000/4800 loss 0.0894 elapsed 167.4s
+  [sup perceiver2 c6 sup_long s0] step 3600/4800 loss 0.0317 elapsed 198.3s
+  [sup perceiver2 c6 sup_long s0] step 4200/4800 loss 0.0088 elapsed 233.6s
+  [sup perceiver2 c6 sup_long s0] step 4800/4800 loss 0.0025 elapsed 267.6s
+[hard hop3 perceiver2 c6 sup_long s0] acc 0.9517 loss 0.2060 params 932488 secs 267.6
+saved arch_test\jepa_v2_hard4800_summary.json (1 groups, 1 runs)
+hard|hop3|perceiver2|c6|sup_long: n=1 acc 0.9517±0.0000 loss 0.2060 params 932488
+  [sup perceiver2 c6 sup_long s1] step 1/4800 loss 2.2546 elapsed 0.1s
+  [sup perceiver2 c6 sup_long s1] step 600/4800 loss 1.0480 elapsed 36.2s
+  [sup perceiver2 c6 sup_long s1] step 1200/4800 loss 0.7694 elapsed 63.2s
+  [sup perceiver2 c6 sup_long s1] step 1800/4800 loss 0.6424 elapsed 80.6s
+  [sup perceiver2 c6 sup_long s1] step 2400/4800 loss 0.5251 elapsed 95.0s
+  [sup perceiver2 c6 sup_long s1] step 3000/4800 loss 0.3820 elapsed 110.6s
+  [sup perceiver2 c6 sup_long s1] step 3600/4800 loss 0.2391 elapsed 129.6s
+  [sup perceiver2 c6 sup_long s1] step 4200/4800 loss 0.1532 elapsed 149.0s
+  [sup perceiver2 c6 sup_long s1] step 4800/4800 loss 0.0868 elapsed 171.2s
+[hard hop3 perceiver2 c6 sup_long s1] acc 0.8053 loss 0.7430 params 932488 secs 171.2
+saved arch_test\jepa_v2_hard4800_summary.json (1 groups, 2 runs)
+hard|hop3|perceiver2|c6|sup_long: n=2 acc 0.8785±0.1035 loss 0.4745 params 932488
+  [sup perceiver2 c6 sup_long s2] step 1/4800 loss 2.1716 elapsed 0.0s
+  [sup perceiver2 c6 sup_long s2] step 600/4800 loss 0.8287 elapsed 22.9s
+  [sup perceiver2 c6 sup_long s2] step 1200/4800 loss 0.3179 elapsed 45.4s
+  [sup perceiver2 c6 sup_long s2] step 1800/4800 loss 0.1463 elapsed 70.6s
+  [sup perceiver2 c6 sup_long s2] step 2400/4800 loss 0.0792 elapsed 95.8s
+  [sup perceiver2 c6 sup_long s2] step 3000/4800 loss 0.0314 elapsed 115.6s
+  [sup perceiver2 c6 sup_long s2] step 3600/4800 loss 0.0098 elapsed 132.6s
+  [sup perceiver2 c6 sup_long s2] step 4200/4800 loss 0.0015 elapsed 152.1s
+  [sup perceiver2 c6 sup_long s2] step 4800/4800 loss 0.0005 elapsed 177.6s
+[hard hop3 perceiver2 c6 sup_long s2] acc 0.9847 loss 0.0674 params 932488 secs 177.6
+saved arch_test\jepa_v2_hard4800_summary.json (1 groups, 3 runs)
+hard|hop3|perceiver2|c6|sup_long: n=3 acc 0.9139±0.0954 loss 0.3388 params 932488
+saved arch_test\jepa_v2_hard4800_summary.json (1 groups, 3 runs)
+hard|hop3|perceiver2|c6|sup_long: n=3 acc 0.9139±0.0954 loss 0.3388 params 932488
+===== jepa_v2.py done 2026-12-23 10:17:34 =====

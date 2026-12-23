@@ -1,0 +1,125 @@
+GPU before R25 exclusive window:
+897 MiB, 0 %
+
+=== C1 clean exclusive: fixed Triton kernel correctness + B64/128 timing (3 seeds) ===
+[triton] saving early_exit_more_triton_r25.json
+D:\python1123\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[triton s0] kernel max|d|=5.722e-06 (tol 0.001) pass=True
+[triton s0] forward logits max|d|=5.6743621826171875e-05 argmax=1.0 exit_match=1.000000 acc ref/triton=0.9996/0.9996 pass=True
+[triton] B64 ms/seq eager_full=0.0706 eager_active_v2=0.3452 active_v2_triton=0.2507 | speedup triton vs full=0.28153869465878073 vs eager_active_v2=1.3769140490327292
+[triton] B128 ms/seq eager_full=0.0485 eager_active_v2=0.1715 active_v2_triton=0.1928 | speedup triton vs full=0.2517444266203405 vs eager_active_v2=0.8894349815194246
+[triton] microbench na=448: triton=0.2808ms torch=0.0903ms speedup=0.3215646148074643
+[triton] microbench na=896: triton=0.2829ms torch=0.0956ms speedup=0.33779083015101213
+[triton] microbench na=2137: triton=0.5586ms torch=0.1418ms speedup=0.2538742821108658
+[triton] microbench na=4032: triton=0.8392ms torch=0.2189ms speedup=0.2608561949502349
+[triton] microbench na=4278: triton=1.1043ms torch=0.2113ms speedup=0.191368545955727
+[triton] microbench na=8064: triton=1.6698ms torch=0.3472ms speedup=0.20789846635883527
+[triton s0] final status valid
+[triton s1] kernel max|d|=1.097e-05 (tol 0.001) pass=True
+[triton s1] forward logits max|d|=9.5367431640625e-06 argmax=1.0 exit_match=1.000000 acc ref/triton=0.9998/0.9998 pass=True
+[triton] B64 ms/seq eager_full=0.0705 eager_active_v2=0.2534 active_v2_triton=0.2655 | speedup triton vs full=0.2656233505152984 vs eager_active_v2=0.9544117479250581
+[triton] B128 ms/seq eager_full=0.0484 eager_active_v2=0.1403 active_v2_triton=0.1642 | speedup triton vs full=0.29490066616541216 vs eager_active_v2=0.8546026647849919
+[triton] microbench na=448: triton=0.2812ms torch=0.1225ms speedup=0.4358525010014951
+[triton] microbench na=896: triton=0.2831ms torch=0.1012ms speedup=0.3574520060383574
+[triton] microbench na=4032: triton=0.8395ms torch=0.2187ms speedup=0.260518673914861
+[triton] microbench na=8064: triton=1.6707ms torch=0.3473ms speedup=0.20787471775624597
+[triton s1] final status valid
+[triton s2] kernel max|d|=1.431e-05 (tol 0.001) pass=True
+[triton s2] forward logits max|d|=8.58306884765625e-06 argmax=1.0 exit_match=1.000000 acc ref/triton=1.0000/1.0000 pass=True
+[triton] B64 ms/seq eager_full=0.0704 eager_active_v2=0.2010 active_v2_triton=0.2275 | speedup triton vs full=0.3094463491363378 vs eager_active_v2=0.8835185474527292
+[triton] B128 ms/seq eager_full=0.0487 eager_active_v2=0.1400 active_v2_triton=0.1646 | speedup triton vs full=0.29549795137311546 vs eager_active_v2=0.8501074740535339
+[triton] microbench na=448: triton=0.2821ms torch=0.2638ms speedup=0.9351101793558727
+[triton] microbench na=896: triton=0.2841ms torch=0.1711ms speedup=0.6024676608943035
+[triton] microbench na=4032: triton=0.8423ms torch=0.2225ms speedup=0.2641290165382941
+[triton] microbench na=8064: triton=1.6745ms torch=0.3505ms speedup=0.20933103261367692
+[triton s2] final status valid
+[triton] valid: s0=valid s1=valid s2=valid
+saved early_exit_more_triton_r25.json
+STEP OK (20.9s): C1 clean exclusive: fixed Triton kernel correctness + B64/128 timing (3 seeds)
+
+=== C3 E2 31.6M bench (r25 ckpts; quality + FLOPs + eager/compiled B=1/32/128) ===
+[bench] seeds=[0] weight_source=trained (using existing trained checkpoints (quality_status per checkpoint; non-converged checkpoints are timing-only); missing seeds skipped)
+[bench s0] source=trained full_acc 0.6792 quality_status not_converged
+  [bench s0] proj@0.5: acc 0.6219 easy 0.9996 hard 0.2302 avgL eval 5.40 all 5.98
+  [bench s0] proj@0.7: acc 0.6218 easy 0.9996 hard 0.2299 avgL eval 5.42 all 6.00
+  [bench s0] proj@0.9: acc 0.6218 easy 0.9996 hard 0.2299 avgL eval 5.42 all 6.00
+[bench s0] FLOPs MFLOPs/seq full 4045.55 active_base 2685.30 active_v2 2685.30 ratio_v2 0.664
+[bench s0] dense forward_early vs active_v2 (n=128): logit max|d| 9.97e-05 exit_match 1.0000 acc_diff 0.0000
+[bench s0] DROP compiled_full: correctness failed {'vs': 'eager_full', 'logits': {'shape_ok': True, 'max_abs_diff': 0.003860950469970703, 'mean_abs_diff': 2.9682094009331195e-06, 'argmax_match_frac': 1.0, 'n_elements': 161280}, 'metrics': {'acc': 0.6779119372367859, 'easy': 0.9997209906578064, 'hard': 0.3441840410232544}, 'ref_acc': 0.6779119372367859, 'valid': False}
+[bench s0] compile info: compiled_full=ok:True/9.175s compiled_active_v2=ok:True/1.384s
+[bench s0] B1 eager_full=2.8770 eager_active=11.8603 eager_active_v2=12.7877 compiled_active_v2=12.5411 | best full eager_full=2.8770 best active eager_active=11.8603 speedup 0.243x
+[bench s0] B32 eager_full=0.2069 eager_active=0.7861 eager_active_v2=0.7802 compiled_active_v2=0.7595 | best full eager_full=0.2069 best active compiled_active_v2=0.7595 speedup 0.272x
+[bench s0] B128 eager_full=0.1565 eager_active=0.6168 eager_active_v2=0.6142 compiled_active_v2=0.6111 | best full eager_full=0.1565 best active compiled_active_v2=0.6111 speedup 0.256x
+[bench s0] done in 46.4s
+
+[bench] saved early_exit_more_big_r25_bench.json
+SUMMARY B1 seed 0 (trained): best_speedup 0.24257752032337188 (eager_active vs eager_full)
+SUMMARY B32 seed 0 (trained): best_speedup 0.27240178855818753 (compiled_active_v2 vs eager_full)
+SUMMARY B128 seed 0 (trained): best_speedup 0.25612283249997914 (compiled_active_v2 vs eager_full)
+STEP OK (48.3s): C3 E2 31.6M bench (r25 ckpts; quality + FLOPs + eager/compiled B=1/32/128)
+
+=== C4 probe: reduce-overhead with TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER=0 (s0, B128) ===
+Traceback (most recent call last):
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 372, in __getattr__
+    config = self._config[name]
+             ~~~~~~~~~~~~^^^^^^
+KeyError: 'triton.use_static_cuda_launcher'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\early_exit_more_c4_probe.py", line 234, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\file\ai\survive\arch_test\early_exit_more_c4_probe.py", line 126, in main
+    "use_static_cuda_launcher": bool(ind_cfg.triton.use_static_cuda_launcher),
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 783, in __getattr__
+    return self._config.__getattr__(self._prefix + name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 404, in __getattr__
+    raise AttributeError(f"{self.__name__}.{name} does not exist") from e
+AttributeError: torch._inductor.config.triton.use_static_cuda_launcher does not exist
+STEP FAILED (exit 1, 1.9s): C4 probe: reduce-overhead with TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER=0 (s0, B128)
+could not parse C4 probe JSON: 找不到路径“E:\file\ai\survive\arch_test\early_exit_more_c4_probe.json”，因为该路径不存在。
+
+=== C4 fallback probe: trees-off (static launcher off + cudagraph_trees=False) ===
+Traceback (most recent call last):
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 372, in __getattr__
+    config = self._config[name]
+             ~~~~~~~~~~~~^^^^^^
+KeyError: 'triton.use_static_cuda_launcher'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\early_exit_more_c4_probe.py", line 234, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\file\ai\survive\arch_test\early_exit_more_c4_probe.py", line 126, in main
+    "use_static_cuda_launcher": bool(ind_cfg.triton.use_static_cuda_launcher),
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 783, in __getattr__
+    return self._config.__getattr__(self._prefix + name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python1123\Lib\site-packages\torch\utils\_config_module.py", line 404, in __getattr__
+    raise AttributeError(f"{self.__name__}.{name} does not exist") from e
+AttributeError: torch._inductor.config.triton.use_static_cuda_launcher does not exist
+STEP FAILED (exit 1, 1.9s): C4 fallback probe: trees-off (static launcher off + cudagraph_trees=False)
+could not parse C4 trees-off probe JSON: 找不到路径“E:\file\ai\survive\arch_test\early_exit_more_c4_probe_trees_off.json”，因为该路径不存在。
+C4: workaround probe not valid -> skipping E1 rerun; record failure only.
+
+=== R25 exclusive-window step summary ===
+
+step                                                                               seconds exit
+----                                                                               ------- ----
+C1 clean exclusive: fixed Triton kernel correctness + B64/128 timing (3 seeds)       20.90    0
+C3 E2 31.6M bench (r25 ckpts; quality + FLOPs + eager/compiled B=1/32/128)           48.30    0
+C4 probe: reduce-overhead with TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER=0 (s0, B128)    1.90    1
+C4 fallback probe: trees-off (static launcher off + cudagraph_trees=False)            1.90    1
+
+
+GPU after steps:
+904 MiB, 3 %
+DONE WITH FAILURES: C4 probe: reduce-overhead with TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER=0 (s0, B128); C4 fallback probe: trees-off (static launcher off + cudagraph_trees=False)

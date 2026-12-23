@@ -1,0 +1,8 @@
+[triton] saving E:\file\ai\survive\arch_test\early_exit_more_triton.json
+D:\python1123\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[triton s0] FAILED: OutOfResources(102400, 101376, 'shared memory')
+[triton s1] FAILED: OutOfResources(102400, 101376, 'shared memory')
+[triton s2] FAILED: OutOfResources(102400, 101376, 'shared memory')
+[triton] failed: s0=failed s1=failed s2=failed
+saved E:\file\ai\survive\arch_test\early_exit_more_triton.json

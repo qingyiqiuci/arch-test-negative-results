@@ -1,0 +1,72 @@
+device=cuda configs=['fixed3', 'fixed6', 'fixed9', 'random_learned', 'random_sin', 'random_allk'] seeds=[0, 1, 2]
+test rows per K: {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+=== extrap fixed3 seed 0 ===
+[fixed3 s0] loaded extrap_ckpt_fixed3_s0.pt
+[fixed3 s0] acc_std 0.124 0.252 0.614 0.262 0.279 0.148 0.193 0.174 0.146 0.117 0.137 0.110 | kembctrl 0.139 0.262 0.614 0.272 0.311 0.197 0.243 0.195 0.157 0.127 0.147 0.110
+=== extrap fixed3 seed 1 ===
+[fixed3 s1] loaded extrap_ckpt_fixed3_s1.pt
+[fixed3 s1] acc_std 0.158 0.238 0.646 0.277 0.213 0.220 0.262 0.242 0.207 0.131 0.174 0.143 | kembctrl 0.163 0.257 0.646 0.298 0.268 0.247 0.337 0.274 0.212 0.136 0.211 0.181
+=== extrap fixed3 seed 2 ===
+[fixed3 s2] loaded extrap_ckpt_fixed3_s2.pt
+[fixed3 s2] acc_std 0.129 0.243 0.640 0.340 0.284 0.224 0.391 0.384 0.253 0.155 0.389 0.324 | kembctrl 0.144 0.267 0.640 0.309 0.295 0.220 0.406 0.389 0.283 0.150 0.411 0.319
+=== extrap fixed6 seed 0 ===
+[fixed6 s0] loaded extrap_ckpt_fixed6_s0.pt
+[fixed6 s0] acc_std 0.120 0.163 0.519 0.445 0.191 0.637 0.129 0.342 0.399 0.385 0.179 0.400 | kembctrl 0.124 0.168 0.534 0.455 0.175 0.637 0.129 0.332 0.414 0.399 0.184 0.405
+=== extrap fixed6 seed 1 ===
+[fixed6 s1] loaded extrap_ckpt_fixed6_s1.pt
+[fixed6 s1] acc_std 0.124 0.173 0.497 0.455 0.158 0.556 0.134 0.453 0.369 0.333 0.195 0.433 | kembctrl 0.115 0.198 0.503 0.445 0.148 0.556 0.153 0.426 0.399 0.352 0.200 0.438
+=== extrap fixed6 seed 2 ===
+[fixed6 s2] loaded extrap_ckpt_fixed6_s2.pt
+[fixed6 s2] acc_std 0.129 0.168 0.529 0.461 0.164 0.578 0.129 0.347 0.384 0.310 0.195 0.471 | kembctrl 0.124 0.163 0.529 0.429 0.169 0.578 0.134 0.337 0.384 0.329 0.200 0.476
+=== extrap fixed9 seed 0 ===
+[fixed9 s0] loaded extrap_ckpt_fixed9_s0.pt
+[fixed9 s0] acc_std 0.158 0.153 0.376 0.246 0.645 0.471 0.124 0.137 1.000 0.141 0.137 0.490 | kembctrl 0.129 0.153 0.466 0.188 0.645 0.484 0.124 0.137 1.000 0.131 0.137 0.490
+=== extrap fixed9 seed 1 ===
+[fixed9 s1] loaded extrap_ckpt_fixed9_s1.pt
+[fixed9 s1] acc_std 0.129 0.153 0.455 0.476 0.514 0.341 0.277 0.316 0.702 0.272 0.137 0.452 | kembctrl 0.129 0.153 0.508 0.471 0.486 0.363 0.233 0.321 0.702 0.268 0.137 0.486
+=== extrap fixed9 seed 2 ===
+[fixed9 s2] loaded extrap_ckpt_fixed9_s2.pt
+[fixed9 s2] acc_std 0.129 0.153 0.524 0.340 0.617 0.471 0.153 0.158 0.975 0.146 0.137 0.486 | kembctrl 0.129 0.153 0.534 0.319 0.579 0.475 0.144 0.158 0.975 0.141 0.137 0.490
+=== extrap random_learned seed 0 ===
+[random_learned s0] loaded extrap_ckpt_random_learned_s0.pt
+[random_learned s0] acc_std 0.340 0.545 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.242 0.229
+=== extrap random_learned seed 1 ===
+[random_learned s1] loaded extrap_ckpt_random_learned_s1.pt
+[random_learned s1] acc_std 0.335 0.535 0.804 0.890 1.000 1.000 1.000 1.000 1.000 1.000 0.284 0.462
+=== extrap random_learned seed 2 ===
+[random_learned s2] loaded extrap_ckpt_random_learned_s2.pt
+[random_learned s2] acc_std 0.354 0.678 0.566 0.864 0.978 1.000 1.000 0.989 0.884 0.995 0.411 0.386
+=== extrap random_sin seed 0 ===
+[random_sin s0] loaded extrap_ckpt_random_sin_s0.pt
+[random_sin s0] acc_std 0.397 0.723 0.878 0.890 1.000 1.000 1.000 1.000 0.990 1.000 0.163 0.176
+=== extrap random_sin seed 1 ===
+[random_sin s1] loaded extrap_ckpt_random_sin_s1.pt
+[random_sin s1] acc_std 0.364 0.510 0.635 0.581 0.847 0.996 1.000 1.000 0.944 0.991 0.200 0.186
+=== extrap random_sin seed 2 ===
+[random_sin s2] loaded extrap_ckpt_random_sin_s2.pt
+[random_sin s2] acc_std 0.316 0.649 0.672 0.848 1.000 1.000 1.000 1.000 0.995 1.000 0.195 0.190
+=== extrap random_allk seed 0 ===
+[random_allk s0] loaded extrap_ckpt_random_allk_s0.pt
+[random_allk s0] acc_std 0.124 0.208 0.571 0.937 0.984 1.000 1.000 0.984 0.944 0.991 1.000 1.000
+=== extrap random_allk seed 1 ===
+[random_allk s1] loaded extrap_ckpt_random_allk_s1.pt
+[random_allk s1] acc_std 0.325 0.653 0.566 0.586 1.000 0.915 1.000 0.953 1.000 1.000 1.000 1.000
+=== extrap random_allk seed 2 ===
+[random_allk s2] loaded extrap_ckpt_random_allk_s2.pt
+[random_allk s2] acc_std 0.378 0.688 0.672 1.000 1.000 0.996 1.000 1.000 1.000 1.000 1.000 1.000
+### D4 K>10 外推 + k_emb OOD 对照（acc by readout cycle t；3 seeds 均值）
+
+| model | t=1 | t=2 | t=3 | t=4 | t=5 | t=6 | t=7 | t=8 | t=9 | t=10 | t=11 | t=12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fixed3 (std) | 0.137 | 0.244 | 0.633 | 0.293 | 0.259 | 0.197 | 0.282 | 0.267 | 0.202 | 0.135 | 0.233 | 0.192 |
+| fixed3 (kemb=trainK) | 0.148 | 0.262 | 0.633 | 0.293 | 0.291 | 0.221 | 0.328 | 0.286 | 0.217 | 0.138 | 0.256 | 0.203 |
+| fixed6 (std) | 0.124 | 0.168 | 0.515 | 0.454 | 0.171 | 0.590 | 0.130 | 0.381 | 0.384 | 0.343 | 0.189 | 0.435 |
+| fixed6 (kemb=trainK) | 0.121 | 0.177 | 0.522 | 0.443 | 0.164 | 0.590 | 0.139 | 0.365 | 0.399 | 0.360 | 0.195 | 0.440 |
+| fixed9 (std) | 0.139 | 0.153 | 0.451 | 0.354 | 0.592 | 0.428 | 0.185 | 0.204 | 0.892 | 0.186 | 0.137 | 0.476 |
+| fixed9 (kemb=trainK) | 0.129 | 0.153 | 0.503 | 0.326 | 0.570 | 0.441 | 0.167 | 0.205 | 0.892 | 0.180 | 0.137 | 0.489 |
+| random_learned (std) | 0.343 | 0.586 | 0.790 | 0.918 | 0.993 | 1.000 | 1.000 | 0.996 | 0.961 | 0.998 | 0.312 | 0.359 |
+| random_sin (std) | 0.359 | 0.627 | 0.728 | 0.773 | 0.949 | 0.999 | 1.000 | 1.000 | 0.976 | 0.997 | 0.186 | 0.184 |
+| random_allk (std) | 0.276 | 0.517 | 0.603 | 0.841 | 0.995 | 0.970 | 1.000 | 0.979 | 0.981 | 0.997 | 1.000 | 1.000 |
+
+reproduction at trainK: {"source": "loop_more_chase_summary.json -> fixed_sweep.rows[*].acc_per_seed", "per_name": {"fixed3": {"old_acc_at_trainK": [0.6137565970420837, 0.6455026268959045, 0.6402116417884827], "new_acc_at_trainK": [0.6137565970420837, 0.6455026268959045, 0.6402116417884827], "max_abs_diff": 0.0, "match_1e-6": true}, "fixed6": {"old_acc_at_trainK": [0.6367713212966919, 0.5560538172721863, 0.5784753561019897], "new_acc_at_trainK": [0.6367713212966919, 0.5560538172721863, 0.5784753561019897], "max_abs_diff": 0.0, "match_1e-6": true}, "fixed9": {"old_acc_at_trainK": [1.0, 0.7020202279090881, 0.9747474789619446], "new_acc_at_trainK": [1.0, 0.7020202279090881, 0.9747474789619446], "max_abs_diff": 0.0, "match_1e-6": true}}, "random_learned_at_K1_10": {"old_acc_per_seed": [[0.339712917804718, 0.5445544719696045, 0.9999999403953552, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.3349282145500183, 0.5346534848213196, 0.8042327761650085, 0.8900523781776428, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.35406696796417236, 0.6782178282737732, 0.5661375522613525, 0.8638743758201599, 0.9781420230865479, 1.0, 1.0, 0.9894737005233765, 0.8838383555412292, 0.9953051805496216]], "new_acc_per_seed": [[0.339712917804718, 0.5445544719696045, 0.9999999403953552, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.3349282145500183, 0.5346534848213196, 0.8042327761650085, 0.8900523781776428, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.35406696796417236, 0.6782178282737732, 0.5661375522613525, 0.8638743758201599, 0.9781420230865479, 1.0, 1.0, 0.9894737005233765, 0.8838383555412292, 0.9953051805496216]], "max_abs_diff": 0.0, "match_1e-6": true}}
+saved E:\file\ai\survive\arch_test\loop_extrap_runs.json E:\file\ai\survive\arch_test\loop_extrap_summary.json E:\file\ai\survive\arch_test\loop_extrap_tables.md

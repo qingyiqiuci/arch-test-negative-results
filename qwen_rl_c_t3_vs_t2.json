@@ -1,0 +1,97 @@
+{
+ "note": "T3 vs T2 on exact sequential 520. Seed-mean diff = mean over 3 seeds of per-row correctness (T3 - T2), paired bootstrap over 520 rows. Majority = >=2/3 seeds correct. Same-seed = s_i vs g_i.",
+ "t2_correct": [
+  435,
+  438,
+  447
+ ],
+ "t3_correct": [
+  445,
+  435,
+  427
+ ],
+ "t2_mean_correct": 440.0,
+ "t3_mean_correct": 435.6666666666667,
+ "t2_mean_acc": 0.8461538461538461,
+ "t3_mean_acc": 0.8378205128205128,
+ "mean_diff_pp": -0.8333333333333415,
+ "mean_diff_ci_pp": [
+  -1.6666666666666718,
+  -0.06410256410255277
+ ],
+ "row_level_seed_mean": {
+  "t3_better": 9,
+  "t2_better": 20,
+  "tie": 491
+ },
+ "majority": {
+  "t2_majority": 440,
+  "t3_majority": 438,
+  "t2_only": 4,
+  "t3_only": 2,
+  "mcnemar_p": 0.6875
+ },
+ "all3": {
+  "t2_all3": 429,
+  "t3_all3": 424,
+  "t2_only": 10,
+  "t3_only": 5,
+  "mcnemar_p": 0.3017578125
+ },
+ "same_seed": {
+  "s0": {
+   "n": 520,
+   "base_correct": 435,
+   "rl_correct": 445,
+   "base_acc": 0.8365384615384616,
+   "rl_acc": 0.8557692307692307,
+   "delta_pp": 1.9230769230769231,
+   "base_only": 3,
+   "rl_only": 13,
+   "mcnemar_p": 0.021270751953125,
+   "boot_ci_low_pp": 0.38461538461538464,
+   "boot_ci_high_pp": 3.4615384615384617,
+   "boot_n": 5000,
+   "boot_seed": 12345,
+   "n_aligned": 520,
+   "t2_tag": "g0",
+   "mcnemar_p_holm": 0.04254150390625
+  },
+  "s1": {
+   "n": 520,
+   "base_correct": 438,
+   "rl_correct": 435,
+   "base_acc": 0.8423076923076923,
+   "rl_acc": 0.8365384615384616,
+   "delta_pp": -0.5769230769230769,
+   "base_only": 4,
+   "rl_only": 1,
+   "mcnemar_p": 0.375,
+   "boot_ci_low_pp": -1.5384615384615385,
+   "boot_ci_high_pp": 0.19230769230769232,
+   "boot_n": 5000,
+   "boot_seed": 12345,
+   "n_aligned": 520,
+   "t2_tag": "g1",
+   "mcnemar_p_holm": 0.375
+  },
+  "s2": {
+   "n": 520,
+   "base_correct": 447,
+   "rl_correct": 427,
+   "base_acc": 0.8596153846153847,
+   "rl_acc": 0.8211538461538461,
+   "delta_pp": -3.8461538461538463,
+   "base_only": 24,
+   "rl_only": 4,
+   "mcnemar_p": 0.00017999112606048584,
+   "boot_ci_low_pp": -5.769230769230769,
+   "boot_ci_high_pp": -1.9230769230769231,
+   "boot_n": 5000,
+   "boot_seed": 12345,
+   "n_aligned": 520,
+   "t2_tag": "g2",
+   "mcnemar_p_holm": 0.0005399733781814575
+  }
+ }
+}

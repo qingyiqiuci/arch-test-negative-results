@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "script": "early_exit_more_c4_probe.py",
+  "started": "2026-12-23T07:20:31+08:00",
+  "argv": [
+   "early_exit_more_c4_probe.py",
+   "--mode",
+   "static-off-patch",
+   "--B",
+   "128",
+   "--out",
+   "early_exit_more_c4_probe_patch.json"
+  ],
+  "mode": "static-off-patch",
+  "torch": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "env": {
+   "TRITON_CACHE_DIR": "C:\\triton_cache",
+   "TORCHINDUCTOR_CACHE_DIR": "C:\\triton_cache\\inductor",
+   "TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER": "0"
+  },
+  "use_static_cuda_launcher": false,
+  "cudagraph_trees_config": true,
+  "cluster_dims_patch": "patched",
+  "finished": "2026-12-23T07:20:44+08:00"
+ },
+ "config": {
+  "mode": "static-off-patch",
+  "B": 128,
+  "T": 64,
+  "threshold": 0.5,
+  "n_test": 2000,
+  "n_corr": 512,
+  "n_time": 1024,
+  "reps": 5,
+  "warmup": 3,
+  "dynamic": false,
+  "model": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+  "out": "early_exit_more_c4_probe_patch.json"
+ },
+ "variants": {
+  "full": {
+   "kind": "full",
+   "B": 128,
+   "n_correctness": 512,
+   "compile": {
+    "ok": true,
+    "warnings": [],
+    "perf_hints": [],
+    "cudagraph_skips_delta": 0,
+    "cudagraph_skipped": false,
+    "cudagraph_used": true,
+    "seconds": 4.234,
+    "dynamic": false
+   },
+   "correctness": {
+    "vs": "eager_full",
+    "logits": {
+     "shape_ok": true,
+     "max_abs_diff": 2.1696090698242188e-05,
+     "mean_abs_diff": 4.94289338348608e-07,
+     "argmax_match_frac": 1.0,
+     "n_elements": 322560
+    },
+    "metrics": {
+     "acc": 1.0,
+     "easy": 1.0,
+     "hard": 1.0
+    },
+    "ref_acc": 1.0,
+    "valid": true
+   },
+   "status": "valid",
+   "timing": {
+    "B": 128,
+    "n": 1024,
+    "n_requested": 1024,
+    "reps": 5,
+    "ms_per_seq": {
+     "compiled_full_reduce_overhead": 0.055240625002284105
+    },
+    "peak_alloc_mib": {
+     "compiled_full_reduce_overhead": 32.65478515625
+    },
+    "peak_reserved_mib": {
+     "compiled_full_reduce_overhead": 220.0
+    },
+    "raw_ms_per_seq": {
+     "compiled_full_reduce_overhead": [
+      0.05608046875238415,
+      0.05504726562577389,
+      0.05433603515569985,
+      0.05619326172023875,
+      0.055240625002284105
+     ]
+    },
+    "errors": {}
+   }
+  },
+  "active": {
+   "kind": "active",
+   "B": 128,
+   "n_correctness": 512,
+   "compile": {
+    "ok": true,
+    "warnings": [],
+    "perf_hints": [],
+    "cudagraph_skips_delta": 0,
+    "cudagraph_skipped": false,
+    "cudagraph_used": true,
+    "seconds": 2.081,
+    "dynamic": false
+   },
+   "correctness": {
+    "vs": "eager_active_v2",
+    "logits": {
+     "shape_ok": true,
+     "max_abs_diff": 4.38690185546875e-05,
+     "mean_abs_diff": 9.991780416385154e-07,
+     "argmax_match_frac": 1.0,
+     "n_elements": 322560
+    },
+    "exit_layer_match": 1.0,
+    "metrics": {
+     "acc": 0.9996803998947144,
+     "easy": 1.0,
+     "hard": 0.9993489384651184,
+     "avg_layers_eval": 1.462890625,
+     "avg_layers_all": 2.4199838638305664,
+     "frac_exit_before_last": 0.8888888955116272
+    },
+    "ref_acc": 0.9996803998947144,
+    "valid": true
+   },
+   "status": "valid",
+   "timing": {
+    "B": 128,
+    "n": 1024,
+    "n_requested": 1024,
+    "reps": 5,
+    "ms_per_seq": {
+     "compiled_active_reduce_overhead": 0.6704248046816019
+    },
+    "peak_alloc_mib": {
+     "compiled_active_reduce_overhead": 1632.841796875
+    },
+    "peak_reserved_mib": {
+     "compiled_active_reduce_overhead": 2264.0
+    },
+    "raw_ms_per_seq": {
+     "compiled_active_reduce_overhead": [
+      0.8149955078167181,
+      0.6714894531256732,
+      0.6701430664008967,
+      0.6704248046816019,
+      0.6637587890665486
+     ]
+    },
+    "errors": {}
+   }
+  }
+ },
+ "note": "timing here is single-variant quick probe; for timing evidence use early_exit_more_graph.py under exclusive GPU",
+ "model": {
+  "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+  "seed": 0,
+  "d": 256,
+  "L": 10,
+  "n_heads": 8,
+  "d_ff": 1024,
+  "T": 64,
+  "n_params": 7937892
+ },
+ "status": "valid"
+}

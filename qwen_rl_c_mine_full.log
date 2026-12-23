@@ -1,0 +1,53 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 58001.44it/s]
+LoRA tensors 336, params 17596416; device=cuda
+[mine:initial] 25/1074 rows, mixed=1, elapsed 123.4s
+[mine:initial] 50/1074 rows, mixed=1, elapsed 204.8s
+[mine:initial] 75/1074 rows, mixed=5, elapsed 263.6s
+[mine:initial] 100/1074 rows, mixed=5, elapsed 336.0s
+[mine:initial] 125/1074 rows, mixed=5, elapsed 409.5s
+[mine:initial] 150/1074 rows, mixed=5, elapsed 481.9s
+[mine:initial] 175/1074 rows, mixed=8, elapsed 554.4s
+[mine:initial] 200/1074 rows, mixed=8, elapsed 623.6s
+[mine:initial] 225/1074 rows, mixed=8, elapsed 696.7s
+[mine:initial] 250/1074 rows, mixed=8, elapsed 787.2s
+[mine:initial] 275/1074 rows, mixed=8, elapsed 865.2s
+[mine:initial] 300/1074 rows, mixed=8, elapsed 939.8s
+[mine:initial] 325/1074 rows, mixed=8, elapsed 1014.5s
+[mine:initial] 350/1074 rows, mixed=8, elapsed 1111.4s
+[mine:initial] 375/1074 rows, mixed=8, elapsed 1224.6s
+[mine:initial] 400/1074 rows, mixed=8, elapsed 1265.9s
+[mine:initial] 425/1074 rows, mixed=8, elapsed 1307.2s
+[mine:initial] 450/1074 rows, mixed=8, elapsed 1348.1s
+[mine:initial] 475/1074 rows, mixed=8, elapsed 1432.4s
+[mine:initial] 500/1074 rows, mixed=8, elapsed 1516.9s
+[mine:initial] 525/1074 rows, mixed=8, elapsed 1556.8s
+[mine:initial] 550/1074 rows, mixed=9, elapsed 1597.8s
+[mine:initial] 575/1074 rows, mixed=10, elapsed 1640.4s
+[mine:initial] 600/1074 rows, mixed=10, elapsed 1716.6s
+[mine:initial] 625/1074 rows, mixed=11, elapsed 1801.2s
+[mine:initial] 650/1074 rows, mixed=11, elapsed 1876.9s
+[mine:initial] 675/1074 rows, mixed=11, elapsed 1957.7s
+[mine:initial] 700/1074 rows, mixed=12, elapsed 2040.0s
+[mine:initial] 725/1074 rows, mixed=12, elapsed 2130.8s
+[mine:initial] 750/1074 rows, mixed=12, elapsed 2222.6s
+[mine:initial] 775/1074 rows, mixed=12, elapsed 2314.9s
+[mine:initial] 800/1074 rows, mixed=12, elapsed 2407.5s
+[mine:initial] 825/1074 rows, mixed=12, elapsed 2500.9s
+[mine:initial] 850/1074 rows, mixed=12, elapsed 2593.2s
+[mine:initial] 875/1074 rows, mixed=12, elapsed 2683.6s
+[mine:initial] 900/1074 rows, mixed=12, elapsed 2770.2s
+[mine:initial] 925/1074 rows, mixed=12, elapsed 2856.1s
+[mine:initial] 950/1074 rows, mixed=12, elapsed 2929.8s
+[mine:initial] 975/1074 rows, mixed=12, elapsed 3000.8s
+[mine:initial] 1000/1074 rows, mixed=12, elapsed 3076.7s
+[mine:initial] 1025/1074 rows, mixed=12, elapsed 3148.5s
+[mine:initial] 1050/1074 rows, mixed=12, elapsed 3211.8s
+[mine:initial] 1074/1074 rows, mixed=12, elapsed 3258.2s
+mine done: {'mixed': 12, 'all_wrong': 7, 'all_right': 1055, 'mined': 1074, 'candidates_initial': 1074, 'extended': 0}; in_train=True, mixed��test=0, 3258.2s
+saved mined pool -> E:\file\ai\survive\arch_test\qwen_rl_c_mine_full.json
+mine_only done; mixed 12; total 3259.5s

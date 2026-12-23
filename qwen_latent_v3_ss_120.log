@@ -1,0 +1,12 @@
+=== qwen_latent_v3_ss | n=120 | seeds=0,1,2 | variants=['ft', 'scratch'] | alphas=[0.0, 0.25, 0.5, 0.75, 1.0] | device=cuda | 2026-12-23 09:39:10 ===
+[select] n=120 length=[0,999] eval_seed=0 -> 120 rows; indices=[0, 7, 16, 31, 32, 37, 41, 46, 47, 48, 50, 51, 55, 63, 71, 72, 75, 94, 95, 96, 97, 104, 111, 113, 122, 123, 124, 128, 133, 144, 147, 148, 149, 154, 158, 161, 162, 163, 166, 169, 170, 181, 197, 204, 222, 226, 227, 229, 241, 244, 250, 252, 258, 260, 265, 266, 272, 276, 278, 280, 282, 286, 290, 294, 298, 300, 305, 308, 310, 312, 313, 316, 320, 327, 342, 350, 360, 361, 363, 366, 368, 373, 386, 394, 401, 408, 409, 411, 412, 414, 417, 422, 423, 430, 433, 435, 438, 443, 444, 448, 456, 457, 460, 461, 464, 465, 467, 472, 473, 488, 493, 495, 497, 499, 505, 508, 512, 514, 517, 518]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 64455.95it/s]
+[load] Qwen+adapter+tokenizer in 1.5s on cuda
+[ss eval_only ft seed 0] 71/120 = 0.592 in 330.7s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|3         | 11/290 [00:00<00:03, 89.07it/s]Loading weights:   7%|6         | 20/290 [00:00<00:03, 83.31it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 1159.99it/s]
+[load] Qwen+adapter+tokenizer in 1.4s on cuda
+[ss eval_only ft seed 1] 71/120 = 0.592 in 512.9s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|3         | 11/290 [00:00<00:02, 105.26it/s]Loading weights:  11%|#         | 31/290 [00:00<00:01, 159.52it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 1387.56it/s]
+[load] Qwen+adapter+tokenizer in 1.2s on cuda
+[ss eval_only ft seed 2] 69/120 = 0.575 in 679.1s
+[done eval_only] {'correct_list': [71, 71, 69], 'mean_correct': 70.33333333333333, 'n': 120, 't120': {'exceeds_old_p': True, 'clearly_exceeds_old_p': False, 'matches_token': False}, 'exceeds_old_p': True} -> E:\file\ai\survive\arch_test\qwen_latent_v3_ss_120.json

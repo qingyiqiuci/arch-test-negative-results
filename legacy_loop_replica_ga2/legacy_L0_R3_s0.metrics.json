@@ -1,0 +1,666 @@
+{
+ "meta": {
+  "script": "legacy_loop_replica.py",
+  "generated": "2026-12-23 08:58:55",
+  "replica": true,
+  "original_weights_used": false,
+  "old_modules_read_only": [
+   "survive/lm_loop.py",
+   "survive/lm_data.py",
+   "survive/lm_train.py",
+   "survive/lm_model.py"
+  ],
+  "tag": "L0_R3_s0_replica",
+  "run_label": "L0",
+  "R": 3,
+  "seed": 0,
+  "smoke": false,
+  "variant": "lowmem-ga2_micro16",
+  "micro_bs": 16,
+  "grad_accum": 2,
+  "eff_bs": 32,
+  "protocol_note": "gradient accumulation variant: full effective batch drawn once, split into micro-batches, token-weighted CE/backward; dropout=0; mathematically equivalent to bs=eff_bs up to bf16/matmul rounding; NOT the original exact-bs32 kernel path"
+ },
+ "args": {
+  "R_list": "3,4,6,8,5,7,10",
+  "seeds": [
+   0
+  ],
+  "steps": 3000,
+  "eval_every": 500,
+  "val_batches": 20,
+  "log_every": 50,
+  "lr": 0.003,
+  "wd": 0.1,
+  "warmup": 200,
+  "d_model": 384,
+  "n_head": 6,
+  "d_ff": 0,
+  "seq": 512,
+  "bs": 16,
+  "grad_accum": 2,
+  "pre": 1,
+  "post": 1,
+  "window": 0,
+  "dropout": 0.0,
+  "run_label": "L0",
+  "out_dir": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2",
+  "device": "cuda",
+  "force": false,
+  "no_mem_gate": false,
+  "mem_cap_gb": 12.4,
+  "mem_margin_gb": 0.65,
+  "no_trace_check": false,
+  "smoke": false,
+  "mem_check_only": false,
+  "summarize_only": false,
+  "Rs": [
+   3,
+   4,
+   6,
+   8,
+   5,
+   7,
+   10
+  ]
+ },
+ "cfg": {
+  "d_model": 384,
+  "n_layer": 5,
+  "n_head": 6,
+  "d_ff": 0,
+  "seq": 512,
+  "vocab": 50257,
+  "dropout": 0.0,
+  "tie_emb": true,
+  "rope_base": 10000.0,
+  "window": 0,
+  "mem": null,
+  "ffn_bottleneck": 0
+ },
+ "n_params": 24609792,
+ "eff_depth": 5,
+ "train": {
+  "steps": 3000,
+  "tokens": 49152000,
+  "wall_s": 295.8,
+  "micro_bs": 16,
+  "grad_accum": 2,
+  "eff_bs": 32,
+  "final_train_loss": 1.48655,
+  "peak_mem_gb_allocated": 7.697,
+  "peak_mem_gb_reserved": 8.944,
+  "resumed_from_ckpt": false,
+  "orig_seed0_final_val_loss": 1.52014,
+  "orig_seed0_peak_gb": 7.94,
+  "orig_seed0_wall_s": 267.5,
+  "replica_minus_orig_final": -0.00385,
+  "replica_fidelity_ok_0p01": true,
+  "periodic_minus_orig": {
+   "499": 0.00063,
+   "999": -0.00377,
+   "1499": -0.00339,
+   "1999": -0.00537,
+   "2499": -0.00371,
+   "2999": -0.00131
+  },
+  "nvidia_smi_after": {
+   "name": "NVIDIA GeForce RTX 5080",
+   "used_mib": 9479.0,
+   "total_mib": 16303.0,
+   "util_pct": 98.0,
+   "raw": "NVIDIA GeForce RTX 5080, 9479, 16303, 98"
+  }
+ },
+ "mem_gate": {
+  "gpu": {
+   "name": "NVIDIA GeForce RTX 5080",
+   "used_mib": 623.0,
+   "total_mib": 16303.0,
+   "util_pct": 0.0,
+   "raw": "NVIDIA GeForce RTX 5080, 623, 16303, 0"
+  },
+  "used_gb": 0.608,
+  "est_peak_alloc_gb": 7.94,
+  "margin_gb": 0.65,
+  "projected_total_gb": 9.198,
+  "cap_gb": 12.4,
+  "ok": true,
+  "note": "est_peak is the ORIGINAL lpl peak_memory_allocated for R in {1,2,3,4,6,8}, extrapolated otherwise; +margin for reserved/context"
+ },
+ "evals": [
+  {
+   "val_loss": 2.09853,
+   "n_batches": 20,
+   "n_tokens": 327680,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 3.07339,
+     "acc": 0.373752
+    },
+    {
+     "r": 2,
+     "ce": 2.6606,
+     "acc": 0.428143
+    },
+    {
+     "r": 3,
+     "ce": 2.54633,
+     "acc": 0.446432
+    }
+   ],
+   "final": {
+    "ce": 2.09853,
+    "acc": 0.522562
+   },
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.968697,
+     "2": 0.89654
+    },
+    "lags_centered": {
+     "1": 0.967914,
+     "2": 0.894443
+    },
+    "delta_lags": {
+     "1": 0.881032
+    },
+    "delta_lags_centered": {
+     "1": 0.88054
+    },
+    "round_norm_mean": {
+     "1": 103.71277160644532,
+     "2": 130.94814834594726,
+     "3": 158.10794906616212
+    },
+    "delta_norm_mean": {
+     "2": 44.174508285522464,
+     "3": 37.461168479919436
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.953799,
+     "3": 0.89654
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.952343,
+     "3": 0.894443
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.2626,
+     "3": 1.52448
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.42593,
+     "3": 0.3612
+    }
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 499,
+   "wall": 49.7
+  },
+  {
+   "val_loss": 1.85387,
+   "n_batches": 20,
+   "n_tokens": 327680,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 3.00815,
+     "acc": 0.382758
+    },
+    {
+     "r": 2,
+     "ce": 2.49178,
+     "acc": 0.450238
+    },
+    {
+     "r": 3,
+     "ce": 2.36379,
+     "acc": 0.470956
+    }
+   ],
+   "final": {
+    "ce": 1.85387,
+    "acc": 0.561148
+   },
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.964694,
+     "2": 0.88668
+    },
+    "lags_centered": {
+     "1": 0.963628,
+     "2": 0.883885
+    },
+    "delta_lags": {
+     "1": 0.863981
+    },
+    "delta_lags_centered": {
+     "1": 0.862108
+    },
+    "round_norm_mean": {
+     "1": 155.88647537231446,
+     "2": 200.45277252197266,
+     "3": 244.10491561889648
+    },
+    "delta_norm_mean": {
+     "2": 72.05336990356446,
+     "3": 59.838990211486816
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.946803,
+     "3": 0.88668
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.944885,
+     "3": 0.883885
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.28589,
+     "3": 1.56591
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.46222,
+     "3": 0.38386
+    }
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 999,
+   "wall": 98.5
+  },
+  {
+   "val_loss": 1.71507,
+   "n_batches": 20,
+   "n_tokens": 327680,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 3.03121,
+     "acc": 0.380649
+    },
+    {
+     "r": 2,
+     "ce": 2.43469,
+     "acc": 0.454965
+    },
+    {
+     "r": 3,
+     "ce": 2.28106,
+     "acc": 0.478265
+    }
+   ],
+   "final": {
+    "ce": 1.71507,
+    "acc": 0.582889
+   },
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.964101,
+     "2": 0.883789
+    },
+    "lags_centered": {
+     "1": 0.963116,
+     "2": 0.881303
+    },
+    "delta_lags": {
+     "1": 0.871058
+    },
+    "delta_lags_centered": {
+     "1": 0.868533
+    },
+    "round_norm_mean": {
+     "1": 149.42618408203126,
+     "2": 193.9858497619629,
+     "3": 238.18268127441405
+    },
+    "delta_norm_mean": {
+     "2": 70.80981140136718,
+     "3": 59.933036994934085
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.946263,
+     "3": 0.883789
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.944507,
+     "3": 0.881303
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.29821,
+     "3": 1.59398
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.47388,
+     "3": 0.40109
+    }
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 1499,
+   "wall": 147.5
+  },
+  {
+   "val_loss": 1.62424,
+   "n_batches": 20,
+   "n_tokens": 327680,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 3.17922,
+     "acc": 0.378958
+    },
+    {
+     "r": 2,
+     "ce": 2.43429,
+     "acc": 0.459042
+    },
+    {
+     "r": 3,
+     "ce": 2.25492,
+     "acc": 0.484308
+    }
+   ],
+   "final": {
+    "ce": 1.62424,
+    "acc": 0.59957
+   },
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.962487,
+     "2": 0.87954
+    },
+    "lags_centered": {
+     "1": 0.961303,
+     "2": 0.876448
+    },
+    "delta_lags": {
+     "1": 0.8697
+    },
+    "delta_lags_centered": {
+     "1": 0.868104
+    },
+    "round_norm_mean": {
+     "1": 128.91717681884765,
+     "2": 169.0806137084961,
+     "3": 208.45976333618165
+    },
+    "delta_norm_mean": {
+     "2": 63.33477439880371,
+     "3": 53.03393898010254
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.943256,
+     "3": 0.87954
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.941146,
+     "3": 0.876448
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.31154,
+     "3": 1.61701
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.49128,
+     "3": 0.41138
+    }
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 1999,
+   "wall": 196.1
+  },
+  {
+   "val_loss": 1.54151,
+   "n_batches": 20,
+   "n_tokens": 327680,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 3.37189,
+     "acc": 0.385187
+    },
+    {
+     "r": 2,
+     "ce": 2.47751,
+     "acc": 0.4625
+    },
+    {
+     "r": 3,
+     "ce": 2.26168,
+     "acc": 0.486121
+    }
+   ],
+   "final": {
+    "ce": 1.54151,
+    "acc": 0.613477
+   },
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.961063,
+     "2": 0.875275
+    },
+    "lags_centered": {
+     "1": 0.960019,
+     "2": 0.872744
+    },
+    "delta_lags": {
+     "1": 0.868743
+    },
+    "delta_lags_centered": {
+     "1": 0.867107
+    },
+    "round_norm_mean": {
+     "1": 113.49203224182129,
+     "2": 149.84011993408203,
+     "3": 185.70571746826172
+    },
+    "delta_norm_mean": {
+     "2": 57.12548141479492,
+     "3": 48.129143714904785
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.941078,
+     "3": 0.875275
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.939171,
+     "3": 0.872744
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.32027,
+     "3": 1.63629
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.50334,
+     "3": 0.42408
+    }
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 2499,
+   "wall": 244.8
+  },
+  {
+   "val_loss": 1.52592,
+   "n_batches": 20,
+   "n_tokens": 327680,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 3.61835,
+     "acc": 0.378577
+    },
+    {
+     "r": 2,
+     "ce": 2.58414,
+     "acc": 0.458664
+    },
+    {
+     "r": 3,
+     "ce": 2.32623,
+     "acc": 0.483279
+    }
+   ],
+   "final": {
+    "ce": 1.52592,
+    "acc": 0.617838
+   },
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.960815,
+     "2": 0.873641
+    },
+    "lags_centered": {
+     "1": 0.95988,
+     "2": 0.871462
+    },
+    "delta_lags": {
+     "1": 0.872334
+    },
+    "delta_lags_centered": {
+     "1": 0.870968
+    },
+    "round_norm_mean": {
+     "1": 103.83968582153321,
+     "2": 137.1233154296875,
+     "3": 170.2965446472168
+    },
+    "delta_norm_mean": {
+     "2": 52.29396648406983,
+     "3": 44.58687534332275
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.941084,
+     "3": 0.873641
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.939341,
+     "3": 0.871462
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.32053,
+     "3": 1.63999
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.5036,
+     "3": 0.42938
+    }
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 2999,
+   "wall": 293.7
+  }
+ ],
+ "final_eval": {
+  "val_loss": 1.51629,
+  "n_batches": 20,
+  "n_tokens": 327680,
+  "rounds": [
+   {
+    "r": 1,
+    "ce": 3.60587,
+    "acc": 0.381451
+   },
+   {
+    "r": 2,
+    "ce": 2.56962,
+    "acc": 0.460751
+   },
+   {
+    "r": 3,
+    "ce": 2.31313,
+    "acc": 0.485269
+   }
+  ],
+  "final": {
+   "ce": 1.51629,
+   "acc": 0.618835
+  },
+  "best_round_by_ce": 3,
+  "best_round_by_acc": 3,
+  "hidden": {
+   "lags_raw": {
+    "1": 0.960892,
+    "2": 0.87391
+   },
+   "lags_centered": {
+    "1": 0.959944,
+    "2": 0.871678
+   },
+   "delta_lags": {
+    "1": 0.872618
+   },
+   "delta_lags_centered": {
+    "1": 0.871227
+   },
+   "round_norm_mean": {
+    "1": 103.85777435302734,
+    "2": 137.17754974365235,
+    "3": 170.3593406677246
+   },
+   "delta_norm_mean": {
+    "2": 52.30192470550537,
+    "3": 44.56204242706299
+   },
+   "cos_h1_raw": {
+    "1": 1.0,
+    "2": 0.941165,
+    "3": 0.87391
+   },
+   "cos_h1_centered": {
+    "1": 1.0,
+    "2": 0.939405,
+    "3": 0.871678
+   },
+   "round_norm_rel_to_r1": {
+    "1": 1.0,
+    "2": 1.32082,
+    "3": 1.64031
+   },
+   "delta_norm_rel_to_r1": {
+    "2": 0.50359,
+    "3": 0.42907
+   }
+  },
+  "period_excess": {},
+  "routing": "N/A (L0 dense FFN; no MoE router)",
+  "step": 2999,
+  "wall": 295.8
+ },
+ "ckpt": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R3_s0.pt"
+}

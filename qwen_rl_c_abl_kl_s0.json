@@ -1,0 +1,139 @@
+{
+ "config": {
+  "model_dir": "models/Qwen2.5-0.5B-Instruct",
+  "adapter_path": "ckpt_QM8_MAWPS_full_s0/adapter.pt",
+  "data": "data/real/calc_mawps.json",
+  "report": "reports/QM8_MAWPS_full_s0.json",
+  "seed": 0,
+  "mine_seed": 0,
+  "steps": 20,
+  "bs_prompts": 4,
+  "group": 6,
+  "temp": 1.0,
+  "top_p": 0.95,
+  "max_new": 56,
+  "lr": 1e-05,
+  "wd": 0.0,
+  "grad_clip": 1.0,
+  "kl_beta": 0.05,
+  "clip_eps": 0.0,
+  "ppo_epochs": 2,
+  "ppo_minibatch": 24,
+  "length_norm": true,
+  "adv_mode": "group",
+  "mine_n": 520,
+  "mine_group": 4,
+  "min_mixed": 12,
+  "mine_only": false,
+  "mine_from_json": "arch_test/qwen_rl_c_mine.json",
+  "mine_json": "arch_test/qwen_rl_c_mine.json",
+  "out_json": "arch_test/qwen_rl_c_abl_kl_s0.json",
+  "out_pt": "arch_test/qwen_rl_c_abl_kl_s0.pt",
+  "save_steps": "20",
+  "device": "cuda",
+  "smoke": false
+ },
+ "device": "cuda",
+ "train_rows": 1074,
+ "train_raw": 1089,
+ "test_raw": 520,
+ "leakage": {
+  "train_q_intersect_test": 0,
+  "raw_train_intersect_test": 0,
+  "mixed_in_train": true,
+  "mixed_intersect_test": 0
+ },
+ "mine": {
+  "mine_json": "E:\\file\\ai\\survive\\arch_test\\qwen_rl_c_mine.json",
+  "mine_n": 520,
+  "mine_group": 4,
+  "mine_seed": 0,
+  "mined_rows": 300,
+  "extended_rows": 0,
+  "counts": {
+   "mixed": 8,
+   "all_wrong": 5,
+   "all_right": 287,
+   "mined": 300,
+   "candidates_initial": 300,
+   "extended": 0
+  },
+  "mixed_pool_size": 8,
+  "mixed_pool": [
+   {
+    "train_index": 208,
+    "gold": "65/17",
+    "question": "Susan had some toy. He cube each toy into 17 slices. If total 65 toy slices Susan make, then how many toy Susan had?",
+    "raw_index": 211,
+    "n_correct": 2,
+    "p_len": 36,
+    "t_len": 34
+   },
+   {
+    "train_index": 549,
+    "gold": "40",
+    "question": "For the school bake sale Carol made 19 cupcakes. If she sold 6 of them and then made 27 more, how many cupcakes would she have?",
+    "raw_index": 556,
+    "n_correct": 3,
+    "p_len": 38,
+    "t_len": 27
+   },
+   {
+    "train_index": 550,
+    "gold": "50",
+    "question": "0.20 of a number decreased by 4 is equal to 6. Find the number.",
+    "raw_index": 557,
+    "n_correct": 1,
+    "p_len": 26,
+    "t_len": 27
+   },
+   {
+    "train_index": 584,
+    "gold": "32",
+    "question": "Randy needs 53 cupcakes for a birthday party. He already has 7 chocolate cupcakes and 19 vanilla cupcakes. How many more cupcakes should Randy buy?",
+    "raw_index": 592,
+    "n_correct": 3,
+    "p_len": 37,
+    "t_len": 27
+   },
+   {
+    "train_index": 690,
+    "gold": "0.7",
+    "question": "A spaceship traveled 0.5 light-year from Earth to Planet X and 0.1 light-year from Planet X to Planet Y. Then it traveled 0.1 light-year from Planet Y back to Earth . How many light-years did the spaceship travel in all ?",
+    "raw_index": 699,
+    "n_correct": 3,
+    "p_len": 59,
+    "t_len": 26
+   },
+   {
+    "train_index": 158,
+    "gold": "279",
+    "question": "Jason had 294 blackberry. James get hold of some blackberry. Now Jason has 15  blackberry. How many did James get hold ofs?",
+    "raw_index": 161,
+    "n_correct": 3,
+    "p_len": 39,
+    "t_len": 20
+   },
+   {
+    "train_index": 174,
+    "gold": "208",
+    "question": "Kristen had 282 Beg. Randy gripped some Beg. Now Kristen has 74  Beg. How many did Randy grippeds?",
+    "raw_index": 177,
+    "n_correct": 3,
+    "p_len": 35,
+    "t_len": 20
+   },
+   {
+    "train_index": 215,
+    "gold": "198",
+    "question": "Tammy had 281 mango. Henry clutched some mango. Now Tammy has 83  mango. How many did Henry clutcheds?",
+    "raw_index": 218,
+    "n_correct": 3,
+    "p_len": 39,
+    "t_len": 20
+   }
+  ]
+ },
+ "steps": [],
+ "saved_adapters": []
+}

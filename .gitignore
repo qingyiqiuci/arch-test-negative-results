@@ -1,5 +1,6 @@
 # Large model checkpoints are kept locally, not committed (448MB total).
 # Reproduction scripts regenerate them; SHA256 of P checkpoints is recorded in ANOMALY_67_AUDIT.json.
 *.pt
+*.lora
 __pycache__/
 *.pyc

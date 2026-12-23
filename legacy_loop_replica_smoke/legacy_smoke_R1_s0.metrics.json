@@ -1,0 +1,222 @@
+{
+ "meta": {
+  "script": "legacy_loop_replica.py",
+  "generated": "2026-12-23 06:52:47",
+  "replica": true,
+  "original_weights_used": false,
+  "old_modules_read_only": [
+   "survive/lm_loop.py",
+   "survive/lm_data.py",
+   "survive/lm_train.py",
+   "survive/lm_model.py"
+  ],
+  "tag": "smoke_R1_s0_replica",
+  "run_label": "smoke",
+  "R": 1,
+  "seed": 0,
+  "smoke": true
+ },
+ "args": {
+  "R_list": "1,2,3,4,5,6",
+  "seeds": [
+   0
+  ],
+  "steps": 8,
+  "eval_every": 4,
+  "val_batches": 2,
+  "log_every": 2,
+  "lr": 0.003,
+  "wd": 0.1,
+  "warmup": 2,
+  "d_model": 64,
+  "n_head": 2,
+  "d_ff": 0,
+  "seq": 32,
+  "bs": 4,
+  "pre": 1,
+  "post": 1,
+  "window": 0,
+  "dropout": 0.0,
+  "run_label": "smoke",
+  "out_dir": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_smoke",
+  "device": "cpu",
+  "force": false,
+  "no_mem_gate": true,
+  "mem_cap_gb": 12.0,
+  "mem_margin_gb": 0.75,
+  "no_trace_check": false,
+  "smoke": true,
+  "mem_check_only": false,
+  "summarize_only": false,
+  "Rs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "cfg": {
+  "d_model": 64,
+  "n_layer": 3,
+  "n_head": 2,
+  "d_ff": 0,
+  "seq": 32,
+  "vocab": 50257,
+  "dropout": 0.0,
+  "tie_emb": true,
+  "rope_base": 10000.0,
+  "window": 0,
+  "mem": null,
+  "ffn_bottleneck": 0
+ },
+ "n_params": 3363968,
+ "eff_depth": 3,
+ "train": {
+  "steps": 8,
+  "tokens": 1024,
+  "wall_s": 0.3,
+  "final_train_loss": 10.09876,
+  "peak_mem_gb_allocated": null,
+  "peak_mem_gb_reserved": null,
+  "resumed_from_ckpt": false,
+  "orig_seed0_final_val_loss": 1.55652,
+  "orig_seed0_peak_gb": 7.24,
+  "orig_seed0_wall_s": 234.9,
+  "nvidia_smi_after": {
+   "name": "NVIDIA GeForce RTX 5080",
+   "used_mib": 10381.0,
+   "total_mib": 16303.0,
+   "util_pct": 84.0,
+   "raw": "NVIDIA GeForce RTX 5080, 10381, 16303, 84"
+  }
+ },
+ "mem_gate": null,
+ "evals": [
+  {
+   "val_loss": 10.43139,
+   "n_batches": 2,
+   "n_tokens": 256,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 10.53147,
+     "acc": 0.027344
+    }
+   ],
+   "final": {
+    "ce": 10.43139,
+    "acc": 0.042969
+   },
+   "best_round_by_ce": 1,
+   "best_round_by_acc": 1,
+   "hidden": {
+    "round_norm_mean": {
+     "1": 0.3197517842054367
+    },
+    "cos_h1_raw": {
+     "1": 1.0
+    },
+    "cos_h1_centered": {
+     "1": 1.0
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0
+    },
+    "delta_norm_rel_to_r1": {},
+    "lags_raw": {},
+    "lags_centered": {},
+    "delta_lags": {},
+    "delta_lags_centered": {}
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 3,
+   "wall": 0.1
+  },
+  {
+   "val_loss": 9.99047,
+   "n_batches": 2,
+   "n_tokens": 256,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 10.06307,
+     "acc": 0.101562
+    }
+   ],
+   "final": {
+    "ce": 9.99047,
+    "acc": 0.066406
+   },
+   "best_round_by_ce": 1,
+   "best_round_by_acc": 1,
+   "hidden": {
+    "round_norm_mean": {
+     "1": 0.6403768062591553
+    },
+    "cos_h1_raw": {
+     "1": 1.0
+    },
+    "cos_h1_centered": {
+     "1": 1.0
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0
+    },
+    "delta_norm_rel_to_r1": {},
+    "lags_raw": {},
+    "lags_centered": {},
+    "delta_lags": {},
+    "delta_lags_centered": {}
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 7,
+   "wall": 0.3
+  }
+ ],
+ "final_eval": {
+  "val_loss": 10.01781,
+  "n_batches": 2,
+  "n_tokens": 256,
+  "rounds": [
+   {
+    "r": 1,
+    "ce": 10.10243,
+    "acc": 0.082031
+   }
+  ],
+  "final": {
+   "ce": 10.01781,
+   "acc": 0.058594
+  },
+  "best_round_by_ce": 1,
+  "best_round_by_acc": 1,
+  "hidden": {
+   "round_norm_mean": {
+    "1": 0.6817130744457245
+   },
+   "cos_h1_raw": {
+    "1": 1.0
+   },
+   "cos_h1_centered": {
+    "1": 1.0
+   },
+   "round_norm_rel_to_r1": {
+    "1": 1.0
+   },
+   "delta_norm_rel_to_r1": {},
+   "lags_raw": {},
+   "lags_centered": {},
+   "delta_lags": {},
+   "delta_lags_centered": {}
+  },
+  "period_excess": {},
+  "routing": "N/A (L0 dense FFN; no MoE router)",
+  "step": 7,
+  "wall": 0.3
+ },
+ "ckpt": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_smoke\\legacy_smoke_R1_s0.pt"
+}

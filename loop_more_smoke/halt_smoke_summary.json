@@ -1,0 +1,578 @@
+{
+ "created": "2026-12-23 06:40:00",
+ "prereg": "loop_more2.md section D3 (written 2026-12-23 06:45, before runs)",
+ "config": {
+  "seeds": "0",
+  "modes": "standard,anytime",
+  "steps": 2,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 1,
+  "p": 8,
+  "kmax": 10,
+  "n_rows": 300,
+  "n_test": 40,
+  "data_seed": 0,
+  "d": 24,
+  "n_heads": 4,
+  "d_ff": 256,
+  "experts": 4,
+  "aux_w": 0.02,
+  "calA_n": 80,
+  "calB_n": 60,
+  "head_epochs": 2,
+  "timing_repeats": 2,
+  "timing_warmup": 1,
+  "device": "cpu",
+  "out": "loop_more_smoke/halt_smoke_runs.json",
+  "ckpt_dir": "loop_more_smoke/halt_ckpt_smoke",
+  "eval_only": false,
+  "force_train": false
+ },
+ "modes": [
+  "standard",
+  "anytime"
+ ],
+ "seeds": [
+  0
+ ],
+ "aggregate": {
+  "standard": {
+   "n_seeds": 1,
+   "train": {
+    "acc_at_cycleK_mean": [
+     0.20000000298023224,
+     0.0,
+     0.0,
+     0.0,
+     0.1666666716337204,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_at_cycleK_sd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_by_cycle_allK_mean": [
+     0.10000000149011612,
+     0.02500000037252903,
+     0.02500000037252903,
+     0.05000000074505806,
+     0.05000000074505806,
+     0.07500000298023224,
+     0.07500000298023224,
+     0.07500000298023224,
+     0.07500000298023224,
+     0.07500000298023224
+    ],
+    "acc_by_cycle_allK_sd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "train_seconds": [
+     0.21600914001464844
+    ],
+    "final_train_loss": [
+     2.212328791618347
+    ],
+    "n_params": 53956
+   },
+   "test": {
+    "full10": {
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 10.0,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      10.0
+     ]
+    },
+    "always_K": {
+     "acc_mean": 0.05000000074505806,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 4.599999904632568,
+     "per_seed_acc": [
+      0.05000000074505806
+     ],
+     "per_seed_loops": [
+      4.599999904632568
+     ]
+    },
+    "oracle_first_correct": {
+     "acc_mean": 0.15000000596046448,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 8.850000381469727,
+     "per_seed_acc": [
+      0.15000000596046448
+     ],
+     "per_seed_loops": [
+      8.850000381469727
+     ]
+    },
+    "oracle_sustained": {
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 9.524999618530273,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      9.524999618530273
+     ]
+    },
+    "conf": {
+     "threshold_per_seed": [
+      0.5
+     ],
+     "valid_per_seed": [
+      false
+     ],
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 10.0,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      10.0
+     ],
+     "halt_hist_mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      40.0
+     ]
+    },
+    "stab": {
+     "threshold_per_seed": [
+      0.5
+     ],
+     "valid_per_seed": [
+      true
+     ],
+     "acc_mean": 0.02500000037252903,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 2.0,
+     "per_seed_acc": [
+      0.02500000037252903
+     ],
+     "per_seed_loops": [
+      2.0
+     ],
+     "halt_hist_mean": [
+      0.0,
+      40.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "head": {
+     "threshold_per_seed": [
+      0.5
+     ],
+     "valid_per_seed": [
+      false
+     ],
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 9.5,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      9.5
+     ],
+     "halt_hist_mean": [
+      0.0,
+      0.0,
+      0.0,
+      3.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0,
+      35.0
+     ]
+    }
+   },
+   "calB": {
+    "full10": {
+     "acc_mean": 0.0833333358168602,
+     "mean_loops_mean": 10.0
+    },
+    "always_K": {
+     "acc_mean": 0.10000000149011612,
+     "mean_loops_mean": 5.050000190734863
+    },
+    "oracle_first_correct": {
+     "acc_mean": 0.18333333730697632,
+     "mean_loops_mean": 8.5
+    },
+    "oracle_sustained": {
+     "acc_mean": 0.0833333358168602,
+     "mean_loops_mean": 9.399999618530273
+    }
+   },
+   "timing": {
+    "conf": {
+     "median_ms_mean": 75.22319999770843,
+     "median_ms_sd": 0.0,
+     "vs_always_K_mean": 3.025647729152063,
+     "vs_full10_mean": 4.126839223637448
+    },
+    "stab": {
+     "median_ms_mean": 2.5279000037699006,
+     "median_ms_sd": 0.0,
+     "vs_always_K_mean": 0.10167787206823019,
+     "vs_full10_mean": 0.13868376896102108
+    },
+    "head": {
+     "median_ms_mean": 31.564350003463915,
+     "median_ms_sd": 0.0,
+     "vs_always_K_mean": 1.2695897530688784,
+     "vs_full10_mean": 1.7316598824150515
+    },
+    "full10": {
+     "median_ms_mean": 18.227799999294803,
+     "median_ms_sd": 0.0
+    },
+    "always_K": {
+     "median_ms_mean": 24.861850000888808,
+     "median_ms_sd": 0.0,
+     "vs_full10_mean": 1.3639523146979156
+    }
+   },
+   "selected": {}
+  },
+  "anytime": {
+   "n_seeds": 1,
+   "train": {
+    "acc_at_cycleK_mean": [
+     0.20000000298023224,
+     0.0,
+     0.0,
+     0.0,
+     0.1666666716337204,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_at_cycleK_sd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_by_cycle_allK_mean": [
+     0.10000000149011612,
+     0.05000000074505806,
+     0.02500000037252903,
+     0.05000000074505806,
+     0.05000000074505806,
+     0.07500000298023224,
+     0.07500000298023224,
+     0.07500000298023224,
+     0.07500000298023224,
+     0.07500000298023224
+    ],
+    "acc_by_cycle_allK_sd": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "train_seconds": [
+     0.8475174903869629
+    ],
+    "final_train_loss": [
+     2.200935959815979
+    ],
+    "n_params": 53956
+   },
+   "test": {
+    "full10": {
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 10.0,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      10.0
+     ]
+    },
+    "always_K": {
+     "acc_mean": 0.05000000074505806,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 4.599999904632568,
+     "per_seed_acc": [
+      0.05000000074505806
+     ],
+     "per_seed_loops": [
+      4.599999904632568
+     ]
+    },
+    "oracle_first_correct": {
+     "acc_mean": 0.15000000596046448,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 8.850000381469727,
+     "per_seed_acc": [
+      0.15000000596046448
+     ],
+     "per_seed_loops": [
+      8.850000381469727
+     ]
+    },
+    "oracle_sustained": {
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 9.524999618530273,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      9.524999618530273
+     ]
+    },
+    "conf": {
+     "threshold_per_seed": [
+      0.5
+     ],
+     "valid_per_seed": [
+      false
+     ],
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 10.0,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      10.0
+     ],
+     "halt_hist_mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      40.0
+     ]
+    },
+    "stab": {
+     "threshold_per_seed": [
+      0.5
+     ],
+     "valid_per_seed": [
+      true
+     ],
+     "acc_mean": 0.05000000074505806,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 2.0,
+     "per_seed_acc": [
+      0.05000000074505806
+     ],
+     "per_seed_loops": [
+      2.0
+     ],
+     "halt_hist_mean": [
+      0.0,
+      40.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "head": {
+     "threshold_per_seed": [
+      0.5
+     ],
+     "valid_per_seed": [
+      false
+     ],
+     "acc_mean": 0.07500000298023224,
+     "acc_sd": 0.0,
+     "mean_loops_mean": 9.5,
+     "per_seed_acc": [
+      0.07500000298023224
+     ],
+     "per_seed_loops": [
+      9.5
+     ],
+     "halt_hist_mean": [
+      0.0,
+      0.0,
+      0.0,
+      3.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0,
+      35.0
+     ]
+    }
+   },
+   "calB": {
+    "full10": {
+     "acc_mean": 0.0833333358168602,
+     "mean_loops_mean": 10.0
+    },
+    "always_K": {
+     "acc_mean": 0.10000000149011612,
+     "mean_loops_mean": 5.050000190734863
+    },
+    "oracle_first_correct": {
+     "acc_mean": 0.20000000298023224,
+     "mean_loops_mean": 8.366666793823242
+    },
+    "oracle_sustained": {
+     "acc_mean": 0.0833333358168602,
+     "mean_loops_mean": 9.416666984558105
+    }
+   },
+   "timing": {
+    "conf": {
+     "median_ms_mean": 137.41194999965956,
+     "median_ms_sd": 0.0,
+     "vs_always_K_mean": 8.630943071030652,
+     "vs_full10_mean": 3.2474308182577323
+    },
+    "stab": {
+     "median_ms_mean": 2.3780999981681816,
+     "median_ms_sd": 0.0,
+     "vs_always_K_mean": 0.14937016541471484,
+     "vs_full10_mean": 0.05620119082051556
+    },
+    "head": {
+     "median_ms_mean": 17.522900001495145,
+     "median_ms_sd": 0.0,
+     "vs_always_K_mean": 1.1006259088284696,
+     "vs_full10_mean": 0.4141154061946198
+    },
+    "full10": {
+     "median_ms_mean": 42.31404999518418,
+     "median_ms_sd": 0.0
+    },
+    "always_K": {
+     "median_ms_mean": 15.920850000838982,
+     "median_ms_sd": 0.0,
+     "vs_full10_mean": 0.3762544592789146
+    }
+   },
+   "selected": {}
+  }
+ },
+ "verdict": {
+  "primary_mode": "anytime",
+  "criteria": {
+   "conf": {
+    "acc": 0.07500000298023224,
+    "mean_loops": 10.0,
+    "median_ms": 137.41194999965956,
+    "vs_always_K_acc_margin": 0.02500000223517418,
+    "vs_full10_acc_margin": 0.0,
+    "loops_saved_vs_always_K": -4.5,
+    "wall_ratio_vs_always_K": 8.630943071030652,
+    "effective": false
+   },
+   "stab": {
+    "acc": 0.05000000074505806,
+    "mean_loops": 2.0,
+    "median_ms": 2.3780999981681816,
+    "vs_always_K_acc_margin": 0.0,
+    "vs_full10_acc_margin": -0.02500000223517418,
+    "loops_saved_vs_always_K": 3.5,
+    "wall_ratio_vs_always_K": 0.14937016541471484,
+    "effective": false
+   },
+   "head": {
+    "acc": 0.07500000298023224,
+    "mean_loops": 9.5,
+    "median_ms": 17.522900001495145,
+    "vs_always_K_acc_margin": 0.02500000223517418,
+    "vs_full10_acc_margin": 0.0,
+    "loops_saved_vs_always_K": -4.0,
+    "wall_ratio_vs_always_K": 1.1006259088284696,
+    "effective": false
+   }
+  },
+  "effective": false,
+  "effective_criteria": [],
+  "secondary_vs_full10": {
+   "conf": {
+    "acc_ok": true,
+    "loops_ok": false,
+    "wall_ok": false
+   },
+   "stab": {
+    "acc_ok": false,
+    "loops_ok": true,
+    "wall_ok": true
+   },
+   "head": {
+    "acc_ok": true,
+    "loops_ok": false,
+    "wall_ok": true
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+=== qwen_latent_v3_bptt | tag=fullbptt_lora | n=30 | seeds=0 | device=cuda | 2026-12-23 07:10:41 ===
+[config] train_lora=True chunk=24 s0_prob=1 steps=60 chunks_per_step=2 lr=2e-05 lr_lora=2e-05 mse_w=0.5 eval_every=20 eval_only=False
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+
+=== fullbptt_lora seed 0 ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 7734.04it/s]
+[load] Qwen+adapter+tokenizer in 1.7s on cuda
+[seed 0] trainable: P=920704 params, LoRA=336 tensors (17596416 params)
+[fullbptt_lora seed 0] EVAL step 0: 17/30 = 0.567 in 160.1s
+[seed 0] train rows=1074; training ...
+[fullbptt_lora seed 0] step 1/60 ce 0.00003 mse 0.0000026 grad 0.003 elapsed 19.8s
+[fullbptt_lora seed 0] step 10/60 ce 0.00001 mse 0.0000056 grad 0.000 elapsed 161.1s
+[fullbptt_lora seed 0] step 20/60 ce 0.00000 mse 0.0000072 grad 0.000 elapsed 327.4s
+[fullbptt_lora seed 0] EVAL step 20: 16/30 = 0.533 in 162.6s (elapsed 490.0s)
+[fullbptt_lora seed 0] step 30/60 ce 0.00000 mse 0.0000083 grad 0.000 elapsed 648.6s
+[fullbptt_lora seed 0] step 40/60 ce 0.00001 mse 0.0000084 grad 0.001 elapsed 804.9s
+[fullbptt_lora seed 0] EVAL step 40: 17/30 = 0.567 in 150.6s (elapsed 955.5s)
+[fullbptt_lora seed 0] step 50/60 ce 0.00001 mse 0.0000111 grad 0.001 elapsed 1121.7s
+[fullbptt_lora seed 0] step 60/60 ce 0.00001 mse 0.0000083 grad 0.002 elapsed 1284.5s
+[fullbptt_lora seed 0] EVAL step 60: 17/30 = 0.567 in 158.2s (elapsed 1442.7s)
+[fullbptt_lora seed 0] FINAL step 60: 17/30; best 17@step0; train 1442.9s
+[done] tag=fullbptt_lora n=30 final=[17] mean=17.000 best=[17] mean=17.000 total=1605.1s -> E:\file\ai\survive\arch_test\qwen_latent_v3_fullbptt_lora_30.json
+
+[merge 2026-12-23 12:34:13] merged seeds 1,2 from qwen_latent_v3_fullbptt_lora_s12_30.json into main JSON (before: ['0']; now: ['0', '1', '2'])
+  seed 0: rounds=[(0, 17), (20, 16), (40, 17), (60, 17)] final=17 best=17@step0 train_seconds=1442.9
+  seed 1: rounds=[(0, 16), (20, 17), (40, 16), (60, 16)] final=16 best=17@step20 train_seconds=465.9
+  seed 2: rounds=[(0, 13), (20, 15), (40, 15), (60, 15)] final=15 best=15@step20 train_seconds=324.0
+  agg: final=[17, 16, 15] mean=16.0000 best=[17, 17, 15] mean_best=16.3333 t120_gate=False

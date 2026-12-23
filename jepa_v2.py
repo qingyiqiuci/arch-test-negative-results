@@ -392,7 +392,8 @@ def train_supervised_v2(cfg, model, steps, seed, Xtr, Ytr, freeze_compressor=Fal
 
 
 def train_jepa_pre(cfg, model, predictor, tmodel, bank_dev, seed,
-                   log=print, log_every=300, tag=""):
+                   log=print, log_every=300, tag="", pre_steps=None):
+    pre_steps = cfg["pre_steps"] if pre_steps is None else int(pre_steps)
     online = list(model.parameters()) + list(predictor.parameters())
     opt = torch.optim.AdamW(online, lr=cfg["pre_lr"], weight_decay=0.01)
     X, _ = get_data(cfg, "train", "hop2")
@@ -404,8 +405,8 @@ def train_jepa_pre(cfg, model, predictor, tmodel, bank_dev, seed,
     t0 = time.time()
     losses = []
     masked_fracs = []
-    for step in range(1, cfg["pre_steps"] + 1):
-        lr = lr_at(step, cfg["pre_steps"], cfg["pre_lr"], cfg["lr_min"], warmup=100)
+    for step in range(1, pre_steps + 1):
+        lr = lr_at(step, pre_steps, cfg["pre_lr"], cfg["lr_min"], warmup=100)
         for grp in opt.param_groups:
             grp["lr"] = lr
         bi = torch.randint(0, N, (cfg["bs"],), generator=g, device=DEV)
@@ -425,12 +426,12 @@ def train_jepa_pre(cfg, model, predictor, tmodel, bank_dev, seed,
                 pt.data.mul_(cfg["ema"]).add_(pm.data, alpha=1.0 - cfg["ema"])
         losses.append(float(loss.detach().cpu()))
         masked_fracs.append(float(pat.float().mean().cpu()))
-        if step % log_every == 0 or step == 1 or step == cfg["pre_steps"]:
-            log(f"  [pre {tag}] step {step}/{cfg['pre_steps']} mse {np.mean(losses[-50:]):.4f} "
+        if step % log_every == 0 or step == 1 or step == pre_steps:
+            log(f"  [pre {tag}] step {step}/{pre_steps} mse {np.mean(losses[-50:]):.4f} "
                 f"masked_tok {np.mean(masked_fracs[-50:]) * TABLE:.2f}/16 "
                 f"elapsed {time.time() - t0:.1f}s")
     return {"pre_final_mse": float(np.mean(losses[-50:])),
-            "pre_secs": time.time() - t0, "pre_steps": cfg["pre_steps"],
+            "pre_secs": time.time() - t0, "pre_steps": pre_steps,
             "pre_masked_tokens_mean": float(np.mean(masked_fracs) * TABLE)}
 
 
@@ -444,7 +445,8 @@ def _flops_of(fn):
     return int(fc.get_total_flops())
 
 
-def measure_train_flops(cfg, mode, c, kind, task="hop2"):
+def measure_train_flops(cfg, mode, c, kind, task="hop2", pred_depth=None,
+                        mask_mode=None):
     """Measured training matmul FLOPs for one step at cfg['bs'].
     kind='sup': forward + backward of the full model + CE.
     kind='pre': EMA-target forward (no grad) + online forward + predictor
@@ -468,13 +470,15 @@ def measure_train_flops(cfg, mode, c, kind, task="hop2"):
         return _flops_of(run)
     if kind == "pre":
         model.train()
+        pd = cfg["pred_depth"] if pred_depth is None else int(pred_depth)
+        mm = cfg["mask_mode"] if mask_mode is None else mask_mode
         predictor = DeepPredictor(d=cfg["d"], M=L // c, n_heads=cfg["n_heads"],
-                                  depth=cfg["pred_depth"], d_ff=cfg["pred_dff"]).to(DEV)
+                                  depth=pd, d_ff=cfg["pred_dff"]).to(DEV)
         tmodel = copy.deepcopy(model)
         for p in tmodel.parameters():
             p.requires_grad_(False)
         tmodel.eval()
-        bank_dev = make_mask_bank(cfg["mask_mode"], cfg["n_blocks"], cfg["block_min"],
+        bank_dev = make_mask_bank(mm, cfg["n_blocks"], cfg["block_min"],
                                   cfg["block_max"], cfg["bank_size"],
                                   cfg["mask_seed"]).to(DEV)
         g = torch.Generator(device=DEV)
@@ -505,18 +509,20 @@ def sup_step_flops(cfg, mode, c, task="hop2"):
     return _FLOP_CACHE[key]
 
 
-def pre_step_flops(cfg, mode, c):
-    key = ("pre", mode, c)
+def pre_step_flops(cfg, mode, c, pred_depth=None, mask_mode=None):
+    key = ("pre", mode, c, pred_depth, mask_mode)
     if key not in _FLOP_CACHE:
-        _FLOP_CACHE[key] = measure_train_flops(cfg, mode, c, "pre")
+        _FLOP_CACHE[key] = measure_train_flops(cfg, mode, c, "pre",
+                                               pred_depth=pred_depth,
+                                               mask_mode=mask_mode)
     return _FLOP_CACHE[key]
 
 
-def compute_matched(cfg, mode, c):
+def compute_matched(cfg, mode, c, pred_depth=None, mask_mode=None):
     """sup_matched: supervised-from-scratch steps whose total training FLOPs
     equal pre_steps*F_pre + ft_steps*F_sup (the total of jepa_ft)."""
     fs = sup_step_flops(cfg, mode, c)
-    fp = pre_step_flops(cfg, mode, c)
+    fp = pre_step_flops(cfg, mode, c, pred_depth=pred_depth, mask_mode=mask_mode)
     total = cfg["pre_steps"] * fp + cfg["ft_steps"] * fs
     matched = int(round(total / fs))
     return {"sup_step_flops": fs, "pre_step_flops": fp,
@@ -543,6 +549,16 @@ def save_ckpt(cfg, part, task, mode, c, cond, seed, model, n_params):
     return p
 
 
+@torch.no_grad()
+def eval_nograd(model, X, Y):
+    """No-grad evaluation (fixes compression.eval_model building a graph over
+    the whole test set; that inflated the recorded peak memory)."""
+    model.eval()
+    logits = model(X).float().cpu()
+    y = Y.cpu()
+    return F.cross_entropy(logits, y).item(), (logits.argmax(-1) == y).float().mean().item()
+
+
 def run_sup(cfg, part, task, mode, c, seed, steps, cond, log, log_every):
     set_seed(seed)
     Xtr, Ytr = get_data(cfg, "train", task)
@@ -556,8 +572,13 @@ def run_sup(cfg, part, task, mode, c, seed, steps, cond, log, log_every):
                              log_every=log_every,
                              tag=f"{mode} c{c} {cond} s{seed}",
                              Xte=Xte, Yte=Yte, eval_steps=cfg.get("eval_steps_list"))
-    loss, acc = eval_model(model, Xte, Yte)
-    peak = (torch.cuda.max_memory_allocated() / 2 ** 20) if torch.cuda.is_available() else 0.0
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+        train_peak = torch.cuda.max_memory_allocated() / 2 ** 20
+    else:
+        train_peak = 0.0
+    loss, acc = eval_nograd(model, Xte, Yte)
+    peak_after_eval = (torch.cuda.max_memory_allocated() / 2 ** 20) if torch.cuda.is_available() else 0.0
     fs = sup_step_flops(cfg, mode, c, task=task)
     ck = save_ckpt(cfg, part, task, mode, c, cond, seed, model, n_params)
     log(f"[{part} {task} {mode} c{c} {cond} s{seed}] acc {acc:.4f} loss {loss:.4f} "
@@ -565,7 +586,8 @@ def run_sup(cfg, part, task, mode, c, seed, steps, cond, log, log_every):
     return {"part": part, "task": task, "mode": mode, "c": c, "M": L // c,
             "cond": cond, "seed": seed, "steps": steps, "n_params": n_params,
             "sup_step_flops": fs, "total_train_flops": steps * fs,
-            "test_loss": loss, "test_acc": acc, "peak_mem_mb": peak,
+            "test_loss": loss, "test_acc": acc,
+            "train_peak_mem_mb": train_peak, "peak_mem_mb": peak_after_eval,
             "ckpt": ck, **rs}
 
 
@@ -578,40 +600,50 @@ def run_jepa(cfg, mode, c, seed, cond, log, log_every):
         torch.cuda.reset_peak_memory_stats()
     model = make_model(mode, c, cfg)
     n_params = sum(p.numel() for p in model.parameters())
+    # per-condition overrides for the Round-25 attribution ablations
+    mask_mode = "values4" if cond == "jepa_values4_ft" else cfg["mask_mode"]
+    pred_depth = 1 if cond == "jepa_pred1_ft" else cfg["pred_depth"]
+    pre_steps = cfg.get("pre_short", 1500) if cond == "jepa_pre1500_ft" else cfg["pre_steps"]
     predictor = DeepPredictor(d=cfg["d"], M=L // c, n_heads=cfg["n_heads"],
-                              depth=cfg["pred_depth"], d_ff=cfg["pred_dff"]).to(DEV)
+                              depth=pred_depth, d_ff=cfg["pred_dff"]).to(DEV)
     pred_params = sum(p.numel() for p in predictor.parameters())
     tmodel = copy.deepcopy(model)
     for p in tmodel.parameters():
         p.requires_grad_(False)
-    mask_mode = "values4" if cond == "jepa_values4_ft" else cfg["mask_mode"]
     bank_dev = make_mask_bank(mask_mode, cfg["n_blocks"], cfg["block_min"],
                               cfg["block_max"], cfg["bank_size"],
                               cfg["mask_seed"]).to(DEV)
     pre = train_jepa_pre(cfg, model, predictor, tmodel, bank_dev, seed, log=log,
-                         log_every=log_every, tag=f"{mode} c{c} {cond} s{seed}")
+                         log_every=log_every, tag=f"{mode} c{c} {cond} s{seed}",
+                         pre_steps=pre_steps)
+    pre_peak = (torch.cuda.max_memory_allocated() / 2 ** 20) if torch.cuda.is_available() else 0.0
     freeze = cond == "jepa_frozen"
     ft = train_supervised_v2(cfg, model, cfg["ft_steps"], seed, Xtr, Ytr,
                              freeze_compressor=freeze, log=log,
                              log_every=log_every,
                              tag=f"{mode} c{c} {cond} s{seed}",
                              Xte=Xte, Yte=Yte, eval_steps=cfg.get("eval_steps_list"))
-    loss, acc = eval_model(model, Xte, Yte)
-    peak = (torch.cuda.max_memory_allocated() / 2 ** 20) if torch.cuda.is_available() else 0.0
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+        train_peak = torch.cuda.max_memory_allocated() / 2 ** 20
+    else:
+        train_peak = 0.0
+    loss, acc = eval_nograd(model, Xte, Yte)
+    peak_after_eval = (torch.cuda.max_memory_allocated() / 2 ** 20) if torch.cuda.is_available() else 0.0
     fs = sup_step_flops(cfg, mode, c)
-    fp = pre_step_flops(cfg, mode, c)
-    total_flops = cfg["pre_steps"] * fp + cfg["ft_steps"] * fs
+    fp = pre_step_flops(cfg, mode, c, pred_depth=pred_depth, mask_mode=mask_mode)
+    total_flops = pre_steps * fp + cfg["ft_steps"] * fs
     ck = save_ckpt(cfg, "jepa", task, mode, c, cond, seed, model, n_params)
     log(f"[jepa {mode} c{c} {cond} s{seed}] acc {acc:.4f} loss {loss:.4f} "
         f"pre_mse {pre['pre_final_mse']:.4f} params {n_params}+{pred_params} "
         f"secs {pre['pre_secs'] + ft['train_secs']:.1f}")
     return {"part": "jepa", "task": task, "mode": mode, "c": c, "M": L // c,
             "cond": cond, "seed": seed,
-            "pre_steps": cfg["pre_steps"], "ft_steps": cfg["ft_steps"],
-            "total_steps": cfg["pre_steps"] + cfg["ft_steps"],
+            "pre_steps": pre_steps, "ft_steps": cfg["ft_steps"],
+            "total_steps": pre_steps + cfg["ft_steps"],
             "mask_mode": mask_mode, "n_blocks": cfg["n_blocks"],
             "block_min": cfg["block_min"], "block_max": cfg["block_max"],
-            "pred_depth": cfg["pred_depth"], "pred_dff": cfg["pred_dff"],
+            "pred_depth": pred_depth, "pred_dff": cfg["pred_dff"],
             "ema": cfg["ema"], "n_params": n_params,
             "predictor_params": pred_params,
             "trainable_params": ft["trainable_params"],
@@ -623,7 +655,9 @@ def run_jepa(cfg, mode, c, seed, cond, log, log_every):
             "pre_masked_tokens_mean": pre["pre_masked_tokens_mean"],
             "ft_final_train_loss": ft["final_train_loss"],
             "ft_eval_history": ft["eval_history"],
-            "test_loss": loss, "test_acc": acc, "peak_mem_mb": peak,
+            "test_loss": loss, "test_acc": acc,
+            "pre_peak_mem_mb": pre_peak, "train_peak_mem_mb": train_peak,
+            "peak_mem_mb": peak_after_eval,
             "ckpt": ck}
 
 
@@ -749,6 +783,7 @@ def aggregate(runs, tag):
              "n_seeds": len(rs), "seeds": [x["seed"] for x in rs],
              "params": r0["n_params"]}
         for f in ("test_acc", "test_loss", "train_secs", "peak_mem_mb",
+                  "train_peak_mem_mb", "pre_peak_mem_mb",
                   "pre_final_mse", "total_train_flops", "steps", "total_steps",
                   "pre_steps", "ft_steps", "sup_matched_steps", "pre_masked_tokens_mean"):
             vals = [x[f] for x in rs if f in x]
@@ -804,6 +839,7 @@ def main():
     ap.add_argument("--settings", default="")
     ap.add_argument("--steps", type=int, default=3600)
     ap.add_argument("--pre_steps", type=int, default=3000)
+    ap.add_argument("--pre_short", type=int, default=1500)
     ap.add_argument("--ft_steps", type=int, default=1800)
     ap.add_argument("--sup_short", type=int, default=1800)
     ap.add_argument("--jepa_conds", default="sup_short,sup_matched,jepa_ft,jepa_frozen")
@@ -935,10 +971,14 @@ def main():
                             rec = run_sup(cfg, "jepa", "hop2", mode, c, seed,
                                           cfg["sup_short"], "sup_short",
                                           log, cfg["log_every"])
-                        elif cond in ("jepa_ft", "jepa_frozen", "jepa_values4_ft"):
+                        elif cond in ("jepa_ft", "jepa_frozen"):
                             fl = compute_matched(cfg, mode, c)
                             rec = run_jepa(cfg, mode, c, seed, cond, log, cfg["log_every"])
                             rec.update(fl)
+                        elif cond in ("jepa_values4_ft", "jepa_pred1_ft", "jepa_pre1500_ft"):
+                            # Round-25 attribution ablations: mask / predictor depth / pre steps.
+                            # run_jepa records their own (different) total_train_flops.
+                            rec = run_jepa(cfg, mode, c, seed, cond, log, cfg["log_every"])
                         else:
                             raise ValueError(cond)
                         rec["tag"] = cfg["tag"]

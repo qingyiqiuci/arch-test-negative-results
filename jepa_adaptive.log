@@ -1,0 +1,67 @@
+
+===== jepa_adaptive.py start 2026-12-23 11:41:05 mode=main torch=2.9.1+cu128 dev=cuda =====
+FLOPs/seq: c9 6.877M, c6 8.619M, delta 1.742M
+[seed 0] c9-only val 0.9810 test 0.9853 | c6_jepa_ft val 1.0000 test 1.0000 | c6_sup_long val 1.0000 test 1.0000
+  [seed 0 entropy c6_jepa_ft] target_val 1.0000 tau 0.012807 (largest tau with val_acc >= target) | val acc 1.0000 r 0.2557 | test acc 1.0000 r 0.2573 avg2pass 9.095M avgdelta 7.325M
+  [seed 0 entropy c6_sup_long] target_val 1.0000 tau 0.012807 (largest tau with val_acc >= target) | val acc 1.0000 r 0.2557 | test acc 1.0000 r 0.2573 avg2pass 9.095M avgdelta 7.325M
+  [seed 0 maxprob_err c6_jepa_ft] target_val 1.0000 tau 0.0014704 (largest tau with val_acc >= target) | val acc 1.0000 r 0.2560 | test acc 1.0000 r 0.2587 avg2pass 9.107M avgdelta 7.328M
+  [seed 0 maxprob_err c6_sup_long] target_val 1.0000 tau 0.0014704 (largest tau with val_acc >= target) | val acc 1.0000 r 0.2560 | test acc 1.0000 r 0.2587 avg2pass 9.107M avgdelta 7.328M
+  [seed 0 margin_neg c6_jepa_ft] target_val 1.0000 tau -7.1788 (largest tau with val_acc >= target) | val acc 1.0000 r 0.2680 | test acc 1.0000 r 0.2773 avg2pass 9.268M avgdelta 7.360M
+  [seed 0 margin_neg c6_sup_long] target_val 1.0000 tau -7.1788 (largest tau with val_acc >= target) | val acc 1.0000 r 0.2680 | test acc 1.0000 r 0.2773 avg2pass 9.268M avgdelta 7.360M
+[seed 1] c9-only val 0.9947 test 0.9960 | c6_jepa_ft val 0.9977 test 0.9967 | c6_sup_long val 1.0000 test 1.0000
+  [seed 1 entropy c6_jepa_ft] target_val 0.9977 tau 0.72395 (largest tau with val_acc >= target) | val acc 0.9977 r 0.0033 | test acc 0.9987 r 0.0030 avg2pass 6.903M avgdelta 6.882M
+  [seed 1 entropy c6_sup_long] target_val 1.0000 tau 0.090802 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0207 | test acc 1.0000 r 0.0157 avg2pass 7.012M avgdelta 6.904M
+  [seed 1 maxprob_err c6_jepa_ft] target_val 0.9977 tau 0.42921 (largest tau with val_acc >= target) | val acc 0.9977 r 0.0037 | test acc 0.9977 r 0.0017 avg2pass 6.892M avgdelta 6.880M
+  [seed 1 maxprob_err c6_sup_long] target_val 1.0000 tau 0.016918 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0193 | test acc 1.0000 r 0.0153 avg2pass 7.009M avgdelta 6.904M
+  [seed 1 margin_neg c6_jepa_ft] target_val 0.9977 tau -0.80377 (largest tau with val_acc >= target) | val acc 0.9977 r 0.0043 | test acc 0.9977 r 0.0023 avg2pass 6.897M avgdelta 6.881M
+  [seed 1 margin_neg c6_sup_long] target_val 1.0000 tau -4.1243 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0180 | test acc 1.0000 r 0.0143 avg2pass 7.001M avgdelta 6.902M
+[seed 2] c9-only val 1.0000 test 1.0000 | c6_jepa_ft val 1.0000 test 1.0000 | c6_sup_long val 1.0000 test 1.0000
+  [seed 2 entropy c6_jepa_ft] target_val 1.0000 tau 0.18269 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0000 | test acc 1.0000 r 0.0017 avg2pass 6.892M avgdelta 6.880M
+  [seed 2 entropy c6_sup_long] target_val 1.0000 tau 0.18269 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0000 | test acc 1.0000 r 0.0017 avg2pass 6.892M avgdelta 6.880M
+  [seed 2 maxprob_err c6_jepa_ft] target_val 1.0000 tau 0.042352 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0000 | test acc 1.0000 r 0.0013 avg2pass 6.889M avgdelta 6.880M
+  [seed 2 maxprob_err c6_sup_long] target_val 1.0000 tau 0.042352 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0000 | test acc 1.0000 r 0.0013 avg2pass 6.889M avgdelta 6.880M
+  [seed 2 margin_neg c6_jepa_ft] target_val 1.0000 tau -3.1497 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0000 | test acc 1.0000 r 0.0010 avg2pass 6.886M avgdelta 6.879M
+  [seed 2 margin_neg c6_sup_long] target_val 1.0000 tau -3.1497 (largest tau with val_acc >= target) | val acc 1.0000 r 0.0000 | test acc 1.0000 r 0.0010 avg2pass 6.886M avgdelta 6.879M
+saved E:\file\ai\survive\arch_test\jepa_adaptive.json
+===== aggregate (val-selected tau) =====
+entropy|c6_jepa_ft|val: acc 0.9992±0.0013 rerun 0.0863 avg2pass 7.621M avgdelta 7.028M
+entropy|c6_jepa_ft|test: acc 0.9996±0.0008 rerun 0.0873 avg2pass 7.630M avgdelta 7.029M
+entropy|c6_sup_long|val: acc 1.0000±0.0000 rerun 0.0921 avg2pass 7.671M avgdelta 7.038M
+entropy|c6_sup_long|test: acc 1.0000±0.0000 rerun 0.0916 avg2pass 7.666M avgdelta 7.037M
+maxprob_err|c6_jepa_ft|val: acc 0.9992±0.0013 rerun 0.0866 avg2pass 7.623M avgdelta 7.028M
+maxprob_err|c6_jepa_ft|test: acc 0.9992±0.0013 rerun 0.0872 avg2pass 7.629M avgdelta 7.029M
+maxprob_err|c6_sup_long|val: acc 1.0000±0.0000 rerun 0.0918 avg2pass 7.668M avgdelta 7.037M
+maxprob_err|c6_sup_long|test: acc 1.0000±0.0000 rerun 0.0918 avg2pass 7.668M avgdelta 7.037M
+margin_neg|c6_jepa_ft|val: acc 0.9992±0.0013 rerun 0.0908 avg2pass 7.660M avgdelta 7.035M
+margin_neg|c6_jepa_ft|test: acc 0.9992±0.0013 rerun 0.0936 avg2pass 7.684M avgdelta 7.040M
+margin_neg|c6_sup_long|val: acc 1.0000±0.0000 rerun 0.0953 avg2pass 7.699M avgdelta 7.043M
+margin_neg|c6_sup_long|test: acc 1.0000±0.0000 rerun 0.0976 avg2pass 7.718M avgdelta 7.047M
+===== jepa_adaptive.py done 2026-12-23 11:41:12 =====
+
+===== jepa_adaptive.py start 2026-12-23 11:42:03 mode=predictor torch=2.9.1+cu128 dev=cuda =====
+[predictor seed 0] replaying c9 JEPA pre 3000 steps ...
+  [pre c9 jepa_ft s0 replay] step 1/3000 mse 1.3315 masked_tok 5.89/16 elapsed 0.9s
+  [pre c9 jepa_ft s0 replay] step 600/3000 mse 0.3601 masked_tok 5.92/16 elapsed 23.8s
+  [pre c9 jepa_ft s0 replay] step 1200/3000 mse 0.3655 masked_tok 5.91/16 elapsed 94.1s
+  [pre c9 jepa_ft s0 replay] step 1800/3000 mse 0.3687 masked_tok 5.90/16 elapsed 113.7s
+  [pre c9 jepa_ft s0 replay] step 2400/3000 mse 0.3563 masked_tok 5.92/16 elapsed 136.4s
+  [pre c9 jepa_ft s0 replay] step 3000/3000 mse 0.3428 masked_tok 5.90/16 elapsed 158.3s
+[predictor seed 0] pre_mse 0.3428; extra FLOPs/pattern 5.890M x K=2 = 11.780M
+[predictor seed 1] replaying c9 JEPA pre 3000 steps ...
+  [pre c9 jepa_ft s1 replay] step 1/3000 mse 1.2379 masked_tok 5.74/16 elapsed 0.0s
+  [pre c9 jepa_ft s1 replay] step 600/3000 mse 0.3642 masked_tok 5.89/16 elapsed 22.0s
+  [pre c9 jepa_ft s1 replay] step 1200/3000 mse 0.3565 masked_tok 5.89/16 elapsed 43.8s
+  [pre c9 jepa_ft s1 replay] step 1800/3000 mse 0.3604 masked_tok 5.91/16 elapsed 65.8s
+  [pre c9 jepa_ft s1 replay] step 2400/3000 mse 0.3526 masked_tok 5.91/16 elapsed 87.9s
+  [pre c9 jepa_ft s1 replay] step 3000/3000 mse 0.3430 masked_tok 5.90/16 elapsed 110.3s
+[predictor seed 1] pre_mse 0.3430; extra FLOPs/pattern 5.890M x K=2 = 11.780M
+[predictor seed 2] replaying c9 JEPA pre 3000 steps ...
+  [pre c9 jepa_ft s2 replay] step 1/3000 mse 1.4369 masked_tok 5.92/16 elapsed 0.0s
+  [pre c9 jepa_ft s2 replay] step 600/3000 mse 0.3357 masked_tok 5.90/16 elapsed 21.1s
+  [pre c9 jepa_ft s2 replay] step 1200/3000 mse 0.3306 masked_tok 5.93/16 elapsed 43.3s
+  [pre c9 jepa_ft s2 replay] step 1800/3000 mse 0.3413 masked_tok 5.91/16 elapsed 65.5s
+  [pre c9 jepa_ft s2 replay] step 2400/3000 mse 0.3468 masked_tok 5.92/16 elapsed 87.8s
+  [pre c9 jepa_ft s2 replay] step 3000/3000 mse 0.3382 masked_tok 5.89/16 elapsed 110.0s
+[predictor seed 2] pre_mse 0.3382; extra FLOPs/pattern 5.890M x K=2 = 11.780M
+saved E:\file\ai\survive\arch_test\jepa_adaptive_predictor.json
+===== jepa_adaptive.py done 2026-12-23 11:48:23 =====

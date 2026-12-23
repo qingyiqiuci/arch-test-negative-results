@@ -1,0 +1,8 @@
+device=cuda configs=['fixed6'] seeds=[0, 1, 2]
+test rows per K: {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+=== extrap fixed6 seed 0 ===
+[extrap fixed6 s0] step 1/3000 loss 2.2078 elapsed 1.7s
+[extrap fixed6 s0] step 300/3000 loss 1.4529 elapsed 74.7s
+[extrap fixed6 s0] step 600/3000 loss 0.6903 elapsed 141.4s
+[extrap fixed6 s0] step 900/3000 loss 0.2458 elapsed 206.5s
+[extrap fixed6 s0] step 1200/3000 loss 0.1222 elapsed 277.3s

@@ -1,0 +1,60 @@
+[seqlvl] device=NVIDIA GeForce RTX 5080; alloc used before start: 0.0 MiB
+
+===== 5-06 analyze seed 0: E:\file\ai\survive\arch_test\exit_scaled_s0.pt =====
+[s0] mean_conf: tau*=0.681720 val acc 0.99503 avgL 1.984 | test acc 0.99653 (loss +0.347pp) easy 1.0000 hard 0.9929 avgL 1.989 exit_counts [22, 1978, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00097 | online exit_match 1.0 logits_diff 0.0
+[s0] min_conf: tau*=0.218462 val acc 0.99504 avgL 1.986 | test acc 0.99675 (loss +0.325pp) easy 1.0000 hard 0.9934 avgL 1.991 exit_counts [18, 1982, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00090
+[s0] margin_mean: tau*=0.592185 val acc 0.99501 avgL 1.984 | test acc 0.99683 (loss +0.317pp) easy 1.0000 hard 0.9935 avgL 1.990 exit_counts [20, 1980, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00096
+[s0] last_conf: tau*=0.999955 val acc 0.99517 avgL 2.494 | test acc 0.99395 (loss +0.605pp) easy 1.0000 hard 0.9877 avgL 2.510 exit_counts [33, 1496, 119, 225, 71, 10, 44, 2, 0, 0] | ECE 0.00097
+
+===== 5-06 analyze seed 1: E:\file\ai\survive\arch_test\exit_scaled_s1.pt =====
+[s1] mean_conf: tau*=0.975531 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573 | online exit_match 1.0 logits_diff 0.0
+[s1] min_conf: tau*=0.452421 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573
+[s1] margin_mean: tau*=0.956974 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573
+[s1] last_conf: tau*=0.921268 val acc 0.99979 avgL 1.000 | test acc 0.99979 (loss +0.021pp) easy 1.0000 hard 0.9996 avgL 1.000 exit_counts [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00573
+
+===== 5-06 analyze seed 2: E:\file\ai\survive\arch_test\exit_scaled_s2.pt =====
+[s2] mean_conf: tau*=0.992994 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.001 exit_counts [1998, 2, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206 | online exit_match 1.0 logits_diff 3.814697265625e-06
+[s2] min_conf: tau*=0.732133 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.000 exit_counts [1999, 1, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206
+[s2] margin_mean: tau*=0.987015 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.001 exit_counts [1998, 2, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206
+[s2] last_conf: tau*=0.993796 val acc 1.00000 avgL 1.000 | test acc 1.00000 (loss +0.000pp) easy 1.0000 hard 1.0000 avgL 1.002 exit_counts [1997, 3, 0, 0, 0, 0, 0, 0, 0, 0] | ECE 0.00206
+
+[pooled] tau* / val acc / val avgL / test acc / test avgL / loss pp / ECE raw / ECE(Tval):
+  mean_conf: tau*=0.669243 val 0.99504/1.318 test 0.99522/1.319 loss +0.478pp ECE 0.00302/0.00027
+  min_conf: tau*=0.216752 val 0.99504/1.319 test 0.99611/1.323 loss +0.389pp ECE 0.00300/0.00025
+  margin_mean: tau*=0.575503 val 0.99504/1.318 test 0.99521/1.319 loss +0.479pp ECE 0.00302/0.00027
+  last_conf: tau*=0.999951 val 0.99501/1.834 test 0.99423/1.833 loss +0.577pp ECE 0.00185/0.00035
+[seqlvl] analysis saved to early_exit_seqlvl.json
+[seqlvl] device=NVIDIA GeForce RTX 5080; alloc used before start: 0.0 MiB
+[seqlvl] reused analysis from E:\file\ai\survive\arch_test\early_exit_seqlvl.json (3 seeds)
+
+===== 5-06 bench seed 0: tau*=0.681720 =====
+[bench s0] FLOPs MFLOPs/seq full 1031.87 token_active_v2 375.50 seqlvl 206.95 (seq/full 0.201, avgL_batch 2.00)
+[bench s0] compile compiled_full: ok=True 4.149s valid=True err=None
+[bench s0] compile compiled_active_v2: ok=True 1.109s valid=True err=None
+[bench s0] compile compiled_seqlvl: ok=True 3.785s valid=True err=None
+[bench s0] B1 eager_full=3.8118 eager_active_v2=10.3306 seqlvl=1.4325 compiled_full=1.7200 compiled_active_v2=11.6654 compiled_seqlvl=1.7792 | best_full_name=compiled_full best_full_ms=1.720 best_seqlvl_name=seqlvl best_seqlvl_ms=1.432 seqlvl_speedup_vs_best_full=1.201 best_token_name=eager_active_v2 best_token_ms=10.331 token_speedup_vs_best_full=0.166 eager_speedup_full_over_seqlvl=2.661
+[bench s0] B32 eager_full=0.1050 eager_active_v2=0.4655 seqlvl=0.0567 compiled_full=0.0603 compiled_active_v2=0.5028 compiled_seqlvl=0.0475 | best_full_name=compiled_full best_full_ms=0.060 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=0.047 seqlvl_speedup_vs_best_full=1.269 best_token_name=eager_active_v2 best_token_ms=0.465 token_speedup_vs_best_full=0.130 eager_speedup_full_over_seqlvl=1.852
+[bench s0] B128 eager_full=0.0485 eager_active_v2=0.1581 seqlvl=0.0167 compiled_full=0.0412 compiled_active_v2=0.1584 compiled_seqlvl=0.0159 | best_full_name=compiled_full best_full_ms=0.041 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=0.016 seqlvl_speedup_vs_best_full=2.594 best_token_name=eager_active_v2 best_token_ms=0.158 token_speedup_vs_best_full=0.261 eager_speedup_full_over_seqlvl=2.907
+
+===== 5-06 bench seed 1: tau*=0.975531 =====
+[bench s1] FLOPs MFLOPs/seq full 1031.87 token_active_v2 339.08 seqlvl 103.48 (seq/full 0.100, avgL_batch 1.00)
+[bench s1] compile compiled_full: ok=True 0.012s valid=True err=None
+[bench s1] compile compiled_active_v2: ok=True 0.04s valid=True err=None
+[bench s1] compile compiled_seqlvl: ok=True 0.004s valid=True err=None
+[bench s1] B1 eager_full=3.5292 eager_active_v2=10.8041 seqlvl=0.9294 compiled_full=1.7281 compiled_active_v2=12.1930 compiled_seqlvl=1.0213 | best_full_name=compiled_full best_full_ms=1.728 best_seqlvl_name=seqlvl best_seqlvl_ms=0.929 seqlvl_speedup_vs_best_full=1.859 best_token_name=eager_active_v2 best_token_ms=10.804 token_speedup_vs_best_full=0.160 eager_speedup_full_over_seqlvl=3.797
+[bench s1] B32 eager_full=0.0840 eager_active_v2=0.3594 seqlvl=0.0278 compiled_full=0.0606 compiled_active_v2=0.5013 compiled_seqlvl=0.0387 | best_full_name=compiled_full best_full_ms=0.061 best_seqlvl_name=seqlvl best_seqlvl_ms=0.028 seqlvl_speedup_vs_best_full=2.181 best_token_name=eager_active_v2 best_token_ms=0.359 token_speedup_vs_best_full=0.169 eager_speedup_full_over_seqlvl=3.021
+[bench s1] B128 eager_full=0.0487 eager_active_v2=0.1400 seqlvl=0.0094 compiled_full=0.0413 compiled_active_v2=0.1403 compiled_seqlvl=0.0091 | best_full_name=compiled_full best_full_ms=0.041 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=0.009 seqlvl_speedup_vs_best_full=4.534 best_token_name=eager_active_v2 best_token_ms=0.140 token_speedup_vs_best_full=0.295 eager_speedup_full_over_seqlvl=5.174
+
+===== 5-06 bench seed 2: tau*=0.992994 =====
+[bench s2] FLOPs MFLOPs/seq full 1031.87 token_active_v2 339.08 seqlvl 103.48 (seq/full 0.100, avgL_batch 1.00)
+[bench s2] compile compiled_full: ok=True 0.012s valid=True err=None
+[bench s2] compile compiled_active_v2: ok=True 0.04s valid=True err=None
+[bench s2] compile compiled_seqlvl: ok=True 0.003s valid=True err=None
+[bench s2] B1 eager_full=2.9369 eager_active_v2=10.3443 seqlvl=0.9565 compiled_full=1.7559 compiled_active_v2=11.6796 compiled_seqlvl=1.0469 | best_full_name=compiled_full best_full_ms=1.756 best_seqlvl_name=seqlvl best_seqlvl_ms=0.956 seqlvl_speedup_vs_best_full=1.836 best_token_name=eager_active_v2 best_token_ms=10.344 token_speedup_vs_best_full=0.170 eager_speedup_full_over_seqlvl=3.071
+[bench s2] B32 eager_full=0.0799 eager_active_v2=0.3604 seqlvl=0.0292 compiled_full=0.0606 compiled_active_v2=0.5009 compiled_seqlvl=0.0572 | best_full_name=compiled_full best_full_ms=0.061 best_seqlvl_name=seqlvl best_seqlvl_ms=0.029 seqlvl_speedup_vs_best_full=2.074 best_token_name=eager_active_v2 best_token_ms=0.360 token_speedup_vs_best_full=0.168 eager_speedup_full_over_seqlvl=2.736
+[bench s2] B128 eager_full=0.0487 eager_active_v2=0.1526 seqlvl=0.0114 compiled_full=0.0413 compiled_active_v2=0.1531 compiled_seqlvl=0.0112 | best_full_name=compiled_full best_full_ms=0.041 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=0.011 seqlvl_speedup_vs_best_full=3.675 best_token_name=eager_active_v2 best_token_ms=0.153 token_speedup_vs_best_full=0.270 eager_speedup_full_over_seqlvl=4.254
+
+[seqlvl] bench saved to E:\file\ai\survive\arch_test\early_exit_seqlvl.json
+SUMMARY B1: n=3 seqlvl speedup vs best full mean=1.631973344179122 min=1.2006912206240727 max=1.8593773773143898 all>1=True | token speedup mean=0.16539665746317922
+SUMMARY B32: n=3 seqlvl speedup vs best full mean=1.8411767398255872 min=1.269227368618466 max=2.180573844371545 all>1=True | token speedup mean=0.15544344086520104
+SUMMARY B128: n=3 seqlvl speedup vs best full mean=3.600702318986901 min=2.5936363638045705 max=4.533521470898172 all>1=True | token speedup mean=0.2753647311944211

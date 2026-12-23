@@ -160,8 +160,8 @@ def main():
         tok.pad_token = tok.eos_token
     max_new = 56
 
-    # enriched rows: old sequential 120, T2 batched 120, T2 520, T2 30
-    seq120, bat120, bat520, bat30 = {}, {}, {}, {}
+    # enriched rows: old sequential 120, T2 batched 120, T2 520 (seq primary + batched cross-check), T2 30
+    seq120, bat120, bat520, bat30, seq520 = {}, {}, {}, {}, {}
     for t in TAGS:
         o = old120[t]
         seq120[t] = []
@@ -173,6 +173,18 @@ def main():
         bat120[t] = t2[t]["greedy120"]["per_row"]
         bat520[t] = t2[t]["greedy520"]["per_row"]
         bat30[t] = t2[t]["greedy30"]["per_row"]
+        so = load_json(dirp / f"qwen_rl_c_eval_seq_{t}.json")
+        if so:
+            seq520[t] = []
+            for r, pr in zip(so["rows"], so["per_row"]):
+                text = pr["texts"][0]
+                seq520[t].append({"index": r["index"], "id": r.get("id"), "gold": pr["gold"], "question": r.get("question", ""),
+                                  "text": text, "ok": bool(pr["oks"][0]),
+                                  "cot": cot_metrics(text, pr["gold"], question=r.get("question", ""), tok=tok, max_new=max_new)})
+        else:
+            seq520[t] = None
+    # 520 primary: sequential where available, else batched (partial-run fallback)
+    p520 = {t: (seq520[t] if seq520[t] is not None else bat520[t]) for t in TAGS}
 
     # old 30 per-row for g0/g1/g2 (aligned by T2 greedy30 indices order)
     old30 = {}
@@ -193,22 +205,26 @@ def main():
                    "correct_batched": t2[t]["greedy30"]["correct"]},
             "120_seq": {"n": 120, "correct": old120[t]["correct"], "acc": old120[t]["acc"]},
             "120_batched": {"n": 120, "correct": t2[t]["greedy120"]["correct"], "acc": t2[t]["greedy120"]["acc"]},
+            "520_seq": {"n": 520, "correct": sum(1 for r in p520[t] if r["ok"]),
+                        "acc": sum(1 for r in p520[t] if r["ok"]) / 520.0,
+                        "protocol": "sequential" if seq520[t] is not None else "batched_fallback"},
             "520_batched": {"n": 520, "correct": t2[t]["greedy520"]["correct"], "acc": t2[t]["greedy520"]["acc"]},
             "pass8_120": {"pass@k": t2[t]["pass8_120"]["pass@k"], "mean_reward": t2[t]["pass8_120"]["mean_reward"],
                           "passk_agree": t2[t]["pass8_120"].get("passk_agree")},
         }
 
     # ---------------- paired stats
-    pairs = {"30_batched": {}, "120_seq": {}, "120_batched": {}, "520_batched": {}}
+    pairs = {"30_batched": {}, "120_seq": {}, "120_batched": {}, "520_seq": {}, "520_batched": {}}
     for s in SEEDS:
         pairs["30_batched"][s] = pair(bat30["base"], bat30[s], nb, bs)
         pairs["120_seq"][s] = pair(seq120["base"], seq120[s], nb, bs)
         pairs["120_batched"][s] = pair(bat120["base"], bat120[s], nb, bs)
+        pairs["520_seq"][s] = pair(p520["base"], p520[s], nb, bs)
         pairs["520_batched"][s] = pair(bat520["base"], bat520[s], nb, bs)
     for fam in pairs.values():
         add_holm(fam, SEEDS)
-    # conservative 9-test family: 3 seeds x (30, 120_seq, 520_batched)
-    fam9 = [(s, key) for s in SEEDS for key in ("30_batched", "120_seq", "520_batched")]
+    # conservative 9-test family: 3 seeds x (30, 120_seq, 520_seq)
+    fam9 = [(s, key) for s in SEEDS for key in ("30_batched", "120_seq", "520_seq")]
     adj = holm_adjust([pairs[key][s]["mcnemar_p"] for s, key in fam9])
     for (s, key), a in zip(fam9, adj):
         pairs[key][s]["mcnemar_p_holm9"] = a
@@ -232,7 +248,7 @@ def main():
         passk[s]["any_correct"]["mcnemar_p_holm"] = a
 
     # ---------------- consistency: batched vs sequential 120
-    consistency = {"120": {}, "30": {}, "ranking_kendall": {}, "sensitivity_520": {}}
+    consistency = {"120": {}, "30": {}, "520": {}, "ranking_kendall": {}, "sensitivity_520": {}}
     for t in TAGS:
         idxs, om, bm = align_by_index(seq120[t], bat120[t])
         text_mm, ok_mm = [], []
@@ -253,6 +269,33 @@ def main():
             "correctness_matches": len(idxs) - len(ok_mm), "correctness_mismatches": ok_mm,
             "seq_only_correct": b, "batched_only_correct": c, "mcnemar_p": mcnemar_exact(b, c),
             "cohen_kappa": cohen_kappa(seq_ok, bat_ok), "kendall_tau_b": kendall_tau_b([int(x) for x in seq_ok], [int(x) for x in bat_ok]),
+        }
+    # 520: sequential primary vs batched cross-check
+    for t in TAGS:
+        if seq520[t] is None:
+            consistency["520"][t] = {"note": "no sequential 520 file yet", "batched_correct": main_counts[t]["520_batched"]["correct"]}
+            continue
+        idxs, om, bm = align_by_index(seq520[t], bat520[t])
+        text_mm, ok_mm = [], []
+        for i in idxs:
+            o, b = om[i], bm[i]
+            if o["text"] != b["text"]:
+                text_mm.append({"index": i, "gold": o["gold"], "seq_ok": o["ok"], "bat_ok": b["ok"],
+                                "seq_text": o["text"], "bat_text": b["text"]})
+            if o["ok"] != b["ok"]:
+                ok_mm.append({"index": i, "gold": o["gold"], "seq_ok": o["ok"], "bat_ok": b["ok"],
+                              "seq_text": o["text"], "bat_text": b["text"]})
+        seq_ok = [om[i]["ok"] for i in idxs]
+        bat_ok = [bm[i]["ok"] for i in idxs]
+        b = sum(1 for x, y in zip(seq_ok, bat_ok) if x and not y)
+        c = sum(1 for x, y in zip(seq_ok, bat_ok) if (not x) and y)
+        consistency["520"][t] = {
+            "n": len(idxs), "exact_text_matches": len(idxs) - len(text_mm), "text_mismatches": text_mm,
+            "correctness_matches": len(idxs) - len(ok_mm), "correctness_mismatches": ok_mm,
+            "seq_only_correct": b, "batched_only_correct": c, "mcnemar_p": mcnemar_exact(b, c),
+            "cohen_kappa": cohen_kappa(seq_ok, bat_ok),
+            "kendall_tau_b": kendall_tau_b([int(x) for x in seq_ok], [int(x) for x in bat_ok]),
+            "seq_correct": sum(seq_ok), "batched_correct": sum(bat_ok),
         }
     for t in ("g0", "g1", "g2"):
         idxs, om, bm = align_by_index(old30[t], bat30[t])
@@ -279,6 +322,7 @@ def main():
         "30_batched": [main_counts[t]["30"]["correct_batched"] / 30.0 for t in TAGS],
         "120_seq": [main_counts[t]["120_seq"]["acc"] for t in TAGS],
         "120_batched": [main_counts[t]["120_batched"]["acc"] for t in TAGS],
+        "520_seq": [main_counts[t]["520_seq"]["acc"] for t in TAGS],
         "520_batched": [main_counts[t]["520_batched"]["acc"] for t in TAGS],
         "pass8_120": [main_counts[t]["pass8_120"]["pass@k"]["8"] for t in TAGS],
     }
@@ -295,13 +339,16 @@ def main():
         o == ["g2", "g1", "g0", "base"] for n, o in orders.items() if n not in ("30_old", "30_batched")
     )
 
-    # sensitivity for 520 (heuristic; no sequential 520 reference)
+    # sensitivity for 520: seq is primary where available; this block now records the heuristic
+    # "what if only batched existed" scaling for comparison, plus seq-vs-batched consistency above.
     bat520_c = {t: main_counts[t]["520_batched"]["correct"] for t in TAGS}
+    seq520_c = {t: main_counts[t]["520_seq"]["correct"] for t in TAGS}
     d120 = {}
     for t in TAGS:
         d120[t] = consistency["120"][t]["seq_only_correct"] - consistency["120"][t]["batched_only_correct"]
     exp = {t: d120[t] * 520.0 / 120.0 for t in TAGS}
     sens = {"d_120_seq_minus_batched": d120, "expected_delta_rows_520": exp,
+            "seq_520_primary": seq520_c,
             "batched_520": bat520_c,
             "same_rate_corrected_520": {t: bat520_c[t] + exp[t] for t in TAGS}}
     # pessimistic scenarios: base gets same-rate correction, RL gets none / loses same-rate
@@ -316,20 +363,18 @@ def main():
         "rl_correct": {s: bat520_c[s] - exp[s] for s in SEEDS},
         "delta_pp": {s: 100.0 * ((bat520_c[s] - exp[s]) - (bat520_c["base"] + base_gain)) / 520.0 for s in SEEDS},
     }
-    sens["note"] = ("Heuristic sensitivity only: on the 120 subset batched differs from sequential for base 0, g0 0, g1 1, g2 1 "
-                    "correctness rows (all in the direction sequential-correct/batched-wrong). Expected correction scales this rate to 520; "
-                    "exact sequential 520 re-eval was not run. Under same-rate correction and both pessimistic scenarios the 3/3-seed > base "
-                    "conclusion is unchanged.")
+    sens["note"] = ("520 PRIMARY is now the exact sequential run (qwen_rl_c_eval_seq_*.json); this block is kept only as a heuristic "
+                    "cross-check of the old batched-only situation. seq-vs-batched consistency on 520 is in consistency['520'].")
     consistency["sensitivity_520"] = sens
 
     # ---------------- T9 process proxy
-    cot = {"greedy520_batched": {}, "greedy120_seq": {}, "greedy120_batched": {}, "pass8_120": {},
+    cot = {"greedy520_seq": {}, "greedy120_seq": {}, "greedy120_batched": {}, "pass8_120": {},
            "breakdown_520": {}, "breakdown_120_seq": {}, "paired_520": {}, "paired_120_seq": {}, "paired_pass8": {}}
     for t in TAGS:
-        cot["greedy520_batched"][t] = aggregate_cot([p["cot"] for p in bat520[t]])
+        cot["greedy520_seq"][t] = aggregate_cot([p["cot"] for p in p520[t]])
         cot["greedy120_seq"][t] = aggregate_cot([p["cot"] for p in seq120[t]])
         cot["greedy120_batched"][t] = aggregate_cot([p["cot"] for p in bat120[t]])
-        for name, rows in (("breakdown_520", bat520[t]), ("breakdown_120_seq", seq120[t])):
+        for name, rows in (("breakdown_520", p520[t]), ("breakdown_120_seq", seq120[t])):
             both = sum(1 for p in rows if p["ok"] and p["cot"]["strict_support"])
             cor_only = sum(1 for p in rows if p["ok"] and not p["cot"]["strict_support"])
             sup_only = sum(1 for p in rows if (not p["ok"]) and p["cot"]["strict_support"])
@@ -346,10 +391,10 @@ def main():
                                 "rows_all_identical": p8.get("rows_all_identical"),
                                 "rows_lt_all_unique": p8.get("rows_lt_all_unique")}
     for s in SEEDS:
-        p520, p120, p8 = {}, {}, {}
+        pc520, p120, p8 = {}, {}, {}
         for key in ("strict_support", "first_eq_support", "grounded", "hash4", "answer_ok", "all_eq_ok",
                     "first_eq_ok", "parseable", "strict_format", "ok_and_strict_support", "ok_and_first_eq_support"):
-            p520[key] = paired_binary([p["cot"][key] for p in bat520["base"]], [p["cot"][key] for p in bat520[s]], n_boot=nb, seed=bs)
+            pc520[key] = paired_binary([p["cot"][key] for p in p520["base"]], [p["cot"][key] for p in p520[s]], n_boot=nb, seed=bs)
             p120[key] = paired_binary([p["cot"][key] for p in seq120["base"]], [p["cot"][key] for p in seq120[s]], n_boot=nb, seed=bs)
         for key in ("full_support", "first_eq_support", "hash4", "answer_ok"):
             ck = {"full_support": "full_support_count", "first_eq_support": "first_eq_support_count",
@@ -359,7 +404,7 @@ def main():
                 [p[ck] / p["n_samples"] for p in t2[s]["pass8_120"]["per_row"]], n_boot=nb, seed=bs)
             p8[key + "_any"] = paired_binary([p[ck] > 0 for p in t2["base"]["pass8_120"]["per_row"]],
                                              [p[ck] > 0 for p in t2[s]["pass8_120"]["per_row"]], n_boot=nb, seed=bs)
-        cot["paired_520"][s] = p520
+        cot["paired_520"][s] = pc520
         cot["paired_120_seq"][s] = p120
         cot["paired_pass8"][s] = p8
     for key in ("strict_support", "first_eq_support", "grounded", "hash4", "answer_ok", "all_eq_ok",
@@ -376,7 +421,7 @@ def main():
     # ---------------- gaming
     gaming = {"greedy520": {}, "greedy120_seq": {}, "pass8_120": {}, "length_vs_correct": {}, "format_gain": {}}
     for t in TAGS:
-        for name, rows in (("greedy520", bat520[t]), ("greedy120_seq", seq120[t])):
+        for name, rows in (("greedy520", p520[t]), ("greedy120_seq", seq120[t])):
             cots = [p["cot"] for p in rows]
             toks = [c["n_tokens"] for c in cots if c["n_tokens"] is not None]
             sv = sorted(toks)
@@ -409,7 +454,7 @@ def main():
                                   "sample_empty_rate": p8["cot_summary"].get("empty"),
                                   "sample_mean_tokens": p8["cot_summary"].get("n_tokens_mean")}
     for s in SEEDS:
-        for name, base_rows, rl_rows in (("520_batched", bat520["base"], bat520[s]), ("120_seq", seq120["base"], seq120[s])):
+        for name, base_rows, rl_rows in (("520_seq", p520["base"], p520[s]), ("120_seq", seq120["base"], seq120[s])):
             idxs, bm, rm = align_by_index(base_rows, rl_rows)
             rl_only = [rm[i] for i in idxs if (not bm[i]["ok"]) and rm[i]["ok"]]
             base_only = [bm[i] for i in idxs if bm[i]["ok"] and not rm[i]["ok"]]
@@ -439,7 +484,7 @@ def main():
 
     # ---------------- mean over seeds
     mean_over = {}
-    for key in ("30_batched", "120_seq", "120_batched", "520_batched"):
+    for key in ("30_batched", "120_seq", "120_batched", "520_seq", "520_batched"):
         mean_over[key] = {
             "base_correct": pairs[key][SEEDS[0]]["base_correct"], "n": pairs[key][SEEDS[0]]["n"],
             "mean_rl_correct": mean([pairs[key][s]["rl_correct"] for s in SEEDS]),
@@ -455,9 +500,9 @@ def main():
             "30": "old sequential #7b counts (base 25; g0/g1/g2 26); T2 batched-derived counts agree (25/26/26/26)",
             "120_primary": "old sequential per-row custom loop (qwen_rl_eval_*.json)",
             "120_secondary": "T2 batched greedy derived from 520",
-            "520": "T2 batched greedy for all four adapters; no sequential 520 reference",
+            "520": "EXACT sequential greedy (old qwen_rl_eval.py --n_rows 520) PRIMARY for all four adapters; T2 batched greedy kept as cross-check",
             "pass8_120": "T2 new eval (sampling; independent of greedy batching)",
-            "T9": "symbolic CoT proxy; 520 from T2 per_row cot; 120 primary re-scored from old sequential texts on CPU",
+            "T9": "symbolic CoT proxy; 520 from sequential per_row cot; 120 primary re-scored from old sequential texts on CPU",
         },
         "stats": {"bootstrap_resamples": nb, "bootstrap_seed": bs,
                   "mcnemar": "two-sided exact; raw p + Holm within endpoint family (3 seeds); 9-test family for 30/120_seq/520; pass@8 any-correct Holm"},
@@ -472,8 +517,8 @@ def main():
     # ---------------- tables
     L = []
     L.append("# T2 tables — #7b base + 3 RL adapters: full 520 greedy + 120 pass@k\n")
-    L.append("Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 batched** (all four adapters, no sequential 520); "
-             "30 counts from old #7b (T2 batched agrees); 120 pass@8 = T2 new eval. See `qwen_rl_c_t2_summary.json` for full detail.\n")
+    L.append("Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 primary = exact sequential** (`qwen_rl_c_eval_seq_*.json`, old qwen_rl_eval.py --n_rows 520); "
+             "520 batched shown as cross-check; 30 counts from old #7b (T2 batched agrees); 120 pass@8 = T2 new eval. See `qwen_rl_c_t2_summary.json` for full detail.\n")
     L.append("## Main counts\n")
     rows = []
     for t in TAGS:
@@ -481,13 +526,14 @@ def main():
         rows.append([t, f"{c['30']['correct']}/30 (bat {c['30']['correct_batched']}/30)",
                      f"{c['120_seq']['correct']}/120 ({100*c['120_seq']['acc']:.2f}%)",
                      f"{c['120_batched']['correct']}/120 ({100*c['120_batched']['acc']:.2f}%)",
+                     f"{c['520_seq']['correct']}/520 ({100*c['520_seq']['acc']:.2f}%)",
                      f"{c['520_batched']['correct']}/520 ({100*c['520_batched']['acc']:.2f}%)",
                      " / ".join(f"{c['pass8_120']['pass@k'][k]:.3f}" for k in ("1", "2", "4", "8"))])
-    L.append(md_table(["adapter", "30 greedy", "120 greedy SEQ (primary)", "120 greedy batched", "520 greedy batched",
+    L.append(md_table(["adapter", "30 greedy", "120 greedy SEQ (primary)", "120 greedy batched", "520 greedy SEQ (primary)", "520 greedy batched",
                        "120 pass@1/2/4/8"], rows))
     L.append("\n## Paired stats (base vs each seed)\n")
     rows = []
-    for fam in ("120_seq", "520_batched", "120_batched", "30_batched"):
+    for fam in ("120_seq", "520_seq", "520_batched", "120_batched", "30_batched"):
         for s in SEEDS:
             x = pairs[fam][s]
             rows.append([fam, s, x["n"], f"{x['base_correct']}->{x['rl_correct']}", f"{x['delta_pp']:+.2f}pp",
@@ -538,6 +584,22 @@ def main():
     rows.append(["base", "n/a (old texts not stored)", "counts only", base30_old_correct, t2["base"]["greedy30"]["correct"]])
     L.append("### 30 greedy: old sequential vs T2 batched\n")
     L.append(md_table(["adapter", "exact text matches /30", "correctness matches /30", "old correct", "batched correct"], rows))
+    L.append("### 520 greedy: sequential (primary) vs batched\n")
+    rows = []
+    for t in TAGS:
+        c = consistency["520"].get(t, {})
+        if "exact_text_matches" in c:
+            rows.append([t, c["exact_text_matches"], c["correctness_matches"], c["seq_only_correct"], c["batched_only_correct"],
+                         fmt_p(c["mcnemar_p"]), f"{c['cohen_kappa']:.4f}", f"{c['kendall_tau_b']:.4f}"])
+    L.append(md_table(["adapter", "exact text matches /520", "correctness matches /520", "seq-only correct", "batched-only correct",
+                       "McNemar p", "Cohen kappa", "Kendall tau-b"], rows))
+    rows = []
+    for t in TAGS:
+        for m in consistency["520"].get(t, {}).get("correctness_mismatches", []):
+            rows.append([t, m["index"], m["gold"], m["seq_ok"], m["bat_ok"], m["seq_text"].replace("\n", "\\n"), m["bat_text"].replace("\n", "\\n")])
+    if rows:
+        L.append("### 520 correctness mismatches (seq vs batched)\n")
+        L.append(md_table(["adapter", "index", "gold", "seq_ok", "bat_ok", "seq text", "batched text"], rows))
     L.append("### Ranking Kendall tau-b across evaluation sets\n")
     rows = []
     for k, v in consistency["ranking_kendall"].items():
@@ -547,9 +609,9 @@ def main():
     L.append("### Adapter ranking (best -> worst by accuracy)\n")
     L.append(md_table(["set", "ranking"], rows))
     L.append(f"\n> all rankings put base last: **{consistency['all_rankings_base_last']}**; "
-             f"120_seq / 120_batched / 520_batched / pass@8_120 rankings are identical (g2 > g1 > g0 > base): "
+             f"120_seq / 120_batched / 520_seq / 520_batched / pass@8_120 rankings identical (g2 > g1 > g0 > base): "
              f"**{consistency['rankings_identical_except_30_ties']}**; 30 has ties g0=g1=g2=26/30.\n")
-    L.append("\n## Sensitivity of 520 batched numbers\n")
+    L.append("\n## Sensitivity of 520 batched numbers (heuristic cross-check; 520 primary is now sequential)\n")
     sens = consistency["sensitivity_520"]
     rows = []
     for t in TAGS:
@@ -564,10 +626,10 @@ def main():
     L.append(f"\n> {sens['note']}\n")
 
     L.append("\n## T9 process proxy (symbolic, NOT human faithfulness)\n")
-    L.append("### Greedy 520 (T2 batched per_row cot)\n")
+    L.append("### Greedy 520 (sequential primary per_row cot)\n")
     rows = []
     for t in TAGS:
-        c = cot["greedy520_batched"][t]
+        c = cot["greedy520_seq"][t]
         rows.append([t, c["n"], f"{100*c['hash4']:.2f}%", f"{100*c['strict_format']:.2f}%", f"{100*c['parseable']:.2f}%",
                      f"{100*c['all_eq_ok']:.2f}%", f"{100*c['first_eq_ok']:.2f}%", f"{100*c['strict_support']:.2f}%",
                      f"{100*c['first_eq_support']:.2f}%", f"{100*c['grounded']:.2f}%", f"{100*c['answer_ok']:.2f}%",
@@ -586,14 +648,14 @@ def main():
                        "first-eq support", "grounded", "answer ok", "ok & strict support", "mean #eq", "mean #wrong eq"], rows))
     L.append("### Answer correctness x CoT strict support\n")
     rows = []
-    for name, key in (("520_batched", "breakdown_520"), ("120_seq", "breakdown_120_seq")):
+    for name, key in (("520_seq", "breakdown_520"), ("120_seq", "breakdown_120_seq")):
         for t in TAGS:
             b = cot[key][t]
             rows.append([name, t, b["n"], b["both"], b["correct_only"], b["support_only"], b["neither"]])
     L.append(md_table(["set", "adapter", "n", "both (correct & strict support)", "correct only", "support only", "neither"], rows))
     L.append("### Paired CoT proxy: RL vs base (raw McNemar p, Holm across 3 seeds)\n")
     rows = []
-    for fam, key in (("520_batched", "paired_520"), ("120_seq", "paired_120_seq")):
+    for fam, key in (("520_seq", "paired_520"), ("120_seq", "paired_120_seq")):
         for s in SEEDS:
             for metric in ("strict_support", "first_eq_support", "grounded", "hash4", "answer_ok"):
                 x = cot[key][s][metric]
@@ -632,7 +694,7 @@ def main():
                      g["repeated_line_rate_mean"], g["max_line_repeat_max"], g["rows_max_line_repeat_ge3"],
                      f"{g['distinct_5gram_ratio_mean']:.4f}", g["distinct_5gram_ratio_min"], g["rows_distinct_5gram_lt_0.5"],
                      g["max_token_run_max"]])
-    L.append("### Greedy 520 (batched)\n")
+    L.append("### Greedy 520 (sequential primary)\n")
     L.append(md_table(["adapter", "####", "strict fmt", "empty", "truncated", "tok mean", "tok p95", "tok max",
                        "repeated-line rate", "max line repeat", "rows line-rep>=3", "5gram diversity mean", "5gram min",
                        "rows 5gram<0.5", "max token run"], rows))

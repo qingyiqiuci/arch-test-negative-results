@@ -1,0 +1,49 @@
+device=cuda configs=['top1_e4', 'e2_top1', 'e2_top2', 'e8_top2', 'aux0_e4', 'aux10_e4'] seeds=[0, 1, 2]
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 0 ===
+[routing_more s0] step 1/1500 loss 2.6401 lr 1.50e-05 elapsed 1.3s
+[routing_more s0] step 300/1500 loss 0.4560 lr 1.43e-03 elapsed 19.4s
+[routing_more s0] step 600/1500 loss 0.1234 lr 1.10e-03 elapsed 44.2s
+[routing_more s0] step 900/1500 loss 0.0394 lr 6.44e-04 elapsed 68.9s
+[routing_more s0] step 1200/1500 loss 0.0204 lr 2.53e-04 elapsed 100.4s
+[routing_more s0] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 137.3s
+[top1_e4 s0] saved; train_s=137.3 loss=0.0201 params=549967
+[top1_e4 s0] natural A510 1.0000 forced A510 0.9475 gap +0.0525 jac12 0.497 usage_max 0.260
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 1 ===
+[routing_more s1] step 1/1500 loss 2.6140 lr 1.50e-05 elapsed 0.1s
+[routing_more s1] step 300/1500 loss 0.5145 lr 1.43e-03 elapsed 36.9s
+[routing_more s1] step 600/1500 loss 0.1414 lr 1.10e-03 elapsed 73.2s
+[routing_more s1] step 900/1500 loss 0.0397 lr 6.44e-04 elapsed 99.4s
+[routing_more s1] step 1200/1500 loss 0.0242 lr 2.53e-04 elapsed 127.1s
+[routing_more s1] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 165.3s
+[top1_e4 s1] saved; train_s=165.3 loss=0.0201 params=549967
+[top1_e4 s1] natural A510 1.0000 forced A510 0.9401 gap +0.0599 jac12 0.583 usage_max 0.261
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 2 ===
+[routing_more s2] step 1/1500 loss 2.6418 lr 1.50e-05 elapsed 0.1s
+[routing_more s2] step 300/1500 loss 0.5182 lr 1.43e-03 elapsed 39.3s
+[routing_more s2] step 600/1500 loss 0.1290 lr 1.10e-03 elapsed 78.8s
+[routing_more s2] step 900/1500 loss 0.0397 lr 6.44e-04 elapsed 118.3s
+[routing_more s2] step 1200/1500 loss 0.0206 lr 2.53e-04 elapsed 154.9s
+[routing_more s2] step 1500/1500 loss 0.0202 lr 1.00e-04 elapsed 190.9s
+[top1_e4 s2] saved; train_s=190.9 loss=0.0202 params=549967
+[top1_e4 s2] natural A510 1.0000 forced A510 0.9548 gap +0.0452 jac12 0.668 usage_max 0.262
+=== routing_sens e2_top1 (E=2 topk=1 aux=0.02) seed 0 ===
+[routing_more s0] step 1/1500 loss 2.5294 lr 1.50e-05 elapsed 0.1s
+[routing_more s0] step 300/1500 loss 0.4104 lr 1.43e-03 elapsed 33.9s
+[routing_more s0] step 600/1500 loss 0.0975 lr 1.10e-03 elapsed 67.3s
+[routing_more s0] step 900/1500 loss 0.0440 lr 6.44e-04 elapsed 100.1s
+[routing_more s0] step 1200/1500 loss 0.0212 lr 2.53e-04 elapsed 128.1s
+[routing_more s0] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 152.3s
+[e2_top1 s0] saved; train_s=152.4 loss=0.0201 params=352077
+[e2_top1 s0] natural A510 1.0000 forced A510 0.9955 gap +0.0045 jac12 0.914 usage_max 0.501
+=== routing_sens e2_top1 (E=2 topk=1 aux=0.02) seed 1 ===
+[routing_more s1] step 1/1500 loss 2.5765 lr 1.50e-05 elapsed 0.1s
+[routing_more s1] step 300/1500 loss 0.4156 lr 1.43e-03 elapsed 26.1s
+[routing_more s1] step 600/1500 loss 0.0859 lr 1.10e-03 elapsed 45.3s
+[routing_more s1] step 900/1500 loss 0.0292 lr 6.44e-04 elapsed 74.4s
+[routing_more s1] step 1200/1500 loss 0.0202 lr 2.53e-04 elapsed 96.1s
+[routing_more s1] step 1500/1500 loss 0.0201 lr 1.00e-04 elapsed 117.6s
+[e2_top1 s1] saved; train_s=117.6 loss=0.0201 params=352077
+[e2_top1 s1] natural A510 1.0000 forced A510 0.9788 gap +0.0212 jac12 0.914 usage_max 0.508
+=== routing_sens e2_top1 (E=2 topk=1 aux=0.02) seed 2 ===
+[routing_more s2] step 1/1500 loss 2.6111 lr 1.50e-05 elapsed 0.1s
+[routing_more s2] step 300/1500 loss 0.3682 lr 1.43e-03 elapsed 21.4s

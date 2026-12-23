@@ -1,0 +1,102 @@
+device=cuda configs=['random_learned', 'random_sin', 'random_allk'] seeds=[0, 1, 2]
+test rows per K: {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+=== extrap random_learned seed 0 ===
+[extrap random_learned s0] step 1/3000 loss 2.1744 elapsed 1.4s
+[extrap random_learned s0] step 300/3000 loss 1.7798 elapsed 58.0s
+[extrap random_learned s0] step 600/3000 loss 1.1976 elapsed 114.5s
+[extrap random_learned s0] step 900/3000 loss 1.0555 elapsed 175.1s
+[extrap random_learned s0] step 1200/3000 loss 0.9660 elapsed 238.6s
+[extrap random_learned s0] step 1500/3000 loss 0.8733 elapsed 302.0s
+[extrap random_learned s0] step 1800/3000 loss 0.6517 elapsed 365.2s
+[extrap random_learned s0] step 2100/3000 loss 0.4368 elapsed 429.6s
+[extrap random_learned s0] step 2400/3000 loss 0.3422 elapsed 493.1s
+[extrap random_learned s0] step 2700/3000 loss 0.3196 elapsed 557.8s
+[extrap random_learned s0] step 3000/3000 loss 0.3078 elapsed 621.9s
+[random_learned s0] saved; train_s=621.9 loss=0.3078 params=441196
+[random_learned s0] acc_std 0.340 0.545 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.242 0.229
+=== extrap random_learned seed 1 ===
+[extrap random_learned s1] step 1/3000 loss 2.3449 elapsed 0.2s
+[extrap random_learned s1] step 300/3000 loss 1.6296 elapsed 63.4s
+[extrap random_learned s1] step 600/3000 loss 1.2291 elapsed 127.4s
+[extrap random_learned s1] step 900/3000 loss 0.9646 elapsed 191.2s
+[extrap random_learned s1] step 1200/3000 loss 0.6953 elapsed 255.5s
+[extrap random_learned s1] step 1500/3000 loss 0.5632 elapsed 318.2s
+[extrap random_learned s1] step 1800/3000 loss 0.5044 elapsed 374.4s
+[extrap random_learned s1] step 2100/3000 loss 0.4700 elapsed 426.9s
+[extrap random_learned s1] step 2400/3000 loss 0.4430 elapsed 479.5s
+[extrap random_learned s1] step 2700/3000 loss 0.4103 elapsed 533.6s
+[extrap random_learned s1] step 3000/3000 loss 0.4017 elapsed 587.5s
+[random_learned s1] saved; train_s=587.5 loss=0.4017 params=441196
+[random_learned s1] acc_std 0.335 0.535 0.804 0.890 1.000 1.000 1.000 1.000 1.000 1.000 0.284 0.462
+=== extrap random_learned seed 2 ===
+[extrap random_learned s2] step 1/3000 loss 2.2755 elapsed 0.3s
+[extrap random_learned s2] step 300/3000 loss 1.7069 elapsed 51.7s
+[extrap random_learned s2] step 600/3000 loss 1.2142 elapsed 99.2s
+[extrap random_learned s2] step 900/3000 loss 1.0093 elapsed 140.7s
+[extrap random_learned s2] step 1200/3000 loss 0.9032 elapsed 176.5s
+[extrap random_learned s2] step 1500/3000 loss 0.8295 elapsed 211.0s
+[extrap random_learned s2] step 1800/3000 loss 0.7194 elapsed 242.2s
+[extrap random_learned s2] step 2100/3000 loss 0.5515 elapsed 333.3s
+[extrap random_learned s2] step 2400/3000 loss 0.4447 elapsed 377.4s
+[extrap random_learned s2] step 2700/3000 loss 0.4222 elapsed 421.0s
+[extrap random_learned s2] step 3000/3000 loss 0.4004 elapsed 464.8s
+[random_learned s2] saved; train_s=464.8 loss=0.4004 params=441196
+[random_learned s2] acc_std 0.354 0.678 0.566 0.864 0.978 1.000 1.000 0.989 0.884 0.995 0.411 0.386
+=== extrap random_sin seed 0 ===
+[extrap random_sin s0] step 1/3000 loss 2.2633 elapsed 0.2s
+[extrap random_sin s0] step 300/3000 loss 1.5783 elapsed 44.2s
+[extrap random_sin s0] step 600/3000 loss 1.2950 elapsed 87.4s
+[extrap random_sin s0] step 900/3000 loss 1.1456 elapsed 132.0s
+[extrap random_sin s0] step 1200/3000 loss 0.9042 elapsed 172.4s
+[extrap random_sin s0] step 1500/3000 loss 0.6785 elapsed 210.5s
+[extrap random_sin s0] step 1800/3000 loss 0.4995 elapsed 245.1s
+[extrap random_sin s0] step 2100/3000 loss 0.3933 elapsed 276.1s
+[extrap random_sin s0] step 2400/3000 loss 0.3461 elapsed 313.3s
+[extrap random_sin s0] step 2700/3000 loss 0.3063 elapsed 350.5s
+[extrap random_sin s0] step 3000/3000 loss 0.2811 elapsed 387.5s
+[random_sin s0] saved; train_s=387.5 loss=0.2811 params=464876
+[random_sin s0] acc_std 0.397 0.723 0.878 0.890 1.000 1.000 1.000 1.000 0.990 1.000 0.163 0.176
+=== extrap random_sin seed 1 ===
+[extrap random_sin s1] step 1/3000 loss 2.3721 elapsed 0.1s
+[extrap random_sin s1] step 300/3000 loss 1.6572 elapsed 31.2s
+[extrap random_sin s1] step 600/3000 loss 1.4837 elapsed 65.2s
+[extrap random_sin s1] step 900/3000 loss 1.3172 elapsed 98.9s
+[extrap random_sin s1] step 1200/3000 loss 1.1183 elapsed 133.4s
+[extrap random_sin s1] step 1500/3000 loss 0.9429 elapsed 167.6s
+[extrap random_sin s1] step 1800/3000 loss 0.8012 elapsed 199.9s
+[extrap random_sin s1] step 2100/3000 loss 0.6922 elapsed 227.5s
+[extrap random_sin s1] step 2400/3000 loss 0.5983 elapsed 257.2s
+[extrap random_sin s1] step 2700/3000 loss 0.5611 elapsed 288.2s
+[extrap random_sin s1] step 3000/3000 loss 0.5255 elapsed 321.7s
+[random_sin s1] saved; train_s=321.7 loss=0.5255 params=464876
+[random_sin s1] acc_std 0.364 0.510 0.635 0.581 0.847 0.996 1.000 1.000 0.944 0.991 0.200 0.186
+=== extrap random_sin seed 2 ===
+[extrap random_sin s2] step 1/3000 loss 2.3006 elapsed 0.1s
+[extrap random_sin s2] step 300/3000 loss 1.6786 elapsed 33.9s
+[extrap random_sin s2] step 600/3000 loss 1.3674 elapsed 65.1s
+[extrap random_sin s2] step 900/3000 loss 1.1998 elapsed 94.3s
+[extrap random_sin s2] step 1200/3000 loss 1.0068 elapsed 126.7s
+[extrap random_sin s2] step 1500/3000 loss 0.7381 elapsed 156.4s
+[extrap random_sin s2] step 1800/3000 loss 0.5311 elapsed 189.5s
+[extrap random_sin s2] step 2100/3000 loss 0.4461 elapsed 223.2s
+[extrap random_sin s2] step 2400/3000 loss 0.3987 elapsed 256.9s
+[extrap random_sin s2] step 2700/3000 loss 0.3843 elapsed 286.2s
+[extrap random_sin s2] step 3000/3000 loss 0.3622 elapsed 308.2s
+[random_sin s2] saved; train_s=308.2 loss=0.3622 params=464876
+[random_sin s2] acc_std 0.316 0.649 0.672 0.848 1.000 1.000 1.000 1.000 0.995 1.000 0.195 0.190
+=== extrap random_allk seed 0 ===
+[extrap random_allk s0] step 1/3000 loss 2.2145 elapsed 0.1s
+[extrap random_allk s0] step 300/3000 loss 1.7263 elapsed 21.8s
+[extrap random_allk s0] step 600/3000 loss 1.1021 elapsed 48.2s
+[extrap random_allk s0] step 900/3000 loss 0.9405 elapsed 70.8s
+[extrap random_allk s0] step 1200/3000 loss 0.8394 elapsed 93.4s
+[extrap random_allk s0] step 1500/3000 loss 0.7560 elapsed 116.2s
+[extrap random_allk s0] step 1800/3000 loss 0.7141 elapsed 138.9s
+[extrap random_allk s0] step 2100/3000 loss 0.6196 elapsed 161.5s
+[extrap random_allk s0] step 2400/3000 loss 0.5925 elapsed 179.7s
+[extrap random_allk s0] step 2700/3000 loss 0.5579 elapsed 195.9s
+[extrap random_allk s0] step 3000/3000 loss 0.5040 elapsed 211.9s
+[random_allk s0] saved; train_s=211.9 loss=0.5040 params=441196
+[random_allk s0] acc_std 0.124 0.208 0.571 0.937 0.984 1.000 1.000 0.984 0.944 0.991 1.000 1.000
+=== extrap random_allk seed 1 ===
+[extrap random_allk s1] step 1/3000 loss 2.3684 elapsed 0.0s

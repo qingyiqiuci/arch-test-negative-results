@@ -1,0 +1,681 @@
+{
+ "meta": {
+  "script": "early_exit_seqlvl_hard_long.py",
+  "started": "2026-12-23T08:38:12+08:00",
+  "argv": [
+   "early_exit_seqlvl_hard_long.py",
+   "--stage",
+   "all",
+   "--device",
+   "cpu",
+   "--steps_total",
+   "8",
+   "--check_steps",
+   "8",
+   "--resume_every",
+   "4",
+   "--n_train",
+   "24",
+   "--n_val",
+   "8",
+   "--n_test",
+   "8",
+   "--bs",
+   "4",
+   "--log_every",
+   "1",
+   "--ckpt_dir",
+   "early_exit_seqlvl_hard_long_smoke2_ckpts",
+   "--out",
+   "early_exit_seqlvl_hard_long_smoke2.json",
+   "--ood_seeds",
+   "999",
+   "--flops_batch",
+   "4"
+  ],
+  "torch": "2.9.1+cu128",
+  "device": "cpu",
+  "gpu": null,
+  "prereg": "early_exit_seqlvl_hard_long_prereg.md (2026-12-23 08:30, before run)",
+  "task": "harder_4term_75pct",
+  "model": "EarlyExitLM 7,937,892 params T=64 L=10 d=256",
+  "finished": "2026-12-23T08:38:18+08:00",
+  "resumed": "2026-12-23T08:38:17+08:00",
+  "argv_last": [
+   "early_exit_seqlvl_hard_long.py",
+   "--stage",
+   "bench",
+   "--device",
+   "cpu",
+   "--no-compile",
+   "--bench_batches",
+   "1",
+   "--n_time_small",
+   "2",
+   "--reps_small",
+   "1",
+   "--bench_warmup",
+   "1",
+   "--n_val",
+   "8",
+   "--n_test",
+   "8",
+   "--out",
+   "early_exit_seqlvl_hard_long_smoke2.json"
+  ]
+ },
+ "config": {
+  "stage": "all",
+  "seed": 0,
+  "steps_total": 8,
+  "check_steps": "8",
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "wd": 0.01,
+  "bs": 4,
+  "aux_w": 0.5,
+  "n_train": 24,
+  "n_val": 8,
+  "n_test": 8,
+  "log_every": 1,
+  "resume_every": 4,
+  "resume": false,
+  "ckpt_dir": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke2_ckpts",
+  "ckpt": null,
+  "conv_acc": 0.95,
+  "conv_hard": 0.9,
+  "tol_pp": 0.5,
+  "n_bins": 10,
+  "ood": true,
+  "ood_seeds": "999",
+  "flops_batch": 4,
+  "bench": false,
+  "compile": true,
+  "exclusive_slot": false,
+  "bench_batches": "1,32,128",
+  "n_time": 1024,
+  "n_time_small": 128,
+  "reps": 5,
+  "reps_small": 1,
+  "bench_warmup": 2,
+  "device": "cpu"
+ },
+ "prereg": {
+  "total_steps": 12000,
+  "check_steps": [
+   8000,
+   10000,
+   12000
+  ],
+  "stopping": "stop at first checkpoint with full>=.95 & hard>=.90; else stop at 12000 (not_converged, no tuning)",
+  "schedule": "fresh cosine 1.5e-3->1e-4, warmup 100, 12000 horizon; same recipe as 1600-step harder pilot",
+  "eval_protocol": "5-06 same protocol; val seed303 selects tau*; test seed202 n=2000; OOD 999/777 secondary; FLOPs B=64; wall-clock only exclusive"
+ },
+ "hard_long": {
+  "train": {
+   "s0": {
+    "seed": 0,
+    "task": "harder_4term_75pct",
+    "params": 7937892,
+    "steps_total": 8,
+    "steps_completed": 8,
+    "check_steps": [
+     8
+    ],
+    "checkpoints": {
+     "8": {
+      "step": 8,
+      "full_acc": 0.32045453786849976,
+      "easy": 0.9196428656578064,
+      "hard": 0.11585365980863571,
+      "converged": false,
+      "checkpoint": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke2_ckpts\\exit_seqlvl_hard_long_s0_step8.pt",
+      "loss_mean_last50": 3.533449947834015
+     }
+    },
+    "selected_step": 8,
+    "selected_ckpt": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke2_ckpts\\exit_seqlvl_hard_long_s0_step8.pt",
+    "converged": false,
+    "converged_at_step": null,
+    "train_seconds_shared": 0.48450636863708496,
+    "final_loss_mean_last50": 3.533449947834015,
+    "loss_at_steps": {
+     "8": 3.533449947834015
+    },
+    "recipe": {
+     "lr": 0.0015,
+     "lr_min": 0.0001,
+     "warmup": 100,
+     "wd": 0.01,
+     "bs": 4,
+     "aux_w": 0.5,
+     "n_train": 24
+    },
+    "note": "shared GPU unless noted; train seconds only wall reference, not a timing result; fresh 12000-step cosine (same recipe as 1600-step harder pilot), early stop at first converged checkpoint per prereg."
+   }
+  },
+  "eval": {
+   "s0": {
+    "seed": 0,
+    "ckpt": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke2_ckpts\\exit_seqlvl_hard_long_s0_step8.pt",
+    "meta": {
+     "path": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke2_ckpts\\exit_seqlvl_hard_long_s0_step8.pt",
+     "seed": 0,
+     "d": 256,
+     "L": 10,
+     "n_heads": 8,
+     "d_ff": 1024,
+     "T": 64,
+     "n_params": 7937892
+    },
+    "converged": false,
+    "convergence_rule": {
+     "full_acc_min": 0.95,
+     "hard_acc_min": 0.9
+    },
+    "full": {
+     "acc": 0.32045453786849976,
+     "easy": 0.9196428656578064,
+     "hard": 0.11585365980863571
+    },
+    "full_ece_raw": {
+     "ece": 0.10810001881962472,
+     "mce": 0.3786094699587141,
+     "n": 440,
+     "n_bins": 10,
+     "mean_conf": 0.2927091314372691,
+     "mean_acc": 0.32045454545454544,
+     "bins": [
+      {
+       "lo": 0.0,
+       "hi": 0.1,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "count": 56,
+       "conf_mean": 0.17986303833978518,
+       "acc_mean": 0.16071428571428573,
+       "abs_gap": 0.01914875262549945
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.30000000000000004,
+       "count": 197,
+       "conf_mean": 0.2511325193389418,
+       "acc_mean": 0.3756345177664975,
+       "abs_gap": 0.12450199842755566
+      },
+      {
+       "lo": 0.30000000000000004,
+       "hi": 0.4,
+       "count": 143,
+       "conf_mean": 0.3423455707676761,
+       "acc_mean": 0.24475524475524477,
+       "abs_gap": 0.09759032601243131
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.5,
+       "count": 37,
+       "conf_mean": 0.44975401259757375,
+       "acc_mean": 0.5945945945945946,
+       "abs_gap": 0.14484058199702088
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6000000000000001,
+       "count": 7,
+       "conf_mean": 0.5214666128158569,
+       "acc_mean": 0.14285714285714285,
+       "abs_gap": 0.3786094699587141
+      },
+      {
+       "lo": 0.6000000000000001,
+       "hi": 0.7000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.7000000000000001,
+       "hi": 0.8,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.9,
+       "hi": 1.0,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      }
+     ]
+    },
+    "layer0_hard_acc": 0.060975607484579086,
+    "layer0_insufficient": true,
+    "layer_acc": {
+     "all": [
+      0.06818181276321411,
+      0.10227272659540176,
+      0.11136363446712494,
+      0.09772726893424988,
+      0.06136363744735718,
+      0.10227272659540176,
+      0.0886363610625267,
+      0.125,
+      0.13181817531585693,
+      0.32045453786849976
+     ],
+     "easy": [
+      0.0892857164144516,
+      0.1160714328289032,
+      0.1428571492433548,
+      0.1339285671710968,
+      0.0535714328289032,
+      0.0892857164144516,
+      0.0803571492433548,
+      0.1785714328289032,
+      0.1607142984867096,
+      0.9196428656578064
+     ],
+     "hard": [
+      0.060975607484579086,
+      0.09756097197532654,
+      0.10060974955558777,
+      0.08536584675312042,
+      0.06402438879013062,
+      0.10670731961727142,
+      0.09146340936422348,
+      0.10670731961727142,
+      0.12195122241973877,
+      0.11585365980863571
+     ]
+    },
+    "val_selection": {
+     "tau": 0.22507662901878356,
+     "avgL": 10.0,
+     "val_acc": 0.3113636374473572,
+     "n_candidates": 73,
+     "eligible": true,
+     "fallback_all_last": false,
+     "n_eligible": 1
+    },
+    "tau_star": 0.22507662901878356,
+    "test_seq": {
+     "acc": 0.28863638639450073,
+     "easy": 0.8214285373687744,
+     "hard": 0.10670731961727142,
+     "avgL": 9.125,
+     "exit_counts": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+     ],
+     "exit_frac": [
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.875
+     ],
+     "quality_loss_pp": 3.1818151473999023
+    },
+    "ece_raw": {
+     "ece": 0.08987591754306445,
+     "mce": 0.35666071375211084,
+     "n": 440,
+     "n_bins": 10,
+     "mean_conf": 0.2838312499902465,
+     "mean_acc": 0.28863636363636364,
+     "bins": [
+      {
+       "lo": 0.0,
+       "hi": 0.1,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "count": 71,
+       "conf_mean": 0.17635512498902603,
+       "acc_mean": 0.18309859154929578,
+       "abs_gap": 0.006743466560269751
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.30000000000000004,
+       "count": 196,
+       "conf_mean": 0.24847157900126612,
+       "acc_mean": 0.336734693877551,
+       "abs_gap": 0.08826311487628488
+      },
+      {
+       "lo": 0.30000000000000004,
+       "hi": 0.4,
+       "count": 136,
+       "conf_mean": 0.34246773952070403,
+       "acc_mean": 0.22058823529411764,
+       "abs_gap": 0.12187950422658639
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.5,
+       "count": 31,
+       "conf_mean": 0.4499525735455175,
+       "acc_mean": 0.5483870967741935,
+       "abs_gap": 0.09843452322867602
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6000000000000001,
+       "count": 6,
+       "conf_mean": 0.5233273804187775,
+       "acc_mean": 0.16666666666666666,
+       "abs_gap": 0.35666071375211084
+      },
+      {
+       "lo": 0.6000000000000001,
+       "hi": 0.7000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.7000000000000001,
+       "hi": 0.8,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.9,
+       "hi": 1.0,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      }
+     ]
+    },
+    "ece_temp": {
+     "temperature": 1.184156358393332,
+     "nll_val_raw": 2.1582086086273193,
+     "nll_val_scaled": 2.1526803970336914,
+     "nll_test_raw": 2.1654763221740723,
+     "ece_val_scaled": 0.06465720947493207,
+     "mce_val_scaled": 0.1544690643038068,
+     "ece_test_scaled": 0.041550522670149796,
+     "mce_test_scaled": 0.054392579637590005,
+     "mean_conf_test_scaled": 0.2474998029456897,
+     "nll_test_scaled": 2.159493923187256,
+     "bins_test_scaled": [
+      {
+       "lo": 0.0,
+       "hi": 0.1,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.1,
+       "hi": 0.2,
+       "count": 122,
+       "conf_mean": 0.17511561708372148,
+       "acc_mean": 0.22950819672131148,
+       "abs_gap": 0.054392579637590005
+      },
+      {
+       "lo": 0.2,
+       "hi": 0.30000000000000004,
+       "count": 235,
+       "conf_mean": 0.24903634818310433,
+       "acc_mean": 0.2936170212765957,
+       "abs_gap": 0.044580673093491396
+      },
+      {
+       "lo": 0.30000000000000004,
+       "hi": 0.4,
+       "count": 71,
+       "conf_mean": 0.3369182331461302,
+       "acc_mean": 0.352112676056338,
+       "abs_gap": 0.015194442910207828
+      },
+      {
+       "lo": 0.4,
+       "hi": 0.5,
+       "count": 12,
+       "conf_mean": 0.42425596962372464,
+       "acc_mean": 0.4166666666666667,
+       "abs_gap": 0.007589302957057953
+      },
+      {
+       "lo": 0.5,
+       "hi": 0.6000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.6000000000000001,
+       "hi": 0.7000000000000001,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.7000000000000001,
+       "hi": 0.8,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.8,
+       "hi": 0.9,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      },
+      {
+       "lo": 0.9,
+       "hi": 1.0,
+       "count": 0,
+       "conf_mean": null,
+       "acc_mean": null,
+       "abs_gap": null
+      }
+     ]
+    },
+    "token_active_v2": {
+     "acc": 0.32045453786849976,
+     "easy": 0.9196428656578064,
+     "hard": 0.11585365980863571,
+     "avg_layers_eval": 9.993182182312012,
+     "avg_layers_all": 9.994047164916992,
+     "frac_exit_before_last": 0.0019841270986944437,
+     "loss_pp": 0.0,
+     "hard_diff_pp": 0.0
+    },
+    "flops": {
+     "batch": 4,
+     "full_mflops_per_seq": 991.22688,
+     "token_active_v2_mflops_per_seq": 1034.77248,
+     "seqlvl_mflops_per_seq": 994.12992,
+     "seqlvl_vs_full_ratio": 1.0029287341360233,
+     "token_vs_full_ratio": 1.0439310120403515,
+     "seqlvl_saved_pct": -0.29287341360233476
+    },
+    "online_check": {
+     "exit_layer_match_frac": 1.0,
+     "exit_mismatch": 0,
+     "logits_max_abs_diff_vs_offline": 4.76837158203125e-07,
+     "online_metrics": {
+      "acc": 0.28863635659217834,
+      "easy": 0.8214285969734192,
+      "hard": 0.10670731961727142,
+      "avgL": 9.125,
+      "exit_counts": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       7
+      ]
+     },
+     "acc_online_vs_offline_diff": 2.9802322387695312e-08
+    },
+    "ood": {
+     "999": {
+      "full_acc": 0.3068181872367859,
+      "full_hard": 0.08536585420370102,
+      "seq": {
+       "acc": 0.26818183064460754,
+       "easy": 0.7678571343421936,
+       "hard": 0.09756097197532654,
+       "avgL": 9.0,
+       "exit_counts": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        6
+       ],
+       "loss_pp": 3.8636356592178345,
+       "exit_match_frac": 1.0
+      },
+      "seq_ece_raw": 0.030905580622228708,
+      "seq_ece_valT": 0.028644137829542133,
+      "full_ece_raw": 0.04348415075377982
+     }
+    },
+    "task": "harder_4term_75pct",
+    "note": "shared GPU; FLOPs deterministic; wall-clock only if separate exclusive bench run.",
+    "verdict": "not_converged (full<.95 or hard<.90 at selected/final checkpoint; per prereg stop, no tuning; seq numbers exploratory only)"
+   }
+  },
+  "bench": {
+   "s0": {
+    "seed": 0,
+    "ckpt": "E:\\file\\ai\\survive\\arch_test\\early_exit_seqlvl_hard_long_smoke2_ckpts\\exit_seqlvl_hard_long_s0_step8.pt",
+    "tau": 0.22507662901878356,
+    "criterion": "mean_conf",
+    "compile": {},
+    "B": {
+     "B1": {
+      "timing": {
+       "B": 1,
+       "n": 2,
+       "n_requested": 2,
+       "reps": 1,
+       "ms_per_seq": {
+        "eager_full": 4.225500000757165,
+        "eager_active_v2": 11.527850001584738,
+        "seqlvl": 5.824399999255547
+       },
+       "peak_alloc_mib": {
+        "eager_full": 0.0,
+        "eager_active_v2": 0.0,
+        "seqlvl": 0.0
+       },
+       "peak_reserved_mib": {
+        "eager_full": 0.0,
+        "eager_active_v2": 0.0,
+        "seqlvl": 0.0
+       },
+       "raw_ms_per_seq": {
+        "eager_full": [
+         4.225500000757165
+        ],
+        "eager_active_v2": [
+         11.527850001584738
+        ],
+        "seqlvl": [
+         5.824399999255547
+        ]
+       },
+       "errors": {},
+       "speedups": {
+        "best_full_name": "eager_full",
+        "best_full_ms": 4.225500000757165,
+        "best_seqlvl_name": "seqlvl",
+        "best_seqlvl_ms": 5.824399999255547,
+        "seqlvl_speedup_vs_best_full": 0.7254824533509465,
+        "best_token_name": "eager_active_v2",
+        "best_token_ms": 11.527850001584738,
+        "token_speedup_vs_best_full": 0.3665471011659836,
+        "eager_speedup_full_over_seqlvl": 0.7254824533509465
+       }
+      },
+      "variants": {
+       "eager_full": "full",
+       "eager_active_v2": "token",
+       "seqlvl": "seqlvl"
+      }
+     }
+    }
+   }
+  },
+  "bench_meta": {
+   "exclusive": false,
+   "time": "2026-12-23T08:38:18+08:00"
+  }
+ }
+}

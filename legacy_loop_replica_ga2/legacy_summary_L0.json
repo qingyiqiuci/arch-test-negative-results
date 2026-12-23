@@ -1,0 +1,1676 @@
+{
+ "generated": "2026-12-23 09:43:02",
+ "run_label": "L0",
+ "steps": 3000,
+ "seeds": [
+  0
+ ],
+ "R_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  10
+ ],
+ "micro_bs": 16,
+ "grad_accum": 2,
+ "eff_bs": 32,
+ "variant": "lowmem-ga2_micro16",
+ "rows": [
+  {
+   "R": 1,
+   "seed": 0,
+   "final_val_loss": 1.55656,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R1_s0.metrics.json",
+   "final_ce": 1.55656,
+   "final_acc": 0.610989,
+   "best_round_by_ce": 1,
+   "best_round_by_acc": 1,
+   "rounds_ce": [
+    2.66732
+   ],
+   "rounds_acc": [
+    0.43905
+   ],
+   "hidden": {
+    "round_norm_mean": {
+     "1": 112.94368896484374
+    },
+    "cos_h1_raw": {
+     "1": 1.0
+    },
+    "cos_h1_centered": {
+     "1": 1.0
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0
+    },
+    "delta_norm_rel_to_r1": {},
+    "lags_raw": {},
+    "lags_centered": {},
+    "delta_lags": {},
+    "delta_lags_centered": {}
+   },
+   "period_excess": {},
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 308.6,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.52503,
+    "peak_mem_gb_allocated": 6.995,
+    "peak_mem_gb_reserved": 8.204,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": 1.55652,
+    "orig_seed0_peak_gb": 7.24,
+    "orig_seed0_wall_s": 234.9,
+    "replica_minus_orig_final": 4e-05,
+    "replica_fidelity_ok_0p01": true,
+    "periodic_minus_orig": {
+     "499": -0.00033,
+     "999": -0.00028,
+     "1499": -0.00432,
+     "1999": -0.0007,
+     "2499": 0.00208,
+     "2999": 0.00078
+    },
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 9615.0,
+     "total_mib": 16303.0,
+     "util_pct": 96.0,
+     "raw": "NVIDIA GeForce RTX 5080, 9615, 16303, 96"
+    }
+   }
+  },
+  {
+   "R": 2,
+   "seed": 0,
+   "final_val_loss": 1.52744,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R2_s0.metrics.json",
+   "final_ce": 1.52744,
+   "final_acc": 0.616537,
+   "best_round_by_ce": 2,
+   "best_round_by_acc": 2,
+   "rounds_ce": [
+    2.96376,
+    2.37028
+   ],
+   "rounds_acc": [
+    0.412665,
+    0.472495
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.942962
+    },
+    "lags_centered": {
+     "1": 0.941836
+    },
+    "round_norm_mean": {
+     "1": 103.91268424987793,
+     "2": 139.45649490356445
+    },
+    "delta_norm_mean": {
+     "2": 53.457563400268555
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.942962
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.941836
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.34205
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.51445
+    },
+    "delta_lags": {},
+    "delta_lags_centered": {}
+   },
+   "period_excess": {},
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 303.1,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.4975,
+    "peak_mem_gb_allocated": 7.345,
+    "peak_mem_gb_reserved": 8.573,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": 1.52864,
+    "orig_seed0_peak_gb": 7.59,
+    "orig_seed0_wall_s": 251.1,
+    "replica_minus_orig_final": -0.0012,
+    "replica_fidelity_ok_0p01": true,
+    "periodic_minus_orig": {
+     "499": -0.00323,
+     "999": 0.00452,
+     "1499": 0.00248,
+     "1999": -0.0017,
+     "2499": -0.00021,
+     "2999": -0.00135
+    },
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 9125.0,
+     "total_mib": 16303.0,
+     "util_pct": 98.0,
+     "raw": "NVIDIA GeForce RTX 5080, 9125, 16303, 98"
+    }
+   }
+  },
+  {
+   "R": 3,
+   "seed": 0,
+   "final_val_loss": 1.51629,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R3_s0.metrics.json",
+   "final_ce": 1.51629,
+   "final_acc": 0.618835,
+   "best_round_by_ce": 3,
+   "best_round_by_acc": 3,
+   "rounds_ce": [
+    3.60587,
+    2.56962,
+    2.31313
+   ],
+   "rounds_acc": [
+    0.381451,
+    0.460751,
+    0.485269
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.960892,
+     "2": 0.87391
+    },
+    "lags_centered": {
+     "1": 0.959944,
+     "2": 0.871678
+    },
+    "delta_lags": {
+     "1": 0.872618
+    },
+    "delta_lags_centered": {
+     "1": 0.871227
+    },
+    "round_norm_mean": {
+     "1": 103.85777435302734,
+     "2": 137.17754974365235,
+     "3": 170.3593406677246
+    },
+    "delta_norm_mean": {
+     "2": 52.30192470550537,
+     "3": 44.56204242706299
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.941165,
+     "3": 0.87391
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.939405,
+     "3": 0.871678
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.32082,
+     "3": 1.64031
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.50359,
+     "3": 0.42907
+    }
+   },
+   "period_excess": {},
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 295.8,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.48655,
+    "peak_mem_gb_allocated": 7.697,
+    "peak_mem_gb_reserved": 8.944,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": 1.52014,
+    "orig_seed0_peak_gb": 7.94,
+    "orig_seed0_wall_s": 267.5,
+    "replica_minus_orig_final": -0.00385,
+    "replica_fidelity_ok_0p01": true,
+    "periodic_minus_orig": {
+     "499": 0.00063,
+     "999": -0.00377,
+     "1499": -0.00339,
+     "1999": -0.00537,
+     "2499": -0.00371,
+     "2999": -0.00131
+    },
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 9479.0,
+     "total_mib": 16303.0,
+     "util_pct": 98.0,
+     "raw": "NVIDIA GeForce RTX 5080, 9479, 16303, 98"
+    }
+   }
+  },
+  {
+   "R": 4,
+   "seed": 0,
+   "final_val_loss": 1.51276,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R4_s0.metrics.json",
+   "final_ce": 1.51276,
+   "final_acc": 0.619879,
+   "best_round_by_ce": 4,
+   "best_round_by_acc": 4,
+   "rounds_ce": [
+    4.08168,
+    2.82916,
+    2.36714,
+    2.20893
+   ],
+   "rounds_acc": [
+    0.351559,
+    0.441959,
+    0.485434,
+    0.502109
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.969719,
+     "2": 0.906015,
+     "3": 0.809527
+    },
+    "lags_centered": {
+     "1": 0.969081,
+     "2": 0.904977,
+     "3": 0.807577
+    },
+    "delta_lags": {
+     "1": 0.893864,
+     "2": 0.79474
+    },
+    "delta_lags_centered": {
+     "1": 0.892571,
+     "2": 0.796812
+    },
+    "round_norm_mean": {
+     "1": 109.4824161529541,
+     "2": 141.90337982177735,
+     "3": 175.8477699279785,
+     "4": 209.25765075683594
+    },
+    "delta_norm_mean": {
+     "2": 52.791262245178224,
+     "3": 47.51301593780518,
+     "4": 42.6342041015625
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.941815,
+     "3": 0.870055,
+     "4": 0.809527
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.939935,
+     "3": 0.867727,
+     "4": 0.807577
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.29613,
+     "3": 1.60617,
+     "4": 1.91134
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.48219,
+     "3": 0.43398,
+     "4": 0.38942
+    }
+   },
+   "period_excess": {
+    "period2_level_centered": {
+     "c_p": 0.904977,
+     "neighbors": [
+      0.969081,
+      0.807577
+     ],
+     "excess": -0.064104
+    }
+   },
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 316.6,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.47981,
+    "peak_mem_gb_allocated": 8.046,
+    "peak_mem_gb_reserved": 9.313,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": 1.51207,
+    "orig_seed0_peak_gb": 8.29,
+    "orig_seed0_wall_s": 283.9,
+    "replica_minus_orig_final": 0.00069,
+    "replica_fidelity_ok_0p01": true,
+    "periodic_minus_orig": {
+     "499": -0.01581,
+     "999": -0.00418,
+     "1499": 0.00058,
+     "1999": 0.00218,
+     "2499": -0.00054,
+     "2999": 0.00157
+    },
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 9831.0,
+     "total_mib": 16303.0,
+     "util_pct": 99.0,
+     "raw": "NVIDIA GeForce RTX 5080, 9831, 16303, 99"
+    }
+   }
+  },
+  {
+   "R": 5,
+   "seed": 0,
+   "final_val_loss": 1.51129,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R5_s0.metrics.json",
+   "final_ce": 1.51129,
+   "final_acc": 0.620303,
+   "best_round_by_ce": 5,
+   "best_round_by_acc": 5,
+   "rounds_ce": [
+    4.48974,
+    3.15327,
+    2.54176,
+    2.28689,
+    2.17812
+   ],
+   "rounds_acc": [
+    0.337582,
+    0.430411,
+    0.476749,
+    0.500705,
+    0.511456
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.977574,
+     "2": 0.930993,
+     "3": 0.862845,
+     "4": 0.771323
+    },
+    "lags_centered": {
+     "1": 0.977284,
+     "2": 0.930719,
+     "3": 0.862623,
+     "4": 0.770809
+    },
+    "delta_lags": {
+     "1": 0.906513,
+     "2": 0.844344,
+     "3": 0.726213
+    },
+    "delta_lags_centered": {
+     "1": 0.904943,
+     "2": 0.845448,
+     "3": 0.730024
+    },
+    "round_norm_mean": {
+     "1": 118.42997741699219,
+     "2": 147.80199737548827,
+     "3": 180.41064682006837,
+     "4": 213.37303619384767,
+     "5": 245.81069869995116
+    },
+    "delta_norm_mean": {
+     "2": 50.41401977539063,
+     "3": 47.541634750366214,
+     "4": 43.335306358337405,
+     "5": 40.43481292724609
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.949604,
+     "3": 0.882094,
+     "4": 0.821125,
+     "5": 0.771323
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.948493,
+     "3": 0.880728,
+     "4": 0.820061,
+     "5": 0.770809
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.24801,
+     "3": 1.52335,
+     "4": 1.80168,
+     "5": 2.07558
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.42569,
+     "3": 0.40143,
+     "4": 0.36592,
+     "5": 0.34142
+    }
+   },
+   "period_excess": {
+    "period2_level_centered": {
+     "c_p": 0.930719,
+     "neighbors": [
+      0.977284,
+      0.862623
+     ],
+     "excess": -0.046565
+    },
+    "period2_delta": {
+     "d_p": 0.844344,
+     "neighbors": [
+      0.906513,
+      0.726213
+     ],
+     "excess": -0.062169
+    },
+    "period3_level_centered": {
+     "c_p": 0.862623,
+     "neighbors": [
+      0.930719,
+      0.770809
+     ],
+     "excess": -0.068096
+    }
+   },
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 336.2,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.49163,
+    "peak_mem_gb_allocated": 8.395,
+    "peak_mem_gb_reserved": 9.685,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": null,
+    "orig_seed0_peak_gb": null,
+    "orig_seed0_wall_s": null,
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 10185.0,
+     "total_mib": 16303.0,
+     "util_pct": 99.0,
+     "raw": "NVIDIA GeForce RTX 5080, 10185, 16303, 99"
+    }
+   }
+  },
+  {
+   "R": 6,
+   "seed": 0,
+   "final_val_loss": 1.51455,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R6_s0.metrics.json",
+   "final_ce": 1.51455,
+   "final_acc": 0.619104,
+   "best_round_by_ce": 6,
+   "best_round_by_acc": 6,
+   "rounds_ce": [
+    5.14229,
+    3.63651,
+    2.82309,
+    2.43837,
+    2.25059,
+    2.15561
+   ],
+   "rounds_acc": [
+    0.323376,
+    0.411078,
+    0.462784,
+    0.494727,
+    0.510059,
+    0.517599
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.982357,
+     "2": 0.944743,
+     "3": 0.891249,
+     "4": 0.821495,
+     "5": 0.733803
+    },
+    "lags_centered": {
+     "1": 0.981725,
+     "2": 0.943611,
+     "3": 0.889737,
+     "4": 0.81927,
+     "5": 0.729614
+    },
+    "delta_lags": {
+     "1": 0.92931,
+     "2": 0.874838,
+     "3": 0.779611,
+     "4": 0.672565
+    },
+    "delta_lags_centered": {
+     "1": 0.928745,
+     "2": 0.87779,
+     "3": 0.786435,
+     "4": 0.685977
+    },
+    "round_norm_mean": {
+     "1": 125.2215690612793,
+     "2": 153.50929489135743,
+     "3": 185.13768920898437,
+     "4": 217.7353157043457,
+     "5": 250.2211685180664,
+     "6": 282.12972564697264
+    },
+    "delta_norm_mean": {
+     "2": 49.06881942749023,
+     "3": 47.23385791778564,
+     "4": 43.96900272369385,
+     "5": 41.40266017913818,
+     "6": 39.33410472869873
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.95539,
+     "3": 0.890409,
+     "4": 0.828959,
+     "5": 0.777012,
+     "6": 0.733803
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.952733,
+     "3": 0.885681,
+     "4": 0.823557,
+     "5": 0.771971,
+     "6": 0.729614
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.2259,
+     "3": 1.47848,
+     "4": 1.7388,
+     "5": 1.99823,
+     "6": 2.25304
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.39186,
+     "3": 0.3772,
+     "4": 0.35113,
+     "5": 0.33064,
+     "6": 0.31412
+    }
+   },
+   "period_excess": {
+    "period2_level_centered": {
+     "c_p": 0.943611,
+     "neighbors": [
+      0.981725,
+      0.889737
+     ],
+     "excess": -0.038114
+    },
+    "period2_delta": {
+     "d_p": 0.874838,
+     "neighbors": [
+      0.92931,
+      0.779611
+     ],
+     "excess": -0.054472
+    },
+    "period3_level_centered": {
+     "c_p": 0.889737,
+     "neighbors": [
+      0.943611,
+      0.81927
+     ],
+     "excess": -0.053874
+    },
+    "period3_delta": {
+     "d_p": 0.779611,
+     "neighbors": [
+      0.874838,
+      0.672565
+     ],
+     "excess": -0.095227
+    }
+   },
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 357.3,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.47962,
+    "peak_mem_gb_allocated": 8.744,
+    "peak_mem_gb_reserved": 10.054,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": 1.58006,
+    "orig_seed0_peak_gb": 8.98,
+    "orig_seed0_wall_s": 317.0,
+    "replica_minus_orig_final": -0.06551,
+    "replica_fidelity_ok_0p01": false,
+    "periodic_minus_orig": {
+     "499": -0.01339,
+     "999": -0.12624,
+     "1499": -0.07389,
+     "1999": -0.08824,
+     "2499": -0.07059,
+     "2999": -0.06788
+    },
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 10537.0,
+     "total_mib": 16303.0,
+     "util_pct": 97.0,
+     "raw": "NVIDIA GeForce RTX 5080, 10537, 16303, 97"
+    }
+   }
+  },
+  {
+   "R": 7,
+   "seed": 0,
+   "final_val_loss": 1.51367,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R7_s0.metrics.json",
+   "final_ce": 1.51367,
+   "final_acc": 0.619223,
+   "best_round_by_ce": 7,
+   "best_round_by_acc": 7,
+   "rounds_ce": [
+    5.54588,
+    3.93637,
+    3.01277,
+    2.55548,
+    2.32724,
+    2.20731,
+    2.14129
+   ],
+   "rounds_acc": [
+    0.305505,
+    0.389581,
+    0.444016,
+    0.478021,
+    0.498593,
+    0.510071,
+    0.516312
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.985683,
+     "2": 0.955132,
+     "3": 0.912189,
+     "4": 0.857655,
+     "5": 0.789726
+    },
+    "lags_centered": {
+     "1": 0.985511,
+     "2": 0.955248,
+     "3": 0.912995,
+     "4": 0.859371,
+     "5": 0.792132
+    },
+    "delta_lags": {
+     "1": 0.939912,
+     "2": 0.895183,
+     "3": 0.818105,
+     "4": 0.733544,
+     "5": 0.628584
+    },
+    "delta_lags_centered": {
+     "1": 0.939325,
+     "2": 0.897707,
+     "3": 0.823825,
+     "4": 0.744304,
+     "5": 0.646461
+    },
+    "round_norm_mean": {
+     "1": 131.84324951171874,
+     "2": 158.41639404296876,
+     "3": 188.19183959960938,
+     "4": 219.34878005981446,
+     "5": 250.69966049194335,
+     "6": 281.6723159790039,
+     "7": 312.11978607177736
+    },
+    "delta_norm_mean": {
+     "2": 47.60522232055664,
+     "3": 45.636175537109374,
+     "4": 43.115264129638675,
+     "5": 40.80909042358398,
+     "6": 38.807188987731934,
+     "7": 37.227918434143064
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.959289,
+     "3": 0.898708,
+     "4": 0.839105,
+     "5": 0.787465,
+     "6": 0.743887,
+     "7": 0.707088
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.9578,
+     "3": 0.896673,
+     "4": 0.837468,
+     "5": 0.78688,
+     "6": 0.744624,
+     "7": 0.709213
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.20155,
+     "3": 1.42739,
+     "4": 1.66371,
+     "5": 1.9015,
+     "6": 2.13642,
+     "7": 2.36736
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.36107,
+     "3": 0.34614,
+     "4": 0.32702,
+     "5": 0.30953,
+     "6": 0.29434,
+     "7": 0.28236
+    }
+   },
+   "period_excess": {
+    "period2_level_centered": {
+     "c_p": 0.955248,
+     "neighbors": [
+      0.985511,
+      0.912995
+     ],
+     "excess": -0.030263
+    },
+    "period2_delta": {
+     "d_p": 0.895183,
+     "neighbors": [
+      0.939912,
+      0.818105
+     ],
+     "excess": -0.044729
+    },
+    "period3_level_centered": {
+     "c_p": 0.912995,
+     "neighbors": [
+      0.955248,
+      0.859371
+     ],
+     "excess": -0.042253
+    },
+    "period3_delta": {
+     "d_p": 0.818105,
+     "neighbors": [
+      0.895183,
+      0.733544
+     ],
+     "excess": -0.077078
+    }
+   },
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 380.7,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.49226,
+    "peak_mem_gb_allocated": 9.093,
+    "peak_mem_gb_reserved": 10.423,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": null,
+    "orig_seed0_peak_gb": null,
+    "orig_seed0_wall_s": null,
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 10883.0,
+     "total_mib": 16303.0,
+     "util_pct": 97.0,
+     "raw": "NVIDIA GeForce RTX 5080, 10883, 16303, 97"
+    }
+   }
+  },
+  {
+   "R": 8,
+   "seed": 0,
+   "final_val_loss": 1.51169,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R8_s0.metrics.json",
+   "final_ce": 1.51169,
+   "final_acc": 0.620145,
+   "best_round_by_ce": 8,
+   "best_round_by_acc": 8,
+   "rounds_ce": [
+    6.28393,
+    4.76004,
+    3.70175,
+    3.04084,
+    2.65497,
+    2.42934,
+    2.29436,
+    2.21156
+   ],
+   "rounds_acc": [
+    0.271329,
+    0.365823,
+    0.4255,
+    0.46301,
+    0.48739,
+    0.50285,
+    0.512857,
+    0.518567
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.988034,
+     "2": 0.962676,
+     "3": 0.927212,
+     "4": 0.882986,
+     "5": 0.829033
+    },
+    "lags_centered": {
+     "1": 0.987498,
+     "2": 0.961689,
+     "3": 0.925938,
+     "4": 0.881535,
+     "5": 0.827155
+    },
+    "delta_lags": {
+     "1": 0.947749,
+     "2": 0.906891,
+     "3": 0.839438,
+     "4": 0.766748,
+     "5": 0.677187
+    },
+    "delta_lags_centered": {
+     "1": 0.947088,
+     "2": 0.909073,
+     "3": 0.844315,
+     "4": 0.775807,
+     "5": 0.691342
+    },
+    "round_norm_mean": {
+     "1": 139.90479431152343,
+     "2": 165.88251113891602,
+     "3": 194.7186248779297,
+     "4": 224.99219131469727,
+     "5": 255.49024810791016,
+     "6": 285.76661987304686,
+     "7": 315.57313842773436,
+     "8": 344.853271484375
+    },
+    "delta_norm_mean": {
+     "2": 48.14401073455811,
+     "3": 45.04556674957276,
+     "4": 42.86857261657715,
+     "5": 40.642788887023926,
+     "6": 38.80872764587402,
+     "7": 37.243117332458496,
+     "8": 35.94186801910401
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.961659,
+     "3": 0.905899,
+     "4": 0.849117,
+     "5": 0.798898,
+     "6": 0.755504,
+     "7": 0.718346,
+     "8": 0.686305
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.958579,
+     "3": 0.900187,
+     "4": 0.841771,
+     "5": 0.791084,
+     "6": 0.747906,
+     "7": 0.711366,
+     "8": 0.680143
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.18568,
+     "3": 1.39179,
+     "4": 1.60818,
+     "5": 1.82617,
+     "6": 2.04258,
+     "7": 2.25563,
+     "8": 2.46491
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.34412,
+     "3": 0.32197,
+     "4": 0.30641,
+     "5": 0.2905,
+     "6": 0.27739,
+     "7": 0.2662,
+     "8": 0.2569
+    }
+   },
+   "period_excess": {
+    "period2_level_centered": {
+     "c_p": 0.961689,
+     "neighbors": [
+      0.987498,
+      0.925938
+     ],
+     "excess": -0.025809
+    },
+    "period2_delta": {
+     "d_p": 0.906891,
+     "neighbors": [
+      0.947749,
+      0.839438
+     ],
+     "excess": -0.040858
+    },
+    "period3_level_centered": {
+     "c_p": 0.925938,
+     "neighbors": [
+      0.961689,
+      0.881535
+     ],
+     "excess": -0.035751
+    },
+    "period3_delta": {
+     "d_p": 0.839438,
+     "neighbors": [
+      0.906891,
+      0.766748
+     ],
+     "excess": -0.067453
+    }
+   },
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 400.9,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.49368,
+    "peak_mem_gb_allocated": 9.441,
+    "peak_mem_gb_reserved": 11.205,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": 1.51569,
+    "orig_seed0_peak_gb": 9.68,
+    "orig_seed0_wall_s": 349.6,
+    "replica_minus_orig_final": -0.004,
+    "replica_fidelity_ok_0p01": true,
+    "periodic_minus_orig": {
+     "499": -0.0012,
+     "999": -0.00304,
+     "1499": -0.00204,
+     "1999": -0.00097,
+     "2499": -0.00206,
+     "2999": -0.00521
+    },
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 11629.0,
+     "total_mib": 16303.0,
+     "util_pct": 99.0,
+     "raw": "NVIDIA GeForce RTX 5080, 11629, 16303, 99"
+    }
+   }
+  },
+  {
+   "R": 10,
+   "seed": 0,
+   "final_val_loss": 1.51092,
+   "variant": "lowmem-ga2_micro16",
+   "metrics_path": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_ga2\\legacy_L0_R10_s0.metrics.json",
+   "final_ce": 1.51092,
+   "final_acc": 0.620041,
+   "best_round_by_ce": 10,
+   "best_round_by_acc": 10,
+   "rounds_ce": [
+    6.87294,
+    5.35708,
+    4.26508,
+    3.54267,
+    3.0732,
+    2.76391,
+    2.55702,
+    2.41615,
+    2.31895,
+    2.25107
+   ],
+   "rounds_acc": [
+    0.268283,
+    0.334497,
+    0.398672,
+    0.443661,
+    0.472739,
+    0.493127,
+    0.506561,
+    0.515854,
+    0.522083,
+    0.526105
+   ],
+   "hidden": {
+    "lags_raw": {
+     "1": 0.99144,
+     "2": 0.972748,
+     "3": 0.947317,
+     "4": 0.916366,
+     "5": 0.879721
+    },
+    "lags_centered": {
+     "1": 0.991188,
+     "2": 0.97225,
+     "3": 0.946638,
+     "4": 0.915573,
+     "5": 0.878806
+    },
+    "delta_lags": {
+     "1": 0.965807,
+     "2": 0.93451,
+     "3": 0.890466,
+     "4": 0.842929,
+     "5": 0.787013
+    },
+    "delta_lags_centered": {
+     "1": 0.965126,
+     "2": 0.935024,
+     "3": 0.892291,
+     "4": 0.846727,
+     "5": 0.793212
+    },
+    "round_norm_mean": {
+     "1": 155.68685302734374,
+     "2": 179.0214469909668,
+     "3": 206.5405471801758,
+     "4": 235.94580154418946,
+     "5": 266.16455993652346,
+     "6": 296.5353088378906,
+     "7": 326.76232147216797,
+     "8": 356.6683120727539,
+     "9": 386.1953063964844,
+     "10": 415.3242416381836
+    },
+    "delta_norm_mean": {
+     "2": 46.13471508026123,
+     "3": 44.556718826293945,
+     "4": 42.516649055480954,
+     "5": 40.77079963684082,
+     "6": 39.18157825469971,
+     "7": 37.82649173736572,
+     "8": 36.63136157989502,
+     "9": 35.60473899841308,
+     "10": 34.71472988128662
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.96771,
+     "3": 0.915368,
+     "4": 0.862368,
+     "5": 0.814527,
+     "6": 0.772795,
+     "7": 0.736686,
+     "8": 0.705393,
+     "9": 0.678085,
+     "10": 0.654057
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.966048,
+     "3": 0.912148,
+     "4": 0.858027,
+     "5": 0.809547,
+     "6": 0.767504,
+     "7": 0.731308,
+     "8": 0.700083,
+     "9": 0.672945,
+     "10": 0.649157
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.14988,
+     "3": 1.32664,
+     "4": 1.51552,
+     "5": 1.70961,
+     "6": 1.90469,
+     "7": 2.09884,
+     "8": 2.29093,
+     "9": 2.48059,
+     "10": 2.66769
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.29633,
+     "3": 0.28619,
+     "4": 0.27309,
+     "5": 0.26188,
+     "6": 0.25167,
+     "7": 0.24297,
+     "8": 0.23529,
+     "9": 0.22869,
+     "10": 0.22298
+    }
+   },
+   "period_excess": {
+    "period2_level_centered": {
+     "c_p": 0.97225,
+     "neighbors": [
+      0.991188,
+      0.946638
+     ],
+     "excess": -0.018938
+    },
+    "period2_delta": {
+     "d_p": 0.93451,
+     "neighbors": [
+      0.965807,
+      0.890466
+     ],
+     "excess": -0.031297
+    },
+    "period3_level_centered": {
+     "c_p": 0.946638,
+     "neighbors": [
+      0.97225,
+      0.915573
+     ],
+     "excess": -0.025612
+    },
+    "period3_delta": {
+     "d_p": 0.890466,
+     "neighbors": [
+      0.93451,
+      0.842929
+     ],
+     "excess": -0.044044
+    }
+   },
+   "train": {
+    "steps": 3000,
+    "tokens": 49152000,
+    "wall_s": 443.7,
+    "micro_bs": 16,
+    "grad_accum": 2,
+    "eff_bs": 32,
+    "final_train_loss": 1.48611,
+    "peak_mem_gb_allocated": 10.138,
+    "peak_mem_gb_reserved": 11.53,
+    "resumed_from_ckpt": false,
+    "orig_seed0_final_val_loss": null,
+    "orig_seed0_peak_gb": null,
+    "orig_seed0_wall_s": null,
+    "nvidia_smi_after": {
+     "name": "NVIDIA GeForce RTX 5080",
+     "used_mib": 11945.0,
+     "total_mib": 16303.0,
+     "util_pct": 99.0,
+     "raw": "NVIDIA GeForce RTX 5080, 11945, 16303, 99"
+    }
+   }
+  }
+ ],
+ "decisions": {
+  "seed0": {
+   "n_R": 9,
+   "E1_replica_fidelity": [
+    {
+     "R": 1,
+     "replica": 1.55656,
+     "orig": 1.55652,
+     "diff": 4e-05
+    },
+    {
+     "R": 2,
+     "replica": 1.52744,
+     "orig": 1.52864,
+     "diff": -0.0012
+    },
+    {
+     "R": 3,
+     "replica": 1.51629,
+     "orig": 1.52014,
+     "diff": -0.00385
+    },
+    {
+     "R": 4,
+     "replica": 1.51276,
+     "orig": 1.51207,
+     "diff": 0.00069
+    },
+    {
+     "R": 6,
+     "replica": 1.51455,
+     "orig": 1.58006,
+     "diff": -0.06551
+    },
+    {
+     "R": 8,
+     "replica": 1.51169,
+     "orig": 1.51569,
+     "diff": -0.004
+    }
+   ],
+   "E2_final": {
+    "best_R": 10,
+    "best_val_loss": 1.51092,
+    "peak_at_2_3": false,
+    "min_val_loss_R_le3": 1.51629,
+    "min_val_loss_R_gt3": 1.51092,
+    "margin_le3_better_than_gt3": -0.00537,
+    "H_peak_final_supported": false,
+    "H_degrade_Rgt3_final_supported": false
+   },
+   "E3_readout": {
+    "models_Rge4": [
+     {
+      "R": 4,
+      "best_round_by_ce": 4,
+      "best_round_by_acc": 4,
+      "ce_at_best": 2.20893,
+      "min_ce_after3": 2.20893,
+      "ce_peak23_clear": false,
+      "acc_at_best": 0.502109,
+      "max_acc_after3": 0.502109,
+      "acc_peak23_clear": false,
+      "rounds_ce": [
+       4.08168,
+       2.82916,
+       2.36714,
+       2.20893
+      ],
+      "rounds_acc": [
+       0.351559,
+       0.441959,
+       0.485434,
+       0.502109
+      ]
+     },
+     {
+      "R": 5,
+      "best_round_by_ce": 5,
+      "best_round_by_acc": 5,
+      "ce_at_best": 2.17812,
+      "min_ce_after3": 2.17812,
+      "ce_peak23_clear": false,
+      "acc_at_best": 0.511456,
+      "max_acc_after3": 0.511456,
+      "acc_peak23_clear": false,
+      "rounds_ce": [
+       4.48974,
+       3.15327,
+       2.54176,
+       2.28689,
+       2.17812
+      ],
+      "rounds_acc": [
+       0.337582,
+       0.430411,
+       0.476749,
+       0.500705,
+       0.511456
+      ]
+     },
+     {
+      "R": 6,
+      "best_round_by_ce": 6,
+      "best_round_by_acc": 6,
+      "ce_at_best": 2.15561,
+      "min_ce_after3": 2.15561,
+      "ce_peak23_clear": false,
+      "acc_at_best": 0.517599,
+      "max_acc_after3": 0.517599,
+      "acc_peak23_clear": false,
+      "rounds_ce": [
+       5.14229,
+       3.63651,
+       2.82309,
+       2.43837,
+       2.25059,
+       2.15561
+      ],
+      "rounds_acc": [
+       0.323376,
+       0.411078,
+       0.462784,
+       0.494727,
+       0.510059,
+       0.517599
+      ]
+     },
+     {
+      "R": 7,
+      "best_round_by_ce": 7,
+      "best_round_by_acc": 7,
+      "ce_at_best": 2.14129,
+      "min_ce_after3": 2.14129,
+      "ce_peak23_clear": false,
+      "acc_at_best": 0.516312,
+      "max_acc_after3": 0.516312,
+      "acc_peak23_clear": false,
+      "rounds_ce": [
+       5.54588,
+       3.93637,
+       3.01277,
+       2.55548,
+       2.32724,
+       2.20731,
+       2.14129
+      ],
+      "rounds_acc": [
+       0.305505,
+       0.389581,
+       0.444016,
+       0.478021,
+       0.498593,
+       0.510071,
+       0.516312
+      ]
+     },
+     {
+      "R": 8,
+      "best_round_by_ce": 8,
+      "best_round_by_acc": 8,
+      "ce_at_best": 2.21156,
+      "min_ce_after3": 2.21156,
+      "ce_peak23_clear": false,
+      "acc_at_best": 0.518567,
+      "max_acc_after3": 0.518567,
+      "acc_peak23_clear": false,
+      "rounds_ce": [
+       6.28393,
+       4.76004,
+       3.70175,
+       3.04084,
+       2.65497,
+       2.42934,
+       2.29436,
+       2.21156
+      ],
+      "rounds_acc": [
+       0.271329,
+       0.365823,
+       0.4255,
+       0.46301,
+       0.48739,
+       0.50285,
+       0.512857,
+       0.518567
+      ]
+     },
+     {
+      "R": 10,
+      "best_round_by_ce": 10,
+      "best_round_by_acc": 10,
+      "ce_at_best": 2.25107,
+      "min_ce_after3": 2.25107,
+      "ce_peak23_clear": false,
+      "acc_at_best": 0.526105,
+      "max_acc_after3": 0.526105,
+      "acc_peak23_clear": false,
+      "rounds_ce": [
+       6.87294,
+       5.35708,
+       4.26508,
+       3.54267,
+       3.0732,
+       2.76391,
+       2.55702,
+       2.41615,
+       2.31895,
+       2.25107
+      ],
+      "rounds_acc": [
+       0.268283,
+       0.334497,
+       0.398672,
+       0.443661,
+       0.472739,
+       0.493127,
+       0.506561,
+       0.515854,
+       0.522083,
+       0.526105
+      ]
+     }
+    ],
+    "n_models": 6,
+    "n_ce_peak23_clear": 0,
+    "n_acc_peak23_clear": 0,
+    "H_readout_peak23_supported": false
+   },
+   "E4_hidden_periodicity": {
+    "models_Rge5": [
+     {
+      "R": 5,
+      "lags_centered": {
+       "1": 0.977284,
+       "2": 0.930719,
+       "3": 0.862623,
+       "4": 0.770809
+      },
+      "delta_lags": {
+       "1": 0.906513,
+       "2": 0.844344,
+       "3": 0.726213
+      },
+      "lags_raw": {
+       "1": 0.977574,
+       "2": 0.930993,
+       "3": 0.862845,
+       "4": 0.771323
+      },
+      "period_signals": {
+       "period2": {
+        "level_excess": -0.046565,
+        "delta_excess": -0.062169,
+        "level_c": 0.930719,
+        "delta_c": 0.844344,
+        "positive": false
+       }
+      }
+     },
+     {
+      "R": 6,
+      "lags_centered": {
+       "1": 0.981725,
+       "2": 0.943611,
+       "3": 0.889737,
+       "4": 0.81927,
+       "5": 0.729614
+      },
+      "delta_lags": {
+       "1": 0.92931,
+       "2": 0.874838,
+       "3": 0.779611,
+       "4": 0.672565
+      },
+      "lags_raw": {
+       "1": 0.982357,
+       "2": 0.944743,
+       "3": 0.891249,
+       "4": 0.821495,
+       "5": 0.733803
+      },
+      "period_signals": {
+       "period2": {
+        "level_excess": -0.038114,
+        "delta_excess": -0.054472,
+        "level_c": 0.943611,
+        "delta_c": 0.874838,
+        "positive": false
+       },
+       "period3": {
+        "level_excess": -0.053874,
+        "delta_excess": -0.095227,
+        "level_c": 0.889737,
+        "delta_c": 0.779611,
+        "positive": false
+       }
+      }
+     },
+     {
+      "R": 7,
+      "lags_centered": {
+       "1": 0.985511,
+       "2": 0.955248,
+       "3": 0.912995,
+       "4": 0.859371,
+       "5": 0.792132
+      },
+      "delta_lags": {
+       "1": 0.939912,
+       "2": 0.895183,
+       "3": 0.818105,
+       "4": 0.733544,
+       "5": 0.628584
+      },
+      "lags_raw": {
+       "1": 0.985683,
+       "2": 0.955132,
+       "3": 0.912189,
+       "4": 0.857655,
+       "5": 0.789726
+      },
+      "period_signals": {
+       "period2": {
+        "level_excess": -0.030263,
+        "delta_excess": -0.044729,
+        "level_c": 0.955248,
+        "delta_c": 0.895183,
+        "positive": false
+       },
+       "period3": {
+        "level_excess": -0.042253,
+        "delta_excess": -0.077078,
+        "level_c": 0.912995,
+        "delta_c": 0.818105,
+        "positive": false
+       }
+      }
+     },
+     {
+      "R": 8,
+      "lags_centered": {
+       "1": 0.987498,
+       "2": 0.961689,
+       "3": 0.925938,
+       "4": 0.881535,
+       "5": 0.827155
+      },
+      "delta_lags": {
+       "1": 0.947749,
+       "2": 0.906891,
+       "3": 0.839438,
+       "4": 0.766748,
+       "5": 0.677187
+      },
+      "lags_raw": {
+       "1": 0.988034,
+       "2": 0.962676,
+       "3": 0.927212,
+       "4": 0.882986,
+       "5": 0.829033
+      },
+      "period_signals": {
+       "period2": {
+        "level_excess": -0.025809,
+        "delta_excess": -0.040858,
+        "level_c": 0.961689,
+        "delta_c": 0.906891,
+        "positive": false
+       },
+       "period3": {
+        "level_excess": -0.035751,
+        "delta_excess": -0.067453,
+        "level_c": 0.925938,
+        "delta_c": 0.839438,
+        "positive": false
+       }
+      }
+     },
+     {
+      "R": 10,
+      "lags_centered": {
+       "1": 0.991188,
+       "2": 0.97225,
+       "3": 0.946638,
+       "4": 0.915573,
+       "5": 0.878806
+      },
+      "delta_lags": {
+       "1": 0.965807,
+       "2": 0.93451,
+       "3": 0.890466,
+       "4": 0.842929,
+       "5": 0.787013
+      },
+      "lags_raw": {
+       "1": 0.99144,
+       "2": 0.972748,
+       "3": 0.947317,
+       "4": 0.916366,
+       "5": 0.879721
+      },
+      "period_signals": {
+       "period2": {
+        "level_excess": -0.018938,
+        "delta_excess": -0.031297,
+        "level_c": 0.97225,
+        "delta_c": 0.93451,
+        "positive": false
+       },
+       "period3": {
+        "level_excess": -0.025612,
+        "delta_excess": -0.044044,
+        "level_c": 0.946638,
+        "delta_c": 0.890466,
+        "positive": false
+       }
+      }
+     }
+    ],
+    "n_models": 5,
+    "n_positive_period2": 0,
+    "n_positive_period3": 0,
+    "H_period2_supported": false,
+    "H_period3_supported": false
+   },
+   "E5_routing": {
+    "applicable": false,
+    "reason": "L0 dense FFN; no MoE/router; routing metric N/A"
+   },
+   "escalation_triggered_seed0": false,
+   "overall_H_2_3_peak_or_Rgt3_degrade_supported": false
+  }
+ }
+}

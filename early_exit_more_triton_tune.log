@@ -1,0 +1,14 @@
+[triton] saving early_exit_more_triton_tune.json
+D:\python1123\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[triton tune] cfg BM=16 BFF=32 warps=4 stages=2 PASS max|d|=6.68e-06 geomean_na>=1024=0.8418ms | na64:tri=0.3388/pt=0.5284 na256:tri=0.3447/pt=0.4676 na1024:tri=0.3481/pt=0.1230 na2048:tri=0.6816/pt=0.1678 na4032:tri=1.0220/pt=0.2557 na8064:tri=2.0709/pt=0.4168
+[triton tune] cfg BM=16 BFF=32 warps=8 stages=2 PASS max|d|=6.68e-06 geomean_na>=1024=0.9241ms | na64:tri=0.3676/pt=0.5523 na256:tri=0.3608/pt=0.4712 na1024:tri=0.3862/pt=0.1244 na2048:tri=0.7382/pt=0.1642 na4032:tri=1.1307/pt=0.2601 na8064:tri=2.2623/pt=0.4095
+[triton tune] cfg BM=32 BFF=16 warps=8 stages=2 PASS max|d|=6.68e-06 geomean_na>=1024=0.9729ms | na64:tri=0.6324/pt=0.5116 na256:tri=0.6197/pt=0.4915 na1024:tri=0.6121/pt=0.1197 na2048:tri=0.6204/pt=0.1738 na4032:tri=1.2469/pt=0.2586 na8064:tri=1.8921/pt=0.4246
+[triton tune] cfg BM=32 BFF=16 warps=4 stages=2 PASS max|d|=6.68e-06 geomean_na>=1024=0.9840ms | na64:tri=0.5955/pt=0.5500 na256:tri=0.6103/pt=0.4696 na1024:tri=0.6424/pt=0.1232 na2048:tri=0.6439/pt=0.1703 na4032:tri=1.2277/pt=0.2792 na8064:tri=1.8460/pt=0.4401
+[triton tune] cfg BM=32 BFF=32 warps=8 stages=1 PASS max|d|=6.68e-06 geomean_na>=1024=1.1202ms | na64:tri=0.6902/pt=0.5540 na256:tri=0.7027/pt=0.4468 na1024:tri=0.7150/pt=0.1195 na2048:tri=0.7184/pt=0.1679 na4032:tri=1.4314/pt=0.2803 na8064:tri=2.1419/pt=0.4422
+[triton tune] cfg BM=16 BFF=64 warps=4 stages=1 PASS max|d|=6.68e-06 geomean_na>=1024=9.3343ms | na64:tri=3.4642/pt=0.5247 na256:tri=3.4277/pt=0.4101 na1024:tri=3.6625/pt=0.1228 na2048:tri=7.1497/pt=0.1670 na4032:tri=11.9702/pt=0.2629 na8064:tri=24.2198/pt=0.4202
+[triton tune] cfg BM=8 BFF=32 warps=4 stages=2 PASS max|d|=6.68e-06 geomean_na>=1024=1.0551ms | na64:tri=0.2148/pt=0.5258 na256:tri=0.2013/pt=0.4549 na1024:tri=0.4379/pt=0.2177 na2048:tri=0.8537/pt=0.1694 na4032:tri=1.2851/pt=0.2747 na8064:tri=2.5794/pt=0.4208
+[triton tune] cfg BM=16 BFF=16 warps=4 stages=2 PASS max|d|=6.68e-06 geomean_na>=1024=0.8741ms | na64:tri=0.3418/pt=0.5420 na256:tri=0.3446/pt=0.4607 na1024:tri=0.3550/pt=0.1238 na2048:tri=0.6607/pt=0.1664 na4032:tri=1.2738/pt=0.2589 na8064:tri=1.9537/pt=0.4207
+[triton tune] SELECTED tuple=[16, 32, 4, 2] geomean=0.8418ms (8/8 passed)
+[triton] completed: 
+saved early_exit_more_triton_tune.json

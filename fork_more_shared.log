@@ -1,0 +1,23 @@
+[fork shared R6 s1] step 1/1000 loss 2.0988 elapsed 1.1s
+[fork shared R6 s1] step 300/1000 loss 0.1952 elapsed 17.6s
+[fork shared R6 s1] step 600/1000 loss 0.0921 elapsed 34.1s
+[fork shared R6 s1] step 900/1000 loss 0.0250 elapsed 50.6s
+[shared R6 s1] test {'speak': 1.0, 'think': 0.8986666798591614, 'act': 1.0, 'macro': 0.9662222266197205} params 1329044
+[fork shared R6 s2] step 1/1000 loss 2.0007 elapsed 0.1s
+[fork shared R6 s2] step 300/1000 loss 0.1969 elapsed 16.5s
+[fork shared R6 s2] step 600/1000 loss 0.0722 elapsed 33.0s
+[fork shared R6 s2] step 900/1000 loss 0.0180 elapsed 49.5s
+[shared R6 s2] test {'speak': 1.0, 'think': 0.9056666493415833, 'act': 1.0, 'macro': 0.9685555497805277} params 1329044
+[fork shared R8 s1] step 1/1000 loss 2.2578 elapsed 0.1s
+[fork shared R8 s1] step 300/1000 loss 0.1905 elapsed 19.2s
+[fork shared R8 s1] step 600/1000 loss 0.0928 elapsed 38.1s
+[fork shared R8 s1] step 900/1000 loss 0.0251 elapsed 57.5s
+[shared R8 s1] test {'speak': 1.0, 'think': 0.8653333187103271, 'act': 1.0, 'macro': 0.9551111062367758} params 1593492
+[fork shared R8 s2] step 1/1000 loss 2.2647 elapsed 0.1s
+[fork shared R8 s2] step 300/1000 loss 0.2022 elapsed 19.2s
+[fork shared R8 s2] step 600/1000 loss 0.0813 elapsed 38.6s
+[fork shared R8 s2] step 900/1000 loss 0.0177 elapsed 57.9s
+[shared R8 s2] test {'speak': 1.0, 'think': 0.9076666831970215, 'act': 1.0, 'macro': 0.9692222277323405} params 1593492
+saved fork_more_shared_summary.json
+shared_R6: params 1329044, macro 0.9674±0.0016, speak 1.000, think 0.902, act 1.000
+shared_R8: params 1593492, macro 0.9622±0.0100, speak 1.000, think 0.887, act 1.000

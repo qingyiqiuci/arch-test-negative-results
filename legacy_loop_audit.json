@@ -1,0 +1,2088 @@
+{
+ "meta": {
+  "script": "legacy_loop_audit.py",
+  "generated": "2026-12-23 07:10:24",
+  "role": "legacy-runner / T10 / GAP_AUDIT 1-01",
+  "workspace": "E:\\file\\ai",
+  "output_dir": "E:\\file\\ai\\survive\\arch_test",
+  "python": "3.12.9",
+  "torch": "2.9.1+cu128",
+  "cuda_available": true,
+  "gpu_state_before": {
+   "raw": "NVIDIA GeForce RTX 5080, 7447, 16303, 84",
+   "name": "NVIDIA GeForce RTX 5080",
+   "used_MiB": 7447.0,
+   "total_MiB": 16303.0,
+   "util_pct": 84.0,
+   "used_GB": 7.272,
+   "safe_for_12GB_cap": true
+  },
+  "gpu_used_by_this_script": false,
+  "note": "old-line assets opened read-only; no old file modified"
+ },
+ "provenance": {
+  "survive/lm_loop.py": {
+   "exists": true,
+   "size": 24454,
+   "mtime": "2026-12-14 03:03:02",
+   "sha256": "94a4affa52c791a267fe358794a1041fa1c9e58cfb6943a013725f10e733497d"
+  },
+  "survive/lm_loop_task.py": {
+   "exists": true,
+   "size": 10361,
+   "mtime": "2026-12-11 20:28:36",
+   "sha256": "4985d5204144907aacb0f4a1bf2ed8cb18b24d9076213c6dba5520e31eca288e"
+  },
+  "survive/LOOP_RESULTS.md": {
+   "exists": true,
+   "size": 14158,
+   "mtime": "2026-12-11 08:50:09",
+   "sha256": "4f68ff0e12580fd70fee0b66e3bd4e66537bff12e4f1bed03846a3f7a830051a"
+  },
+  "survive/EXPERIMENT_PLAN.md": {
+   "exists": true,
+   "size": 20024,
+   "mtime": "2026-12-11 08:48:37",
+   "sha256": "2d71dfc07d4ac4a59342f7447dd31d285bb62f5930d934010d87796ad8dc24c5"
+  },
+  "survive/LM_RESULTS.md": {
+   "exists": true,
+   "size": 13326,
+   "mtime": "2026-12-11 01:10:22",
+   "sha256": "5ab62911ec6290aede0125a94e5cfaaf1e799424e3c6fba3fc9b872bfee64ea7"
+  },
+  "survive/RESEARCH_SUMMARY.md": {
+   "exists": true,
+   "size": 60259,
+   "mtime": "2026-12-19 15:55:43",
+   "sha256": "cb503646b0825a8b3456a3579ce11780473f44545b96b7991dd5997d51ae5a06"
+  },
+  "survive/COT_RESULTS.md": {
+   "exists": true,
+   "size": 272666,
+   "mtime": "2026-12-19 16:01:36",
+   "sha256": "ccd9a0afdefec65e6a2a9920c544d95924e62e41a5bbcb493da09488c7bc69e2"
+  },
+  "survive/lm_qwen_loop.py": {
+   "exists": true,
+   "size": 51239,
+   "mtime": "2026-12-19 14:42:48",
+   "sha256": "20d30b6b592909e825222ea07639e895605405de7b716abee980b77b2a92b290"
+  },
+  "survive/lm_qwen_midloop.py": {
+   "exists": true,
+   "size": 45247,
+   "mtime": "2026-12-19 15:07:03",
+   "sha256": "50862a824de1db688d6c4ca7668f5b80ea9599283a7e8fe9901ee2d1b46b441f"
+  },
+  "survive/reports/loopreal.md": {
+   "exists": true,
+   "size": 1964,
+   "mtime": "2026-12-19 01:48:40",
+   "sha256": "cc46d56c8fd424353d16c83ff6391cddfdd1cbd773dd6d15cf4aaced634c094b"
+  },
+  "longrecall.py": {
+   "exists": true,
+   "size": 34719,
+   "mtime": "2026-11-02 20:13:13",
+   "sha256": "e1a58f28f6b8ffc0a33e09a740fac6912ca34948f75324444d4ee297db10e372"
+  },
+  "_scratch/_lyapunov.py": {
+   "exists": true,
+   "size": 24192,
+   "mtime": "2026-11-02 20:35:14",
+   "sha256": "79d0d88a5701108d76c2ec909a33f5f77168d7fb4cfe245ab6eb8d05a21237ba"
+  },
+  "survive/arch_test/loop_periodicity.md": {
+   "exists": true,
+   "size": 8479,
+   "mtime": "2026-12-21 19:02:23",
+   "sha256": "d62d1d270f14d698084e9a467093b6dfcd73ab7d251c541111c20bf0e7903d85"
+  },
+  "survive/arch_test/loop_chase.md": {
+   "exists": true,
+   "size": 7718,
+   "mtime": "2026-12-22 00:29:54",
+   "sha256": "0ee49083f9fe855991b95c542bcd78661bd81ca666d65ee1589ca1e87974ec6b"
+  },
+  "survive/arch_test/GAP_AUDIT.md": {
+   "exists": true,
+   "size": 76435,
+   "mtime": "2026-12-22 22:07:24",
+   "sha256": "c1a36ddc5a70a3dc934c96c6ec34d0a5c4e5bc19b4530256e962ad1a27912e35"
+  },
+  "survive/arch_test/FINAL_VERDICT.md": {
+   "exists": true,
+   "size": 28861,
+   "mtime": "2026-12-22 23:35:49",
+   "sha256": "a1e24e69093a1e894a170b39e6c3bc1a4260165c213f3ef2661fa63cc5ec20c4"
+  },
+  "survive/lpl_L0_R4.json": {
+   "exists": true,
+   "size": 1013,
+   "mtime": "2026-12-11 00:13:34",
+   "sha256": "f679a071f83bec9919b8411b98d03ac825caa05741da36e1a50bf80831de58e7"
+  },
+  "survive/lpl_L0_R6.json": {
+   "exists": true,
+   "size": 1016,
+   "mtime": "2026-12-11 00:19:33",
+   "sha256": "c37943c4fb6f6fd1e2776ef2e38af3f08e0ef72d9713212c025da99ec7a607e2"
+  },
+  "survive/lpl_LONG_R4.json": {
+   "exists": true,
+   "size": 1022,
+   "mtime": "2026-12-11 07:28:46",
+   "sha256": "0b41ad822f3bc34c3b0a66987e8e0b3bb64d32bb5f6cea26e418b69c30699e95"
+  },
+  "survive/logs/lm_loop_L0_R4.jsonl": {
+   "exists": true,
+   "size": 5830,
+   "mtime": "2026-12-11 00:13:33",
+   "sha256": "4916ab2685b054aa958b6186142d3bc79f167c54e7e59e7666df413a5d7affdd"
+  },
+  "survive/logs/lm_loop_L0_R6.jsonl": {
+   "exists": true,
+   "size": 5833,
+   "mtime": "2026-12-11 00:19:33",
+   "sha256": "656562a3993d7b95d069e1a8c0441453fa23bd3189359bf977ae37a5befbb117"
+  },
+  "survive/logs/lm_loop_LONG_R4.jsonl": {
+   "exists": true,
+   "size": 17502,
+   "mtime": "2026-12-11 07:28:45",
+   "sha256": "4cc2e001303a0678aa8d161f753c0c188e8f890dc64535639bd352f105646921"
+  },
+  "survive/logs/runner_specs_ref.log": {
+   "exists": true,
+   "size": 29831,
+   "mtime": "2026-12-11 01:37:19",
+   "sha256": "2d924064cb6b034cf24203618bb87742f78b1e9c3f9ceadbb4c66c1a6f752441"
+  },
+  "survive/probe_loop_holdout.json": {
+   "exists": true,
+   "size": 5477,
+   "mtime": "2026-12-11 07:01:51",
+   "sha256": "3a93314274476ab3c845ac86eea34b3f199227507c81ef2ed39cff8578243491"
+  },
+  "survive/lpl_LONG_R6.json": {
+   "exists": true,
+   "size": 1021,
+   "mtime": "2026-12-11 07:45:01",
+   "sha256": "49d7baf88bb6d467fd507ee53e2a3032f390fe617c91b567422c53f3eb1281a6"
+  },
+  "survive/longrecall.py": {
+   "exists": false
+  },
+  "weights/w_osc_t10_L64_G16_s0.pt": {
+   "exists": true,
+   "size": 574249,
+   "mtime": "2026-10-31 03:56:15",
+   "sha256": "adfa12644ae53dbaf06e21c1f25845788d79abee05a772cc71564171a2d7dc09"
+  }
+ },
+ "l_series_assets": {
+  "model_family": "L-series Loop Transformer (shared block looped R times; pre 1 + loop R + post 1)",
+  "code": "survive/lm_loop.py (LM) / lm_loop_task.py (synthetic)",
+  "doc": "survive/LOOP_RESULTS.md; EXPERIMENT_PLAN.md; LM_RESULTS.md; COT_RESULTS.md",
+  "user_hypothesis_documented": "Loop Transformer R>3 degradation = per-round loss of current/previous-token input anchor (user hypothesis, 2026-12-10)",
+  "closest_to_user_2_3_rounds": true,
+  "config": {
+   "d_model": 384,
+   "n_head": 6,
+   "n_layer_blocks": "pre 1 + shared loop block x R + post 1 (3 independent blocks; 6 in cfg)",
+   "n_params": 24609792,
+   "seq": 512,
+   "bs": 32,
+   "vocab": 50257,
+   "steps": 3000,
+   "lr": 0.003,
+   "wd": 0.1,
+   "warmup": 200,
+   "dropout": 0.0,
+   "R_scanned": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "task": "TinyStories GPT-2 BPE LM (31.8M train tokens; 2M val)",
+   "step_emb": "none in main L0; only L4 x0+idx control has a learned idx_emb of shape (R, d) for inject==x0+idx",
+   "inject_modes": [
+    "none",
+    "x0",
+    "prev",
+    "kv0",
+    "x0+prev",
+    "x0+idx",
+    "depth"
+   ],
+   "routing": "none (dense FFN; no MoE router -> routing metric not applicable to L-series)"
+  },
+  "n_lpl": 57,
+  "n_ltp": 78,
+  "n_save1": 54,
+  "doc_says_ckpts": 48,
+  "doc_ckpt_lines": [
+   "> 数据：`lpl_*.json`（loss 实验）、`ltp_*.json`（合成任务）、`probe_loop_holdout.json`（探针）、`ckpt_*.pt`（48 个）。",
+   "| 4 | 2.1114 | 1.8484 | 1.7081 | 1.6180 | 1.5376 | 1.5197 |",
+   "| 8 | 33.46 | 1.4839 |",
+   "| R=6 | 8 | 1.5341（含离群 seed） | 1.4839 | +0.050 |",
+   "| 8 | 1.5157 | 1.5109 | −0.0048 |",
+   "| 1 | 1.5565 | 1.5548 | 等价 none（多 0.6M 参数） |",
+   "| ckpt | R | inject | x_t top1(test) | x_t CE | x_{t-1} top1(test) | x_{t-1} CE | 零样本锚点补救 k=0 → k=1 |",
+   "| 普通 L8 | 8 | 33.46M | 1.4839 | 1.3789 |"
+  ],
+  "expected_ckpt_count": 57,
+  "expected_ckpt_present": 0,
+  "l_series_ckpt_hits_on_disk": [],
+  "survive_all_pt_count_excl": 11,
+  "weights_all_pt_count": 65,
+  "negative_repo_pt_count": 0,
+  "survive_pt_mtime_12_10_to_12_12": [],
+  "weights_available": false,
+  "weights_conclusion": "expected ckpt_<tag>.pt for L-series are ABSENT on disk (0 hits); original weights are not available"
+ },
+ "l_series_L0": {
+  "final_by_R": {
+   "1": {
+    "R": 1,
+    "n_seeds": 1,
+    "tags": [
+     "L0_R1"
+    ],
+    "val_loss": [
+     1.55652
+    ],
+    "mean": 1.55652,
+    "sd": null,
+    "seed0": 1.55652
+   },
+   "2": {
+    "R": 2,
+    "n_seeds": 1,
+    "tags": [
+     "L0_R2"
+    ],
+    "val_loss": [
+     1.52864
+    ],
+    "mean": 1.52864,
+    "sd": null,
+    "seed0": 1.52864
+   },
+   "3": {
+    "R": 3,
+    "n_seeds": 1,
+    "tags": [
+     "L0_R3"
+    ],
+    "val_loss": [
+     1.52014
+    ],
+    "mean": 1.52014,
+    "sd": null,
+    "seed0": 1.52014
+   },
+   "4": {
+    "R": 4,
+    "n_seeds": 3,
+    "tags": [
+     "L0_R4",
+     "L0_R4_s1",
+     "L0_R4_s2"
+    ],
+    "val_loss": [
+     1.51207,
+     1.50779,
+     1.52116
+    ],
+    "mean": 1.51368,
+    "sd": 0.00683,
+    "seed0": 1.51207
+   },
+   "6": {
+    "R": 6,
+    "n_seeds": 3,
+    "tags": [
+     "L0_R6",
+     "L0_R6_s1",
+     "L0_R6_s2"
+    ],
+    "val_loss": [
+     1.58006,
+     1.50398,
+     1.51812
+    ],
+    "mean": 1.53405,
+    "sd": 0.04047,
+    "seed0": 1.58006
+   },
+   "8": {
+    "R": 8,
+    "n_seeds": 3,
+    "tags": [
+     "L0_R8",
+     "L0_R8_s1",
+     "L0_R8_s2"
+    ],
+    "val_loss": [
+     1.51569,
+     1.50914,
+     1.52132
+    ],
+    "mean": 1.51539,
+    "sd": 0.0061,
+    "seed0": 1.51569
+   }
+  },
+  "final_best_R_mean": "4",
+  "final_best_R_seed0": "4",
+  "final_deltas_vs_R4": {
+   "1": {
+    "delta_vs_R4_mean": 0.04285,
+    "delta_vs_R4_seed0": 0.04445
+   },
+   "2": {
+    "delta_vs_R4_mean": 0.01497,
+    "delta_vs_R4_seed0": 0.01657
+   },
+   "3": {
+    "delta_vs_R4_mean": 0.00647,
+    "delta_vs_R4_seed0": 0.00807
+   },
+   "4": {
+    "delta_vs_R4_mean": 0.0,
+    "delta_vs_R4_seed0": 0.0
+   },
+   "6": {
+    "delta_vs_R4_mean": 0.02038,
+    "delta_vs_R4_seed0": 0.06799
+   },
+   "8": {
+    "delta_vs_R4_mean": 0.00171,
+    "delta_vs_R4_seed0": 0.00362
+   }
+  },
+  "R4_seed_range": [
+   1.50779,
+   1.52116
+  ],
+  "R3_seed0_within_R4_seed_range": true,
+  "R2_seed0_within_R4_seed_range": false,
+  "R6_without_seed0_mean": 1.51105,
+  "R6_seed0_excess_vs_R6_others": 0.06901,
+  "R6_seed0_excess_vs_R4_mean": 0.06639,
+  "R8_without_seed0_mean": 1.51523,
+  "per_eval_step": [
+   {
+    "eval_step": 499,
+    "mean_all_seeds": {
+     "1": 2.16244,
+     "2": 2.12414,
+     "3": 2.0979,
+     "4": 2.10423,
+     "6": 2.0922,
+     "8": 2.09304
+    },
+    "best_R_mean": 6,
+    "best_R_mean_ties": [
+     6
+    ],
+    "second_best_R_mean": 8,
+    "margin_best_to_second_mean": -0.00084,
+    "seed0": {
+     "1": 2.16244,
+     "2": 2.12414,
+     "3": 2.0979,
+     "4": 2.1114,
+     "6": 2.09305,
+     "8": 2.09172
+    },
+    "best_R_seed0": 8,
+    "best_R_seed0_ties": [
+     8
+    ]
+   },
+   {
+    "eval_step": 999,
+    "mean_all_seeds": {
+     "1": 1.90922,
+     "2": 1.86897,
+     "3": 1.85764,
+     "4": 1.85916,
+     "6": 1.89648,
+     "8": 1.85906
+    },
+    "best_R_mean": 3,
+    "best_R_mean_ties": [
+     3
+    ],
+    "second_best_R_mean": 8,
+    "margin_best_to_second_mean": -0.00142,
+    "seed0": {
+     "1": 1.90922,
+     "2": 1.86897,
+     "3": 1.85764,
+     "4": 1.84837,
+     "6": 1.96745,
+     "8": 1.85033
+    },
+    "best_R_seed0": 4,
+    "best_R_seed0_ties": [
+     4
+    ]
+   },
+   {
+    "eval_step": 1499,
+    "mean_all_seeds": {
+     "1": 1.76336,
+     "2": 1.72674,
+     "3": 1.71846,
+     "4": 1.71801,
+     "6": 1.74103,
+     "8": 1.71884
+    },
+    "best_R_mean": 4,
+    "best_R_mean_ties": [
+     4
+    ],
+    "second_best_R_mean": 3,
+    "margin_best_to_second_mean": -0.00045,
+    "seed0": {
+     "1": 1.76336,
+     "2": 1.72674,
+     "3": 1.71846,
+     "4": 1.70805,
+     "6": 1.77977,
+     "8": 1.70949
+    },
+    "best_R_seed0": 4,
+    "best_R_seed0_ties": [
+     4
+    ]
+   },
+   {
+    "eval_step": 1999,
+    "mean_all_seeds": {
+     "1": 1.66882,
+     "2": 1.64034,
+     "3": 1.62961,
+     "4": 1.62197,
+     "6": 1.65095,
+     "8": 1.62363
+    },
+    "best_R_mean": 4,
+    "best_R_mean_ties": [
+     4
+    ],
+    "second_best_R_mean": 8,
+    "margin_best_to_second_mean": -0.00167,
+    "seed0": {
+     "1": 1.66882,
+     "2": 1.64034,
+     "3": 1.62961,
+     "4": 1.61798,
+     "6": 1.70984,
+     "8": 1.62112
+    },
+    "best_R_seed0": 4,
+    "best_R_seed0_ties": [
+     4
+    ]
+   },
+   {
+    "eval_step": 2499,
+    "mean_all_seeds": {
+     "1": 1.58191,
+     "2": 1.55449,
+     "3": 1.54522,
+     "4": 1.54874,
+     "6": 1.57159,
+     "8": 1.54975
+    },
+    "best_R_mean": 3,
+    "best_R_mean_ties": [
+     3
+    ],
+    "second_best_R_mean": 4,
+    "margin_best_to_second_mean": -0.00352,
+    "seed0": {
+     "1": 1.58191,
+     "2": 1.55449,
+     "3": 1.54522,
+     "4": 1.53756,
+     "6": 1.60994,
+     "8": 1.53968
+    },
+    "best_R_seed0": 4,
+    "best_R_seed0_ties": [
+     4
+    ]
+   },
+   {
+    "eval_step": 2999,
+    "mean_all_seeds": {
+     "1": 1.56427,
+     "2": 1.53715,
+     "3": 1.52723,
+     "4": 1.51484,
+     "6": 1.53655,
+     "8": 1.51614
+    },
+    "best_R_mean": 4,
+    "best_R_mean_ties": [
+     4
+    ],
+    "second_best_R_mean": 8,
+    "margin_best_to_second_mean": -0.0013,
+    "seed0": {
+     "1": 1.56427,
+     "2": 1.53715,
+     "3": 1.52723,
+     "4": 1.51971,
+     "6": 1.58695,
+     "8": 1.52415
+    },
+    "best_R_seed0": 4,
+    "best_R_seed0_ties": [
+     4
+    ]
+   }
+  ],
+  "best_R_counts_over_eval_steps_mean": {
+   "6": 1,
+   "3": 2,
+   "4": 3
+  },
+  "best_R_counts_over_eval_steps_seed0": {
+   "8": 1,
+   "4": 5
+  },
+  "eval_steps_where_R2_or_R3_is_overall_best_mean": [
+   999,
+   2499
+  ],
+  "eval_steps_where_R2_or_R3_is_overall_best_seed0": [],
+  "best23_steps_mean_detail": [
+   {
+    "eval_step": 999,
+    "best_R_mean": 3,
+    "best_mean": 1.85764,
+    "second_best_R": 8,
+    "margin_best_to_second": -0.00142,
+    "R3_seed0": 1.85764,
+    "R4_seed0": 1.84837,
+    "seed0_argmin_R": 4,
+    "R4_seed0_beats_R3_seed0": true
+   },
+   {
+    "eval_step": 2499,
+    "best_R_mean": 3,
+    "best_mean": 1.54522,
+    "second_best_R": 4,
+    "margin_best_to_second": -0.00352,
+    "R3_seed0": 1.54522,
+    "R4_seed0": 1.53756,
+    "seed0_argmin_R": 4,
+    "R4_seed0_beats_R3_seed0": true
+   }
+  ],
+  "curves_meta": {
+   "L0_R1": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R1.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R2": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R2.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R3": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R3.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R4": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R4.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R4_s1": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R4_s1.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R4_s2": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R4_s2.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R6": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R6.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R6_s1": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R6_s1.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R6_s2": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R6_s2.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R8": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R8.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R8_s1": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R8_s1.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   },
+   "L0_R8_s2": {
+    "path": "E:\\file\\ai\\survive\\logs\\lm_loop_L0_R8_s2.jsonl",
+    "n_loss_records": 61,
+    "eval_steps": [
+     499,
+     999,
+     1499,
+     1999,
+     2499,
+     2999
+    ]
+   }
+  },
+  "epochs_note": "eval every 500 steps at steps 499,999,...,2999; 'final' is the post-training evaluate() in lpl_*.json (slightly different RNG than last periodic eval)"
+ },
+ "l_series_LONG": {
+  "final": {
+   "LONG_R1": {
+    "R": 1,
+    "val_loss": 1.46381,
+    "best_val_loss": 1.44605,
+    "wall_s": 705.6,
+    "steps": 9000,
+    "ckpt_exists": false
+   },
+   "LONG_R4": {
+    "R": 4,
+    "val_loss": 1.42343,
+    "best_val_loss": 1.40415,
+    "wall_s": 853.8,
+    "steps": 9000,
+    "ckpt_exists": false
+   },
+   "LONG_R6": {
+    "R": 6,
+    "val_loss": 1.42225,
+    "best_val_loss": 1.40229,
+    "wall_s": 953.0,
+    "steps": 9000,
+    "ckpt_exists": false
+   }
+  },
+  "final_delta_R6_minus_R4": -0.00118,
+  "final_delta_R6_minus_R1": -0.04156,
+  "final_delta_R4_minus_R1": -0.04038,
+  "by_eval_step": [
+   {
+    "eval_step": 499,
+    "R1": 2.16919,
+    "R4": 2.09555,
+    "R6": 2.09366,
+    "R6_minus_R4": -0.00189,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 999,
+    "R1": 1.93124,
+    "R4": 1.86991,
+    "R6": 1.86905,
+    "R6_minus_R4": -0.00086,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 1499,
+    "R1": 1.80702,
+    "R4": 1.76133,
+    "R6": 1.75609,
+    "R6_minus_R4": -0.00524,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 1999,
+    "R1": 1.7562,
+    "R4": 1.70939,
+    "R6": 1.7042,
+    "R6_minus_R4": -0.00519,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 2499,
+    "R1": 1.69079,
+    "R4": 1.64531,
+    "R6": 1.64649,
+    "R6_minus_R4": 0.00118,
+    "best_R": "4"
+   },
+   {
+    "eval_step": 2999,
+    "R1": 1.67456,
+    "R4": 1.6305,
+    "R6": 1.62978,
+    "R6_minus_R4": -0.00072,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 3499,
+    "R1": 1.64287,
+    "R4": 1.60082,
+    "R6": 1.60003,
+    "R6_minus_R4": -0.00079,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 3999,
+    "R1": 1.61079,
+    "R4": 1.57091,
+    "R6": 1.57002,
+    "R6_minus_R4": -0.00089,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 4499,
+    "R1": 1.59906,
+    "R4": 1.55781,
+    "R6": 1.55657,
+    "R6_minus_R4": -0.00124,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 4999,
+    "R1": 1.54672,
+    "R4": 1.50614,
+    "R6": 1.50556,
+    "R6_minus_R4": -0.00058,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 5499,
+    "R1": 1.55409,
+    "R4": 1.5116,
+    "R6": 1.51073,
+    "R6_minus_R4": -0.00087,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 5999,
+    "R1": 1.52291,
+    "R4": 1.48134,
+    "R6": 1.47867,
+    "R6_minus_R4": -0.00267,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 6499,
+    "R1": 1.48789,
+    "R4": 1.44794,
+    "R6": 1.44698,
+    "R6_minus_R4": -0.00096,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 6999,
+    "R1": 1.50527,
+    "R4": 1.46033,
+    "R6": 1.46236,
+    "R6_minus_R4": 0.00203,
+    "best_R": "4"
+   },
+   {
+    "eval_step": 7499,
+    "R1": 1.48386,
+    "R4": 1.44398,
+    "R6": 1.44505,
+    "R6_minus_R4": 0.00107,
+    "best_R": "4"
+   },
+   {
+    "eval_step": 7999,
+    "R1": 1.46988,
+    "R4": 1.42887,
+    "R6": 1.42785,
+    "R6_minus_R4": -0.00102,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 8499,
+    "R1": 1.44605,
+    "R4": 1.40415,
+    "R6": 1.40229,
+    "R6_minus_R4": -0.00186,
+    "best_R": "6"
+   },
+   {
+    "eval_step": 8999,
+    "R1": 1.44827,
+    "R4": 1.4071,
+    "R6": 1.40359,
+    "R6_minus_R4": -0.00351,
+    "best_R": "6"
+   }
+  ],
+  "step2999_R4": 1.6305,
+  "step2999_R6": 1.62978,
+  "step2999_R6_minus_R4": -0.00072,
+  "R6_minus_R4_at_eval_steps": [
+   -0.00189,
+   -0.00086,
+   -0.00524,
+   -0.00519,
+   0.00118,
+   -0.00072,
+   -0.00079,
+   -0.00089,
+   -0.00124,
+   -0.00058,
+   -0.00087,
+   -0.00267,
+   -0.00096,
+   0.00203,
+   0.00107,
+   -0.00102,
+   -0.00186,
+   -0.00351
+  ],
+  "R6_better_than_R4_count": 15,
+  "n_eval_steps": 18,
+  "max_abs_R6_minus_R4": 0.00524,
+  "short_3000_run_R6_minus_R4_at_step2999": 0.06724,
+  "short_3000_run_R6_seed0_final_minus_LONG_R6_final": 0.15781,
+  "plain_baselines": {
+   "REF_3000": {
+    "L3": {
+     "val_loss": 1.55679,
+     "n_params": 24609792,
+     "steps": 3000
+    },
+    "L4": {
+     "val_loss": 1.51661,
+     "n_params": 26380032,
+     "steps": 3000
+    },
+    "L5": {
+     "val_loss": 1.49892,
+     "n_params": 28150272,
+     "steps": 3000
+    },
+    "L6": {
+     "val_loss": 1.48998,
+     "n_params": 29920512,
+     "steps": 3000
+    },
+    "L8": {
+     "val_loss": 1.48387,
+     "n_params": 33460992,
+     "steps": 3000
+    },
+    "L10": {
+     "val_loss": 1.472,
+     "n_params": 37001472,
+     "steps": 3000
+    }
+   },
+   "LONG_9000": {
+    "P3": {
+     "val_loss": 1.45765,
+     "n_params": 24609792,
+     "steps": 9000
+    },
+    "P6": {
+     "val_loss": 1.4004,
+     "n_params": 29920512,
+     "steps": 9000
+    },
+    "P8": {
+     "val_loss": 1.37889,
+     "n_params": 33460992,
+     "steps": 9000
+    }
+   }
+  },
+  "equal_eff_depth_compare": {
+   "loop_R4_eff6_final": 1.42343,
+   "plain_P6_9000_final": 1.4004,
+   "loop_R4_minus_plain_P6": 0.02303,
+   "loop_R6_eff8_final": 1.42225,
+   "plain_P8_9000_final": 1.37889,
+   "loop_R6_minus_plain_P8": 0.04336,
+   "loop_R4_same_params_plain_P3": -0.03422
+  }
+ },
+ "l_series_inject_controls": {
+  "x0": {
+   "1": {
+    "n": 1,
+    "mean": 1.5504,
+    "values": [
+     1.5504
+    ]
+   },
+   "2": {
+    "n": 1,
+    "mean": 1.52908,
+    "values": [
+     1.52908
+    ]
+   },
+   "3": {
+    "n": 1,
+    "mean": 1.52303,
+    "values": [
+     1.52303
+    ]
+   },
+   "4": {
+    "n": 2,
+    "mean": 1.51183,
+    "values": [
+     1.51593,
+     1.50772
+    ]
+   },
+   "6": {
+    "n": 3,
+    "mean": 1.51135,
+    "values": [
+     1.51268,
+     1.50286,
+     1.51852
+    ]
+   },
+   "8": {
+    "n": 2,
+    "mean": 1.50893,
+    "values": [
+     1.51086,
+     1.507
+    ]
+   },
+   "best_R": "8"
+  },
+  "prev": {
+   "1": {
+    "n": 1,
+    "mean": 1.55461,
+    "values": [
+     1.55461
+    ]
+   },
+   "3": {
+    "n": 1,
+    "mean": 1.51535,
+    "values": [
+     1.51535
+    ]
+   },
+   "4": {
+    "n": 1,
+    "mean": 1.51816,
+    "values": [
+     1.51816
+    ]
+   },
+   "6": {
+    "n": 1,
+    "mean": 1.51315,
+    "values": [
+     1.51315
+    ]
+   },
+   "8": {
+    "n": 1,
+    "mean": 1.99071,
+    "values": [
+     1.99071
+    ]
+   },
+   "best_R": "6"
+  },
+  "kv0": {
+   "1": {
+    "n": 1,
+    "mean": 1.55568,
+    "values": [
+     1.55568
+    ]
+   },
+   "2": {
+    "n": 1,
+    "mean": 1.53765,
+    "values": [
+     1.53765
+    ]
+   },
+   "3": {
+    "n": 1,
+    "mean": 1.52631,
+    "values": [
+     1.52631
+    ]
+   },
+   "4": {
+    "n": 1,
+    "mean": 1.52886,
+    "values": [
+     1.52886
+    ]
+   },
+   "6": {
+    "n": 1,
+    "mean": 1.52369,
+    "values": [
+     1.52369
+    ]
+   },
+   "8": {
+    "n": 1,
+    "mean": 1.5222,
+    "values": [
+     1.5222
+    ]
+   },
+   "best_R": "8"
+  },
+  "x0+idx": {
+   "3": {
+    "n": 1,
+    "mean": 1.5201,
+    "values": [
+     1.5201
+    ]
+   },
+   "6": {
+    "n": 1,
+    "mean": 1.5111,
+    "values": [
+     1.5111
+    ]
+   },
+   "best_R": "6"
+  },
+  "x0+prev": {
+   "3": {
+    "n": 1,
+    "mean": 1.52237,
+    "values": [
+     1.52237
+    ]
+   },
+   "6": {
+    "n": 1,
+    "mean": 1.51992,
+    "values": [
+     1.51992
+    ]
+   },
+   "best_R": "6"
+  }
+ },
+ "l_series_synthetic": {
+  "tasks": {
+   "pointer_cot": {
+    "1": {
+     "acc": 1.0,
+     "n_params": 592896,
+     "R": 1,
+     "tag": "ltp_COT_R1"
+    }
+   },
+   "copy": {
+    "1": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 1,
+     "tag": "ltp_L5_cp_R1"
+    },
+    "3": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 3,
+     "tag": "ltp_L5_cp_R3"
+    },
+    "6": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 6,
+     "tag": "ltp_L5_cp_R6"
+    }
+   },
+   "markov1": {
+    "1": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 1,
+     "tag": "ltp_L5_m1_R1"
+    },
+    "2": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 2,
+     "tag": "ltp_L5_m1_R2"
+    },
+    "3": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 3,
+     "tag": "ltp_L5_m1_R3"
+    },
+    "4": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 4,
+     "tag": "ltp_L5_m1_R4"
+    },
+    "6": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 6,
+     "tag": "ltp_L5_m1_R6"
+    },
+    "8": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 8,
+     "tag": "ltp_L5_m1_R8"
+    }
+   },
+   "markov2": {
+    "1": {
+     "acc": 0.99605,
+     "n_params": 2375936,
+     "R": 1,
+     "tag": "ltp_L5_m2_R1"
+    },
+    "3": {
+     "acc": 0.99606,
+     "n_params": 2375936,
+     "R": 3,
+     "tag": "ltp_L5_m2_R3"
+    },
+    "6": {
+     "acc": 0.99605,
+     "n_params": 2375936,
+     "R": 6,
+     "tag": "ltp_L5_m2_R6"
+    }
+   },
+   "induction": {
+    "1": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 1,
+     "tag": "ltp_L5b_ind_R1"
+    },
+    "2": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 2,
+     "tag": "ltp_L5b_ind_R2"
+    },
+    "3": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 3,
+     "tag": "ltp_L5b_ind_R3"
+    },
+    "4": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 4,
+     "tag": "ltp_L5b_ind_R4"
+    },
+    "6": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 6,
+     "tag": "ltp_L5b_ind_R6"
+    },
+    "8": {
+     "acc": 1.0,
+     "n_params": 2375936,
+     "R": 8,
+     "tag": "ltp_L5b_ind_R8"
+    }
+   },
+   "copy_long": {
+    "1": {
+     "acc": 1.0,
+     "n_params": 2425088,
+     "R": 1,
+     "tag": "ltp_L5c_cpl_R1"
+    },
+    "4": {
+     "acc": 1.0,
+     "n_params": 2425088,
+     "R": 4,
+     "tag": "ltp_L5c_cpl_R4"
+    },
+    "6": {
+     "acc": 1.0,
+     "n_params": 2425088,
+     "R": 6,
+     "tag": "ltp_L5c_cpl_R6"
+    }
+   },
+   "mqar16": {
+    "1": {
+     "acc": 0.11719,
+     "n_params": 606720,
+     "R": 1,
+     "tag": "ltp_L5c_mq16_R1"
+    },
+    "4": {
+     "acc": 0.12012,
+     "n_params": 606720,
+     "R": 4,
+     "tag": "ltp_L5c_mq16_R4"
+    },
+    "8": {
+     "acc": 0.10352,
+     "n_params": 606720,
+     "R": 8,
+     "tag": "ltp_L5c_mq16_R8"
+    }
+   },
+   "mqar8": {
+    "1": {
+     "acc": 0.16211,
+     "n_params": 606720,
+     "R": 1,
+     "tag": "ltp_L5c_mq8_R1"
+    },
+    "2": {
+     "acc": 0.16113,
+     "n_params": 606720,
+     "R": 2,
+     "tag": "ltp_L5c_mq8_R2"
+    },
+    "3": {
+     "acc": 0.17236,
+     "n_params": 606720,
+     "R": 3,
+     "tag": "ltp_L5c_mq8_R3"
+    },
+    "4": {
+     "acc": 0.15771,
+     "n_params": 606720,
+     "R": 4,
+     "tag": "ltp_L5c_mq8_R4"
+    },
+    "6": {
+     "acc": 0.16064,
+     "n_params": 606720,
+     "R": 6,
+     "tag": "ltp_L5c_mq8_R6"
+    },
+    "8": {
+     "acc": 0.16943,
+     "n_params": 606720,
+     "R": 8,
+     "tag": "ltp_L5c_mq8_R8"
+    }
+   },
+   "pointer16": {
+    "2": {
+     "acc": 0.77734,
+     "n_params": 592896,
+     "R": 2,
+     "tag": "ltp_PT2_R2"
+    },
+    "4": {
+     "acc": 0.42383,
+     "n_params": 592896,
+     "R": 4,
+     "tag": "ltp_PT2_R4"
+    },
+    "6": {
+     "acc": 0.90625,
+     "n_params": 592896,
+     "R": 6,
+     "tag": "ltp_PT2_R6"
+    },
+    "1": {
+     "acc": 0.83984,
+     "n_params": 592896,
+     "R": 1,
+     "tag": "ltp_PT2_R1"
+    },
+    "8": {
+     "acc": 0.18164,
+     "n_params": 592896,
+     "R": 8,
+     "tag": "ltp_PT2_R8"
+    }
+   },
+   "pointer": {
+    "2": {
+     "acc": 0.0918,
+     "n_params": 594944,
+     "R": 2,
+     "tag": "ltp_PT_R2"
+    },
+    "4": {
+     "acc": 0.06445,
+     "n_params": 594944,
+     "R": 4,
+     "tag": "ltp_PT_R4"
+    },
+    "1": {
+     "acc": 0.20312,
+     "n_params": 594944,
+     "R": 1,
+     "tag": "ltp_PT_R1"
+    },
+    "6": {
+     "acc": 0.07227,
+     "n_params": 594944,
+     "R": 6,
+     "tag": "ltp_PT_R6"
+    },
+    "8": {
+     "acc": 0.06055,
+     "n_params": 594944,
+     "R": 8,
+     "tag": "ltp_PT_R8"
+    }
+   }
+  },
+  "note": "Single-seed synthetic controls. markov1/markov2/copy/induction/copy_long are at ceiling (1.0 / 0.996); MQAR-8/16 never learned (accuracy ~chance 0.125/0.0625; do not interpret as R effect). pointer16 (PT2, follow-up) is non-monotonic and unstable, best at R=6 not R=2/3. None shows a clean 2-3-round optimum."
+ },
+ "existing_probe_supplement": {
+  "files": {
+   "holdout": "survive/probe_loop_holdout.json (held-out 7:3 split; valid)",
+   "insample_old": "survive/probe_loop.json (in-sample, top1≈1.0; invalid per LOOP_RESULTS.md:182-184)"
+  },
+  "protocol": "final hidden after post block & before norm_f (hook on norm_f input); 8 val batches x bs16 x seq512 = 65,536 tokens; linear probe 400 steps, 7:3 train/test; targets x_t and x_{t-1}; anchor rescue adds k*x0 to final hidden before norm_f/head.",
+  "rows": [
+   {
+    "tag": "L0_R4",
+    "R": 4,
+    "inject": "none",
+    "val_loss": 1.51207,
+    "probe_xt_top1": 0.86963,
+    "probe_xt_ce": 2.70951,
+    "probe_xprev_top1": 0.64421,
+    "probe_xprev_ce": 4.81074,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 1.0,
+    "anchor_rescue_k0": 1.50875,
+    "anchor_rescue_k1": 1.509,
+    "anchor_rescue_delta_k1_minus_k0": 0.00025,
+    "cos_with_x0": 0.0539,
+    "rel_drift": 215.0946,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99856
+   },
+   {
+    "tag": "L0_R6",
+    "R": 6,
+    "inject": "none",
+    "val_loss": 1.58006,
+    "probe_xt_top1": 0.85343,
+    "probe_xt_ce": 5.87341,
+    "probe_xprev_top1": 0.6342,
+    "probe_xprev_ce": 9.15217,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.99791,
+    "anchor_rescue_k0": 1.56954,
+    "anchor_rescue_k1": 1.56959,
+    "anchor_rescue_delta_k1_minus_k0": 5e-05,
+    "cos_with_x0": 0.0377,
+    "rel_drift": 409.3671,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99965
+   },
+   {
+    "tag": "L0_R8",
+    "R": 8,
+    "inject": "none",
+    "val_loss": 1.51569,
+    "probe_xt_top1": 0.85034,
+    "probe_xt_ce": 4.27539,
+    "probe_xprev_top1": 0.62085,
+    "probe_xprev_ce": 7.25819,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.99969,
+    "anchor_rescue_k0": 1.53661,
+    "anchor_rescue_k1": 1.53662,
+    "anchor_rescue_delta_k1_minus_k0": 1e-05,
+    "cos_with_x0": 0.0454,
+    "rel_drift": 339.91,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99938
+   },
+   {
+    "tag": "L0_R6_s1",
+    "R": 6,
+    "inject": "none",
+    "val_loss": 1.50398,
+    "probe_xt_top1": 0.84456,
+    "probe_xt_ce": 4.30571,
+    "probe_xprev_top1": 0.62866,
+    "probe_xprev_ce": 6.78545,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.99993,
+    "anchor_rescue_k0": 1.54905,
+    "anchor_rescue_k1": 1.54906,
+    "anchor_rescue_delta_k1_minus_k0": 1e-05,
+    "cos_with_x0": 0.0459,
+    "rel_drift": 279.2383,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99873
+   },
+   {
+    "tag": "L0_R6_s2",
+    "R": 6,
+    "inject": "none",
+    "val_loss": 1.51812,
+    "probe_xt_top1": 0.85547,
+    "probe_xt_ce": 3.55783,
+    "probe_xprev_top1": 0.6346,
+    "probe_xprev_ce": 6.00811,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.99993,
+    "anchor_rescue_k0": 1.44961,
+    "anchor_rescue_k1": 1.44969,
+    "anchor_rescue_delta_k1_minus_k0": 8e-05,
+    "cos_with_x0": 0.0491,
+    "rel_drift": 273.4884,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99867
+   },
+   {
+    "tag": "L1_R6",
+    "R": 6,
+    "inject": "x0",
+    "val_loss": 1.51268,
+    "probe_xt_top1": 0.83984,
+    "probe_xt_ce": 4.1875,
+    "probe_xprev_top1": 0.60555,
+    "probe_xprev_ce": 6.90581,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.99986,
+    "anchor_rescue_k0": 1.4728,
+    "anchor_rescue_k1": 1.47303,
+    "anchor_rescue_delta_k1_minus_k0": 0.00022,
+    "cos_with_x0": 0.0708,
+    "rel_drift": 277.9517,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99894
+   },
+   {
+    "tag": "L1_R6_s1",
+    "R": 6,
+    "inject": "x0",
+    "val_loss": 1.50286,
+    "probe_xt_top1": 0.85791,
+    "probe_xt_ce": 3.45191,
+    "probe_xprev_top1": 0.62467,
+    "probe_xprev_ce": 6.20348,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.99993,
+    "anchor_rescue_k0": 1.54373,
+    "anchor_rescue_k1": 1.54348,
+    "anchor_rescue_delta_k1_minus_k0": -0.00025,
+    "cos_with_x0": 0.0726,
+    "rel_drift": 267.9251,
+    "old_insample_probe_xt_top1": 1.0,
+    "old_insample_probe_xprev_top1": 0.99845
+   },
+   {
+    "tag": "L1_R6_s2",
+    "R": 6,
+    "inject": "x0",
+    "val_loss": 1.51852,
+    "probe_xt_top1": 0.8431,
+    "probe_xt_ce": 3.72253,
+    "probe_xprev_top1": 0.61393,
+    "probe_xprev_ce": 6.11981,
+    "probe_xt_top1_train": 1.0,
+    "probe_xprev_top1_train": 0.9999,
+    "anchor_rescue_k0": 1.51851,
+    "anchor_rescue_k1": 1.51864,
+    "anchor_rescue_delta_k1_minus_k0": 0.00013,
+    "cos_with_x0": 0.0721,
+    "rel_drift": 256.0419,
+    "old_insample_probe_xt_top1": 0.99997,
+    "old_insample_probe_xprev_top1": 0.99859
+   }
+  ],
+  "group_means": {
+   "L0_R4": {
+    "xt_top1": 0.86963,
+    "xprev_top1": 0.64421,
+    "rel_drift": 215.0946,
+    "cos": 0.0539
+   },
+   "L0_R6_3seed": {
+    "xt_top1": 0.85115,
+    "xprev_top1": 0.63249,
+    "rel_drift": 320.69793,
+    "cos": 0.04423
+   },
+   "L0_R8": {
+    "xt_top1": 0.85034,
+    "xprev_top1": 0.62085,
+    "rel_drift": 339.91,
+    "cos": 0.0454
+   },
+   "L1_R6_3seed": {
+    "xt_top1": 0.84695,
+    "xprev_top1": 0.61472
+   }
+  },
+  "findings": [
+   "Only final hidden is probed (one vector per token after post block). There is NO per-round hidden trace / lag / period in any surviving L-series artifact: probe_loop.py hooks norm_f input once; probe_loop_holdout.json has one row per ckpt. Cannot substitute for replica per-round diagnostics.",
+   "Old probe_loop.json is in-sample (top1≈1.000 for x_t, ≈0.9986 for x_{t-1}) and is NOT usable; LOOP_RESULTS.md:182-184 marks it invalid. Use probe_loop_holdout.json only.",
+   "Held-out final hidden: x_t top1 R4 .8696 -> R8 .8503 (-1.93pp); x_{t-1} .6442 -> .6208 (-2.34pp); R6 3-seed mean x_t .8512 / x_{t-1} .6325 ≈ R8; only slight dilution, NOT input-anchor loss at R>3.",
+   "R6 seed0 (worst LM val 1.5801) does NOT have lower anchor-probe accuracy than R6 s1/s2: x_t .8534/.6342 vs s1 .8446/.6287, s2 .8555/.6346. So the R6 seed0 LM outlier is not explained by lower current/previous-token decodability in final hidden.",
+   "Drift is highest for R6 seed0 (rel_drift 409.4, cos .0377) vs R6 s1/s2 (279.2/273.5, .0459/.0491), R4 (215.1, .0539), R8 (339.9, .0454). Drift scale alone does not track loss (R8 drift 339.9 yet val 1.5157; R6 s0 409.4 val 1.5801); anchor rescue k=0→1 loss change is <=0.00025 for all ckpts (no output-head rescue)."
+  ]
+ },
+ "exclusions": {
+  "w_osc": {
+   "count": 65,
+   "total_MB": 69.12,
+   "date_range": [
+    "2026-10-30",
+    "2026-10-31"
+   ],
+   "examples": [
+    {
+     "name": "w_osc_L128_G11_s0.pt",
+     "size": 2387407,
+     "mtime": "2026-10-31 00:16:24"
+    },
+    {
+     "name": "w_osc_L128_G16_s0.pt",
+     "size": 4607951,
+     "mtime": "2026-10-31 00:30:03"
+    },
+    {
+     "name": "w_osc_L128_G8_s0.pt",
+     "size": 1449913,
+     "mtime": "2026-10-31 00:02:26"
+    },
+    {
+     "name": "w_osc_L128_s0.pt",
+     "size": 1449847,
+     "mtime": "2026-10-30 23:11:17"
+    }
+   ],
+   "representative_ckpt": {
+    "path": "E:\\file\\ai\\weights\\w_osc_t10_L64_G16_s0.pt",
+    "exists": true,
+    "n_keys": 12,
+    "keys": [
+     "raw_theta",
+     "raw_tau",
+     "inp.weight",
+     "inp.bias",
+     "lat.weight",
+     "lat.bias",
+     "cemb.0.weight",
+     "cemb.0.bias",
+     "cemb.2.weight",
+     "cemb.2.bias",
+     "head.weight",
+     "head.bias"
+    ],
+    "shapes": {
+     "raw_theta": [
+      1,
+      8,
+      16,
+      16
+     ],
+     "raw_tau": [
+      1,
+      8,
+      16,
+      16
+     ],
+     "inp.weight": [
+      8,
+      32
+     ],
+     "inp.bias": [
+      8
+     ],
+     "lat.weight": [
+      8,
+      8,
+      3,
+      3
+     ],
+     "lat.bias": [
+      8
+     ],
+     "cemb.0.weight": [
+      64,
+      32
+     ],
+     "cemb.0.bias": [
+      64
+     ],
+     "cemb.2.weight": [
+      64,
+      64
+     ],
+     "cemb.2.bias": [
+      64
+     ],
+     "head.weight": [
+      32,
+      4096
+     ],
+     "head.bias": [
+      32
+     ]
+    },
+    "n_params": 142320,
+    "has_oscillator_freq_tau": true,
+    "has_loop_step_embedding_like_keys": false,
+    "sha256": "adfa12644ae53dbaf06e21c1f25845788d79abee05a772cc71564171a2d7dc09"
+   },
+   "code_origin": {
+    "longrecall.py": {
+     "has_OscPhase_class": true,
+     "has_step_readout": true,
+     "doc_task": [
+      "\"\"\"longrecall.py — 更长程（L 缩放）+ 两个外推修补（衰减补偿 / 相位-计数器合成）。",
+      "三件事（判据先写在 prereg6.md 里）",
+      "----------------------------------",
+      "A  缩放：L=64/128/256，训练 d∈[1,⌊L/2⌋]，同分布同范围，外推 d∈[⌊L/2⌋+1, L−1]。",
+      "B1 衰减补偿：相位读出时乘 e^{+min(d/τ,6)}，把幅度归一回去（测\"外推失败是不是衰减卡住的\"）。",
+      "B2 合成：一个网络里同时有振子阵列（相位地址）与线性注意力记忆（连续计数器地址），"
+     ]
+    },
+    "_scratch/_lyapunov.py": {
+     "has_make_osc": true,
+     "loads_w_osc": true,
+     "default_ckpt_line": "ap.add_argument(\"--ckpt\", default=\"weights/w_osc_t10_L64_G16_s0.pt\")"
+    }
+   },
+   "classification": "w_osc_* = oscillator-memory delayed-recall checkpoints (OscPhase bank: raw_theta/raw_tau + input/latent/readout; Sep-Oct 2026 line, docs ch72-73). NOT a loop-depth model: no K/R loop count, no step embedding, no routing; its 'period' is oscillator phase/time, not loop iterations. Not the original #1 model."
+  },
+  "async_v01": {
+   "pt_count": 0,
+   "w_osc_refs": 0,
+   "classification": "async_v01 = event-driven spiking/async network (asyncnet; Dec 2-3 2026). Its oscillators are timing units (EV_OSC, phase-locking PLV .686) and its R1-R7 are research rounds, not inference loop iterations. 0 .pt and 0 w_osc references inside async_v01 -> w_osc_* is NOT from async_v01 (the hypothesis 'w_osc is async_v01's model' is not supported)."
+  },
+  "agi": {
+   "n_rounds": 46,
+   "n_run_json": 132,
+   "n_src_py": 53,
+   "keyword_hits_on_loop_oscillation": 0,
+   "hits": [],
+   "classification": "agi = old modular-composition / FORGE-DSL / sentinel line; its 'rounds' are research rounds R1-R46, not loop iterations; 0 hits for loop-iteration/oscillation/2-3 rounds keywords in rounds/*.md. Excluded."
+  },
+  "_v2_iterate": {
+   "file": "_scratch/_v2_iterate.py / .json (2026-11-10, 3 seeds)",
+   "what": "random 16-permutation p, given x0 and iteration count k, output p^k(x0); trained k in {1,2,3}, tested k=1..12; FF (no loop), FF+CoT (external), GRU (recurrent), APPLY (given matrix-mult operator).",
+   "summary": {
+    "FF": {
+     "n_params": 208912,
+     "mean_acc_by_k": {
+      "1": 0.93967,
+      "2": 0.1225,
+      "3": 0.128,
+      "4": 0.11967,
+      "5": 0.1525,
+      "6": 0.1385,
+      "7": 0.203,
+      "8": 0.1135,
+      "9": 0.20083,
+      "10": 0.16533,
+      "11": 0.1925,
+      "12": 0.13133
+     },
+     "best_k": "1"
+    },
+    "GRU": {
+     "n_params": 15600,
+     "mean_acc_by_k": {
+      "1": 0.2975,
+      "2": 0.1195,
+      "3": 0.12333,
+      "4": 0.12733,
+      "5": 0.10867,
+      "6": 0.13433,
+      "7": 0.12783,
+      "8": 0.115,
+      "9": 0.10717,
+      "10": 0.11183,
+      "11": 0.10467,
+      "12": 0.114
+     },
+     "best_k": "1"
+    },
+    "APPLY": {
+     "n_params": 65792,
+     "mean_acc_by_k": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0
+     },
+     "best_k": "1"
+    },
+    "FF+CoT": {
+     "n_params": 208912,
+     "mean_acc_by_k": {
+      "1": 0.93967,
+      "2": 0.87817,
+      "3": 0.84383,
+      "4": 0.80117,
+      "5": 0.77417,
+      "6": 0.73317,
+      "7": 0.71933,
+      "8": 0.67917,
+      "9": 0.66783,
+      "10": 0.6475,
+      "11": 0.6635,
+      "12": 0.647
+     },
+     "best_k": "1"
+    }
+   },
+   "classification": "Old iteration-count experiment, but not a looped transformer and not a 2-3-round optimum: FF without operator gets only k=1 (k>=2 chance), GRU fails, APPLY is 1.000 for all k, FF+CoT degrades monotonically with k. Excluded."
+  },
+  "qwen_loop_midloop": {
+   "loopreal": {
+    "files": {
+     "QW_LOOP_MAWPS_ncl2r12.json": {
+      "r": 12,
+      "ncl": 2,
+      "acc": 0.00962,
+      "correct": 5,
+      "n": 520
+     },
+     "QW_LOOP_MAWPS_ncl2r2.json": {
+      "r": 2,
+      "ncl": 2,
+      "acc": 0.05192,
+      "correct": 27,
+      "n": 520
+     },
+     "QW_LOOP_MAWPS_ncl2r3.json": {
+      "r": 3,
+      "ncl": 2,
+      "acc": 0.01538,
+      "correct": 8,
+      "n": 520
+     },
+     "QW_LOOP_MAWPS_ncl2r4.json": {
+      "r": 4,
+      "ncl": 2,
+      "acc": 0.01346,
+      "correct": 7,
+      "n": 520
+     },
+     "QW_LOOP_MAWPS_ncl2r6.json": {
+      "r": 6,
+      "ncl": 2,
+      "acc": 0.01346,
+      "correct": 7,
+      "n": 520
+     }
+    },
+    "note": "Qwen2.5-0.5B + LoRA r=32, MAWPS n=520, 500 steps, seed0; looping the LAST 2 layers r times. All arms are near-collapse (r=2 max 5.19%); r=1 (mixed2) is 1.15% from report. This is a later (Dec 16) diagnostic with a tiny absolute ceiling, not the original '2-3 rounds best' model. ckpt dirs=5, .pt files=0"
+   },
+   "midloop": {
+    "n_QM_reports": 41,
+    "doc_summary": "lm_qwen_midloop.py / reports/midloop*.md (Dec 19): real Qwen mid-slice loop k arms; loop gave no reliable gain over straight controls; loop mean best 62.8% vs full 82.1%+; k=1 straight controls win. Later line, not original."
+   },
+   "classification": "Qwen loop/midloop experiments are from Dec 16-19 2026 with weights under ckpt_QW_LOOP_*/ckpt_QM_*; they post-date and are not the original model behind the user's 2-3-round observation. Rejected as 'original #1'."
+  }
+ },
+ "candidates": [
+  {
+   "id": "C1_L_series_loop",
+   "path": "survive/lm_loop.py; lpl_*.json; ltp_*.json; logs/lm_loop_*.jsonl; LOOP_RESULTS.md",
+   "model": "L-series Loop Transformer (24.61M params, d384/6head, pre1 + shared block x R + post1)",
+   "task": "TinyStories LM + synthetic (markov/copy/induction/MQAR)",
+   "R_range": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "weights_present": false,
+   "weights_path_expected": "survive/ckpt_<tag>.pt (0/57 present)",
+   "docs": [
+    "survive/LOOP_RESULTS.md",
+    "survive/EXPERIMENT_PLAN.md",
+    "survive/LM_RESULTS.md",
+    "survive/lm_loop.py docstring"
+   ],
+   "match_to_user_claim": "CLOSEST: lm_loop.py docstring says user's 2026-12-10 hypothesis was 'Loop Transformer R>3 退化' (i.e. 2-3 rounds best, worse beyond 3); LOOP_RESULTS/EXPERIMENT_PLAN operationalize exactly this.",
+   "status": "original weights missing -> cannot load / K-scan / hidden-lag / period-similarity; original logs+JSONs audited instead"
+  },
+  {
+   "id": "C2_COT_loop_Rseries",
+   "path": "survive/COT_RESULTS.md; scratchpad-cot line (K-hop pointer chasing, R=1..16)",
+   "model": "small loop transformer / internal-CoT loops from 12-11..12-13 follow-ups",
+   "task": "k-hop pointer chasing",
+   "weight_status": "NOT the original; later follow-up model (0.59M etc.)",
+   "match": "explicitly tests 'Loop R>3 ability drop' and rejects it: K=8/R=8 reaches 1.000; R>=K needed; R=2/4/8 on K=8 = .631/.772/1.000. Excluded as original; used only as corroborating later evidence."
+  },
+  {
+   "id": "C3_w_osc",
+   "path": "weights/w_osc_*.pt; survive/longrecall.py; _scratch/_lyapunov.py; docs ch72-73",
+   "model": "oscillator memory OscPhase (frequency/tau bank + readout); 142k-4.6M params; ~65 files",
+   "task": "delayed recall (L=64/128/256; OOD delay/gap)",
+   "weights_present": true,
+   "match": "REJECT: no loop-count K, no step embedding, no routing; oscillator 'period' is time/phase inside a sequential state-space memory, not loop iterations; dates Oct 30-31 2026; not async_v01."
+  },
+  {
+   "id": "C4_async_v01",
+   "path": "async_v01/ (asyncnet, report/REPORT.md, prereg_r*.md)",
+   "model": "event-driven spiking/async network; no .pt weights in repo",
+   "task": "async event-driven RL/games + oscillator timing (PLV .686)",
+   "match": "REJECT: 'R1-R7' are research rounds; oscillator = timing; no loop iteration count; 0 .pt, 0 w_osc refs."
+  },
+  {
+   "id": "C5_agi",
+   "path": "agi/rounds (46), agi/runs (228), agi/src (53)",
+   "model": "modular composition / FORGE-DSL / sentinel",
+   "task": "structured modular arithmetic, DSL discovery, sentinel",
+   "match": "REJECT: research rounds, not inference loop; 0 keyword hits for oscillation/R>3/2-3 rounds."
+  },
+  {
+   "id": "C6_v2_iterate",
+   "path": "_scratch/_v2_iterate.py/.json",
+   "model": "FF/GRU/APPLY/FF+CoT on random 16-permutation p^k(x0); k=1..12, trained k in {1,2,3}",
+   "match": "REJECT: not a looped transformer / no 2-3 peak (FF k=1 only; APPLY 1.0 all k; FF+CoT degrades with k)."
+  },
+  {
+   "id": "C7_qwen_loop_midloop",
+   "path": "survive/lm_qwen_loop.py, lm_qwen_midloop.py, reports/loopreal.md, reports/midloop*.md, ckpt_QW_LOOP_*, ckpt_QM*",
+   "model": "Qwen2.5-0.5B-Instruct + LoRA loop-last-2-layers / mid-slice loop k",
+   "task": "MAWPS/GSM8K/HotpotQA CoT",
+   "weights_present": "ckpt_QW_LOOP_* dirs exist (5) but contain 0 .pt files (adapter.pt missing); later real-LLM line anyway",
+   "match": "REJECT as original: Dec 16-19 later real-LLM line; loop arms negative/weak; loopreal r=2 max 5.19% is collapse not 2-3-round optimum."
+  }
+ ],
+ "conclusion": {
+  "original_model_available": false,
+  "original_model_identified_as": "L-series Loop Transformer (lm_loop.py; user 2026-12-10 R>3 degradation hypothesis = '2-3 rounds best')",
+  "weights_missing": true,
+  "can_run_K_scan_hidden_lag_period_routing": false,
+  "cannot_claim": [
+   "original model hidden-state lag / period similarity / routing (no weights; L-series dense, no routing)",
+   "original model K=1..10 quality curve (no weights; original checkpoints were per-R models R in {1,2,3,4,6,8})",
+   "that we reproduced or located the root cause of the user's oscillation"
+  ],
+  "log_based_findings": {
+   "L0_final_best_R_mean": "4",
+   "L0_final_best_R_seed0": "4",
+   "L0_periodic_mean_best_R_by_step": {
+    "499": 6,
+    "999": 3,
+    "1499": 4,
+    "1999": 4,
+    "2499": 3,
+    "2999": 4
+   },
+   "L0_periodic_seed0_best_R_by_step": {
+    "499": 8,
+    "999": 4,
+    "1499": 4,
+    "1999": 4,
+    "2499": 4,
+    "2999": 4
+   },
+   "L0_R2_best_steps_mean": [],
+   "L0_R2_best_steps_seed0": [],
+   "L0_R3_nominal_mean_best_detail": [
+    {
+     "eval_step": 999,
+     "best_R_mean": 3,
+     "best_mean": 1.85764,
+     "second_best_R": 8,
+     "margin_best_to_second": -0.00142,
+     "R3_seed0": 1.85764,
+     "R4_seed0": 1.84837,
+     "seed0_argmin_R": 4,
+     "R4_seed0_beats_R3_seed0": true
+    },
+    {
+     "eval_step": 2499,
+     "best_R_mean": 3,
+     "best_mean": 1.54522,
+     "second_best_R": 4,
+     "margin_best_to_second": -0.00352,
+     "R3_seed0": 1.54522,
+     "R4_seed0": 1.53756,
+     "seed0_argmin_R": 4,
+     "R4_seed0_beats_R3_seed0": true
+    }
+   ],
+   "L0_R3_nominal_mean_best_note": "R3 (single seed0) is nominal 3-seed-mean best at steps 999/2499 by only 0.0015/0.0035 nats; at those steps R4 seed0 alone is better than R3 seed0 (1.8484<1.8576, 1.5376<1.5452); final best mean & seed0 = R4; not a robust 2-3 optimum.",
+   "R1_to_R4_final": {
+    "R1": 1.55652,
+    "R2": 1.52864,
+    "R3": 1.52014,
+    "R4_mean": 1.51368,
+    "delta_R1_minus_R4": 0.04284,
+    "delta_R2_minus_R4": 0.01496,
+    "delta_R3_minus_R4": 0.00646
+   },
+   "R6_dip_is_seed0_trajectory": {
+    "R6_seed0": 1.58006,
+    "R6_s1": 1.50398,
+    "R6_s2": 1.51812,
+    "R8_mean": 1.51539,
+    "R4_mean": 1.51368
+   },
+   "LONG_9000": {
+    "R1": 1.46381,
+    "R4": 1.42343,
+    "R6": 1.42225,
+    "R6_minus_R4": -0.00118
+   },
+   "verdict": "Original L-series logs do NOT show a robust 2-3-round optimum. Final val loss is best at R=4 (mean 1.5137; seed0 also R=4); R=1,2,3 are single-seed. R=2 is never the nominal best at any original eval step; R=3 (single seed0) is nominal 3-seed-mean best at 2/6 intermediate periodic evals (steps 999/2499) by only 0.0015/0.0035 nats, but R4 seed0 alone is better than R3 seed0 at those steps, so this is seed-noise, not a peak. Overall shape R1->R4 improves monotonically then plateaus at R>=4 (R6/R8 within seed noise). The apparent R6 dip at 3000 is seed0 trajectory (1.5801 vs s1/s2 1.5040/1.5181; R8 mean 1.5154); it vanishes at 9000 (R6 1.4223 vs R4 1.4234) and did not appear in the stretched 9000-step schedule even at step 2999 (R4 1.6305 vs R6 1.6298). Synthetic easy tasks are at ceiling; pointer16 follow-up is unstable, best R=6. Later K=8-hard follow-up needs R>=K (R=2<4<8: .631/.772/1.000), also not 2-3 best."
+  },
+  "interpretation": "Within the original L-series LM setup, '2-3 rounds best' is not reproduced as a converged property; what remains is a training-budget/trajectory/seed and task-dependence story (R>=4 saturates on TinyStories; deeper serial tasks need R>=hops). Hidden-state periodicity and a learned step-embedding comparison remain UNVERIFIED because original weights are missing. Do not infer 'no periodicity exists' in the user's model; only 'not testable from surviving assets'."
+ },
+ "retrain_feasibility": {
+  "code_present": {
+   "lm_loop.py": true,
+   "lm_loop_task.py": true,
+   "lm_data.py": true,
+   "lm_model.py": true,
+   "lm_train.py": true
+  },
+  "data_present": {
+   "ts_train.npy": true,
+   "ts_val.npy": true
+  },
+  "l0_wall_s_3000steps": {
+   "L0_R1": 234.9,
+   "L0_R2": 251.1,
+   "L0_R3": 267.5,
+   "L0_R4": 283.9,
+   "L0_R6": 317.0,
+   "L0_R8": 349.6
+  },
+  "mean_wall_s_per_R": 284.0,
+  "long_wall_s": {
+   "LONG_R1": 705.6,
+   "LONG_R4": 853.8,
+   "LONG_R6": 953.0
+  },
+  "estimate": "A replica R=1..10 (lm_loop.py accepts any int R; original scanned 1,2,3,4,6,8) x 3 seeds x 3000 steps ~= 5-6 min/run -> ~1.5-3 h GPU; 9000 steps ~14-16 min/run. This is full training (not light inference), would produce a NEW replica (not the original weights), and hidden-state/lag results would be for the replica only. Not run here; original artifacts remain missing.",
+  "note": "lm_loop.py accepts arbitrary --R; original scan used R in {1,2,3,4,6,8}. Each R is a separately trained checkpoint; no single step-embedded model exists in L-series (except L4 x0+idx control)."
+ },
+ "files_written": {
+  "json": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_audit.json",
+  "log": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_audit.log",
+  "report_md": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_audit.md"
+ }
+}

@@ -1,0 +1,107 @@
+device=cuda configs=['fixed3', 'fixed6', 'fixed9'] seeds=[0, 1, 2]
+test rows per K: {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+=== extrap fixed3 seed 0 ===
+[extrap fixed3 s0] step 1/3000 loss 2.1518 elapsed 1.3s
+[extrap fixed3 s0] step 300/3000 loss 0.8780 elapsed 56.3s
+[extrap fixed3 s0] step 600/3000 loss 0.5616 elapsed 111.5s
+[extrap fixed3 s0] step 900/3000 loss 0.3617 elapsed 166.6s
+[extrap fixed3 s0] step 1200/3000 loss 0.2099 elapsed 214.9s
+[extrap fixed3 s0] step 1500/3000 loss 0.1135 elapsed 263.8s
+[extrap fixed3 s0] step 1800/3000 loss 0.0609 elapsed 320.2s
+[extrap fixed3 s0] step 2100/3000 loss 0.0311 elapsed 376.7s
+[extrap fixed3 s0] step 2400/3000 loss 0.0223 elapsed 437.1s
+[extrap fixed3 s0] step 2700/3000 loss 0.0210 elapsed 500.4s
+[extrap fixed3 s0] step 3000/3000 loss 0.0203 elapsed 563.7s
+[fixed3 s0] saved; train_s=563.7 loss=0.0203 params=441196
+[fixed3 s0] acc_std 0.124 0.252 0.614 0.262 0.279 0.148 0.193 0.174 0.146 0.117 0.137 0.110 | kembctrl 0.139 0.262 0.614 0.272 0.311 0.197 0.243 0.195 0.157 0.127 0.147 0.110
+=== extrap fixed3 seed 1 ===
+[extrap fixed3 s1] step 1/3000 loss 2.3499 elapsed 0.2s
+[extrap fixed3 s1] step 300/3000 loss 0.9227 elapsed 63.2s
+[extrap fixed3 s1] step 600/3000 loss 0.5319 elapsed 127.6s
+[extrap fixed3 s1] step 900/3000 loss 0.3176 elapsed 191.1s
+[extrap fixed3 s1] step 1200/3000 loss 0.1777 elapsed 255.7s
+[extrap fixed3 s1] step 1500/3000 loss 0.0840 elapsed 319.6s
+[extrap fixed3 s1] step 1800/3000 loss 0.0482 elapsed 383.0s
+[extrap fixed3 s1] step 2100/3000 loss 0.0272 elapsed 446.7s
+[extrap fixed3 s1] step 2400/3000 loss 0.0219 elapsed 510.1s
+[extrap fixed3 s1] step 2700/3000 loss 0.0202 elapsed 574.2s
+[extrap fixed3 s1] step 3000/3000 loss 0.0203 elapsed 636.8s
+[fixed3 s1] saved; train_s=636.8 loss=0.0203 params=441196
+[fixed3 s1] acc_std 0.158 0.238 0.646 0.277 0.213 0.220 0.262 0.242 0.207 0.131 0.174 0.143 | kembctrl 0.163 0.257 0.646 0.298 0.268 0.247 0.337 0.274 0.212 0.136 0.211 0.181
+=== extrap fixed3 seed 2 ===
+[extrap fixed3 s2] step 1/3000 loss 2.2590 elapsed 0.2s
+[extrap fixed3 s2] step 300/3000 loss 0.6701 elapsed 56.4s
+[extrap fixed3 s2] step 600/3000 loss 0.5469 elapsed 108.9s
+[extrap fixed3 s2] step 900/3000 loss 0.4142 elapsed 161.4s
+[extrap fixed3 s2] step 1200/3000 loss 0.2717 elapsed 215.4s
+[extrap fixed3 s2] step 1500/3000 loss 0.1518 elapsed 269.3s
+[extrap fixed3 s2] step 1800/3000 loss 0.0723 elapsed 320.5s
+[extrap fixed3 s2] step 2100/3000 loss 0.0375 elapsed 368.8s
+[extrap fixed3 s2] step 2400/3000 loss 0.0259 elapsed 410.4s
+[extrap fixed3 s2] step 2700/3000 loss 0.0207 elapsed 446.4s
+[extrap fixed3 s2] step 3000/3000 loss 0.0203 elapsed 481.4s
+[fixed3 s2] saved; train_s=481.4 loss=0.0203 params=441196
+[fixed3 s2] acc_std 0.129 0.243 0.640 0.340 0.284 0.224 0.391 0.384 0.253 0.155 0.389 0.324 | kembctrl 0.144 0.267 0.640 0.309 0.295 0.220 0.406 0.389 0.283 0.150 0.411 0.319
+=== extrap fixed6 seed 0 ===
+[extrap fixed6 s0] step 1/3000 loss 2.2078 elapsed 0.1s
+[extrap fixed6 s0] step 300/3000 loss 1.4529 elapsed 30.4s
+[extrap fixed6 s0] step 600/3000 loss 0.6903 elapsed 121.8s
+[extrap fixed6 s0] step 900/3000 loss 0.2458 elapsed 165.6s
+[extrap fixed6 s0] step 1200/3000 loss 0.1222 elapsed 209.3s
+[extrap fixed6 s0] step 1500/3000 loss 0.0758 elapsed 253.0s
+[extrap fixed6 s0] step 1800/3000 loss 0.0415 elapsed 297.3s
+[extrap fixed6 s0] step 2100/3000 loss 0.0307 elapsed 340.6s
+[extrap fixed6 s0] step 2400/3000 loss 0.0202 elapsed 385.0s
+[extrap fixed6 s0] step 2700/3000 loss 0.0201 elapsed 425.4s
+[extrap fixed6 s0] step 3000/3000 loss 0.0200 elapsed 463.5s
+[fixed6 s0] saved; train_s=463.5 loss=0.0200 params=441196
+[fixed6 s0] acc_std 0.120 0.163 0.519 0.445 0.191 0.637 0.129 0.342 0.399 0.385 0.179 0.400 | kembctrl 0.124 0.168 0.534 0.455 0.175 0.637 0.129 0.332 0.414 0.399 0.184 0.405
+=== extrap fixed6 seed 1 ===
+[extrap fixed6 s1] step 1/3000 loss 2.2644 elapsed 0.1s
+[extrap fixed6 s1] step 300/3000 loss 1.4604 elapsed 34.8s
+[extrap fixed6 s1] step 600/3000 loss 0.8601 elapsed 65.9s
+[extrap fixed6 s1] step 900/3000 loss 0.3922 elapsed 102.8s
+[extrap fixed6 s1] step 1200/3000 loss 0.1869 elapsed 139.8s
+[extrap fixed6 s1] step 1500/3000 loss 0.0940 elapsed 176.9s
+[extrap fixed6 s1] step 1800/3000 loss 0.0451 elapsed 208.2s
+[extrap fixed6 s1] step 2100/3000 loss 0.0292 elapsed 242.0s
+[extrap fixed6 s1] step 2400/3000 loss 0.0216 elapsed 275.9s
+[extrap fixed6 s1] step 2700/3000 loss 0.0201 elapsed 310.3s
+[extrap fixed6 s1] step 3000/3000 loss 0.0201 elapsed 344.1s
+[fixed6 s1] saved; train_s=344.1 loss=0.0201 params=441196
+[fixed6 s1] acc_std 0.124 0.173 0.497 0.455 0.158 0.556 0.134 0.453 0.369 0.333 0.195 0.433 | kembctrl 0.115 0.198 0.503 0.445 0.148 0.556 0.153 0.426 0.399 0.352 0.200 0.438
+=== extrap fixed6 seed 2 ===
+[extrap fixed6 s2] step 1/3000 loss 2.2698 elapsed 0.1s
+[extrap fixed6 s2] step 300/3000 loss 1.4693 elapsed 32.6s
+[extrap fixed6 s2] step 600/3000 loss 0.8087 elapsed 60.1s
+[extrap fixed6 s2] step 900/3000 loss 0.3538 elapsed 89.8s
+[extrap fixed6 s2] step 1200/3000 loss 0.1566 elapsed 120.8s
+[extrap fixed6 s2] step 1500/3000 loss 0.0938 elapsed 154.1s
+[extrap fixed6 s2] step 1800/3000 loss 0.0383 elapsed 187.9s
+[extrap fixed6 s2] step 2100/3000 loss 0.0250 elapsed 219.8s
+[extrap fixed6 s2] step 2400/3000 loss 0.0223 elapsed 248.3s
+[extrap fixed6 s2] step 2700/3000 loss 0.0201 elapsed 281.2s
+[extrap fixed6 s2] step 3000/3000 loss 0.0201 elapsed 311.1s
+[fixed6 s2] saved; train_s=311.1 loss=0.0201 params=441196
+[fixed6 s2] acc_std 0.129 0.168 0.529 0.461 0.164 0.578 0.129 0.347 0.384 0.310 0.195 0.471 | kembctrl 0.124 0.163 0.529 0.429 0.169 0.578 0.134 0.337 0.384 0.329 0.200 0.476
+=== extrap fixed9 seed 0 ===
+[extrap fixed9 s0] step 1/3000 loss 2.1990 elapsed 0.1s
+[extrap fixed9 s0] step 300/3000 loss 0.2840 elapsed 33.0s
+[extrap fixed9 s0] step 600/3000 loss 0.0714 elapsed 66.6s
+[extrap fixed9 s0] step 900/3000 loss 0.0556 elapsed 100.1s
+[extrap fixed9 s0] step 1200/3000 loss 0.0309 elapsed 129.5s
+[extrap fixed9 s0] step 1500/3000 loss 0.0305 elapsed 151.3s
+[extrap fixed9 s0] step 1800/3000 loss 0.0201 elapsed 172.8s
+[extrap fixed9 s0] step 2100/3000 loss 0.0200 elapsed 199.8s
+[extrap fixed9 s0] step 2400/3000 loss 0.0200 elapsed 222.4s
+[extrap fixed9 s0] step 2700/3000 loss 0.0200 elapsed 245.0s
+[extrap fixed9 s0] step 3000/3000 loss 0.0200 elapsed 267.5s
+[fixed9 s0] saved; train_s=267.5 loss=0.0200 params=441196
+[fixed9 s0] acc_std 0.158 0.153 0.376 0.246 0.645 0.471 0.124 0.137 1.000 0.141 0.137 0.490 | kembctrl 0.129 0.153 0.466 0.188 0.645 0.484 0.124 0.137 1.000 0.131 0.137 0.490
+=== extrap fixed9 seed 1 ===
+[extrap fixed9 s1] step 1/3000 loss 2.3761 elapsed 0.1s
+[extrap fixed9 s1] step 300/3000 loss 0.5827 elapsed 22.9s
+[extrap fixed9 s1] step 600/3000 loss 0.3544 elapsed 45.8s
+[extrap fixed9 s1] step 900/3000 loss 0.2108 elapsed 63.6s
+[extrap fixed9 s1] step 1200/3000 loss 0.1215 elapsed 79.6s
+[extrap fixed9 s1] step 1500/3000 loss 0.0639 elapsed 95.6s

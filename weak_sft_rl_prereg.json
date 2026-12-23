@@ -1,0 +1,36 @@
+{
+ "created_at": "2026-12-23 08:06 Asia/Shanghai",
+ "owner": "weak-runner",
+ "task": "GAP 7-07 weaker SFT headroom + weak-base GRPO/RL control",
+ "files": "new weak_* only; no existing files modified; no edits to qwen_rl* or master reports",
+ "weak_sft": {
+  "script": "lm_qwen_midloop.py",
+  "recipe": "full straight: a=0 b=0 k=1 chain_pre=0, mawps, cot_midloop, bs=8, lr=3e-4, warmup=30, min_lr_ratio=0.1, lora_r=32, lora_alpha=64, S=64, Lmax=64, final_n=520, save_adapter=1",
+  "runs": ["steps=100 x seed 0,1,2 -> tag WEAK100_s{seed}", "steps=200 x seed 0,1,2 -> tag WEAK200_s{seed}"],
+  "eval": "qwen_rl_eval_c.py --stage main --parts greedy520 (batched, greedy_batch 8); 30/120 derived from 520; pass8_120 only for selected weak base and RL seeds",
+  "select": "among the 6 pre-registered runs with greedy520 batched acc in [0.35,0.65], pick acc closest to 0.50; tie -> smaller steps, smaller seed; fallback steps=50 or 150 (3 seeds each) if none in range; never select ~0 or ~80",
+  "full_strong_reference": {"steps": 500, "final_acc": 0.8076923076923077, "correct": 420, "n": 520}
+ },
+ "rl": {
+  "mine": {"script": "qwen_rl_c.py --mine_only", "mine_seed": 0, "mine_n": 300, "mine_group": 4, "min_mixed": 12, "output": "arch_test/weak_rl_mine.json"},
+  "train": {"script": "qwen_rl_c.py", "seeds": [0,1,2], "steps": 30, "bs_prompts": 4, "group": 6, "temp": 1.0, "top_p": 0.95, "max_new": 56, "lr": 1e-5, "wd": 0.0, "grad_clip": 1.0, "kl_beta": 0.05, "clip_eps": 0.2, "ppo_epochs": 2, "ppo_minibatch": 12, "length_norm": true, "adv_mode": "group", "save_steps": "30", "reference": "selected weak SFT adapter", "primary_checkpoint": "step 30"},
+  "eval": "qwen_rl_eval_c.py --stage main --parts greedy520,pass8_120 --greedy_batch 8; 30/120 derived; weak base evaluated with same script/protocol",
+  "gpu_budget_minutes": 60,
+  "total_deadline": "2h from 08:02 (about 10:00 Asia/Shanghai)"
+ },
+ "comparators": {
+  "strong_sft_base": {"greedy520_seq": "421/520 = 80.96%", "greedy520_batched": "421/520", "greedy120_oldseq": "85/120 = 70.83%", "greedy30": "25/30", "pass8_120": 0.792},
+  "strong_rl_7b_T2": {"greedy520_seq": [435, 438, 447], "mean_seq": "440.00/520 = 84.62%", "mean_seq_delta_pp": 3.65, "greedy520_batched": [436, 437, 446], "mean_batched": "439.67/520 = 84.55%", "mean_batched_delta_pp": 3.59, "greedy120_oldseq": [91, 94, 95], "pass8_120": [0.858, 0.875, 0.883], "mean_pass8": 0.872},
+  "strong_rl_7c_T3": {"greedy120_batched": [93, 91, 89], "mean_120": "91.00/120 = 75.83%", "mean_delta_pp": 5.00, "pass8_120": [0.883, 0.875, 0.850], "mean_pass8": 0.869}
+ },
+ "criteria": {
+  "primary_endpoint": "weak RL 3-seed mean delta in full 520 greedy (batched) vs weak base",
+  "larger_gain": "mean delta_weak > +3.65pp (strong-base 3-seed mean, sequential 520); sensitivity threshold +3.59pp (batched same-protocol)",
+  "absolute": "weak RL 520 mean vs strong SFT base 80.96% and strong RL mean 84.62% seq / 84.55% batched",
+  "statistics": "paired exact McNemar two-sided p per seed; paired bootstrap 95% CI (5000 resamples, seed 12345); Holm within 3 seeds and 9-test conservative Holm; pass@8 any-correct paired test",
+  "verdicts": ["YES: mean delta_weak > +3.65pp AND weak RL mean > 84.55% (batched strong RL mean)", "PARTIAL_A: mean delta_weak > +3.65pp BUT weak RL mean <= strong RL mean", "PARTIAL_B: weak RL mean > strong RL mean BUT mean delta_weak <= +3.65pp", "NO: mean delta_weak <= +3.65pp AND weak RL mean <= 80.96% (or not above strong RL)", "BOUNDARY/NEGATIVE: unstable/no learning/low reward/unable to evaluate; record reason"],
+  "significance_labels": "statistically clear = mean delta>0, >=2/3 seeds delta>0, >=2/3 raw p<.05, >=1 seed Holm(3) p<.05; weak/mixed = mean delta>0 but not clear; negative = mean delta<=0"
+ },
+ "gpu_safety": "before every launch check nvidia-smi: launch only if used<=9GB; at most 1 Qwen process from weak-runner at a time; total used must never exceed 12GB; wait/recheck if unsure; no timing claims under shared GPU",
+ "negative_result_policy": "keep all logs/failed runs; if weak base too weak or RL unstable, report negative result and reasons; no test-based checkpoint selection"
+}

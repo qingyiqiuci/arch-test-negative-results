@@ -1,0 +1,14 @@
+
+===== item 1: difficulty stratification / slowest-token / hard-fraction resampling =====
+[s0] primary acc 1.00000 loss +0.000pp avgL 2.000 | token active acc 1.00000 avgL 1.465 | oracle token 0.348 seq-oracle 1.000 | k0_hard mean 19.17 exit0 k0 None exit1 k0 19.166666666666668 | hardmc tau 0.9980 loss +0.000pp avgL 2.167 | 0.19s
+   strata: all: n=12 k0=19.2 seqAcc=1.0000 avgL=2.00 exit0=0 | hardest_top25_k0_hard: n=3 k0=21.7 seqAcc=1.0000 avgL=2.00 exit0=0 | hardest_top50_k0_hard: n=6 k0=20.8 seqAcc=1.0000 avgL=2.00 exit0=0 | easiest_top25_k0_hard: n=3 k0=16.3 seqAcc=1.0000 avgL=2.00 exit0=0 | hardest_top25_e0_all: n=3 k0=21.7 seqAcc=1.0000 avgL=2.00 exit0=0 | hardest_top50_e0_all: n=6 k0=20.8 seqAcc=1.0000 avgL=2.00 exit0=0 | layer0_has_error: n=12 k0=19.2 seqAcc=1.0000 avgL=2.00 exit0=0 | exit_layer1: n=12 k0=19.2 seqAcc=1.0000 avgL=2.00 exit0=0
+   reweight rows (rho: avgL/acc/loss): 0.00:1.00/1.0000/+0.000 0.20:1.96/0.9975/+0.248 0.35:1.98/0.9978/+0.218 0.49:1.98/0.9947/+0.533 0.60:2.00/0.9990/+0.103 0.75:2.00/0.9988/+0.115 0.90:2.00/0.9982/+0.176 1.00:2.00/1.0000/+0.000
+
+===== item 2: OOD / alternate test seeds (fixed val tau*) =====
+[s0] OOD seed 999: full acc 1.00000 hard 1.0000 | seq acc 1.00000 loss +0.000pp avgL 2.000 exit [0, 12, 0] | ECE full raw 0.00006 seq raw 0.00064 seq valT 0.00003 | token acc 1.00000 avgL 1.462 | online match 1.0000 diff 0.00e+00
+
+===== item 3: zero-shot T / length change =====
+[T=80] zero-shot not runnable: IndexError('index out of range in self')
+[T=32 s0] tau 0.99828 full acc 1.00000 (easy 1.0000/hard 1.0000) | seq acc 1.00000 loss +0.000pp avgL 2.250 exit [0, 10, 1, 1] | ECE raw 0.00074 valT 0.00000 | T64tau acc 1.00000 avgL 2.000
+
+[more] analyze sections saved to early_exit_seqlvl_more_smoke.json

@@ -50,6 +50,29 @@ def cg_skips():
         return 0
 
 
+def patch_triton_cluster_dims():
+    """C4/R25 workaround for torch 2.9.1+cu128 + triton-windows 3.9.0 when the static
+    CUDA launcher is disabled: CompiledKernel metadata namedtuple lacks cluster_dims,
+    which torch's triton_heuristics.make_launcher accesses (AttributeError). Add a
+    class attribute (1,1,1) (num_ctas=1 -> no clusters) on each metadata class."""
+    import triton.compiler.compiler as _tcc
+    orig = _tcc.CompiledKernel.__init__
+    if getattr(orig, "_r25_cluster_patch", False):
+        return "already_patched"
+
+    def patched(self, *a, **kw):
+        orig(self, *a, **kw)
+        try:
+            if not hasattr(self.metadata, "cluster_dims"):
+                setattr(type(self.metadata), "cluster_dims", (1, 1, 1))
+        except Exception:
+            pass
+
+    patched._r25_cluster_patch = True
+    _tcc.CompiledKernel.__init__ = patched
+    return "patched"
+
+
 class _PerfHintCapture(logging.Handler):
     """Capture torch._inductor.cudagraph_utils perf_hints warnings (skip reasons)."""
 
@@ -569,11 +592,21 @@ def main():
             "cuda": torch.version.cuda,
             "gpu": torch.cuda.get_device_name(0),
             "triton_cache_dir": os.environ.get("TRITON_CACHE_DIR"),
+            "torchinductor_cache_dir": os.environ.get("TORCHINDUCTOR_CACHE_DIR"),
+            "torchinductor_use_static_cuda_launcher": os.environ.get("TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER"),
+            "cluster_dims_patch": None,
             "argv": sys.argv,
         },
         "config": vars(args),
         "models": {},
     }
+    if os.environ.get("R25_PATCH_CLUSTER_DIMS", "") in ("1", "true", "yes"):
+        try:
+            out["meta"]["cluster_dims_patch"] = patch_triton_cluster_dims()
+        except Exception as e:
+            out["meta"]["cluster_dims_patch"] = f"error: {e!r}"
+        print(f"[r25] cluster_dims patch: {out['meta']['cluster_dims_patch']} "
+              f"(static launcher env={out['meta']['torchinductor_use_static_cuda_launcher']})", flush=True)
     if args.resume and os.path.exists(args.out):
         try:
             old = json.load(open(args.out, encoding="utf-8"))

@@ -1,0 +1,19 @@
+=== curriculum deep seed 0: D4 -> D8 ===
+[cur deep s0 stage1(D4)] step 1/2 loss 2.6847 elapsed 1.2s
+[deep s0] stage1 acc 0.1250 curve [(1, 0.125), (2, 0.125)]
+[cur deep s0 stage2(D8)] step 1/2 loss 2.6972 elapsed 0.2s
+[deep s0] stage2 final acc 0.1000 curve [(1, 0.1), (2, 0.1)] params 72588 FLOPs 4.07M
+=== curriculum loop_mid seed 0: D4 -> D8 ===
+[cur loop_mid s0 stage1(D4)] step 1/2 loss 2.6223 elapsed 0.2s
+[loop_mid s0] stage1 acc 0.1250 curve [(1, 0.125), (2, 0.125)]
+[cur loop_mid s0 stage2(D8)] step 1/2 loss 2.6934 elapsed 0.2s
+[loop_mid s0] stage2 final acc 0.1250 curve [(1, 0.125), (2, 0.125)] params 28176 FLOPs 4.07M
+=== curriculum loop_all seed 0: D4 -> D8 ===
+[cur loop_all s0 stage1(D4)] step 1/2 loss 2.5631 elapsed 0.1s
+[loop_all s0] stage1 acc 0.0000 curve [(1, 0.0), (2, 0.0)]
+[cur loop_all s0 stage2(D8)] step 1/2 loss 2.6349 elapsed 0.1s
+[loop_all s0] stage2 final acc 0.0500 curve [(1, 0.05), (2, 0.05)] params 10392 FLOPs 4.07M
+saved E:\file\ai\survive\arch_test\loop_more_smoke/p12_curriculum_smoke_runs.json E:\file\ai\survive\arch_test\loop_more_smoke/p12_curriculum_smoke_summary.json
+deep: final 0.1000±0.0000 per_seed [0.1] params 72588
+loop_mid: final 0.1250±0.0000 per_seed [0.125] params 28176
+loop_all: final 0.0500±0.0000 per_seed [0.05] params 10392

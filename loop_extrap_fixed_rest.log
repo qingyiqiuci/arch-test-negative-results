@@ -1,0 +1,39 @@
+device=cuda configs=['fixed9'] seeds=[1, 2]
+test rows per K: {1: 209, 2: 202, 3: 189, 4: 191, 5: 183, 6: 223, 7: 202, 8: 190, 9: 198, 10: 213, 11: 190, 12: 210}
+=== extrap fixed9 seed 1 ===
+[extrap fixed9 s1] step 1/3000 loss 2.3761 elapsed 1.2s
+[extrap fixed9 s1] step 300/3000 loss 0.5827 elapsed 20.0s
+[extrap fixed9 s1] step 600/3000 loss 0.3544 elapsed 41.2s
+[extrap fixed9 s1] step 900/3000 loss 0.2108 elapsed 62.3s
+[extrap fixed9 s1] step 1200/3000 loss 0.1215 elapsed 82.9s
+[extrap fixed9 s1] step 1500/3000 loss 0.0639 elapsed 103.9s
+[extrap fixed9 s1] step 1800/3000 loss 0.0457 elapsed 124.8s
+[extrap fixed9 s1] step 2100/3000 loss 0.0272 elapsed 145.4s
+[extrap fixed9 s1] step 2400/3000 loss 0.0207 elapsed 166.1s
+[extrap fixed9 s1] step 2700/3000 loss 0.0201 elapsed 186.8s
+[extrap fixed9 s1] step 3000/3000 loss 0.0200 elapsed 208.0s
+[fixed9 s1] saved; train_s=208.0 loss=0.0200 params=441196
+[fixed9 s1] acc_std 0.129 0.153 0.455 0.476 0.514 0.341 0.277 0.316 0.702 0.272 0.137 0.452 | kembctrl 0.129 0.153 0.508 0.471 0.486 0.363 0.233 0.321 0.702 0.268 0.137 0.486
+=== extrap fixed9 seed 2 ===
+[extrap fixed9 s2] step 1/3000 loss 2.2822 elapsed 0.1s
+[extrap fixed9 s2] step 300/3000 loss 0.4090 elapsed 21.2s
+[extrap fixed9 s2] step 600/3000 loss 0.1800 elapsed 42.8s
+[extrap fixed9 s2] step 900/3000 loss 0.1217 elapsed 64.1s
+[extrap fixed9 s2] step 1200/3000 loss 0.0583 elapsed 85.3s
+[extrap fixed9 s2] step 1500/3000 loss 0.0354 elapsed 106.2s
+[extrap fixed9 s2] step 1800/3000 loss 0.0313 elapsed 127.3s
+[extrap fixed9 s2] step 2100/3000 loss 0.0261 elapsed 148.6s
+[extrap fixed9 s2] step 2400/3000 loss 0.0201 elapsed 169.5s
+[extrap fixed9 s2] step 2700/3000 loss 0.0200 elapsed 190.6s
+[extrap fixed9 s2] step 3000/3000 loss 0.0200 elapsed 211.8s
+[fixed9 s2] saved; train_s=211.8 loss=0.0200 params=441196
+[fixed9 s2] acc_std 0.129 0.153 0.524 0.340 0.617 0.471 0.153 0.158 0.975 0.146 0.137 0.486 | kembctrl 0.129 0.153 0.534 0.319 0.579 0.475 0.144 0.158 0.975 0.141 0.137 0.490
+### D4 K>10 外推 + k_emb OOD 对照（acc by readout cycle t；3 seeds 均值）
+
+| model | t=1 | t=2 | t=3 | t=4 | t=5 | t=6 | t=7 | t=8 | t=9 | t=10 | t=11 | t=12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fixed9 (std) | 0.139 | 0.153 | 0.451 | 0.354 | 0.592 | 0.428 | 0.185 | 0.204 | 0.892 | 0.186 | 0.137 | 0.476 |
+| fixed9 (kemb=trainK) | 0.129 | 0.153 | 0.503 | 0.326 | 0.570 | 0.441 | 0.167 | 0.205 | 0.892 | 0.180 | 0.137 | 0.489 |
+
+reproduction at trainK: {"source": "loop_more_chase_summary.json -> fixed_sweep.rows[*].acc_per_seed", "per_name": {"fixed9": {"old_acc_at_trainK": [1.0, 0.7020202279090881, 0.9747474789619446], "new_acc_at_trainK": [1.0, 0.7020202279090881, 0.9747474789619446], "max_abs_diff": 0.0, "match_1e-6": true}}}
+saved E:\file\ai\survive\arch_test\loop_extrap_fixed_runs.json E:\file\ai\survive\arch_test\loop_extrap_fixed_summary.json E:\file\ai\survive\arch_test\loop_extrap_fixed_tables.md

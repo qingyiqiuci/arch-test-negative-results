@@ -495,14 +495,17 @@ def do_ensemble(args, tok, selected, sel_meta, runner, cfg, log):
     secs = time.time() - t0
     ev = eval_summary(per_row, secs)
     single_ref = {str(s): 17 if s == 0 else (16 if s == 1 else 13) for s in seeds}
+    verdict = ({"t30": classify_t30(ev["correct"]), "mean_correct": float(ev["correct"]),
+                "t120_gate": gate_t120("zero", float(ev["correct"]))} if args.n == 30 else
+               {"t120": classify_t120(ev["correct"]), "mean_correct": float(ev["correct"]),
+                "exceeds_old_p": bool(ev["correct"] > OLD_T120)})
     out = {"config": cfg, "selection": sel_meta,
            "components": [{"seed": s, "path": str(proj_ckpt(s, args.proj_prefix)),
                            "sha256": sha256_file(proj_ckpt(s, args.proj_prefix))} for s in seeds],
            "components_known_T30_correct": single_ref,
            "aggregation": "e = mean(P_s0(h), P_s1(h), P_s2(h)) in fp32, cast bf16 once",
            "eval": {"correct": ev["correct"], "n": ev["n"], "acc": ev["acc"], "per_row": per_row, **{k: v for k, v in ev.items() if k not in ("correct", "n", "acc")}},
-           "verdict": {"t30": classify_t30(ev["correct"]), "mean_correct": float(ev["correct"]),
-                       "t120_gate": gate_t120("zero", float(ev["correct"]))},
+           "verdict": verdict,
            "run_seconds": secs}
     log("[ensemble] T%d: %d/%d = %.3f in %.1fs; verdict=%s" % (args.n, ev["correct"], ev["n"], ev["acc"], secs, out["verdict"]))
     return out

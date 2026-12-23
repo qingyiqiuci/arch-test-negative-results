@@ -1,0 +1,21 @@
+
+===== jepa_mem.py start 2026-12-23 06:38:53 torch=2.9.1+cu128 dev=cuda steps=20 =====
+gpu: NVIDIA GeForce RTX 5080
+[sup perceiver2_c6_hop2] train_peak 68.6 MB | old_eval_peak 714.6 | new_eval_peak 181.3 | alloc_after_train 36.3 | eval_identical True
+[sup perceiver2_c9_hop2] train_peak 63.3 MB | old_eval_peak 574.6 | new_eval_peak 177.3 | alloc_after_train 36.6 | eval_identical True
+[sup learned_c6_hop2] train_peak 52.9 MB | old_eval_peak 409.5 | new_eval_peak 100.7 | alloc_after_train 32.1 | eval_identical True
+[sup learned_c9_hop2] train_peak 50.1 MB | old_eval_peak 325.0 | new_eval_peak 90.8 | alloc_after_train 32.8 | eval_identical True
+[sup perceiver_c6_hop2] train_peak 55.6 MB | old_eval_peak 508.3 | new_eval_peak 167.8 | alloc_after_train 31.6 | eval_identical True
+[sup perceiver_c9_hop2] train_peak 52.0 MB | old_eval_peak 416.8 | new_eval_peak 166.3 | alloc_after_train 31.6 | eval_identical True
+[sup perceiver3_c6_hop2] train_peak 78.1 MB | old_eval_peak 878.5 | new_eval_peak 184.7 | alloc_after_train 39.7 | eval_identical True
+[sup perceiver3_c9_hop2] train_peak 71.4 MB | old_eval_peak 712.7 | new_eval_peak 180.8 | alloc_after_train 39.7 | eval_identical True
+[sup none_c1_hop3] train_peak 105.0 MB | old_eval_peak 1688.7 | new_eval_peak 253.0 | alloc_after_train 30.6 | eval_identical True
+[sup learned_c6_hop3] train_peak 52.9 MB | old_eval_peak 409.5 | new_eval_peak 100.7 | alloc_after_train 32.1 | eval_identical True
+[sup perceiver_c6_hop3] train_peak 55.6 MB | old_eval_peak 508.3 | new_eval_peak 167.8 | alloc_after_train 31.6 | eval_identical True
+[sup perceiver2_c6_hop3] train_peak 69.0 MB | old_eval_peak 714.6 | new_eval_peak 181.7 | alloc_after_train 36.6 | eval_identical True
+[jepa jepa_ft_c6] pre_peak 68.1 MB | ft_peak 73.1 | train_peak 73.1 | old_eval_peak 718.8 | new_eval_peak 185.8 | eval_identical True
+[jepa jepa_ft_c9] pre_peak 62.5 MB | ft_peak 67.3 | train_peak 67.3 | old_eval_peak 578.6 | new_eval_peak 181.2 | eval_identical True
+[jepa jepa_frozen_c6] pre_peak 68.1 MB | ft_peak 57.8 | train_peak 68.1 | old_eval_peak 387.6 | new_eval_peak 182.7 | eval_identical True
+[jepa jepa_frozen_c9] pre_peak 62.5 MB | ft_peak 54.3 | train_peak 62.5 | old_eval_peak 301.8 | new_eval_peak 178.7 | eval_identical True
+saved E:\file\ai\survive\arch_test\jepa_mem.json
+===== jepa_mem.py done 2026-12-23 06:39:54 =====

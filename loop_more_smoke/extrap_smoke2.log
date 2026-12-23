@@ -1,0 +1,22 @@
+device=cpu configs=['fixed3', 'random_learned', 'random_sin'] seeds=[0]
+test rows per K: {1: 11, 2: 17, 3: 9, 4: 14, 5: 9, 6: 8, 7: 13, 8: 16, 9: 14, 10: 9, 11: 13, 12: 11}
+=== extrap fixed3 seed 0 ===
+[fixed3 s0] loaded extrap_ckpt_fixed3_s0.pt
+[fixed3 s0] acc_std 0.273 0.235 0.000 0.143 0.000 0.125 0.231 0.000 0.000 0.222 0.077 0.091 | kembctrl 0.273 0.176 0.000 0.143 0.222 0.125 0.231 0.125 0.071 0.222 0.077 0.091
+=== extrap random_learned seed 0 ===
+[random_learned s0] loaded extrap_ckpt_random_learned_s0.pt
+[random_learned s0] acc_std 0.273 0.235 0.000 0.143 0.000 0.125 0.231 0.000 0.071 0.222 0.077 0.000
+=== extrap random_sin seed 0 ===
+[random_sin s0] loaded extrap_ckpt_random_sin_s0.pt
+[random_sin s0] acc_std 0.273 0.176 0.000 0.143 0.222 0.125 0.231 0.125 0.071 0.222 0.077 0.000
+### D4 K>10 外推 + k_emb OOD 对照（acc by readout cycle t；3 seeds 均值）
+
+| model | t=1 | t=2 | t=3 | t=4 | t=5 | t=6 | t=7 | t=8 | t=9 | t=10 | t=11 | t=12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fixed3 (std) | 0.273 | 0.235 | 0.000 | 0.143 | 0.000 | 0.125 | 0.231 | 0.000 | 0.000 | 0.222 | 0.077 | 0.091 |
+| fixed3 (kemb=trainK) | 0.273 | 0.176 | 0.000 | 0.143 | 0.222 | 0.125 | 0.231 | 0.125 | 0.071 | 0.222 | 0.077 | 0.091 |
+| random_learned (std) | 0.273 | 0.235 | 0.000 | 0.143 | 0.000 | 0.125 | 0.231 | 0.000 | 0.071 | 0.222 | 0.077 | 0.000 |
+| random_sin (std) | 0.273 | 0.176 | 0.000 | 0.143 | 0.222 | 0.125 | 0.231 | 0.125 | 0.071 | 0.222 | 0.077 | 0.000 |
+
+reproduction at trainK: {"source": "loop_more_chase_summary.json -> fixed_sweep.rows[*].acc_per_seed", "per_name": {"fixed3": {"old_acc_at_trainK": [0.6137565970420837, 0.6455026268959045, 0.6402116417884827], "new_acc_at_trainK": [0.0], "max_abs_diff": null, "match_1e-6": false}}, "random_learned_at_K1_10": {"old_acc_per_seed": [[0.339712917804718, 0.5445544719696045, 0.9999999403953552, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.3349282145500183, 0.5346534848213196, 0.8042327761650085, 0.8900523781776428, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.35406696796417236, 0.6782178282737732, 0.5661375522613525, 0.8638743758201599, 0.9781420230865479, 1.0, 1.0, 0.9894737005233765, 0.8838383555412292, 0.9953051805496216]], "new_acc_per_seed": [[0.27272728085517883, 0.23529411852359772, 0.0, 0.1428571492433548, 0.0, 0.125, 0.23076923191547394, 0.0, 0.0714285746216774, 0.2222222238779068]], "max_abs_diff": null, "match_1e-6": false}}
+saved E:\file\ai\survive\arch_test\loop_more_smoke\extrap_smoke2_runs.json E:\file\ai\survive\arch_test\loop_more_smoke\extrap_smoke2_summary.json E:\file\ai\survive\arch_test\loop_more_smoke\extrap_smoke2_tables.md

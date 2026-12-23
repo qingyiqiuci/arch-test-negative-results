@@ -1,0 +1,48 @@
+[hard-long] device=NVIDIA GeForce RTX 5080 alloc_before=0MiB
+
+===== hard-long train seed 0: fresh cosine 12000 steps; checkpoints [8000, 10000, 12000] =====
+[hard-long s0] step 1/12000 loss 3.6446 lr 1.50e-05 elapsed 1.1s max_alloc 1779MiB
+[hard-long s0] step 500/12000 loss 1.5904 lr 1.50e-03 elapsed 27.6s max_alloc 1919MiB
+[hard-long s0] step 1000/12000 loss 1.2899 lr 1.48e-03 elapsed 55.2s max_alloc 1919MiB
+[hard-long s0] step 1500/12000 loss 1.1004 lr 1.45e-03 elapsed 81.6s max_alloc 1919MiB
+[hard-long s0] step 2000/12000 loss 1.0148 lr 1.41e-03 elapsed 107.1s max_alloc 1919MiB
+[hard-long s0] step 2500/12000 loss 0.9986 lr 1.36e-03 elapsed 132.0s max_alloc 1919MiB
+[hard-long s0] step 3000/12000 loss 0.9924 lr 1.30e-03 elapsed 160.4s max_alloc 1919MiB
+[hard-long s0] step 3500/12000 loss 0.9815 lr 1.24e-03 elapsed 189.1s max_alloc 1919MiB
+[hard-long s0] step 4000/12000 loss 0.9773 lr 1.16e-03 elapsed 215.9s max_alloc 1919MiB
+[hard-long s0] step 4500/12000 loss 0.9664 lr 1.08e-03 elapsed 240.8s max_alloc 1919MiB
+[hard-long s0] step 5000/12000 loss 0.9620 lr 9.92e-04 elapsed 266.0s max_alloc 1919MiB
+[hard-long s0] step 5500/12000 loss 0.9608 lr 9.01e-04 elapsed 287.8s max_alloc 1919MiB
+[hard-long s0] step 6000/12000 loss 0.9683 lr 8.09e-04 elapsed 309.5s max_alloc 1919MiB
+[hard-long s0] step 6500/12000 loss 0.9601 lr 7.17e-04 elapsed 331.9s max_alloc 1919MiB
+[hard-long s0] step 7000/12000 loss 0.9595 lr 6.26e-04 elapsed 354.1s max_alloc 1919MiB
+[hard-long s0] step 7500/12000 loss 0.9593 lr 5.39e-04 elapsed 376.2s max_alloc 1919MiB
+[hard-long s0] step 8000/12000 loss 0.9583 lr 4.55e-04 elapsed 398.3s max_alloc 1919MiB
+[hard-long s0] CHECK step 8000: full 0.79668 easy 1.0000 hard 0.7273 -> converged=False | saved E:\file\ai\survive\arch_test\exit_seqlvl_hard_long_s0_step8000.pt
+[hard-long s0] step 8500/12000 loss 0.9570 lr 3.78e-04 elapsed 420.3s max_alloc 1919MiB
+[hard-long s0] step 9000/12000 loss 0.9565 lr 3.08e-04 elapsed 442.6s max_alloc 1919MiB
+[hard-long s0] step 9500/12000 loss 0.9545 lr 2.47e-04 elapsed 466.5s max_alloc 1919MiB
+[hard-long s0] step 10000/12000 loss 0.9525 lr 1.95e-04 elapsed 492.9s max_alloc 1919MiB
+[hard-long s0] CHECK step 10000: full 0.79625 easy 1.0000 hard 0.7267 -> converged=False | saved E:\file\ai\survive\arch_test\exit_seqlvl_hard_long_s0_step10000.pt
+[hard-long s0] step 10500/12000 loss 0.9498 lr 1.54e-04 elapsed 519.6s max_alloc 1919MiB
+[hard-long s0] step 11000/12000 loss 0.9468 lr 1.24e-04 elapsed 545.8s max_alloc 1919MiB
+[hard-long s0] step 11500/12000 loss 0.9433 lr 1.06e-04 elapsed 571.9s max_alloc 1919MiB
+[hard-long s0] step 12000/12000 loss 0.9405 lr 1.00e-04 elapsed 596.5s max_alloc 1919MiB
+[hard-long s0] CHECK step 12000: full 0.79707 easy 1.0000 hard 0.7278 -> converged=False | saved E:\file\ai\survive\arch_test\exit_seqlvl_hard_long_s0_step12000.pt
+[hard-long-train s0] DONE selected_step=12000 converged=False train_seconds=596.8s selected_ckpt=E:\file\ai\survive\arch_test\exit_seqlvl_hard_long_s0_step12000.pt
+[hard-long] device=NVIDIA GeForce RTX 5080 alloc_before=0MiB
+
+===== hard-long eval seed 0: E:\file\ai\survive\arch_test\exit_seqlvl_hard_long_s0_step12000.pt =====
+[hard-long-eval s0] OOD 999: full 0.79643 hard 0.7269 seq 0.79710 loss -0.067pp avgL 1.000 exit [2000, 0, 0, 0, 0, 0] ECE 0.01639/0.01517
+[hard-long-eval s0] OOD 777: full 0.79844 hard 0.7296 seq 0.79691 loss +0.153pp avgL 1.000 exit [1999, 1, 0, 0, 0, 0] ECE 0.01670/0.01553
+[hard-long-eval s0] full 0.79707 (easy 1.0000 hard 0.7278) converged=False | layer0 hard 0.7265 | seq tau 0.79890 acc 0.79614 loss +0.094pp avgL 1.000 exit [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0] | token acc 0.79655 hard 0.7271 avgL 3.266 loss +0.05pp | FLOPs seq/full 0.100 tok/full 0.507 | ECE 0.01741->0.01622 | online match 1.0000 diff 0.00e+00 | VERDICT: not_converged (full<.95 or hard<.90 at selected/final checkpoint; per prereg stop, no tuning; seq numbers exploratory only)
+   layer 0: all 0.7961 easy 1.0000 hard 0.7265
+   layer 1: all 0.7965 easy 1.0000 hard 0.7270
+   layer 2: all 0.7969 easy 1.0000 hard 0.7275
+   layer 3: all 0.7977 easy 1.0000 hard 0.7286
+   layer 4: all 0.7973 easy 1.0000 hard 0.7281
+   layer 5: all 0.7979 easy 1.0000 hard 0.7288
+   layer 6: all 0.7970 easy 1.0000 hard 0.7277
+   layer 7: all 0.7970 easy 1.0000 hard 0.7276
+   layer 8: all 0.7972 easy 1.0000 hard 0.7279
+   layer 9: all 0.7971 easy 1.0000 hard 0.7278

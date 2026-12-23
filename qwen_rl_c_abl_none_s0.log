@@ -1,0 +1,14 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 64479.86it/s]
+LoRA tensors 336, params 17596416; device=cuda
+loaded mined pool from arch_test/qwen_rl_c_mine.json: mixed 8
+train_pool=8 mixed prompts; bs_eff=4; steps=20; kl_beta=0.0; clip_eps=0.0; ppo_epochs=2; ppo_minibatch=24; lr=1e-05
+[rl] step 1/20 trainR 0.792 mixed 0.75 loss -0.0049 kl1 0.00000 kl3 0.00000 clip 0.0000/0.0000 grad 0.681 37.5s
+[rl] step 2/20 trainR 0.917 mixed 0.25 loss -0.0010 kl1 0.00000 kl3 0.00000 clip 0.0000/0.0000 grad 0.322 32.8s
+[rl] step 3/20 trainR 0.833 mixed 0.50 loss -0.0025 kl1 0.00000 kl3 0.00000 clip 0.0000/0.0000 grad 0.595 33.6s
+[rl] step 4/20 trainR 1.000 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0000/0.0000 grad 0.000 27.2s
+[rl] step 5/20 trainR 1.000 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0000/0.0000 grad 0.000 30.4s

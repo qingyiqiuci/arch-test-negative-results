@@ -1,0 +1,22 @@
+base_e4_top2 s0: gap +0.0585 M_all 0.998 M_sep 0.863 gain|M1 +0.0586 gain|M0 +0.0000 share 1.000 rho_churn 0.109 t6 pair nat_only 30 frc_only 0 p=1.86e-09
+base_e4_top2 s1: gap +0.0548 M_all 1.000 M_sep 0.875 gain|M1 +0.0548 gain|M0 None share 1.000 rho_churn 0.073 t6 pair nat_only 32 frc_only 0 p=4.66e-10
+base_e4_top2 s2: gap +0.0435 M_all 1.000 M_sep 0.890 gain|M1 +0.0435 gain|M0 None share 1.000 rho_churn 0.054 t6 pair nat_only 23 frc_only 0 p=2.38e-07
+top1_e4      s0: gap +0.0525 M_all 1.000 M_sep 0.944 gain|M1 +0.0525 gain|M0 None share 1.000 rho_churn 0.131 t6 pair nat_only 27 frc_only 0 p=1.49e-08
+top1_e4      s1: gap +0.0599 M_all 1.000 M_sep 0.912 gain|M1 +0.0599 gain|M0 None share 1.000 rho_churn 0.117 t6 pair nat_only 28 frc_only 0 p=7.45e-09
+top1_e4      s2: gap +0.0452 M_all 1.000 M_sep 0.895 gain|M1 +0.0452 gain|M0 None share 1.000 rho_churn 0.078 t6 pair nat_only 21 frc_only 0 p=9.54e-07
+e2_top1      s0: gap +0.0045 M_all 1.000 M_sep 0.720 gain|M1 +0.0045 gain|M0 None share 1.000 rho_churn 0.052 t6 pair nat_only 3 frc_only 0 p=0.25
+e2_top1      s1: gap +0.0212 M_all 0.998 M_sep 0.727 gain|M1 +0.0212 gain|M0 +0.0000 share 1.000 rho_churn 0.075 t6 pair nat_only 11 frc_only 0 p=0.000977
+e2_top1      s2: gap +0.0107 M_all 1.000 M_sep 0.636 gain|M1 +0.0107 gain|M0 None share 1.000 rho_churn 0.082 t6 pair nat_only 4 frc_only 0 p=0.125
+e2_top2      s0: gap +0.0000 M_all 0.000 M_sep 0.000 gain|M1 None gain|M0 +0.0000 share None rho_churn None t6 pair nat_only 0 frc_only 0 p=1
+e2_top2      s1: gap +0.0000 M_all 0.000 M_sep 0.000 gain|M1 None gain|M0 +0.0000 share None rho_churn None t6 pair nat_only 0 frc_only 0 p=1
+e2_top2      s2: gap +0.0000 M_all 0.000 M_sep 0.000 gain|M1 None gain|M0 +0.0000 share None rho_churn None t6 pair nat_only 0 frc_only 0 p=1
+e8_top2      s0: gap +0.0729 M_all 1.000 M_sep 0.946 gain|M1 +0.0729 gain|M0 None share 1.000 rho_churn 0.101 t6 pair nat_only 39 frc_only 0 p=3.64e-12
+e8_top2      s1: gap +0.0819 M_all 1.000 M_sep 0.951 gain|M1 +0.0819 gain|M0 None share 1.000 rho_churn 0.081 t6 pair nat_only 44 frc_only 0 p=1.14e-13
+e8_top2      s2: gap +0.0825 M_all 1.000 M_sep 0.944 gain|M1 +0.0825 gain|M0 None share 1.000 rho_churn 0.050 t6 pair nat_only 40 frc_only 0 p=1.82e-12
+aux0_e4      s0: gap +0.0415 M_all 0.998 M_sep 0.864 gain|M1 +0.0416 gain|M0 +0.0000 share 1.000 rho_churn 0.166 t6 pair nat_only 23 frc_only 0 p=2.38e-07
+aux0_e4      s1: gap +0.0401 M_all 0.993 M_sep 0.808 gain|M1 +0.0404 gain|M0 +0.0000 share 1.000 rho_churn 0.108 t6 pair nat_only 17 frc_only 0 p=1.53e-05
+aux0_e4      s2: gap +0.0492 M_all 1.000 M_sep 0.895 gain|M1 +0.0492 gain|M0 None share 1.000 rho_churn 0.031 t6 pair nat_only 27 frc_only 0 p=1.49e-08
+aux10_e4     s0: gap +0.0520 M_all 1.000 M_sep 0.873 gain|M1 +0.0520 gain|M0 None share 1.000 rho_churn 0.002 t6 pair nat_only 30 frc_only 0 p=1.86e-09
+aux10_e4     s1: gap +0.0232 M_all 1.000 M_sep 0.854 gain|M1 +0.0232 gain|M0 None share 1.000 rho_churn 0.100 t6 pair nat_only 10 frc_only 0 p=0.00195
+aux10_e4     s2: gap +0.0720 M_all 1.000 M_sep 0.924 gain|M1 +0.0720 gain|M0 None share 1.000 rho_churn 0.057 t6 pair nat_only 37 frc_only 0 p=1.46e-11
+saved loop_routing_mediation.json

@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "script": "early_exit_more_c4_probe.py",
+  "started": "2026-12-23T07:06:15+08:00",
+  "argv": [
+   "early_exit_more_c4_probe.py",
+   "--mode",
+   "static-off",
+   "--B",
+   "128",
+   "--out",
+   "early_exit_more_c4_probe.json"
+  ],
+  "mode": "static-off",
+  "torch": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "env": {
+   "TRITON_CACHE_DIR": "C:\\triton_cache",
+   "TORCHINDUCTOR_CACHE_DIR": "C:\\triton_cache\\inductor",
+   "TORCHINDUCTOR_USE_STATIC_CUDA_LAUNCHER": "0"
+  },
+  "use_static_cuda_launcher": false,
+  "cudagraph_trees_config": true,
+  "finished": "2026-12-23T07:06:20+08:00"
+ },
+ "config": {
+  "mode": "static-off",
+  "B": 128,
+  "T": 64,
+  "threshold": 0.5,
+  "n_test": 2000,
+  "n_corr": 512,
+  "n_time": 1024,
+  "reps": 5,
+  "warmup": 3,
+  "dynamic": false,
+  "model": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+  "out": "early_exit_more_c4_probe.json"
+ },
+ "variants": {
+  "full": {
+   "kind": "full",
+   "B": 128,
+   "n_correctness": 512,
+   "compile": {
+    "ok": false,
+    "warnings": [],
+    "perf_hints": [],
+    "cudagraph_skips_delta": 0,
+    "cudagraph_skipped": false,
+    "cudagraph_used": false,
+    "error": "InductorError('AttributeError: \\'KernelMetadata\\' object has no attribute \\'cluster_dims\\'\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "traceback_tail": "dule = graph.compile_to_module()\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\graph.py\", line 2319, in compile_to_module\n    return self._compile_to_module()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\graph.py\", line 2329, in _compile_to_module\n    mod = self._compile_to_module_lines(wrapper_code)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\graph.py\", line 2397, in _compile_to_module_lines\n    mod = PyCodeCache.load_by_key_path(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\codecache.py\", line 3548, in load_by_key_path\n    mod = _reload_python_module(key, path, set_sys_modules=in_toplevel)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\compile_tasks.py\", line 33, in _reload_python_module\n    exec(code, mod.__dict__, mod.__dict__)\n  File \"C:\\triton_cache\\inductor\\p7\\cp7pgv6idyqgljnmec43f6cnzluc22srtkiicwwxjvl3hd2q5hrb.py\", line 71, in <module>\n    triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0 = async_compile.triton('triton_red_fused_add_arange_embedding_mean_mul_pow_rsqrt_unsqueeze_0', '''\n                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\async_compile.py\", line 500, in triton\n    kernel.precompile(\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 451, in precompile\n    self._make_launchers()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 614, in _make_launchers\n    launchers.append(result.make_launcher())\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1757, in make_launcher\n    (binary.metadata.num_ctas, *binary.metadata.cluster_dims)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch._inductor.exc.InductorError: AttributeError: 'KernelMetadata' object has no attribute 'cluster_dims'\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n\n",
+    "seconds": 3.006,
+    "dynamic": false
+   },
+   "status": "compile_failed"
+  },
+  "active": {
+   "kind": "active",
+   "B": 128,
+   "n_correctness": 512,
+   "compile": {
+    "ok": false,
+    "warnings": [],
+    "perf_hints": [],
+    "cudagraph_skips_delta": 0,
+    "cudagraph_skipped": false,
+    "cudagraph_used": false,
+    "error": "InductorError('AttributeError: \\'KernelMetadata\\' object has no attribute \\'cluster_dims\\'\\n\\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\\'re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\\n')",
+    "traceback_tail": "thon1123\\Lib\\site-packages\\torch\\_inductor\\compile_fx.py\", line 1505, in codegen_and_compile\n    compiled_module = graph.compile_to_module()\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\graph.py\", line 2319, in compile_to_module\n    return self._compile_to_module()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\graph.py\", line 2329, in _compile_to_module\n    mod = self._compile_to_module_lines(wrapper_code)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\graph.py\", line 2397, in _compile_to_module_lines\n    mod = PyCodeCache.load_by_key_path(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\codecache.py\", line 3548, in load_by_key_path\n    mod = _reload_python_module(key, path, set_sys_modules=in_toplevel)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\compile_tasks.py\", line 33, in _reload_python_module\n    exec(code, mod.__dict__, mod.__dict__)\n  File \"C:\\triton_cache\\inductor\\ff\\cffyubpz3c6xmhyobytot3tzkwgh6avkaigl3l6a2hyqgykho352.py\", line 59, in <module>\n    triton_per_fused_add_mean_mul_pow_rsqrt_0 = async_compile.triton('triton_per_fused_add_mean_mul_pow_rsqrt_0', '''\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\async_compile.py\", line 500, in triton\n    kernel.precompile(\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 451, in precompile\n    self._make_launchers()\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 614, in _make_launchers\n    launchers.append(result.make_launcher())\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python1123\\Lib\\site-packages\\torch\\_inductor\\runtime\\triton_heuristics.py\", line 1757, in make_launcher\n    (binary.metadata.num_ctas, *binary.metadata.cluster_dims)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch._inductor.exc.InductorError: AttributeError: 'KernelMetadata' object has no attribute 'cluster_dims'\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n\n",
+    "seconds": 0.6,
+    "dynamic": false
+   },
+   "status": "compile_failed"
+  }
+ },
+ "note": "timing here is single-variant quick probe; for timing evidence use early_exit_more_graph.py under exclusive GPU",
+ "model": {
+  "path": "E:\\file\\ai\\survive\\arch_test\\exit_scaled_s0.pt",
+  "seed": 0,
+  "d": 256,
+  "L": 10,
+  "n_heads": 8,
+  "d_ff": 1024,
+  "T": 64,
+  "n_params": 7937892
+ },
+ "status": "compile_failed"
+}

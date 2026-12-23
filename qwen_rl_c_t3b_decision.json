@@ -1,0 +1,11 @@
+{
+ "mine_n": 1074,
+ "mined_rows": 1074,
+ "extended_rows": 0,
+ "mixed": 12,
+ "all_wrong": 7,
+ "all_right": 1055,
+ "min_mixed_for_t3b": 20,
+ "t3b_run": false,
+ "present": []
+}

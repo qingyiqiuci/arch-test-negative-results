@@ -1,0 +1,4 @@
+[c4] mode=static-off static_launcher_env=0 use_static_cuda_launcher=False cudagraph_trees=True
+[c4] static-off full: compile ok=False 3.006s cudagraph_used=False skipped=False err=InductorError('AttributeError: \'KernelMetadata\' object has no attribute \'cluster_dims\'\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\'re reporting a b hints=[]
+[c4] static-off active: compile ok=False 0.6s cudagraph_used=False skipped=False err=InductorError('AttributeError: \'KernelMetadata\' object has no attribute \'cluster_dims\'\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you\'re reporting a b hints=[]
+[c4] mode=static-off status=compile_failed saved early_exit_more_c4_probe.json

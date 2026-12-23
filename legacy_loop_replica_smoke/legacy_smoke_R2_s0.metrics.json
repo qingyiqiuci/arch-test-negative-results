@@ -1,0 +1,269 @@
+{
+ "meta": {
+  "script": "legacy_loop_replica.py",
+  "generated": "2026-12-23 06:51:00",
+  "replica": true,
+  "original_weights_used": false,
+  "old_modules_read_only": [
+   "survive/lm_loop.py",
+   "survive/lm_data.py",
+   "survive/lm_train.py",
+   "survive/lm_model.py"
+  ],
+  "tag": "smoke_R2_s0_replica",
+  "run_label": "smoke",
+  "R": 2,
+  "seed": 0,
+  "smoke": true
+ },
+ "args": {
+  "R_list": "1,2,3,4,5,6",
+  "seeds": [
+   0
+  ],
+  "steps": 8,
+  "eval_every": 4,
+  "val_batches": 2,
+  "log_every": 2,
+  "lr": 0.003,
+  "wd": 0.1,
+  "warmup": 2,
+  "d_model": 64,
+  "n_head": 2,
+  "d_ff": 0,
+  "seq": 32,
+  "bs": 4,
+  "pre": 1,
+  "post": 1,
+  "window": 0,
+  "dropout": 0.0,
+  "run_label": "smoke",
+  "out_dir": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_smoke",
+  "device": "cpu",
+  "force": false,
+  "no_mem_gate": true,
+  "mem_cap_gb": 12.0,
+  "mem_margin_gb": 0.75,
+  "no_trace_check": false,
+  "smoke": true,
+  "mem_check_only": false,
+  "summarize_only": false,
+  "Rs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "cfg": {
+  "d_model": 64,
+  "n_layer": 4,
+  "n_head": 2,
+  "d_ff": 0,
+  "seq": 32,
+  "vocab": 50257,
+  "dropout": 0.0,
+  "tie_emb": true,
+  "rope_base": 10000.0,
+  "window": 0,
+  "mem": null,
+  "ffn_bottleneck": 0
+ },
+ "n_params": 3363968,
+ "eff_depth": 4,
+ "train": {
+  "steps": 8,
+  "tokens": 1024,
+  "wall_s": 0.3,
+  "final_train_loss": 10.08173,
+  "peak_mem_gb_allocated": null,
+  "peak_mem_gb_reserved": null,
+  "resumed_from_ckpt": false,
+  "orig_seed0_final_val_loss": 1.52864,
+  "orig_seed0_peak_gb": 7.59,
+  "orig_seed0_wall_s": 251.1
+ },
+ "mem_gate": null,
+ "evals": [
+  {
+   "val_loss": 10.41163,
+   "n_batches": 2,
+   "n_tokens": 256,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 10.51614,
+     "acc": 0.03125
+    },
+    {
+     "r": 2,
+     "ce": 10.45356,
+     "acc": 0.058594
+    }
+   ],
+   "final": {
+    "ce": 10.41163,
+    "acc": 0.054688
+   },
+   "best_round_by_ce": 2,
+   "best_round_by_acc": 2,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.926338
+    },
+    "lags_centered": {
+     "1": 0.935954
+    },
+    "round_norm_mean": {
+     "1": 0.3123740553855896,
+     "2": 0.5740311145782471
+    },
+    "delta_norm_mean": {
+     "2": 0.2989082485437393
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.926338
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.935954
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.83764
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.95689
+    },
+    "delta_lags": {},
+    "delta_lags_centered": {}
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 3,
+   "wall": 0.1
+  },
+  {
+   "val_loss": 9.96334,
+   "n_batches": 2,
+   "n_tokens": 256,
+   "rounds": [
+    {
+     "r": 1,
+     "ce": 10.01751,
+     "acc": 0.101562
+    },
+    {
+     "r": 2,
+     "ce": 9.99784,
+     "acc": 0.09375
+    }
+   ],
+   "final": {
+    "ce": 9.96334,
+    "acc": 0.089844
+   },
+   "best_round_by_ce": 2,
+   "best_round_by_acc": 1,
+   "hidden": {
+    "lags_raw": {
+     "1": 0.982275
+    },
+    "lags_centered": {
+     "1": 0.976449
+    },
+    "round_norm_mean": {
+     "1": 0.6473851203918457,
+     "2": 1.1825897693634033
+    },
+    "delta_norm_mean": {
+     "2": 0.5559424161911011
+    },
+    "cos_h1_raw": {
+     "1": 1.0,
+     "2": 0.982275
+    },
+    "cos_h1_centered": {
+     "1": 1.0,
+     "2": 0.976449
+    },
+    "round_norm_rel_to_r1": {
+     "1": 1.0,
+     "2": 1.82672
+    },
+    "delta_norm_rel_to_r1": {
+     "2": 0.85875
+    },
+    "delta_lags": {},
+    "delta_lags_centered": {}
+   },
+   "period_excess": {},
+   "routing": "N/A (L0 dense FFN; no MoE router)",
+   "step": 7,
+   "wall": 0.3
+  }
+ ],
+ "final_eval": {
+  "val_loss": 9.993,
+  "n_batches": 2,
+  "n_tokens": 256,
+  "rounds": [
+   {
+    "r": 1,
+    "ce": 10.05312,
+    "acc": 0.085938
+   },
+   {
+    "r": 2,
+    "ce": 10.02888,
+    "acc": 0.097656
+   }
+  ],
+  "final": {
+   "ce": 9.993,
+   "acc": 0.082031
+  },
+  "best_round_by_ce": 2,
+  "best_round_by_acc": 2,
+  "hidden": {
+   "lags_raw": {
+    "1": 0.983297
+   },
+   "lags_centered": {
+    "1": 0.963079
+   },
+   "round_norm_mean": {
+    "1": 0.6745750606060028,
+    "2": 1.2096394896507263
+   },
+   "delta_norm_mean": {
+    "2": 0.5563523769378662
+   },
+   "cos_h1_raw": {
+    "1": 1.0,
+    "2": 0.983297
+   },
+   "cos_h1_centered": {
+    "1": 1.0,
+    "2": 0.963079
+   },
+   "round_norm_rel_to_r1": {
+    "1": 1.0,
+    "2": 1.79319
+   },
+   "delta_norm_rel_to_r1": {
+    "2": 0.82474
+   },
+   "delta_lags": {},
+   "delta_lags_centered": {}
+  },
+  "period_excess": {},
+  "routing": "N/A (L0 dense FFN; no MoE router)",
+  "step": 7,
+  "wall": 0.3
+ },
+ "ckpt": "E:\\file\\ai\\survive\\arch_test\\legacy_loop_replica_smoke\\legacy_smoke_R2_s0.pt"
+}

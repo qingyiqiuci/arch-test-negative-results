@@ -1,0 +1,36 @@
+
+===== hard-long train seed 0: fresh cosine 8 steps; checkpoints [8] =====
+[hard-long s0] step 1/8 loss 3.6883 lr 1.50e-05 elapsed 0.1s max_alloc 0MiB
+[hard-long s0] step 2/8 loss 3.6572 lr 3.00e-05 elapsed 0.1s max_alloc 0MiB
+[hard-long s0] step 3/8 loss 3.6629 lr 4.50e-05 elapsed 0.2s max_alloc 0MiB
+[hard-long s0] step 4/8 loss 3.6276 lr 6.00e-05 elapsed 0.2s max_alloc 0MiB
+[hard-long s0] step 5/8 loss 3.6136 lr 7.50e-05 elapsed 0.3s max_alloc 0MiB
+[hard-long s0] step 6/8 loss 3.5889 lr 9.00e-05 elapsed 0.4s max_alloc 0MiB
+[hard-long s0] step 7/8 loss 3.5601 lr 1.05e-04 elapsed 0.4s max_alloc 0MiB
+[hard-long s0] step 8/8 loss 3.5334 lr 1.20e-04 elapsed 0.5s max_alloc 0MiB
+[hard-long s0] CHECK step 8: full 0.32045 easy 0.9196 hard 0.1159 -> converged=False | saved E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke2_ckpts\exit_seqlvl_hard_long_s0_step8.pt
+[hard-long-train s0] DONE selected_step=8 converged=False train_seconds=0.5s selected_ckpt=E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke2_ckpts\exit_seqlvl_hard_long_s0_step8.pt
+
+===== hard-long eval seed 0: E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke2_ckpts\exit_seqlvl_hard_long_s0_step8.pt =====
+[hard-long-eval s0] OOD 999: full 0.30682 hard 0.0854 seq 0.26818 loss +3.864pp avgL 9.000 exit [0, 0, 1, 0, 0, 0] ECE 0.03091/0.02864
+[hard-long-eval s0] full 0.32045 (easy 0.9196 hard 0.1159) converged=False | layer0 hard 0.0610 | seq tau 0.22508 acc 0.28864 loss +3.182pp avgL 9.125 exit [0, 0, 1, 0, 0, 0, 0, 0, 0, 7] | token acc 0.32045 hard 0.1159 avgL 9.993 loss +0.00pp | FLOPs seq/full 1.003 tok/full 1.044 | ECE 0.08988->0.04155 | online match 1.0000 diff 4.77e-07 | VERDICT: not_converged (full<.95 or hard<.90 at selected/final checkpoint; per prereg stop, no tuning; seq numbers exploratory only)
+   layer 0: all 0.0682 easy 0.0893 hard 0.0610
+   layer 1: all 0.1023 easy 0.1161 hard 0.0976
+   layer 2: all 0.1114 easy 0.1429 hard 0.1006
+   layer 3: all 0.0977 easy 0.1339 hard 0.0854
+   layer 4: all 0.0614 easy 0.0536 hard 0.0640
+   layer 5: all 0.1023 easy 0.0893 hard 0.1067
+   layer 6: all 0.0886 easy 0.0804 hard 0.0915
+   layer 7: all 0.1250 easy 0.1786 hard 0.1067
+   layer 8: all 0.1318 easy 0.1607 hard 0.1220
+   layer 9: all 0.3205 easy 0.9196 hard 0.1159
+
+===== hard-long train seed 0: fresh cosine 8 steps; checkpoints [8] =====
+[hard-long-train] resumed from step 4 (E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke2_ckpts\exit_seqlvl_hard_long_s0_resume.pt)
+[hard-long s0] step 5/8 loss 3.6136 lr 7.50e-05 elapsed 0.3s max_alloc 0MiB
+[hard-long s0] step 6/8 loss 3.5889 lr 9.00e-05 elapsed 0.3s max_alloc 0MiB
+[hard-long s0] step 7/8 loss 3.5601 lr 1.05e-04 elapsed 0.4s max_alloc 0MiB
+[hard-long s0] step 8/8 loss 3.5334 lr 1.20e-04 elapsed 0.4s max_alloc 0MiB
+[hard-long s0] CHECK step 8: full 0.32045 easy 0.9196 hard 0.1159 -> converged=False | saved E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke2_ckpts\exit_seqlvl_hard_long_s0_step8.pt
+[hard-long-train s0] DONE selected_step=8 converged=False train_seconds=0.5s selected_ckpt=E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke2_ckpts\exit_seqlvl_hard_long_s0_step8.pt
+[hard-long-bench s0] B1 eager_full=4.2255 eager_active_v2=11.5279 seqlvl=5.8244 | best_full_name=eager_full best_full_ms=4.225500000757165 best_seqlvl_name=seqlvl best_seqlvl_ms=5.824399999255547 seqlvl_speedup_vs_best_full=0.7254824533509465 best_token_name=eager_active_v2 best_token_ms=11.527850001584738 token_speedup_vs_best_full=0.3665471011659836 eager_speedup_full_over_seqlvl=0.7254824533509465

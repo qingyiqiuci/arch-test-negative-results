@@ -1,0 +1,197 @@
+[F1 full R6 s0] params 2915732 compile {'full_compiled': 8.627572536468506, 'full_batched_compiled': 1.345520257949829} errs {}
+   diff {'full_batched': 1.526e-05, 'full_compiled': 1.097e-05, 'full_batched_compiled': 1.812e-05, 'full_serial': 0.0}
+D:\python1123\Lib\site-packages\torch\_inductor\compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+D:\python1123\Lib\site-packages\triton\knobs.py:524: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+   B1: full_serial=5.3721 full_batched=3.6503 full_compiled=2.7569 full_batched_compiled=1.4503
+   B32: full_serial=0.1651 full_batched=0.1134 full_compiled=0.0782 full_batched_compiled=0.0436
+   B128: full_serial=0.0398 full_batched=0.0278 full_compiled=0.0194 full_batched_compiled=0.0134
+   B512: full_serial=0.0119 full_batched=0.0143 full_compiled=0.0090 full_batched_compiled=0.0106
+[F1 full R6 s1] params 2915732 compile {'full_compiled': 0.005500316619873047, 'full_batched_compiled': 0.0029981136322021484} errs {}
+   diff {'full_batched': 6.68e-06, 'full_compiled': 4.77e-06, 'full_batched_compiled': 6.68e-06, 'full_serial': 0.0}
+   B1: full_serial=5.3890 full_batched=3.6431 full_compiled=2.7711 full_batched_compiled=1.4507
+   B32: full_serial=0.1734 full_batched=0.1235 full_compiled=0.0787 full_batched_compiled=0.0437
+   B128: full_serial=0.0399 full_batched=0.0277 full_compiled=0.0193 full_batched_compiled=0.0133
+   B512: full_serial=0.0132 full_batched=0.0143 full_compiled=0.0090 full_batched_compiled=0.0107
+[F1 full R6 s2] params 2915732 compile {'full_compiled': 0.006499052047729492, 'full_batched_compiled': 0.003499269485473633} errs {}
+   diff {'full_batched': 5.72e-06, 'full_compiled': 3.81e-06, 'full_batched_compiled': 7.63e-06, 'full_serial': 0.0}
+   B1: full_serial=5.3735 full_batched=3.6374 full_compiled=2.8080 full_batched_compiled=1.4596
+   B32: full_serial=0.1650 full_batched=0.1130 full_compiled=0.0793 full_batched_compiled=0.0437
+   B128: full_serial=0.0402 full_batched=0.0277 full_compiled=0.0195 full_batched_compiled=0.0134
+   B512: full_serial=0.0119 full_batched=0.0142 full_compiled=0.0090 full_batched_compiled=0.0106
+[F1 full R8 s0] params 3709076 compile {'full_compiled': 1.8236987590789795, 'full_batched_compiled': 1.3305165767669678} errs {}
+   diff {'full_batched': 6.68e-06, 'full_compiled': 6.68e-06, 'full_batched_compiled': 9.06e-06, 'full_serial': 0.0}
+   B1: full_serial=6.7429 full_batched=4.4430 full_compiled=3.5110 full_batched_compiled=1.7367
+   B32: full_serial=0.2088 full_batched=0.1378 full_compiled=0.0984 full_batched_compiled=0.0517
+   B128: full_serial=0.0503 full_batched=0.0341 full_compiled=0.0239 full_batched_compiled=0.0168
+   B512: full_serial=0.0152 full_batched=0.0184 full_compiled=0.0116 full_batched_compiled=0.0136
+[F1 full R8 s1] params 3709076 compile {'full_compiled': 0.011500120162963867, 'full_batched_compiled': 0.005499362945556641} errs {}
+   diff {'full_batched': 5.72e-06, 'full_compiled': 5.72e-06, 'full_batched_compiled': 5.72e-06, 'full_serial': 0.0}
+   B1: full_serial=6.8504 full_batched=4.5109 full_compiled=3.4864 full_batched_compiled=1.7063
+   B32: full_serial=0.2081 full_batched=0.1378 full_compiled=0.0994 full_batched_compiled=0.0522
+   B128: full_serial=0.0502 full_batched=0.0341 full_compiled=0.0240 full_batched_compiled=0.0168
+   B512: full_serial=0.0166 full_batched=0.0182 full_compiled=0.0115 full_batched_compiled=0.0137
+[F1 full R8 s2] params 3709076 compile {'full_compiled': 0.007501363754272461, 'full_batched_compiled': 0.003500699996948242} errs {}
+   diff {'full_batched': 9.54e-06, 'full_compiled': 5.72e-06, 'full_batched_compiled': 6.68e-06, 'full_serial': 0.0}
+   B1: full_serial=6.7334 full_batched=4.4378 full_compiled=3.5256 full_batched_compiled=1.7127
+   B32: full_serial=0.2095 full_batched=0.1384 full_compiled=0.0992 full_batched_compiled=0.0519
+   B128: full_serial=0.0504 full_batched=0.0341 full_compiled=0.0244 full_batched_compiled=0.0168
+   B512: full_serial=0.0257 full_batched=0.0187 full_compiled=0.0116 full_batched_compiled=0.0138
+[F1 lora R6 s0] params 1771412 compile {'lora_compiled': 1.5995213985443115, 'lora_batched_compiled': 1.3885231018066406} errs {}
+   diff {'lora_batched': 9.54e-06, 'lora_compiled': 5.72e-06, 'lora_batched_compiled': 6.68e-06, 'lora_serial': 0.0}
+   B1: lora_serial=9.5112 lora_batched=4.8662 lora_compiled=5.8605 lora_batched_compiled=2.1513
+   B32: lora_serial=0.2865 lora_batched=0.1421 lora_compiled=0.1500 lora_batched_compiled=0.0632
+   B128: lora_serial=0.0679 lora_batched=0.0351 lora_compiled=0.0338 lora_batched_compiled=0.0168
+   B512: lora_serial=0.0178 lora_batched=0.0176 lora_compiled=0.0131 lora_batched_compiled=0.0135
+[F1 lora R6 s1] params 1771412 compile {'lora_compiled': 0.007500410079956055, 'lora_batched_compiled': 0.003999948501586914} errs {}
+   diff {'lora_batched': 6.68e-06, 'lora_compiled': 6.2e-06, 'lora_batched_compiled': 8.58e-06, 'lora_serial': 0.0}
+   B1: lora_serial=9.2401 lora_batched=4.7889 lora_compiled=5.1067 lora_batched_compiled=2.1239
+   B32: lora_serial=0.2903 lora_batched=0.1457 lora_compiled=0.1498 lora_batched_compiled=0.0635
+   B128: lora_serial=0.0677 lora_batched=0.0350 lora_compiled=0.0338 lora_batched_compiled=0.0167
+   B512: lora_serial=0.0178 lora_batched=0.0176 lora_compiled=0.0131 lora_batched_compiled=0.0135
+[F1 lora R6 s2] params 1771412 compile {'lora_compiled': 0.009000301361083984, 'lora_batched_compiled': 0.0039997100830078125} errs {}
+   diff {'lora_batched': 1.144e-05, 'lora_compiled': 1.144e-05, 'lora_batched_compiled': 7.63e-06, 'lora_serial': 0.0}
+   B1: lora_serial=9.2778 lora_batched=4.6050 lora_compiled=5.1078 lora_batched_compiled=2.1329
+   B32: lora_serial=0.2979 lora_batched=0.1415 lora_compiled=0.1505 lora_batched_compiled=0.0636
+   B128: lora_serial=0.1440 lora_batched=0.0636 lora_compiled=0.0783 lora_batched_compiled=0.0358
+   B512: lora_serial=0.0359 lora_batched=0.0183 lora_compiled=0.0164 lora_batched_compiled=0.0135
+[F1 lora R8 s0] params 2183316 compile {'lora_compiled': 1.9805591106414795, 'lora_batched_compiled': 2.110046148300171} errs {}
+   diff {'lora_batched': 7.63e-06, 'lora_compiled': 5.72e-06, 'lora_batched_compiled': 7.63e-06, 'lora_serial': 0.0}
+   B1: lora_serial=12.0358 lora_batched=5.8911 lora_compiled=7.1827 lora_batched_compiled=2.6117
+   B32: lora_serial=0.3766 lora_batched=0.2103 lora_compiled=0.2133 lora_batched_compiled=0.0785
+   B128: lora_serial=0.0881 lora_batched=0.0437 lora_compiled=0.0484 lora_batched_compiled=0.0214
+   B512: lora_serial=0.0229 lora_batched=0.0227 lora_compiled=0.0168 lora_batched_compiled=0.0174
+[F1 lora R8 s1] params 2183316 compile {'lora_compiled': 0.01900196075439453, 'lora_batched_compiled': 0.008498668670654297} errs {}
+   diff {'lora_batched': 9.54e-06, 'lora_compiled': 5.72e-06, 'lora_batched_compiled': 9.54e-06, 'lora_serial': 0.0}
+   B1: lora_serial=16.6850 lora_batched=6.0318 lora_compiled=8.8564 lora_batched_compiled=2.6457
+   B32: lora_serial=0.3764 lora_batched=0.1790 lora_compiled=0.2147 lora_batched_compiled=0.0781
+   B128: lora_serial=0.1270 lora_batched=0.0606 lora_compiled=0.0671 lora_batched_compiled=0.0267
+   B512: lora_serial=0.0382 lora_batched=0.0227 lora_compiled=0.0169 lora_batched_compiled=0.0174
+[F1 lora R8 s2] params 2183316 compile {'lora_compiled': 0.011005878448486328, 'lora_batched_compiled': 0.0055005550384521484} errs {}
+   diff {'lora_batched': 8.58e-06, 'lora_compiled': 5.72e-06, 'lora_batched_compiled': 9.54e-06, 'lora_serial': 0.0}
+   B1: lora_serial=16.3442 lora_batched=6.1259 lora_compiled=8.4481 lora_batched_compiled=3.5196
+   B32: lora_serial=0.3777 lora_batched=0.1772 lora_compiled=0.2134 lora_batched_compiled=0.0781
+   B128: lora_serial=0.0892 lora_batched=0.0439 lora_compiled=0.0485 lora_batched_compiled=0.0214
+   B512: lora_serial=0.0298 lora_batched=0.0227 lora_compiled=0.0170 lora_batched_compiled=0.0174
+saved fork_more_f1.json
+{
+ "R6": {
+  "per_B": {
+   "B1": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 1.4535552082482657,
+    "lora_batched_ms": 4.753380208361098,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 2.13602187500328,
+    "full_serial_ms": 5.378213541689547,
+    "ratio_lora_batched_over_best_full": 3.270175209987088,
+    "ratio_best_full_over_lora_batched": 0.3057940127935678,
+    "speedup_best_full_vs_full_serial": 3.7000407766905776,
+    "speedup_lora_batched_vs_full_serial": 1.131450316604041,
+    "label": "reversal_full_faster"
+   },
+   "B32": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 0.04364181315115919,
+    "lora_batched_ms": 0.14310480143109316,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.06342250976606086,
+    "full_serial_ms": 0.1678077799465901,
+    "ratio_lora_batched_over_best_full": 3.2790755263863756,
+    "ratio_best_full_over_lora_batched": 0.30496400340678503,
+    "speedup_best_full_vs_full_serial": 3.8451147610518763,
+    "speedup_lora_batched_vs_full_serial": 1.1726215910889037,
+    "label": "reversal_full_faster"
+   },
+   "B128": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 0.013358821613943897,
+    "lora_batched_ms": 0.04456775716121797,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.02312166341174778,
+    "full_serial_ms": 0.03996074218785376,
+    "ratio_lora_batched_over_best_full": 3.33620422887437,
+    "ratio_best_full_over_lora_batched": 0.2997418417449217,
+    "speedup_best_full_vs_full_serial": 2.991337360635377,
+    "speedup_lora_batched_vs_full_serial": 0.8966289697572408,
+    "label": "reversal_full_faster"
+   },
+   "B512": {
+    "best_full": "full_compiled",
+    "best_full_ms": 0.009008186848310137,
+    "lora_batched_ms": 0.01782626953191387,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.013493196612775668,
+    "full_serial_ms": 0.012334586588262178,
+    "ratio_lora_batched_over_best_full": 1.9788965118166852,
+    "ratio_best_full_over_lora_batched": 0.5053321353737547,
+    "speedup_best_full_vs_full_serial": 1.3692640701137373,
+    "speedup_lora_batched_vs_full_serial": 0.6919331364411334,
+    "label": "reversal_full_faster"
+   }
+  },
+  "overall_B1_32_128": "reversal_full_faster",
+  "n_LoRA_advantage": 0,
+  "n_reversal": 3
+ },
+ "R8": {
+  "per_B": {
+   "B1": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 1.7185708332666156,
+    "lora_batched_ms": 6.01625416660075,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 2.925669791541926,
+    "full_serial_ms": 6.7755427083587465,
+    "ratio_lora_batched_over_best_full": 3.5007309853881363,
+    "ratio_best_full_over_lora_batched": 0.2856546258978329,
+    "speedup_best_full_vs_full_serial": 3.942544920001911,
+    "speedup_lora_batched_vs_full_serial": 1.1262061942085473,
+    "label": "reversal_full_faster"
+   },
+   "B32": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 0.05194526367210036,
+    "lora_batched_ms": 0.18883102213488692,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.07825366210785963,
+    "full_serial_ms": 0.20881582031151424,
+    "ratio_lora_batched_over_best_full": 3.6351922925421105,
+    "ratio_best_full_over_lora_batched": 0.2750886114199737,
+    "speedup_best_full_vs_full_serial": 4.01992030745372,
+    "speedup_lora_batched_vs_full_serial": 1.1058342953963975,
+    "label": "reversal_full_faster"
+   },
+   "B128": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 0.01678989257788051,
+    "lora_batched_ms": 0.04938782551988652,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.023129443359692914,
+    "full_serial_ms": 0.050322949218658174,
+    "ratio_lora_batched_over_best_full": 2.941521233134717,
+    "ratio_best_full_over_lora_batched": 0.3399601501208003,
+    "speedup_best_full_vs_full_serial": 2.9972168663517884,
+    "speedup_lora_batched_vs_full_serial": 1.0189342958295484,
+    "label": "reversal_full_faster"
+   },
+   "B512": {
+    "best_full": "full_compiled",
+    "best_full_ms": 0.011575797525864573,
+    "lora_batched_ms": 0.02269051106651432,
+    "lora_best": "lora_compiled",
+    "lora_best_ms": 0.016902636718422553,
+    "full_serial_ms": 0.019154313151877506,
+    "ratio_lora_batched_over_best_full": 1.9601682748696496,
+    "ratio_best_full_over_lora_batched": 0.5101602820637935,
+    "speedup_best_full_vs_full_serial": 1.6546862632211519,
+    "speedup_lora_batched_vs_full_serial": 0.8441552107719874,
+    "label": "reversal_full_faster"
+   }
+  },
+  "overall_B1_32_128": "reversal_full_faster",
+  "n_LoRA_advantage": 0,
+  "n_reversal": 3
+ }
+}

@@ -1,0 +1,31 @@
+train rows 1074; train_raw 1089; test 520
+leakage guard: train_q 1074 test_q 520 overlap 0; raw_train��test 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 64438.87it/s]
+LoRA tensors 336, params 17596416; device=cuda
+loaded mined pool from arch_test/weak_rl25_mine.json: mixed 20
+train_pool=20 mixed prompts; bs_eff=4; steps=20; kl_beta=0.0; clip_eps=0.2; ppo_epochs=2; ppo_minibatch=12; lr=1e-05
+[rl] step 1/20 trainR 0.333 mixed 0.50 loss -0.0066 kl1 0.00000 kl3 0.00000 clip 0.0429/0.0330 grad 1.393 61.6s
+[rl] step 2/20 trainR 0.208 mixed 0.75 loss -0.0039 kl1 0.00000 kl3 0.00000 clip 0.0251/0.0181 grad 1.109 64.9s
+[rl] step 3/20 trainR 0.458 mixed 1.00 loss -0.0052 kl1 0.00000 kl3 0.00000 clip 0.0237/0.0216 grad 1.155 61.5s
+[rl] step 4/20 trainR 0.417 mixed 0.50 loss -0.0021 kl1 0.00000 kl3 0.00000 clip 0.0243/0.0173 grad 2.385 48.4s
+[rl] step 5/20 trainR 0.333 mixed 0.25 loss -0.0010 kl1 0.00000 kl3 0.00000 clip 0.0142/0.0041 grad 0.604 48.2s
+[rl] step 6/20 trainR 0.875 mixed 0.50 loss -0.0040 kl1 0.00000 kl3 0.00000 clip 0.0171/0.0103 grad 1.503 51.5s
+[rl] step 7/20 trainR 0.917 mixed 0.25 loss -0.0022 kl1 0.00000 kl3 0.00000 clip 0.0097/0.0071 grad 1.028 50.7s
+[rl] step 8/20 trainR 1.000 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0019/0.0000 grad 0.000 49.2s
+[rl] step 9/20 trainR 0.750 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0039/0.0000 grad 0.000 49.0s
+[rl] step 10/20 trainR 0.833 mixed 0.50 loss -0.0017 kl1 0.00000 kl3 0.00000 clip 0.0120/0.0078 grad 1.410 40.6s
+[rl] step 11/20 trainR 0.750 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0060/0.0000 grad 0.000 34.4s
+[rl] step 12/20 trainR 1.000 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0110/0.0000 grad 0.000 34.5s
+[rl] step 13/20 trainR 0.750 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0000/0.0000 grad 0.000 28.2s
+[rl] step 14/20 trainR 0.750 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0031/0.0000 grad 0.000 27.3s
+[rl] step 15/20 trainR 1.000 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0009/0.0000 grad 0.000 78.6s
+[rl] step 16/20 trainR 0.917 mixed 0.25 loss -0.0010 kl1 0.00000 kl3 0.00000 clip 0.0022/0.0022 grad 0.355 38.6s
+[rl] step 17/20 trainR 0.500 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0034/0.0000 grad 0.000 42.3s
+[rl] step 18/20 trainR 1.000 mixed 0.00 loss 0.0000 kl1 0.00000 kl3 0.00000 clip 0.0044/0.0000 grad 0.000 38.2s
+[rl] step 19/20 trainR 0.958 mixed 0.25 loss -0.0007 kl1 0.00000 kl3 0.00000 clip 0.0076/0.0014 grad 1.134 35.8s
+[rl] step 20/20 trainR 0.708 mixed 0.25 loss -0.0024 kl1 0.00000 kl3 0.00000 clip 0.0039/0.0030 grad 0.936 42.1s
+  saved adapter step 20: E:\file\ai\survive\arch_test\weak_rl25_s0.pt
+saved E:\file\ai\survive\arch_test\weak_rl25_s0.json; train 925.7s; total 927.0s

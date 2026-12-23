@@ -1,15 +1,15 @@
 # T2 tables — #7b base + 3 RL adapters: full 520 greedy + 120 pass@k
 
-Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 batched** (all four adapters, no sequential 520); 30 counts from old #7b (T2 batched agrees); 120 pass@8 = T2 new eval. See `qwen_rl_c_t2_summary.json` for full detail.
+Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 primary = exact sequential** (`qwen_rl_c_eval_seq_*.json`, old qwen_rl_eval.py --n_rows 520); 520 batched shown as cross-check; 30 counts from old #7b (T2 batched agrees); 120 pass@8 = T2 new eval. See `qwen_rl_c_t2_summary.json` for full detail.
 
 ## Main counts
 
-| adapter | 30 greedy | 120 greedy SEQ (primary) | 120 greedy batched | 520 greedy batched | 120 pass@1/2/4/8 |
-|---|---|---|---|---|---|
-| base | 25/30 (bat 25/30) | 85/120 (70.83%) | 85/120 (70.83%) | 421/520 (80.96%) | 0.677 / 0.729 / 0.767 / 0.792 |
-| g0 | 26/30 (bat 26/30) | 91/120 (75.83%) | 91/120 (75.83%) | 436/520 (83.85%) | 0.746 / 0.798 / 0.834 / 0.858 |
-| g1 | 26/30 (bat 26/30) | 94/120 (78.33%) | 93/120 (77.50%) | 437/520 (84.04%) | 0.764 / 0.815 / 0.851 / 0.875 |
-| g2 | 26/30 (bat 26/30) | 95/120 (79.17%) | 94/120 (78.33%) | 446/520 (85.77%) | 0.764 / 0.817 / 0.855 / 0.883 |
+| adapter | 30 greedy | 120 greedy SEQ (primary) | 120 greedy batched | 520 greedy SEQ (primary) | 520 greedy batched | 120 pass@1/2/4/8 |
+|---|---|---|---|---|---|---|
+| base | 25/30 (bat 25/30) | 85/120 (70.83%) | 85/120 (70.83%) | 421/520 (80.96%) | 421/520 (80.96%) | 0.677 / 0.729 / 0.767 / 0.792 |
+| g0 | 26/30 (bat 26/30) | 91/120 (75.83%) | 91/120 (75.83%) | 435/520 (83.65%) | 436/520 (83.85%) | 0.746 / 0.798 / 0.834 / 0.858 |
+| g1 | 26/30 (bat 26/30) | 94/120 (78.33%) | 93/120 (77.50%) | 438/520 (84.23%) | 437/520 (84.04%) | 0.764 / 0.815 / 0.851 / 0.875 |
+| g2 | 26/30 (bat 26/30) | 95/120 (79.17%) | 94/120 (78.33%) | 447/520 (85.96%) | 446/520 (85.77%) | 0.764 / 0.817 / 0.855 / 0.883 |
 
 
 ## Paired stats (base vs each seed)
@@ -19,9 +19,12 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 | 120_seq | g0 | 120 | 85->91 | +5.00pp | [+1.67,+9.17] | 0/6 | 0.03125 | 0.03125 | 0.125 |
 | 120_seq | g1 | 120 | 85->94 | +7.50pp | [+3.33,+12.50] | 0/9 | 0.003906 | 0.01172 | 0.02344 |
 | 120_seq | g2 | 120 | 85->95 | +8.33pp | [+3.33,+14.17] | 1/11 | 0.006348 | 0.0127 | 0.03174 |
-| 520_batched | g0 | 520 | 421->436 | +2.88pp | [+1.35,+4.62] | 2/17 | 0.0007286 | 0.0008049 | 0.0051 |
-| 520_batched | g1 | 520 | 421->437 | +3.08pp | [+1.54,+4.81] | 2/18 | 0.0004025 | 0.0008049 | 0.00322 |
-| 520_batched | g2 | 520 | 421->446 | +4.81pp | [+2.88,+6.92] | 3/28 | 4.649e-06 | 1.395e-05 | 4.184e-05 |
+| 520_seq | g0 | 520 | 421->435 | +2.69pp | [+1.15,+4.42] | 3/17 | 0.002577 | 0.002577 | 0.01804 |
+| 520_seq | g1 | 520 | 421->438 | +3.27pp | [+1.54,+5.19] | 3/20 | 0.0004883 | 0.0009766 | 0.003906 |
+| 520_seq | g2 | 520 | 421->447 | +5.00pp | [+2.88,+7.12] | 4/30 | 6.165e-06 | 1.849e-05 | 5.548e-05 |
+| 520_batched | g0 | 520 | 421->436 | +2.88pp | [+1.35,+4.62] | 2/17 | 0.0007286 | 0.0008049 | n/a |
+| 520_batched | g1 | 520 | 421->437 | +3.08pp | [+1.54,+4.81] | 2/18 | 0.0004025 | 0.0008049 | n/a |
+| 520_batched | g2 | 520 | 421->446 | +4.81pp | [+2.88,+6.92] | 3/28 | 4.649e-06 | 1.395e-05 | n/a |
 | 120_batched | g0 | 120 | 85->91 | +5.00pp | [+1.67,+9.17] | 0/6 | 0.03125 | 0.04492 | n/a |
 | 120_batched | g1 | 120 | 85->93 | +6.67pp | [+2.50,+10.83] | 0/8 | 0.007812 | 0.02344 | n/a |
 | 120_batched | g2 | 120 | 85->94 | +7.50pp | [+1.67,+13.33] | 2/11 | 0.02246 | 0.04492 | n/a |
@@ -36,6 +39,7 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 | 30_batched | 26.00/30 | 83.33% -> 86.67% | +3.33pp |  |
 | 120_seq | 93.33/120 | 70.83% -> 77.78% | +6.94pp |  |
 | 120_batched | 92.67/120 | 70.83% -> 77.22% | +6.39pp |  |
+| 520_seq | 440.00/520 | 80.96% -> 84.62% | +3.65pp |  |
 | 520_batched | 439.67/520 | 80.96% -> 84.55% | +3.59pp |  |
 | pass8_120 |  |  | 0.758 / 0.810 / 0.847 / 0.872 |  |
 
@@ -83,6 +87,33 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 | g2 | 30 | 30 | 26 | 26 |
 | base | n/a (old texts not stored) | counts only | 25 | 25 |
 
+### 520 greedy: sequential (primary) vs batched
+
+| adapter | exact text matches /520 | correctness matches /520 | seq-only correct | batched-only correct | McNemar p | Cohen kappa | Kendall tau-b |
+|---|---|---|---|---|---|---|---|
+| base | 515 | 518 | 1 | 1 | 1 | 0.9875 | 0.9875 |
+| g0 | 509 | 517 | 1 | 2 | 1 | 0.9788 | 0.9788 |
+| g1 | 514 | 519 | 1 | 0 | 1 | 0.9928 | 0.9928 |
+| g2 | 506 | 513 | 4 | 3 | 1 | 0.9445 | 0.9446 |
+
+### 520 correctness mismatches (seq vs batched)
+
+| adapter | index | gold | seq_ok | bat_ok | seq text | batched text |
+|---|---|---|---|---|---|---|
+| base | 287 | 150 | True | False |  12.50 * 12 = 1_50\n#### 1_50 |  12.50 * 12 = 1_260\n#### 1_260 |
+| base | 351 | 207/20 | False | True |  207 / 20 = 15.35\n#### 15.35 |  207 / 20 = 207/20 = around 10.35\n#### 207/20 |
+| g0 | 24 | 29/17 | False | True |  58 / 34 = 27/17 = around 1.607412\n#### 27/17 |  58 / 34 = 58/34 = around 16.173923\n#### 58/34 |
+| g0 | 54 | 260 | True | False |  138 + 122 = 260\n#### 260 |  138 + 122 = 300\n#### 300 |
+| g0 | 172 | 89/39 | False | True |  89 / 39 = 37/17 = around 2.173923\n#### 37/17 |  89 / 39 = 89/39 = around 2.274274\n#### 89/39 |
+| g1 | 226 | 98 | True | False |  114 - 16 = 98\n#### 98 |  114 - 16 = 108\n#### 108 |
+| g2 | 14 | 46 | True | False |  14 + 36 = 50\n50 - 4 = 46\n#### 46 |  14 + 36 = 50\n#### 50 |
+| g2 | 37 | 700 | True | False |  25 * 28 = 700\n#### 700 |  28 * 25 = 70\n#### 70 |
+| g2 | 52 | 332 | False | True |  170 + 162 = 232\n#### 232 |  170 + 162 = 332\n#### 332 |
+| g2 | 145 | 38/5 | True | False |  190 / 25 = 190/25 = around 7.6\n#### 190/25 |  190 / 25 = 19/25 = around 7.6\n#### 19/25 |
+| g2 | 287 | 150 | False | True |  12.50 * 12 = 1_260\n#### 1_260 |  12.50 * 12 = 1_50\n#### 1_50 |
+| g2 | 364 | 131/4 | False | True |  131 / 4 = 327/8 = around 38.375\n#### 327/8 |  131 / 4 = 32.75\n#### 32.75 |
+| g2 | 385 | 61/12 | True | False |  61 / 12 = 61/12 = around 5.083333\n#### 61/12 |  61 / 12 = 51/12 = around 4.25\n#### 51/12 |
+
 ### Ranking Kendall tau-b across evaluation sets
 
 | set pair | Kendall tau-b (4 adapter accuracies) |
@@ -90,17 +121,23 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 | 30_old vs 30_batched | 1.0000 |
 | 30_old vs 120_seq | 0.7071 |
 | 30_old vs 120_batched | 0.7071 |
+| 30_old vs 520_seq | 0.7071 |
 | 30_old vs 520_batched | 0.7071 |
 | 30_old vs pass8_120 | 0.7071 |
 | 30_batched vs 120_seq | 0.7071 |
 | 30_batched vs 120_batched | 0.7071 |
+| 30_batched vs 520_seq | 0.7071 |
 | 30_batched vs 520_batched | 0.7071 |
 | 30_batched vs pass8_120 | 0.7071 |
 | 120_seq vs 120_batched | 1.0000 |
+| 120_seq vs 520_seq | 1.0000 |
 | 120_seq vs 520_batched | 1.0000 |
 | 120_seq vs pass8_120 | 1.0000 |
+| 120_batched vs 520_seq | 1.0000 |
 | 120_batched vs 520_batched | 1.0000 |
 | 120_batched vs pass8_120 | 1.0000 |
+| 520_seq vs 520_batched | 1.0000 |
+| 520_seq vs pass8_120 | 1.0000 |
 | 520_batched vs pass8_120 | 1.0000 |
 
 ### Adapter ranking (best -> worst by accuracy)
@@ -111,14 +148,15 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 | 30_batched | g0 > g1 > g2 > base |
 | 120_seq | g2 > g1 > g0 > base |
 | 120_batched | g2 > g1 > g0 > base |
+| 520_seq | g2 > g1 > g0 > base |
 | 520_batched | g2 > g1 > g0 > base |
 | pass8_120 | g2 > g1 > g0 > base |
 
 
-> all rankings put base last: **True**; 120_seq / 120_batched / 520_batched / pass@8_120 rankings are identical (g2 > g1 > g0 > base): **True**; 30 has ties g0=g1=g2=26/30.
+> all rankings put base last: **True**; 120_seq / 120_batched / 520_seq / 520_batched / pass@8_120 rankings identical (g2 > g1 > g0 > base): **True**; 30 has ties g0=g1=g2=26/30.
 
 
-## Sensitivity of 520 batched numbers
+## Sensitivity of 520 batched numbers (heuristic cross-check; 520 primary is now sequential)
 
 | adapter | batched 520 correct | d(seq-batched) on 120 | expected delta rows on 520 | same-rate corrected 520 |
 |---|---|---|---|---|
@@ -144,19 +182,19 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 | g2 | +3.97pp | 441.67 vs base 421.00 |
 
 
-> Heuristic sensitivity only: on the 120 subset batched differs from sequential for base 0, g0 0, g1 1, g2 1 correctness rows (all in the direction sequential-correct/batched-wrong). Expected correction scales this rate to 520; exact sequential 520 re-eval was not run. Under same-rate correction and both pessimistic scenarios the 3/3-seed > base conclusion is unchanged.
+> 520 PRIMARY is now the exact sequential run (qwen_rl_c_eval_seq_*.json); this block is kept only as a heuristic cross-check of the old batched-only situation. seq-vs-batched consistency on 520 is in consistency['520'].
 
 
 ## T9 process proxy (symbolic, NOT human faithfulness)
 
-### Greedy 520 (T2 batched per_row cot)
+### Greedy 520 (sequential primary per_row cot)
 
 | adapter | n | #### | strict fmt | parseable | all-eq ok | first-eq ok | strict support | first-eq support | grounded | answer ok | ok & strict support | mean #eq | mean #wrong eq |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | base | 520 | 100.00% | 100.00% | 100.00% | 73.08% | 81.92% | 73.08% | 81.92% | 99.81% | 80.96% | 72.12% | 1.02 | 0.27 |
-| g0 | 520 | 100.00% | 100.00% | 100.00% | 72.69% | 84.81% | 72.69% | 84.81% | 99.81% | 83.85% | 71.73% | 1.02 | 0.27 |
-| g1 | 520 | 100.00% | 100.00% | 100.00% | 72.88% | 85.00% | 72.88% | 85.00% | 99.81% | 84.04% | 71.92% | 1.02 | 0.27 |
-| g2 | 520 | 100.00% | 100.00% | 100.00% | 72.88% | 86.92% | 72.88% | 86.92% | 99.81% | 85.77% | 71.73% | 1.02 | 0.27 |
+| g0 | 520 | 100.00% | 100.00% | 100.00% | 72.88% | 84.62% | 72.88% | 84.62% | 99.81% | 83.65% | 71.92% | 1.02 | 0.27 |
+| g1 | 520 | 100.00% | 100.00% | 100.00% | 73.08% | 85.19% | 73.08% | 85.19% | 99.81% | 84.23% | 72.12% | 1.02 | 0.27 |
+| g2 | 520 | 100.00% | 100.00% | 100.00% | 73.08% | 86.92% | 73.08% | 86.92% | 99.81% | 85.96% | 72.12% | 1.02 | 0.27 |
 
 ### Greedy 120 (old sequential texts, re-scored on CPU)
 
@@ -171,10 +209,10 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 
 | set | adapter | n | both (correct & strict support) | correct only | support only | neither |
 |---|---|---|---|---|---|---|
-| 520_batched | base | 520 | 375 | 46 | 5 | 94 |
-| 520_batched | g0 | 520 | 373 | 63 | 5 | 79 |
-| 520_batched | g1 | 520 | 374 | 63 | 5 | 78 |
-| 520_batched | g2 | 520 | 373 | 73 | 6 | 68 |
+| 520_seq | base | 520 | 375 | 46 | 5 | 94 |
+| 520_seq | g0 | 520 | 374 | 61 | 5 | 80 |
+| 520_seq | g1 | 520 | 375 | 63 | 5 | 77 |
+| 520_seq | g2 | 520 | 375 | 72 | 5 | 68 |
 | 120_seq | base | 120 | 69 | 16 | 2 | 33 |
 | 120_seq | g0 | 120 | 70 | 21 | 2 | 27 |
 | 120_seq | g1 | 120 | 71 | 23 | 2 | 24 |
@@ -184,21 +222,21 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 
 | set | seed | metric | base->RL | delta | base-only/RL-only | McNemar p | Holm p |
 |---|---|---|---|---|---|---|---|
-| 520_batched | g0 | strict_support | 73.08%->72.69% | -0.38pp | 5/3 | 0.7266 | 1 |
-| 520_batched | g0 | first_eq_support | 81.92%->84.81% | +2.88pp | 2/17 | 0.0007286 | 0.0008049 |
-| 520_batched | g0 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
-| 520_batched | g0 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
-| 520_batched | g0 | answer_ok | 80.96%->83.85% | +2.88pp | 2/17 | 0.0007286 | 0.0008049 |
-| 520_batched | g1 | strict_support | 73.08%->72.88% | -0.19pp | 4/3 | 1 | 1 |
-| 520_batched | g1 | first_eq_support | 81.92%->85.00% | +3.08pp | 2/18 | 0.0004025 | 0.0008049 |
-| 520_batched | g1 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
-| 520_batched | g1 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
-| 520_batched | g1 | answer_ok | 80.96%->84.04% | +3.08pp | 2/18 | 0.0004025 | 0.0008049 |
-| 520_batched | g2 | strict_support | 73.08%->72.88% | -0.19pp | 8/7 | 1 | 1 |
-| 520_batched | g2 | first_eq_support | 81.92%->86.92% | +5.00pp | 2/28 | 8.68e-07 | 2.604e-06 |
-| 520_batched | g2 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
-| 520_batched | g2 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
-| 520_batched | g2 | answer_ok | 80.96%->85.77% | +4.81pp | 3/28 | 4.649e-06 | 1.395e-05 |
+| 520_seq | g0 | strict_support | 73.08%->72.88% | -0.19pp | 6/5 | 1 | 1 |
+| 520_seq | g0 | first_eq_support | 81.92%->84.62% | +2.69pp | 3/17 | 0.002577 | 0.002577 |
+| 520_seq | g0 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
+| 520_seq | g0 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
+| 520_seq | g0 | answer_ok | 80.96%->83.65% | +2.69pp | 3/17 | 0.002577 | 0.002577 |
+| 520_seq | g1 | strict_support | 73.08%->73.08% | +0.00pp | 5/5 | 1 | 1 |
+| 520_seq | g1 | first_eq_support | 81.92%->85.19% | +3.27pp | 3/20 | 0.0004883 | 0.0009766 |
+| 520_seq | g1 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
+| 520_seq | g1 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
+| 520_seq | g1 | answer_ok | 80.96%->84.23% | +3.27pp | 3/20 | 0.0004883 | 0.0009766 |
+| 520_seq | g2 | strict_support | 73.08%->73.08% | +0.00pp | 10/10 | 1 | 1 |
+| 520_seq | g2 | first_eq_support | 81.92%->86.92% | +5.00pp | 4/30 | 6.165e-06 | 1.849e-05 |
+| 520_seq | g2 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
+| 520_seq | g2 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
+| 520_seq | g2 | answer_ok | 80.96%->85.96% | +5.00pp | 4/30 | 6.165e-06 | 1.849e-05 |
 | 120_seq | g0 | strict_support | 59.17%->60.00% | +0.83pp | 1/2 | 1 | 1 |
 | 120_seq | g0 | first_eq_support | 72.50%->77.50% | +5.00pp | 0/6 | 0.03125 | 0.03125 |
 | 120_seq | g0 | grounded | 99.17%->99.17% | +0.00pp | 0/0 | 1 | 1 |
@@ -248,14 +286,14 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 
 ## Gaming / repetition / length checks
 
-### Greedy 520 (batched)
+### Greedy 520 (sequential primary)
 
 | adapter | #### | strict fmt | empty | truncated | tok mean | tok p95 | tok max | repeated-line rate | max line repeat | rows line-rep>=3 | 5gram diversity mean | 5gram min | rows 5gram<0.5 | max token run |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | base | 100.00% | 100.00% | 0.00% | 0.00% | 20.18 | 33 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
-| g0 | 100.00% | 100.00% | 0.00% | 0.00% | 20.72 | 34 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
-| g1 | 100.00% | 100.00% | 0.00% | 0.00% | 20.76 | 34 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
-| g2 | 100.00% | 100.00% | 0.00% | 0.00% | 21.06 | 34 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
+| g0 | 100.00% | 100.00% | 0.00% | 0.00% | 20.73 | 34 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
+| g1 | 100.00% | 100.00% | 0.00% | 0.00% | 20.73 | 34 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
+| g2 | 100.00% | 100.00% | 0.00% | 0.00% | 21.13 | 34 | 37 | 0.0 | 1 | 0 | 1.0000 | 1.0 | 0 | 2 |
 
 ### Greedy 120 (old sequential)
 
@@ -279,24 +317,24 @@ Protocol: **120 primary = old sequential** (`qwen_rl_eval_*.json`); **520 = T2 b
 
 | set:adapter | n correct | n wrong | mean tokens correct | mean tokens wrong |
 |---|---|---|---|---|
-| greedy520:base | 421 | 99 | 20.31 | 19.63 |
+| greedy520:base | 421 | 99 | 20.30 | 19.65 |
 | greedy120_seq:base | 85 | 35 | 21.71 | 19.94 |
-| greedy520:g0 | 436 | 84 | 20.84 | 20.08 |
+| greedy520:g0 | 435 | 85 | 20.79 | 20.39 |
 | greedy120_seq:g0 | 91 | 29 | 22.34 | 20.48 |
-| greedy520:g1 | 437 | 83 | 20.91 | 19.95 |
+| greedy520:g1 | 438 | 82 | 20.90 | 19.78 |
 | greedy120_seq:g1 | 94 | 26 | 22.65 | 19.54 |
-| greedy520:g2 | 446 | 74 | 21.20 | 20.19 |
+| greedy520:g2 | 447 | 73 | 21.25 | 20.41 |
 | greedy120_seq:g2 | 95 | 25 | 23.05 | 20.84 |
 
 ### Format on RL-only-correct rows (checks format-only gains)
 
 | set:seed | RL-only correct n | RL-only #### | RL-only strict support | RL-only first-eq support | base-only correct n | base-only #### |
 |---|---|---|---|---|---|---|
-| 520_batched:g0 | 17 | 100.0% | 17.6% | 100.0% | 2 | 100.0% |
+| 520_seq:g0 | 17 | 100.0% | 29.4% | 100.0% | 3 | 100.0% |
 | 120_seq:g0 | 6 | 100.0% | 33.3% | 100.0% | 0 | n/a |
-| 520_batched:g1 | 18 | 100.0% | 16.7% | 100.0% | 2 | 100.0% |
+| 520_seq:g1 | 20 | 100.0% | 25.0% | 100.0% | 3 | 100.0% |
 | 120_seq:g1 | 9 | 100.0% | 33.3% | 100.0% | 0 | n/a |
-| 520_batched:g2 | 28 | 100.0% | 21.4% | 100.0% | 3 | 100.0% |
+| 520_seq:g2 | 30 | 100.0% | 26.7% | 100.0% | 4 | 100.0% |
 | 120_seq:g2 | 11 | 100.0% | 27.3% | 100.0% | 1 | 100.0% |
 
 

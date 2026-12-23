@@ -1,0 +1,72 @@
+[r25] cluster_dims patch: patched (static launcher env=0)
+
+===== model seed 0: E:\file\ai\survive\arch_test\exit_scaled_s0.pt =====
+[s0] full {'acc': 1.0, 'easy': 1.0, 'hard': 1.0} | active_v2@0.5 {'acc': 0.9996363520622253, 'easy': 1.0, 'hard': 0.9992592334747314, 'avg_layers_eval': 1.4615999460220337, 'avg_layers_all': 2.418809413909912, 'frac_exit_before_last': 0.8888888955116272} | qcheck {'quality_v2_acc': 0.9996363520622253, 'ref_active_acc': 0.9996363520622253, 'abs_acc_diff': 0.0, 'quality_v2_avg_layers_eval': 1.4615999460220337, 'ref_avg_layers_eval': 1.4615999460220337}
+[s0] default compile: full ok=True 6.68s active ok=True 1.187s
+[s0] compile compiled_full_reduce_overhead: ok=True 2.549s used_graph=True skipped=False err= hints=[]
+[s0] compile compiled_active_reduce_overhead: ok=True 1.156s used_graph=True skipped=False err= hints=[]
+[s0] compile cuda_graph_full_B64: ok=True 0.025s used_graph=True skipped=False err= hints=[]
+W1223 07:54:25.084000 20452 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8] torch._dynamo hit config.recompile_limit (8)
+W1223 07:54:25.084000 20452 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8]    function: 'forward' (E:\file\ai\survive\arch_test\early_exit.py:56)
+W1223 07:54:25.084000 20452 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8]    last reason: 3/1: tensor 'x' size mismatch at index 0. expected 4032, actual 2154
+W1223 07:54:25.084000 20452 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1223 07:54:25.084000 20452 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html
+[s0] B64 (12.1s) eager_full=0.070 eager_active=0.217 eager_active_v2=0.226 compiled_full=0.056 compiled_active=0.234 compiled_full_reduce_overhead=0.052 compiled_active_reduce_overhead=0.316 cuda_graph_full=0.063 | best full compiled_full_reduce_overhead=0.052 best active eager_active=0.217 speedup 0.24x | graph_active=compiled_active_reduce_overhead graph_speedup=0.16567682732060868
+[s0] compile compiled_full_reduce_overhead: ok=True 0.429s used_graph=True skipped=False err= hints=[]
+[s0] compile compiled_active_reduce_overhead: ok=True 0.357s used_graph=True skipped=False err= hints=[]
+[s0] compile cuda_graph_full_B128: ok=True 0.036s used_graph=True skipped=False err= hints=[]
+[s0] B128 (5.7s) eager_full=0.048 eager_active=0.157 eager_active_v2=0.157 compiled_full=0.041 compiled_active=0.159 compiled_full_reduce_overhead=0.040 compiled_active_reduce_overhead=0.161 cuda_graph_full=0.045 | best full compiled_full_reduce_overhead=0.040 best active eager_active=0.157 speedup 0.25x | graph_active=compiled_active_reduce_overhead graph_speedup=0.24708579341677778
+[s0] cudagraph reason diag (active): {"attempted": true, "raised": false, "perf_hints": [], "warnings": []}
+[s0] done
+
+===== model seed 1: E:\file\ai\survive\arch_test\exit_scaled_s1.pt =====
+[s1] full {'acc': 1.0, 'easy': 1.0, 'hard': 1.0} | active_v2@0.5 {'acc': 0.9998363852500916, 'easy': 0.9999821186065674, 'hard': 0.9996851682662964, 'avg_layers_eval': 1.0000636577606201, 'avg_layers_all': 2.000206232070923, 'frac_exit_before_last': 0.8888888955116272} | qcheck {'quality_v2_acc': 0.9998363852500916, 'ref_active_acc': 0.9998363852500916, 'abs_acc_diff': 0.0, 'quality_v2_avg_layers_eval': 1.0000636577606201, 'ref_avg_layers_eval': 1.0000636577606201}
+[s1] default compile: full ok=True 0.013s active ok=True 0.038s
+[s1] compile compiled_full_reduce_overhead: ok=True 0.042s used_graph=True skipped=False err= hints=[]
+[s1] compile compiled_active_reduce_overhead: ok=True 0.135s used_graph=True skipped=False err= hints=[]
+[s1] compile cuda_graph_full_B64: ok=True 0.024s used_graph=True skipped=False err= hints=[]
+[s1] B64 (7.7s) eager_full=0.070 eager_active=0.199 eager_active_v2=0.201 compiled_full=0.056 compiled_active=0.220 compiled_full_reduce_overhead=0.052 compiled_active_reduce_overhead=0.223 cuda_graph_full=0.063 | best full compiled_full_reduce_overhead=0.052 best active eager_active=0.199 speedup 0.26x | graph_active=compiled_active_reduce_overhead graph_speedup=0.23529385975044684
+[s1] compile compiled_full_reduce_overhead: ok=True 0.024s used_graph=True skipped=False err= hints=[]
+[s1] compile compiled_active_reduce_overhead: ok=True 0.099s used_graph=True skipped=False err= hints=[]
+[s1] compile cuda_graph_full_B128: ok=True 0.037s used_graph=True skipped=False err= hints=[]
+[s1] B128 (5.3s) eager_full=0.049 eager_active=0.206 eager_active_v2=0.204 compiled_full=0.041 compiled_active=0.147 compiled_full_reduce_overhead=0.040 compiled_active_reduce_overhead=0.143 cuda_graph_full=0.045 | best full compiled_full_reduce_overhead=0.040 best active compiled_active_reduce_overhead=0.143 speedup 0.28x | graph_active=compiled_active_reduce_overhead graph_speedup=0.2768514416667473
+[s1] done
+
+===== model seed 2: E:\file\ai\survive\arch_test\exit_scaled_s2.pt =====
+[s2] full {'acc': 1.0, 'easy': 1.0, 'hard': 1.0} | active_v2@0.5 {'acc': 1.0, 'easy': 1.0, 'hard': 1.0, 'avg_layers_eval': 1.0, 'avg_layers_all': 2.0, 'frac_exit_before_last': 0.8888888955116272} | qcheck {'quality_v2_acc': 1.0, 'ref_active_acc': 1.0, 'abs_acc_diff': 0.0, 'quality_v2_avg_layers_eval': 1.0, 'ref_avg_layers_eval': 1.0}
+[s2] default compile: full ok=True 0.012s active ok=True 0.037s
+[s2] compile compiled_full_reduce_overhead: ok=True 0.041s used_graph=True skipped=False err= hints=[]
+[s2] compile compiled_active_reduce_overhead: ok=True 0.128s used_graph=True skipped=False err= hints=[]
+[s2] compile cuda_graph_full_B64: ok=True 0.024s used_graph=True skipped=False err= hints=[]
+[s2] B64 (8.3s) eager_full=0.070 eager_active=0.198 eager_active_v2=0.206 compiled_full=0.056 compiled_active=0.406 compiled_full_reduce_overhead=0.053 compiled_active_reduce_overhead=0.364 cuda_graph_full=0.063 | best full compiled_full_reduce_overhead=0.053 best active eager_active=0.198 speedup 0.27x | graph_active=compiled_active_reduce_overhead graph_speedup=0.14565932740480864
+[s2] compile compiled_full_reduce_overhead: ok=True 0.025s used_graph=True skipped=False err= hints=[]
+[s2] compile compiled_active_reduce_overhead: ok=True 0.077s used_graph=True skipped=False err= hints=[]
+[s2] compile cuda_graph_full_B128: ok=True 0.036s used_graph=True skipped=False err= hints=[]
+[s2] B128 (4.6s) eager_full=0.049 eager_active=0.139 eager_active_v2=0.141 compiled_full=0.041 compiled_active=0.142 compiled_full_reduce_overhead=0.040 compiled_active_reduce_overhead=0.144 cuda_graph_full=0.045 | best full compiled_full_reduce_overhead=0.040 best active eager_active=0.139 speedup 0.29x | graph_active=compiled_active_reduce_overhead graph_speedup=0.27634834812311804
+[s2] done
+
+saved early_exit_more_graph_r25.json
+SUMMARY B64: n_seeds=3 best_speedup mean=0.2574249466110888 min=0.24119450525149944 max=0.26811878175290255 any_active_faster=False
+  B64 seed 0: best_speedup 0.241x (eager_active 0.2171 vs compiled_full_reduce_overhead 0.0524)
+  B64 seed 1: best_speedup 0.263x (eager_active 0.1993 vs compiled_full_reduce_overhead 0.0524)
+  B64 seed 2: best_speedup 0.268x (eager_active 0.1976 vs compiled_full_reduce_overhead 0.0530)
+  B64 compiled_active: mean 0.2865 ms/seq (n=3)
+  B64 compiled_active_reduce_overhead: mean 0.3008 ms/seq (n=3)
+  B64 compiled_full: mean 0.0559 ms/seq (n=3)
+  B64 compiled_full_reduce_overhead: mean 0.0526 ms/seq (n=3)
+  B64 cuda_graph_full: mean 0.0633 ms/seq (n=3)
+  B64 eager_active: mean 0.2047 ms/seq (n=3)
+  B64 eager_active_v2: mean 0.2109 ms/seq (n=3)
+  B64 eager_full: mean 0.0701 ms/seq (n=3)
+SUMMARY B128: n_seeds=3 best_speedup mean=0.2722438360750867 min=0.25258156298821827 max=0.28729850357029446 any_active_faster=False
+  B128 seed 0: best_speedup 0.253x (eager_active 0.1571 vs compiled_full_reduce_overhead 0.0397)
+  B128 seed 1: best_speedup 0.277x (compiled_active_reduce_overhead 0.1435 vs compiled_full_reduce_overhead 0.0397)
+  B128 seed 2: best_speedup 0.287x (eager_active 0.1386 vs compiled_full_reduce_overhead 0.0398)
+  B128 compiled_active: mean 0.1490 ms/seq (n=3)
+  B128 compiled_active_reduce_overhead: mean 0.1494 ms/seq (n=3)
+  B128 compiled_full: mean 0.0413 ms/seq (n=3)
+  B128 compiled_full_reduce_overhead: mean 0.0397 ms/seq (n=3)
+  B128 cuda_graph_full: mean 0.0453 ms/seq (n=3)
+  B128 eager_active: mean 0.1673 ms/seq (n=3)
+  B128 eager_active_v2: mean 0.1675 ms/seq (n=3)
+  B128 eager_full: mean 0.0486 ms/seq (n=3)

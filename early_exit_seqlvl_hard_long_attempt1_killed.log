@@ -1,0 +1,4 @@
+[hard-long] device=NVIDIA GeForce RTX 5080 alloc_before=0MiB
+
+===== hard-long train seed 0: fresh cosine 12000 steps; checkpoints [8000, 10000, 12000] =====
+[hard-long s0] step 1/12000 loss 3.6446 lr 1.50e-05 elapsed 1.0s max_alloc 1779MiB

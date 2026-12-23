@@ -1,0 +1,50 @@
+[F4 s1] quality het {'speak': 1.0, 'think': 0.9940000176429749, 'act': 0.9943333268165588, 'macro': 0.9961111148198446} | lora_R6 {'speak': 1.0, 'think': 0.9980000257492065, 'act': 0.999666690826416, 'macro': 0.9992222388585409} | lora_R8 {'speak': 1.0, 'think': 0.9993333220481873, 'act': 0.999666690826416, 'macro': 0.999666670958201}
+[F4 s1] correctness het_serial=0.00e+00 het_stream=0.00e+00 het_batched=9.06e-06 lora_batched_R6=6.68e-06 lora_batched_R8=9.54e-06
+[F4 s1] wall B1: het_serial=7.5538 het_stream=7.7462 het_batched=5.6338 lora_serial_R6=9.3391 lora_batched_R6=4.6856 lora_serial_R8=12.1429 lora_batched_R8=5.8588
+[F4 s1] wall B32: het_serial=0.2304 het_stream=0.2365 het_batched=0.1767 lora_serial_R6=0.2869 lora_batched_R6=0.1426 lora_serial_R8=0.3708 lora_batched_R8=0.1780
+[F4 s1] wall B128: het_serial=0.0550 het_stream=0.0564 het_batched=0.0429 lora_serial_R6=0.0684 lora_batched_R6=0.0350 lora_serial_R8=0.0882 lora_batched_R8=0.0439
+[F4 s1] wall B512: het_serial=0.0148 het_stream=0.0146 het_batched=0.0138 lora_serial_R6=0.0183 lora_batched_R6=0.0174 lora_serial_R8=0.0252 lora_batched_R8=0.0226
+[F4 s1] event B1: het_serial ttfb=3.222 tta=11.957 | het_stream ttfb=3.268 tta=12.158 | het_batched ttfb=3.469 tta=8.704 | lora_serial_R6 ttfb=6.091 tta=14.855 | lora_batched_R6 ttfb=7.375 tta=7.375 | lora_serial_R8 ttfb=7.542 tta=19.036 | lora_batched_R8 ttfb=9.021 tta=9.021
+[F4 s1] event B32: het_serial ttfb=3.145 tta=12.007 | het_stream ttfb=3.191 tta=12.110 | het_batched ttfb=3.400 tta=8.689 | lora_serial_R6 ttfb=5.429 tta=11.514 | lora_batched_R6 ttfb=5.208 tta=5.208 | lora_serial_R8 ttfb=5.458 tta=13.654 | lora_batched_R8 ttfb=6.579 tta=6.579
+[F4 s1] event B128: het_serial ttfb=2.190 tta=8.061 | het_stream ttfb=2.270 tta=8.095 | het_batched ttfb=2.490 tta=6.178 | lora_serial_R6 ttfb=4.133 tta=9.912 | lora_batched_R6 ttfb=5.129 tta=5.129 | lora_serial_R8 ttfb=5.056 tta=12.874 | lora_batched_R8 ttfb=6.356 tta=6.356
+[F4 s1] event B512: het_serial ttfb=2.151 tta=7.688 | het_stream ttfb=2.177 tta=7.993 | het_batched ttfb=3.666 tta=7.134 | lora_serial_R6 ttfb=3.959 tta=9.710 | lora_batched_R6 ttfb=8.979 tta=8.979 | lora_serial_R8 ttfb=4.895 tta=12.417 | lora_batched_R8 ttfb=11.568 tta=11.568
+[F4 s2] quality het {'speak': 1.0, 'think': 0.9940000176429749, 'act': 0.9779999852180481, 'macro': 0.990666667620341} | lora_R6 {'speak': 1.0, 'think': 0.9990000128746033, 'act': 0.9993333220481873, 'macro': 0.9994444449742635} | lora_R8 {'speak': 1.0, 'think': 0.9903333187103271, 'act': 0.996666669845581, 'macro': 0.9956666628519694}
+[F4 s2] correctness het_serial=0.00e+00 het_stream=0.00e+00 het_batched=9.06e-06 lora_batched_R6=1.14e-05 lora_batched_R8=8.58e-06
+[F4 s2] wall B1: het_serial=7.5415 het_stream=10.4908 het_batched=7.8835 lora_serial_R6=12.4251 lora_batched_R6=4.8431 lora_serial_R8=12.0865 lora_batched_R8=6.0527
+[F4 s2] wall B32: het_serial=0.2308 het_stream=0.2367 het_batched=0.1776 lora_serial_R6=0.2885 lora_batched_R6=0.1438 lora_serial_R8=0.3725 lora_batched_R8=0.1777
+[F4 s2] wall B128: het_serial=0.0550 het_stream=0.0564 het_batched=0.0425 lora_serial_R6=0.0681 lora_batched_R6=0.0351 lora_serial_R8=0.0883 lora_batched_R8=0.0440
+[F4 s2] wall B512: het_serial=0.0184 het_stream=0.0188 het_batched=0.0147 lora_serial_R6=0.0228 lora_batched_R6=0.0175 lora_serial_R8=0.0295 lora_batched_R8=0.0225
+[F4 s2] event B1: het_serial ttfb=5.923 tta=21.838 | het_stream ttfb=5.874 tta=21.775 | het_batched ttfb=6.609 tta=16.643 | lora_serial_R6 ttfb=11.164 tta=27.103 | lora_batched_R6 ttfb=12.420 tta=12.420 | lora_serial_R8 ttfb=7.473 tta=19.191 | lora_batched_R8 ttfb=9.066 tta=9.066
+[F4 s2] event B32: het_serial ttfb=5.841 tta=21.949 | het_stream ttfb=5.828 tta=21.964 | het_batched ttfb=5.966 tta=15.222 | lora_serial_R6 ttfb=11.042 tta=27.241 | lora_batched_R6 ttfb=13.686 tta=13.686 | lora_serial_R8 ttfb=13.919 tta=35.177 | lora_batched_R8 ttfb=16.702 tta=16.702
+[F4 s2] event B128: het_serial ttfb=3.167 tta=11.818 | het_stream ttfb=3.236 tta=12.007 | het_batched ttfb=3.396 tta=8.501 | lora_serial_R6 ttfb=5.964 tta=14.630 | lora_batched_R6 ttfb=6.990 tta=6.990 | lora_serial_R8 ttfb=7.437 tta=18.750 | lora_batched_R8 ttfb=8.686 tta=8.686
+[F4 s2] event B512: het_serial ttfb=2.924 tta=10.673 | het_stream ttfb=2.928 tta=10.953 | het_batched ttfb=3.971 tta=8.260 | lora_serial_R6 ttfb=5.536 tta=13.376 | lora_batched_R6 ttfb=9.370 tta=9.370 | lora_serial_R8 ttfb=6.698 tta=17.142 | lora_batched_R8 ttfb=11.860 tta=11.860
+=== F4 verdict ===
+{
+ "quality_gate": {
+  "speak": {
+   "het": 1.0,
+   "threshold": 0.995,
+   "pass": true
+  },
+  "act": {
+   "het": 0.9877777695655823,
+   "threshold": 0.98,
+   "pass": true
+  },
+  "think": {
+   "het": 0.9935555656750997,
+   "threshold": 0.985,
+   "pass": true
+  },
+  "macro": {
+   "het": 0.9937777784135607,
+   "threshold": 0.99,
+   "pass": true
+  },
+  "all_pass": true
+ },
+ "H4a_pass": true,
+ "H4b_pass": false,
+ "H4c_stream_gain": false
+}
+saved fork_more_f4.json

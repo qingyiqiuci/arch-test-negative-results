@@ -1,0 +1,10 @@
+[data] MAWPS(Calc) mode=cot_midloop train=1074 test=520 stats={'train': {'total': 1089, 'kept': 1074}, 'test': {'total': 520, 'kept': 520}} S=64 Lmax=64
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 4603.25it/s]
+>>> midloop tag=WEAK25_s0 Lb=24 pre=0..-1 chain_pre=0 loop=0..0 (m=1) x k=1 post=1..23 | chain layer-apps=24 | entry=none step_emb=0 init=- | S=64 Lmax=64
+[train] step 25/25 loss 0.6971 lr 2.50e-04 gnorm 3.88 elapsed 14.7s (588 ms/step)
+[final] step 25 acc=0.5615 (292/520) 115.3s
+[tf] step 25 tf_loss 0.4189 tok_acc 0.9074 answer_token_acc 0.9558 (497/520) 6.3s
+[saved] reports/weak_sft_WEAK25_s0.json

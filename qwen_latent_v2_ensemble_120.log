@@ -1,0 +1,11 @@
+=== qwen_latent_v2 | method=ensemble | n=120 | device=cuda | 2026-12-23 06:42:19 ===
+[gpu] NVIDIA GeForce RTX 5080 | mem_allocated=0.00GB mem_reserved=0.00GB
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   3%|2         | 8/290 [00:00<00:04, 70.18it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 1999.99it/s]
+[load] model+adapter+tokenizer loaded in 1.6s on cuda
+[select] n=120 length=[0,999] eval_seed=0 -> 120 rows; indices=[0, 7, 16, 31, 32, 37, 41, 46, 47, 48, 50, 51, 55, 63, 71, 72, 75, 94, 95, 96, 97, 104, 111, 113, 122, 123, 124, 128, 133, 144, 147, 148, 149, 154, 158, 161, 162, 163, 166, 169, 170, 181, 197, 204, 222, 226, 227, 229, 241, 244, 250, 252, 258, 260, 265, 266, 272, 276, 278, 280, 282, 286, 290, 294, 298, 300, 305, 308, 310, 312, 313, 316, 320, 327, 342, 350, 360, 361, 363, 366, 368, 373, 386, 394, 401, 408, 409, 411, 412, 414, 417, 422, 423, 430, 433, 435, 438, 443, 444, 448, 456, 457, 460, 461, 464, 465, 467, 472, 473, 488, 493, 495, 497, 499, 505, 508, 512, 514, 517, 518]
+[prereg] T30: >17.0 = exceeds prev best, >=25.0 = token parity; T120: >67.0 = exceeds old P, >=77.0 = clearly, >=85.0 = token parity
+[prereg] T120 gates: ensemble/EMA/ema_ens require T30 mean > 17.0; P_rev requires T30 mean >= 15.0
+[ensemble] T120: 69/120 = 0.575 in 333.0s; verdict={'t30': {'exceeds_prev_best': True, 'matches_token': True, 'near_token_descriptive': False}, 'mean_correct': 69.0, 't120_gate': True}
+[done] method=ensemble n=120 total=334.7s -> E:\file\ai\survive\arch_test\qwen_latent_v2_ensemble_120.json (log E:\file\ai\survive\arch_test\qwen_latent_v2_ensemble_120.log)
+
+[verdict_fix] do_ensemble originally labelled the 120-row result with T30 thresholds (69>17 / 69>=25); corrected in JSON to T120 thresholds: >67 yes, >=77 no, >=85 no. Script patched for future n=120 runs. T30=16/30<17 -> not a 'confirmed exceed'.

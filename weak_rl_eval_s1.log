@@ -1,0 +1,9 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 2989.56it/s]
+loaded adapter arch_test/weak_rl_s1.pt on cuda in 1.2s
+[eval weak_rl_s1] greedy520 493/520 = 0.9481 in 256.7s
+[eval weak_rl_s1] greedy30 (derived) 28/30 = 0.9333
+[eval weak_rl_s1] greedy120 (derived) 112/120 = 0.9333
+[eval weak_rl_s1] main done -> E:\file\ai\survive\arch_test\weak_rl_eval_s1.json (256.7s this run)

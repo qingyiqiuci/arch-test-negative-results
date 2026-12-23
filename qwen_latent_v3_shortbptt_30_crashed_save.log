@@ -1,0 +1,29 @@
+=== qwen_latent_v3_bptt | tag=shortbptt | n=30 | seeds=0,1,2 | device=cuda | 2026-12-23 12:34:23 ===
+[config] train_lora=False chunk=8 s0_prob=0.5 steps=24 chunks_per_step=2 lr=1e-05 lr_lora=2e-05 mse_w=0.5 eval_every=12 eval_only=False
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+
+=== shortbptt seed 0 ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 72487.97it/s]
+[load] Qwen+adapter+tokenizer in 1.2s on cuda
+[seed 0] trainable: P=920704 params, LoRA=0 tensors (0 params)
+[shortbptt seed 0] EVAL step 0: 17/30 = 0.567 in 21.2s
+[seed 0] train rows=1074; training ...
+[shortbptt seed 0] step 1/24 ce 0.00003 mse 0.0000024 grad 0.001 elapsed 1.9s
+[shortbptt seed 0] step 10/24 ce 0.00000 mse 0.0000018 grad 0.000 elapsed 16.4s
+[shortbptt seed 0] EVAL step 12: 17/30 = 0.567 in 22.7s (elapsed 42.2s)
+[shortbptt seed 0] step 20/24 ce 0.00101 mse 0.0000042 grad 0.268 elapsed 57.3s
+[shortbptt seed 0] EVAL step 24: 17/30 = 0.567 in 58.2s (elapsed 127.2s)
+Traceback (most recent call last):
+  File "E:\file\ai\survive\arch_test\qwen_latent_v3_bptt.py", line 319, in <module>
+    main()
+  File "E:\file\ai\survive\arch_test\qwen_latent_v3_bptt.py", line 282, in main
+    "best_lora": sha_or_none(best_lora), "final_lora": sha_or_none(final_lora)}
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\file\ai\survive\arch_test\qwen_latent_v3_lib.py", line 175, in sha_or_none
+    p = Path(p)
+        ^^^^^^^
+  File "D:\python1123\Lib\pathlib.py", line 1162, in __init__
+    super().__init__(*args)
+  File "D:\python1123\Lib\pathlib.py", line 373, in __init__
+    raise TypeError(
+TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'

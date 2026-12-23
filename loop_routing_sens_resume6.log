@@ -1,0 +1,39 @@
+device=cuda configs=['top1_e4', 'e2_top1', 'e2_top2', 'e8_top2', 'aux0_e4', 'aux10_e4'] seeds=[0, 1, 2]
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 0 ===
+[top1_e4 s0] loaded routing_sens_ckpt_top1_e4_s0.pt
+[top1_e4 s0] natural A510 1.0000 forced A510 0.9475 gap +0.0525 jac12 0.497 usage_max 0.260
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 1 ===
+[top1_e4 s1] loaded routing_sens_ckpt_top1_e4_s1.pt
+[top1_e4 s1] natural A510 1.0000 forced A510 0.9401 gap +0.0599 jac12 0.583 usage_max 0.261
+=== routing_sens top1_e4 (E=4 topk=1 aux=0.02) seed 2 ===
+[top1_e4 s2] loaded routing_sens_ckpt_top1_e4_s2.pt
+[top1_e4 s2] natural A510 1.0000 forced A510 0.9548 gap +0.0452 jac12 0.668 usage_max 0.262
+=== routing_sens e2_top1 (E=2 topk=1 aux=0.02) seed 0 ===
+[e2_top1 s0] loaded routing_sens_ckpt_e2_top1_s0.pt
+[e2_top1 s0] natural A510 1.0000 forced A510 0.9955 gap +0.0045 jac12 0.914 usage_max 0.501
+=== routing_sens e2_top1 (E=2 topk=1 aux=0.02) seed 1 ===
+[e2_top1 s1] loaded routing_sens_ckpt_e2_top1_s1.pt
+[e2_top1 s1] natural A510 1.0000 forced A510 0.9788 gap +0.0212 jac12 0.914 usage_max 0.508
+=== routing_sens e2_top1 (E=2 topk=1 aux=0.02) seed 2 ===
+[e2_top1 s2] loaded routing_sens_ckpt_e2_top1_s2.pt
+[e2_top1 s2] natural A510 1.0000 forced A510 0.9893 gap +0.0107 jac12 0.812 usage_max 0.505
+=== routing_sens e2_top2 (E=2 topk=2 aux=0.02) seed 0 ===
+[e2_top2 s0] loaded routing_sens_ckpt_e2_top2_s0.pt
+[e2_top2 s0] natural A510 1.0000 forced A510 1.0000 gap +0.0000 jac12 1.000 usage_max 1.000
+=== routing_sens e2_top2 (E=2 topk=2 aux=0.02) seed 1 ===
+[e2_top2 s1] loaded routing_sens_ckpt_e2_top2_s1.pt
+[e2_top2 s1] natural A510 1.0000 forced A510 1.0000 gap +0.0000 jac12 1.000 usage_max 1.000
+=== routing_sens e2_top2 (E=2 topk=2 aux=0.02) seed 2 ===
+[e2_top2 s2] loaded routing_sens_ckpt_e2_top2_s2.pt
+[e2_top2 s2] natural A510 1.0000 forced A510 1.0000 gap +0.0000 jac12 1.000 usage_max 1.000
+=== routing_sens e8_top2 (E=8 topk=2 aux=0.02) seed 0 ===
+[e8_top2 s0] loaded routing_sens_ckpt_e8_top2_s0.pt
+[e8_top2 s0] natural A510 1.0000 forced A510 0.9271 gap +0.0729 jac12 0.611 usage_max 0.262
+=== routing_sens e8_top2 (E=8 topk=2 aux=0.02) seed 1 ===
+[e8_top2 s1] loaded routing_sens_ckpt_e8_top2_s1.pt
+[e8_top2 s1] natural A510 1.0000 forced A510 0.9181 gap +0.0819 jac12 0.611 usage_max 0.265
+=== routing_sens e8_top2 (E=8 topk=2 aux=0.02) seed 2 ===
+[e8_top2 s2] loaded routing_sens_ckpt_e8_top2_s2.pt
+[e8_top2 s2] natural A510 1.0000 forced A510 0.9175 gap +0.0825 jac12 0.616 usage_max 0.260
+=== routing_sens aux0_e4 (E=4 topk=2 aux=0.0) seed 0 ===
+[aux0_e4 s0] loaded routing_sens_ckpt_aux0_e4_s0.pt

@@ -1,0 +1,82 @@
+{
+ "tag": "p12_cur_smoke",
+ "config": {
+  "variants": "deep,loop_mid,loop_all",
+  "seeds": "0",
+  "stage1_steps": 2,
+  "stage2_steps": 2,
+  "stage1_eval": "1,2",
+  "stage2_eval": "1,2",
+  "D1": 4,
+  "D2": 8,
+  "p": 12,
+  "d": 24,
+  "n_heads": 4,
+  "d_ff": 32,
+  "experts": 4,
+  "bs": 128,
+  "lr": 0.0015,
+  "lr_min": 0.0001,
+  "warmup": 100,
+  "aux_w": 0.02,
+  "n_rows": 300,
+  "n_test": 40,
+  "data_seed": 0,
+  "eval_only": false,
+  "out": "loop_more_smoke/p12_curriculum_smoke_runs.json",
+  "tag": "p12_cur_smoke"
+ },
+ "aggregate": {
+  "deep": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "acc_final_mean": 0.10000000149011612,
+   "acc_final_sd": 0.0,
+   "acc_final_per_seed": [
+    0.10000000149011612
+   ],
+   "acc_stage1_mean": 0.125,
+   "params": 72588,
+   "flops_per_seq_D2": 4074048.0,
+   "train_seconds_stage2": [
+    0.4
+   ]
+  },
+  "loop_mid": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "acc_final_mean": 0.125,
+   "acc_final_sd": 0.0,
+   "acc_final_per_seed": [
+    0.125
+   ],
+   "acc_stage1_mean": 0.125,
+   "params": 28176,
+   "flops_per_seq_D2": 4074048.0,
+   "train_seconds_stage2": [
+    0.5
+   ]
+  },
+  "loop_all": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "acc_final_mean": 0.05000000074505806,
+   "acc_final_sd": 0.0,
+   "acc_final_per_seed": [
+    0.05000000074505806
+   ],
+   "acc_stage1_mean": 0.0,
+   "params": 10392,
+   "flops_per_seq_D2": 4074048.0,
+   "train_seconds_stage2": [
+    0.4
+   ]
+  }
+ }
+}

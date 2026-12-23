@@ -1,0 +1,121 @@
+{
+ "smoke_device": "cpu",
+ "note": "CPU-only; Qwen+adapter loaded on CPU; no CUDA kernels",
+ "checks": [
+  {
+   "name": "S8.selection_T30_matches_saved",
+   "ok": true,
+   "detail": "n=30"
+  },
+  {
+   "name": "S8.selection_T120_matches_saved",
+   "ok": true,
+   "detail": "n=120"
+  },
+  {
+   "name": "S1.eval_on_row0_cpu_matches_old",
+   "ok": true,
+   "detail": "ok=True old_ok=True len=19"
+  },
+  {
+   "name": "S2.ss_alpha0_aligns_teacher_pairs",
+   "ok": true,
+   "detail": "H maxdiff=1.5 mean_abs=0.0775 cos_min=0.99982 rel_err_max=0.0192 T_exact=True pairs=33 (bf16 prefill-vs-incremental)"
+  },
+  {
+   "name": "S3.ss_alpha1_equals_dagger_onpolicy",
+   "ok": true,
+   "detail": "H maxdiff=0 T maxdiff=0 pairs=33"
+  },
+  {
+   "name": "S4.ss_mixed_shapes_finite_counts",
+   "ok": true,
+   "detail": "pairs=33 trans=31 counts={'0.0': 12, '0.25': 4, '0.5': 2, '0.75': 5, '1.0': 8}"
+  },
+  {
+   "name": "S5.train_mixed_tiny_finite",
+   "ok": true,
+   "detail": "shape=(4, 896)"
+  },
+  {
+   "name": "S5.train_scratch_tiny_finite",
+   "ok": true,
+   "detail": "val_mse=0.0191 val_cos=0.0016 n_val=36"
+  },
+  {
+   "name": "S6.cost_P_nolm_hidden_equals_P_obs",
+   "ok": true,
+   "detail": "steps=20 hidden_maxdiff=0"
+  },
+  {
+   "name": "S6.cost_P_obs_row0_matches_old",
+   "ok": true,
+   "detail": "P_obs gen len=20 old content len=19"
+  },
+  {
+   "name": "S6.cost_token_row0_cpu_matches_old(optional)",
+   "ok": true,
+   "detail": "token content len=19 old=19 (CPU bf16 may differ; info only)"
+  },
+  {
+   "name": "S7.flops_P_obs_minus_P_nolm_decode_equals_lm_head",
+   "ok": true,
+   "detail": "decode_obs=19474.055M decode_nolm=14300.938M per_decode_step_diff=272.269M lm_head=272.269M (steps 20/20; diff/steps=5173.12M)"
+  }
+ ],
+ "all_passed": true,
+ "n_checks": 12,
+ "elapsed_seconds": 21.371535539627075,
+ "ref": {
+  "T30": {
+   "token": 25,
+   "P_s0": 17,
+   "P_s1": 16,
+   "P_s2": 13,
+   "P_mean": 15.333333333333334,
+   "ensemble": 16,
+   "P_rev": [
+    10,
+    10,
+    11
+   ],
+   "P_rev_mean": 10.333333333333334,
+   "ema_b025_s0": 12,
+   "dagger_s0": [
+    17,
+    17,
+    16
+   ],
+   "shortbptt_s0": [
+    17,
+    17,
+    17
+   ],
+   "fullbptt_s0": [
+    17,
+    15,
+    15,
+    15
+   ],
+   "shortbptt_lora_s0": [
+    17,
+    16,
+    14
+   ]
+  },
+  "T120": {
+   "token": 85,
+   "P_s0": 67,
+   "P_s1": 67,
+   "P_s2": 67,
+   "P_mean": 67.0
+  },
+  "thresholds": {
+   "OLD_BEST_T30": 17.0,
+   "TOKEN_T30": 25.0,
+   "OLD_T120": 67.0,
+   "CLEAR_T120": 77.0,
+   "TOKEN_T120": 85.0
+  }
+ }
+}

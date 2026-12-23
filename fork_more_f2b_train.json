@@ -1,0 +1,224 @@
+[
+ {
+  "variant": "lora",
+  "R": 6,
+  "ratio": 5.0,
+  "seed": 0,
+  "n_params": 1771541,
+  "loss_mode": "anchored",
+  "train_seconds": 151.93780517578125,
+  "final_train_loss": 0.0030236655892804266,
+  "final_loss_parts": {
+   "speak_ce": 2.49858119241253e-05,
+   "think_ce": 0.007630783030763268,
+   "act5_expected_cost": 0.0003435916004673345
+  },
+  "test_metrics_quick": {
+   "coverage": 1.0,
+   "selective_err": 0.0020000000949949026,
+   "expected_cost": 0.009999999776482582,
+   "n_act": 3000,
+   "n": 3000,
+   "act4_acc": 0.9980000257492065,
+   "decision_acc": 0.9980000257492065,
+   "abstain_rate": 0.0,
+   "mean_p_abstain": 0.00017668670625425875,
+   "ece_act4": 0.0014737554589907328,
+   "ece_5way": 0.001568847378094991,
+   "thr_on_p4": {
+    "coverage": 0.9990000128746033,
+    "selective_err": 0.00166833505500108,
+    "expected_cost": 0.009333333000540733,
+    "n_act": 2997,
+    "n": 3000
+   }
+  },
+  "test_act4_acc": 0.9980000257492065,
+  "ckpt": "fork_more_f2b_ckpt_lora_R6_r5.0_s0.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "ratio": 5.0,
+  "seed": 1,
+  "n_params": 1771541,
+  "loss_mode": "anchored",
+  "train_seconds": 195.1224684715271,
+  "final_train_loss": 0.0018973540514707564,
+  "final_loss_parts": {
+   "speak_ce": 2.5310791261290434e-05,
+   "think_ce": 0.004864185657352209,
+   "act5_expected_cost": 0.00019837111511151307
+  },
+  "test_metrics_quick": {
+   "coverage": 0.999666690826416,
+   "selective_err": 0.0020006669219583273,
+   "expected_cost": 0.010333333164453506,
+   "n_act": 2999,
+   "n": 3000,
+   "act4_acc": 0.9976666569709778,
+   "decision_acc": 0.9976666569709778,
+   "abstain_rate": 0.00033333332976326346,
+   "mean_p_abstain": 0.0002690820547286421,
+   "ece_act4": 0.0020558672646681466,
+   "ece_5way": 0.0020199781556924186,
+   "thr_on_p4": {
+    "coverage": 0.9980000257492065,
+    "selective_err": 0.001670006662607193,
+    "expected_cost": 0.010333333164453506,
+    "n_act": 2994,
+    "n": 3000
+   }
+  },
+  "test_act4_acc": 0.9976666569709778,
+  "ckpt": "fork_more_f2b_ckpt_lora_R6_r5.0_s1.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "ratio": 5.0,
+  "seed": 2,
+  "n_params": 1771541,
+  "loss_mode": "anchored",
+  "train_seconds": 209.06651616096497,
+  "final_train_loss": 0.0036273279623128475,
+  "final_loss_parts": {
+   "speak_ce": 2.5142975027847568e-05,
+   "think_ce": 0.00919821972027421,
+   "act5_expected_cost": 0.0003591651489841752
+  },
+  "test_metrics_quick": {
+   "coverage": 0.999666690826416,
+   "selective_err": 0.0016672223573550582,
+   "expected_cost": 0.008666666224598885,
+   "n_act": 2999,
+   "n": 3000,
+   "act4_acc": 0.9983333349227905,
+   "decision_acc": 0.9980000257492065,
+   "abstain_rate": 0.00033333332976326346,
+   "mean_p_abstain": 0.0003963641356676817,
+   "ece_act4": 0.0014430434107780454,
+   "ece_5way": 0.0014798265993595122,
+   "thr_on_p4": {
+    "coverage": 0.9963333606719971,
+    "selective_err": 0.0010036801686510444,
+    "expected_cost": 0.008666666224598885,
+    "n_act": 2989,
+    "n": 3000
+   }
+  },
+  "test_act4_acc": 0.9983333349227905,
+  "ckpt": "fork_more_f2b_ckpt_lora_R6_r5.0_s2.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "ratio": 10.0,
+  "seed": 0,
+  "n_params": 1771541,
+  "loss_mode": "anchored",
+  "train_seconds": 208.66869354248047,
+  "final_train_loss": 0.0037996225245296956,
+  "final_loss_parts": {
+   "speak_ce": 4.6167475629772526e-05,
+   "think_ce": 0.008909379350952804,
+   "act5_expected_cost": 0.0005349177819152828
+  },
+  "test_metrics_quick": {
+   "coverage": 0.9983333349227905,
+   "selective_err": 0.0026711185928434134,
+   "expected_cost": 0.028333334252238274,
+   "n_act": 2995,
+   "n": 3000,
+   "act4_acc": 0.9963333606719971,
+   "decision_acc": 0.9956666827201843,
+   "abstain_rate": 0.0016666667070239782,
+   "mean_p_abstain": 0.0022899145260453224,
+   "ece_act4": 0.0030713017086188,
+   "ece_5way": 0.0029492678940296175,
+   "thr_on_p4": {
+    "coverage": 0.9953333139419556,
+    "selective_err": 0.0023442732635885477,
+    "expected_cost": 0.02800000086426735,
+    "n_act": 2986,
+    "n": 3000
+   }
+  },
+  "test_act4_acc": 0.9963333606719971,
+  "ckpt": "fork_more_f2b_ckpt_lora_R6_r10.0_s0.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "ratio": 10.0,
+  "seed": 1,
+  "n_params": 1771541,
+  "loss_mode": "anchored",
+  "train_seconds": 165.30666542053223,
+  "final_train_loss": 0.0007197146845282987,
+  "final_loss_parts": {
+   "speak_ce": 8.857442385306058e-06,
+   "think_ce": 0.001560648331651464,
+   "act5_expected_cost": 0.00013040258756518596
+  },
+  "test_metrics_quick": {
+   "coverage": 1.0,
+   "selective_err": 0.0,
+   "expected_cost": 0.0,
+   "n_act": 3000,
+   "n": 3000,
+   "act4_acc": 1.0,
+   "decision_acc": 1.0,
+   "abstain_rate": 0.0,
+   "mean_p_abstain": 0.0003399424604140222,
+   "ece_act4": 0.00030636545022328694,
+   "ece_5way": 0.0006419179836908976,
+   "thr_on_p4": {
+    "coverage": 0.9993333220481873,
+    "selective_err": 0.0,
+    "expected_cost": 0.0006666666595265269,
+    "n_act": 2998,
+    "n": 3000
+   }
+  },
+  "test_act4_acc": 1.0,
+  "ckpt": "fork_more_f2b_ckpt_lora_R6_r10_s1.pt"
+ },
+ {
+  "variant": "lora",
+  "R": 6,
+  "ratio": 10.0,
+  "seed": 2,
+  "n_params": 1771541,
+  "loss_mode": "anchored",
+  "train_seconds": 151.23399114608765,
+  "final_train_loss": 0.006615599822252989,
+  "final_loss_parts": {
+   "speak_ce": 3.0993187428975944e-05,
+   "think_ce": 0.013057801444083451,
+   "act5_expected_cost": 0.0013544273597653955
+  },
+  "test_metrics_quick": {
+   "coverage": 0.9950000047683716,
+   "selective_err": 0.004355108831077814,
+   "expected_cost": 0.04833333194255829,
+   "n_act": 2985,
+   "n": 3000,
+   "act4_acc": 0.9943333268165588,
+   "decision_acc": 0.9906666874885559,
+   "abstain_rate": 0.004999999888241291,
+   "mean_p_abstain": 0.0063426257111132145,
+   "ece_act4": 0.0031415179371833803,
+   "ece_5way": 0.005360899011294047,
+   "thr_on_p4": {
+    "coverage": 0.9916666746139526,
+    "selective_err": 0.0033613445702940226,
+    "expected_cost": 0.0416666679084301,
+    "n_act": 2975,
+    "n": 3000
+   }
+  },
+  "test_act4_acc": 0.9943333268165588,
+  "ckpt": "fork_more_f2b_ckpt_lora_R6_r10_s2.pt"
+ }
+]

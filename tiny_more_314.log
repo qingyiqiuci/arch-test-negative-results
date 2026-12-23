@@ -1,0 +1,211 @@
+task tracking m=7 n_ops=4: prompt_len=16 chain_len=5 train=120000 test=3000
+analytic FLOPs tiny: {
+ "token_cot": 10625792.0,
+ "latent_old": 11175680.0,
+ "latent_direct": 10625792.0,
+ "old_over_token": 1.0517503071771026,
+ "direct_over_token": 1.0,
+ "old_saving_pct": -5.175030717710261,
+ "direct_saving_pct": 0.0,
+ "direct_over_old": 0.9507960142022678,
+ "direct_saving_vs_old_pct": 4.920398579773222,
+ "head_share_token": 0.0010118775146360855,
+ "prompt_tokens": 16,
+ "chain_tokens": 5,
+ "per_layer_MFLOPs": 0.262144,
+ "head_MFLOPs": 0.001792,
+ "proj_MFLOPs": 0.032768
+}
+analytic FLOPs qwen: {
+ "Lp=16": {
+  "token_GFLOPs": 1.964146688,
+  "latent_old_GFLOPs": 0.906493952,
+  "latent_direct_GFLOPs": 1.964146688,
+  "old_over_token": 0.4615204951535677,
+  "direct_over_token": 1.0,
+  "old_saving_pct": 53.847950484643235,
+  "direct_saving_pct": 0.0,
+  "direct_over_old": 2.166751012145749
+ },
+ "Lp=50": {
+  "token_GFLOPs": 2.977988608,
+  "latent_old_GFLOPs": 1.920335872,
+  "latent_direct_GFLOPs": 2.977988608,
+  "old_over_token": 0.6448432565662789,
+  "direct_over_token": 1.0,
+  "old_saving_pct": 35.515674343372105,
+  "direct_saving_pct": 0.0,
+  "direct_over_old": 1.550764452938366
+ }
+}
+[token s0] step 1/2500 loss 2.0876 elapsed 1.1s
+[token s0] step 500/2500 loss 0.8110 elapsed 8.4s
+[token s0] step 1000/2500 loss 0.1523 elapsed 16.4s
+[token s0] step 1500/2500 loss 0.0002 elapsed 24.3s
+[token s0] step 2000/2500 loss 0.0001 elapsed 32.0s
+[token s0] step 2500/2500 loss 0.0001 elapsed 39.7s
+[s0] token ans 1.0000 full 1.0000 t=39.7s
+[latent_old s0] step 1/2500 loss 4.2408 elapsed 0.1s
+[latent_old s0] step 500/2500 loss 2.8322 elapsed 47.9s
+[latent_old s0] step 1000/2500 loss 0.1211 elapsed 92.5s
+[latent_old s0] step 1500/2500 loss 0.0007 elapsed 137.4s
+[latent_old s0] step 2000/2500 loss 0.0003 elapsed 180.6s
+[latent_old s0] step 2500/2500 loss 0.0003 elapsed 223.9s
+[s0] latent_old ans 1.0000 state 1.0000 nll 0.0001 t=223.9s
+[latent_direct s0] step 1/2500 loss 4.3220 elapsed 0.1s
+[latent_direct s0] step 500/2500 loss 2.0078 elapsed 31.5s
+[latent_direct s0] step 1000/2500 loss 0.0326 elapsed 61.5s
+[latent_direct s0] step 1500/2500 loss 0.0019 elapsed 91.6s
+[latent_direct s0] step 2000/2500 loss 0.0004 elapsed 117.9s
+[latent_direct s0] step 2500/2500 loss 0.0003 elapsed 149.6s
+[s0] latent_direct ans 1.0000 state 1.0000 nll 0.0001 t=149.6s
+[s0] measured executed FLOPs/sample: token=49.192M, latent_old=60.489M, latent_direct=48.995M
+[s0] ms/sample B1: token=22.1372, latent_old=28.8107, latent_direct=25.9647
+[s0] ms/sample full3000: token=0.0079, latent_old=0.0689, latent_direct=0.0612
+--- saved tiny_more_314.json after seed 0 (429.6s)
+[token s1] step 1/2500 loss 2.0557 elapsed 0.0s
+[token s1] step 500/2500 loss 0.8739 elapsed 7.7s
+[token s1] step 1000/2500 loss 0.1663 elapsed 15.4s
+[token s1] step 1500/2500 loss 0.0083 elapsed 23.1s
+[token s1] step 2000/2500 loss 0.0012 elapsed 30.8s
+[token s1] step 2500/2500 loss 0.0005 elapsed 38.4s
+[s1] token ans 0.9990 full 0.9987 t=38.4s
+[latent_old s1] step 1/2500 loss 4.1262 elapsed 0.1s
+[latent_old s1] step 500/2500 loss 3.0041 elapsed 42.5s
+[latent_old s1] step 1000/2500 loss 0.8093 elapsed 84.1s
+[latent_old s1] step 1500/2500 loss 0.0497 elapsed 126.6s
+[latent_old s1] step 2000/2500 loss 0.0011 elapsed 169.4s
+[latent_old s1] step 2500/2500 loss 0.0006 elapsed 215.8s
+[s1] latent_old ans 0.9997 state 1.0000 nll 0.0004 t=215.8s
+[latent_direct s1] step 1/2500 loss 4.0386 elapsed 0.1s
+[latent_direct s1] step 500/2500 loss 3.1006 elapsed 62.7s
+[latent_direct s1] step 1000/2500 loss 1.9201 elapsed 118.5s
+[latent_direct s1] step 1500/2500 loss 0.1922 elapsed 169.3s
+[latent_direct s1] step 2000/2500 loss 0.0116 elapsed 216.5s
+[latent_direct s1] step 2500/2500 loss 0.0022 elapsed 263.3s
+[s1] latent_direct ans 0.9997 state 1.0000 nll 0.0017 t=263.3s
+[s1] measured executed FLOPs/sample: token=49.192M, latent_old=60.489M, latent_direct=48.995M
+[s1] ms/sample B1: token=30.2162, latent_old=38.7393, latent_direct=35.5267
+[s1] ms/sample full3000: token=0.0086, latent_old=0.0888, latent_direct=0.0860
+--- saved tiny_more_314.json after seed 1 (968.3s)
+[token s2] step 1/2500 loss 2.0761 elapsed 0.0s
+[token s2] step 500/2500 loss 0.3563 elapsed 10.0s
+[token s2] step 1000/2500 loss 0.0005 elapsed 20.1s
+[token s2] step 1500/2500 loss 0.0002 elapsed 30.3s
+[token s2] step 2000/2500 loss 0.0002 elapsed 40.4s
+[token s2] step 2500/2500 loss 0.0001 elapsed 50.7s
+[s2] token ans 1.0000 full 1.0000 t=50.7s
+[latent_old s2] step 1/2500 loss 4.1540 elapsed 0.1s
+[latent_old s2] step 500/2500 loss 2.7506 elapsed 57.0s
+[latent_old s2] step 1000/2500 loss 0.9862 elapsed 114.8s
+[latent_old s2] step 1500/2500 loss 0.1570 elapsed 183.0s
+[latent_old s2] step 2000/2500 loss 0.0078 elapsed 246.4s
+[latent_old s2] step 2500/2500 loss 0.0019 elapsed 276.5s
+[s2] latent_old ans 0.9990 state 1.0000 nll 0.0024 t=276.5s
+[latent_direct s2] step 1/2500 loss 4.1088 elapsed 0.1s
+[latent_direct s2] step 500/2500 loss 1.4292 elapsed 27.1s
+[latent_direct s2] step 1000/2500 loss 0.0443 elapsed 53.3s
+[latent_direct s2] step 1500/2500 loss 0.0041 elapsed 90.4s
+[latent_direct s2] step 2000/2500 loss 0.0004 elapsed 127.3s
+[latent_direct s2] step 2500/2500 loss 0.0003 elapsed 181.4s
+[s2] latent_direct ans 1.0000 state 1.0000 nll 0.0001 t=181.4s
+[s2] measured executed FLOPs/sample: token=49.192M, latent_old=60.489M, latent_direct=48.995M
+[s2] ms/sample B1: token=34.1403, latent_old=45.1528, latent_direct=40.5442
+[s2] ms/sample full3000: token=0.0101, latent_old=0.1087, latent_direct=0.0963
+--- saved tiny_more_314.json after seed 2 (1500.7s)
+
+=== AGGREGATE (mean��sd over seeds) ===
+token          answer_acc=0.9997��0.0006 state_step_acc_mean=n/a answer_nll=n/a train_seconds=42.9296��6.7425
+latent_old     answer_acc=0.9996��0.0005 state_step_acc_mean=1.0000��0.0000 answer_nll=0.0010��0.0013 train_seconds=238.7329��32.9600
+latent_direct  answer_acc=0.9999��0.0002 state_step_acc_mean=1.0000��0.0000 answer_nll=0.0006��0.0009 train_seconds=198.0998��58.6272
+latency B1: {'token': 28.8312, 'latent_old': 37.5676, 'latent_direct': 34.0119}
+latency full3000: {'token': 0.00887, 'latent_old': 0.08878, 'latent_direct': 0.08116}
+measured FLOPs/sample: {'token': 49.192, 'latent_old': 60.489, 'latent_direct': 48.995} M
+VERDICTS {
+ "H14a": {
+  "verdict": "quality_held",
+  "token_answer_acc": 0.999666670958201,
+  "latent_old_answer_acc": 0.9995555679003397,
+  "latent_direct_answer_acc": 0.9998888969421387,
+  "old_minus_direct_pp": -0.03333290417989465,
+  "state_acc_old": 1.0,
+  "state_acc_direct": 1.0,
+  "rule": "held if direct>=.95, old-direct<=1pp, state>=.98; degraded if direct<.90 or gap>2pp"
+ },
+ "H14b": {
+  "tiny_analytic": {
+   "token_cot": 10625792.0,
+   "latent_old": 11175680.0,
+   "latent_direct": 10625792.0,
+   "old_over_token": 1.0517503071771026,
+   "direct_over_token": 1.0,
+   "direct_saving_vs_old_pct": 4.920398579773222
+  },
+  "qwen_ref": {
+   "Lp=16": {
+    "token_GFLOPs": 1.964146688,
+    "latent_old_GFLOPs": 0.906493952,
+    "latent_direct_GFLOPs": 1.964146688,
+    "old_over_token": 0.4615204951535677,
+    "direct_over_token": 1.0,
+    "old_saving_pct": 53.847950484643235,
+    "direct_saving_pct": 0.0,
+    "direct_over_old": 2.166751012145749
+   },
+   "Lp=50": {
+    "token_GFLOPs": 2.977988608,
+    "latent_old_GFLOPs": 1.920335872,
+    "latent_direct_GFLOPs": 2.977988608,
+    "old_over_token": 0.6448432565662789,
+    "direct_over_token": 1.0,
+    "old_saving_pct": 35.515674343372105,
+    "direct_saving_pct": 0.0,
+    "direct_over_old": 1.550764452938366
+   }
+  },
+  "verdict": "direct_equals_token_flops_at_all_scales; old_extra_step_is_cheap_vs_heads_at_qwen_scale",
+  "note": "direct = prompt + (T-1)*(proj+backbone) + T*head == token CoT analytic FLOPs exactly; old = prompt + T*(proj+backbone) + 1*head"
+ },
+ "H14c": {
+  "train_seconds": {
+   "token": 42.929632822672524,
+   "latent_old": 238.73286946614584,
+   "latent_direct": 198.09984453519186
+  },
+  "train_direct_over_old": 0.8297971074455834,
+  "train_direct_over_token": 4.614524548893159,
+  "B1_ms_per_sample": {
+   "token": 28.831236839294434,
+   "latent_old": 37.5676056543986,
+   "latent_direct": 34.01188246409098
+  },
+  "full3000_ms_per_sample": {
+   "token": 0.008867257012261286,
+   "latent_old": 0.08877797105577256,
+   "latent_direct": 0.081159425523546
+  },
+  "B1_direct_over_old": 0.9053513491645349,
+  "full_direct_over_old": 0.9141842797078523,
+  "B1_direct_over_token": 1.1796886361023466,
+  "full_direct_over_token": 9.152709277662982,
+  "verdict": "direct_faster_than_old"
+ },
+ "H14d": {
+  "measured_flops_per_sample": {
+   "token": 49191680.0,
+   "latent_old": 60489472.0,
+   "latent_direct": 48995072.0
+  },
+  "measured_direct_over_old": 0.8099768501864258,
+  "measured_direct_over_token": 0.9960032265618901,
+  "predicted_direct_over_old_uncached": 0.8108108108108109,
+  "predicted_direct_over_token_uncached": 1.0,
+  "uncached_token_forward_units": {
+   "token": 90.0,
+   "latent_old": 111.0,
+   "latent_direct": 90.0
+  },
+  "note": "uncached reference impl: old runs prompt + T prefix-recompute steps; direct/token run prompt + (T-1) steps"
+ }
+}
+saved tiny_more_314.json; elapsed 1500.7s

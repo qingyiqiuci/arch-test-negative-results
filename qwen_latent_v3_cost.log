@@ -1,0 +1,24 @@
+=== qwen_latent_v3_cost | modes=['token', 'P_obs', 'P_nolm'] | device=cuda | 2026-12-23 12:13:24 ===
+[gpu before] 366 MiB, 16303 MiB, 0 %
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 64445.70it/s]
+[load] Qwen+adapter+tokenizer in 1.2s on cuda
+[ref] running token / P_obs reference passes ...
+E:\file\ai\survive\arch_test\qwen_latent_v3_cost.py:236: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  hd = float((h_ref["P_obs"][0] - h_ref["P_nolm"][0]).abs().max()) if h_ref["P_obs"] and h_ref["P_nolm"] else None
+[ref] token 25/30 (old 25, gen mismatches 0); P_obs 17/30 (old 17, gen mismatches 0); P_nolm row0 hidden maxdiff=0.0
+[timing] repeat 1/2 done (elapsed 133.3s)
+[timing] repeat 2/2 done (elapsed 206.3s)
+[timing] token   total 25781.5 ms, mean row 859.4 ms, steps 694, ms/step 37.15
+[timing] P_obs   total 24219.0 ms, mean row 807.3 ms, steps 663, ms/step 36.53
+[timing] P_nolm  total 24131.3 ms, mean row 804.4 ms, steps 663, ms/step 36.40
+[flops] token   total/step 2231.164 MFLOP, per decode token 1027.682 MFLOP (prefill 29309.508 MFLOP)
+[flops] P_obs   total/step 2207.858 MFLOP, per decode token 1029.525 MFLOP (prefill 29309.508 MFLOP)
+[flops] P_nolm  total/step 1935.588 MFLOP, per decode token 757.256 MFLOP (prefill 29037.238 MFLOP)
+[memory] token   peak allocated 3.22 GB, reserved 3.28 GB
+[memory] P_obs   peak allocated 3.24 GB, reserved 3.30 GB
+[memory] P_nolm  peak allocated 3.24 GB, reserved 3.30 GB
+[done] cost: {"correct": {"token": 25, "P_obs": 17, "P_nolm": null}, "note": "P_nolm has no lm_head -> no argmax/EOS -> correctness not defined (same steps as P_obs).", "P_obs_vs_token_total_ms": -1562.4820098876953, "P_obs_vs_token_total_pct": -6.060487903763989, "P_nolm_vs_P_obs_total_ms": -87.63589477539062, "P_nolm_vs_P_obs_total_pct": -0.3618480929535428, "P_nolm_vs_token_total_ms": -1650.117904663086, "P_nolm_vs_token_total_pct": -6.400406236814094, "lm_head_flops_share_of_P_obs": 0.26446109441592464, "P_nolm_decode_flops_saving_pct": 26.44610944159247, "P_nolm_fixed56_est_total_ms": 62901.591658027246, "P_nolm_fixed56_est_note": "rough estimate: P_nolm ms per feedback step * 55 * 30 rows; ignores prefill and cache-length growth, so it is a lower-ish bound for 'no lm_head + no EOS + fixed 56 steps'", "accuracy_gap_P_vs_token": {"P_obs": 17, "token": 25, "gap": -8, "n": 30}}
+[gpu after] 3829 MiB, 16303 MiB, 21 %
+saved E:\file\ai\survive\arch_test\qwen_latent_v3_cost.json

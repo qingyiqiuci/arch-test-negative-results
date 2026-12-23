@@ -1,0 +1,13 @@
+[c4] mode=static-off-patch static_launcher_env=0 use_static_cuda_launcher=False cudagraph_trees=True
+[c4] static-off-patch full: compile ok=True 4.234s cudagraph_used=True skipped=False err= hints=[]
+[c4] static-off-patch full: correctness valid=True max|d|=2.1696090698242188e-05 exit_match=None acc=1.00000 ref=1.00000
+[c4] static-off-patch full: ms/seq={'compiled_full_reduce_overhead': 0.055240625002284105} peak_alloc_mib={'compiled_full_reduce_overhead': 32.65478515625} errors={}
+[c4] static-off-patch active: compile ok=True 2.081s cudagraph_used=True skipped=False err= hints=[]
+W1223 07:20:40.333000 24524 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8] torch._dynamo hit config.recompile_limit (8)
+W1223 07:20:40.333000 24524 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8]    function: 'forward' (E:\file\ai\survive\arch_test\early_exit.py:56)
+W1223 07:20:40.333000 24524 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8]    last reason: 3/7: tensor 'x' size mismatch at index 0. expected 4301, actual 3763
+W1223 07:20:40.333000 24524 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1223 07:20:40.333000 24524 site-packages\torch\_dynamo\convert_frame.py:1358] [3/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html
+[c4] static-off-patch active: correctness valid=True max|d|=4.38690185546875e-05 exit_match=1.0 acc=0.99968 ref=0.99968
+[c4] static-off-patch active: ms/seq={'compiled_active_reduce_overhead': 0.6704248046816019} peak_alloc_mib={'compiled_active_reduce_overhead': 1632.841796875} errors={}
+[c4] mode=static-off-patch status=valid saved early_exit_more_c4_probe_patch.json

@@ -1,0 +1,8 @@
+base_e4_top2 E=4 topk=2 params=549967 FLOPs/seq=54.19M (expert FFN analytic 39.41M = 73%) cpu_wall(B128)=35ms
+top1_e4      E=4 topk=1 params=549967 FLOPs/seq=54.19M (expert FFN analytic 39.41M = 73%) cpu_wall(B128)=33ms
+e2_top1      E=2 topk=1 params=352077 FLOPs/seq=34.49M (expert FFN analytic 19.71M = 57%) cpu_wall(B128)=25ms
+e2_top2      E=2 topk=2 params=352077 FLOPs/seq=34.49M (expert FFN analytic 19.71M = 57%) cpu_wall(B128)=18ms
+SKIP (no ckpt): e8_top2
+SKIP (no ckpt): aux0_e4
+SKIP (no ckpt): aux10_e4
+saved loop_routing_flops.json

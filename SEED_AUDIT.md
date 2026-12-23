@@ -74,3 +74,41 @@
 | #5e E1/E4 | `early_exit_more_graph.json`、`_calib.json` | 3 seeds（现有 `exit_scaled_s0/1/2`） | E1 B64/B128；E4 val/test 2000；E2 仅 s0 未收敛；E3 失败无数据 |
 
 - **不能再说**“每项子实验都 3 seeds”：Round 24 新增多项为 1-seed pilot/单配置/提前停止（D10 pilot、EMA 单配置、compile/memory 单随机模型、E2 单 seed），各报告均已标明。
+
+## 6. Round 25 新增/变更（2026-12-23）
+
+| 项 | 子实验 | 文件 | seeds / checkpoints | 说明 |
+|---|---|---|---|---|
+| #4 F1 公平 full/LoRA | `fork_more_f1*.json` | R6/R8 × 3 seeds；B=1/32/128/512 | **3 seeds** 重训；B128 复测替换 seed2 outlier 后 best ratio 1.25/1.27× |
+| #4 F2 五类 action | `fork_more_f2*.json`、`fork_more_gateft10.json` | lora r5/r10 3 seeds；full r5/r10 6/6 runs；gateft10 lora/full 3 seeds | 3 seeds；gateft10 已完成（full .1500±.1401；lora .0022；均未超阈值） |
+| #4 F3 消融 | `fork_more_f3*.json`、`fork_more_rank128_*`、`fork_more_shared_*` | lora_r8/r32、adapter_lora R6+R8、lora_ln R6/R8、R4/R5/R6/R7 各 3 seeds；rank128 3 seeds；shared 3 seeds | **33/33 + 旧配方 6/6 全部完成**；per-branch LN 负；R4 欠拟合；rank128 未追平；shared 显著低 |
+| #4 F4 异构深度 | `fork_more_f4.json` | 3 seeds | speak2/act4/think8；wall 3 seeds |
+| #5 C1 Triton | `early_exit_more_*triton*` | 3 seeds + 8 block configs | kernel_check 8/8；B128 3/3 慢 |
+| #5 C2/C3 31.6M | `early_exit_more_big*` | seed0（1 seed） | C2 4800 步 not_converged；C3 timing-only（非质量结论） |
+| #5 C4 CUDA graph | `early_exit_more_graph_r25.json` | 3 seeds（B64/B128；full/active RO） | 真 cudagraph_used=True；active 无收益 |
+| #5 5-06 序列级早退 | `early_exit_seqlvl*.json` | 3 seeds；7.94M/T64/10L | 主正结果 3 seeds；B1/32/128 独占 3 seeds |
+| #5 5-06 鲁棒性 | `early_exit_seqlvl_more.json` | 3 seeds（OOD seeds 999/777；T=32/48/65–67；分层） | 同任务换 seed/长度；harder pilot 1 seed |
+| #5 harder-long | `early_exit_seqlvl_hard_long.json` | seed0（1 seed） | 12000 步 not_converged；不补 seeds |
+| #5 harder2 hard3_50 | `early_exit_seqlvl_harder2.json` | **3 seeds**（s0 pilot + s1/s2 确认） | 3/3 收敛+梯度；5-06 2/3 ≤.5pp（mean +.497pp 边界，s2 失败） |
+| #7 T2/T3 顺序 | `qwen_rl_c_eval_seq_*.json` | 7 adapters（base+3 T2+3 T3） | 每个 adapter 单 ckpt；520 顺序 greedy 确定；3 seeds T2/T3 |
+| #7 T3 batched | `qwen_rl_c_eval_s{0,1,2}.json` | 3 seeds | merge 保留旧 30/120/pass@8；greedy520 442/432/427 |
+| #7 WEAK100 SFT/RL | `weak_sft_eval_100_s*`、`weak_rl_eval_s*` | **3 seeds** base + 3 seeds RL（paired） | s0/s2 有 aborted 前启（保留）；3-seed mean 88.46→93.97% |
+| #7 WEAK25/WEAK50/曲线 | `weak_sft_eval_25_s0` 等 | WEAK25 base 1 seed；RL 1 seed；曲线 1 seed | 单 seed，明确标 exploratory；WEAK50 1 seed |
+| #7 A2 迁移 | `qwen_rl_c_transfer_*.json` | 7 adapters（每 1 ckpt；确定 eval） | 不是 3 seeds；300/180 题；无显著正向迁移 |
+| #7 A4 对抗 | `qwen_rl_c_adversarial_t2/t3.json` | 每 adapter 30 题（同 30 行）；条件 clean/hint/fake | 小样本 30；t2/t3 各 base+3 |
+| #3 B2 SS-ft | `qwen_latent_v3_ss_30/120.json` | **3 seeds**（ft/scratch） | T30 17.0 未严格过；T120 70.33 exploratory |
+| #3 B3 DAgger | `qwen_latent_v3_dagger*.json` | **3 seeds**（round0→1→2 完成） | 负（s0 17→17→16、s1 16→16→15、s2 13→14→15；final mean 15.33=旧 P，best 16.0）；B5 已完成；short BPTT 3 seeds [17,17,13]=15.67 |
+| #3 B1 full-chain | `qwen_latent_v3_fullbptt_lora_30.json`、`_s12_30.json` | **3 seeds** 完成 | final [17,16,15] mean 16.0（best 17/17/15 mean 16.33）；未 >17、不触发 T120 → 负/不稳 |
+| #3 ensemble/P_rev | `qwen_latent_v2_*` | 1 seed（旧） | ensemble T120 69/120；P_rev 10.33 |
+| #6 perceiver3/JEPA c9/3-hop/4800 | `jepa_v2*.json`、`jepa_mem.json` | **3 seeds** 每组 | 72 runs；4800 3 seeds；cost 1 seed（已有）；未新跑独占 |
+| #8 D10/p8 | `loop_vs_depth_d10_*` | **3 seeds**（deep/loop_mid/loop_all） | 全 1.000；非饱和 deep 领先 |
+| #8 D3 adaptive halt | `loop_halt_*` | **3 seeds** × 3 判据；anytime 对照 | standard 不能早停；anytime stab mean .875× 但逐 seed 仅 s0 全过 |
+| #8 D5 路由 | `loop_routing_sens_*` | **3 seeds** × 6 config（+base） | 18/18；2-03/2-04 在 18 ckpt 上 CPU |
+| #8 D4 extrap | `loop_extrap_*` | **3 seeds × 6 config（18/18 完成）** | fixed3/6/9 峰 K3/6/9；random K11/12 掉、allk 1.0；kembctrl 不搬峰 |
+| #8 D2 | `loop_vs_depth_p12_*` | 3000 步 pilot（d128/d192 各 1 seed）；**6000 步 3 seeds×3 variants 完成** | deep .8582±.0370；loop_mid .9980±.0010；loop_all 1.0±0；deep 12000 为 post-hoc exploratory |
+| #1 原模型 replica | `legacy_loop_replica_ga2/*` | **seed0**（R1–R8,R10；R9 未跑） | 低显存等效；R1 复现 Δ4e-5；原日志本身 3 seeds |
+| #3 tiny 3-12 | `tiny_more_312.json` | **3 seeds**（s2 重跑两次一致） | token .9213±.1360（1.0/.9997/.7643；s2 欠拟合）；distill .9987±.0015；final .1404 |
+| #3 tiny 3-13 | `tiny_more_313.json` | **3 seeds × 7 条件** | gold/noise10/25/chain/selfgen；noise25_chain 98.52/state 99.26；弱/中/强教师→学生 24.4/36.8/99.97 |
+| #3 tiny 3-14 | `tiny_more_314.json` | **3 seeds** | token/old/direct；quiet timing/trainbench 补齐；shared 旧数仅对照 |
+
+- **R25 明确不是 3 seeds 的**：harder-long（s0）、harder pilot（s0）、legacy replica（s0；原日志 3 seeds）、WEAK25 RL（1 seed）/步数曲线（seed0；100/500 外/内）、WEAK50（1 seed，未 RL）、D2 3000 步 pilot（1 seed）/deep 12000（post-hoc exploratory，若做）、C2/C3 31.6M（s0）、A6（未完成）、replica R9（未跑）、tiny mul（未做）。**已完成 3 seeds**：5-06/harder2、D10、D3、D5、D4、D2 6000、F1–F4/F3 全量、gateft10、rank128、shared、RL T2/T3/WEAK100、B1/B2/B3/B1-short、tiny 3-12/3-13/3-14、JEPA 各组。报告按实际 seeds 标注，不把单 seed 写成 3 seeds。

@@ -1,0 +1,358 @@
+[08:41:46] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[1] seeds=[0] steps=3000 smoke=False
+[08:41:46] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 1465.0, 'total_mib': 16303.0, 'util_pct': 48.0, 'raw': 'NVIDIA GeForce RTX 5080, 1465, 16303, 48'}
+[08:41:46] MEM GATE R=1: used=1.43GB + est_peak=7.24GB + margin=0.65GB = 9.32GB <= cap 12.40GB -> True
+[08:41:47] START L0_R1_s0_replica params=24.61M R=1 eff_depth=3 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[08:41:47] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[08:41:47] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=1, step0, micro=0)
+[08:41:48] [L0_R1_s0_replica] step 0/3000 loss=10.8761 lr=1.50e-05 tok/s=14365 wall=1s
+[08:42:13] [L0_R1_s0_replica] step 250/3000 loss=2.5494 lr=3.00e-03 tok/s=158273 wall=26s
+[08:42:39] [L0_R1_s0_replica] step 499 VAL loss=2.16211 | best_round_by_ce=1 ce=[2.8705] acc=[0.396628]
+[08:42:39] [L0_R1_s0_replica] step 500/3000 loss=2.1433 lr=2.92e-03 tok/s=157492 wall=52s
+[08:43:04] [L0_R1_s0_replica] step 750/3000 loss=2.0303 lr=2.75e-03 tok/s=159736 wall=77s
+[08:43:30] [L0_R1_s0_replica] step 999 VAL loss=1.90894 | best_round_by_ce=1 ce=[2.70669] acc=[0.414001]
+[08:43:30] [L0_R1_s0_replica] step 1000/3000 loss=1.9579 lr=2.49e-03 tok/s=158946 wall=103s
+[08:43:55] [L0_R1_s0_replica] step 1250/3000 loss=1.8135 lr=2.17e-03 tok/s=160051 wall=128s
+[08:44:21] [L0_R1_s0_replica] step 1499 VAL loss=1.75904 | best_round_by_ce=1 ce=[2.58322] acc=[0.430472]
+[08:44:21] [L0_R1_s0_replica] step 1500/3000 loss=1.7118 lr=1.80e-03 tok/s=159453 wall=154s
+[08:44:46] [L0_R1_s0_replica] step 1750/3000 loss=1.6858 lr=1.42e-03 tok/s=160181 wall=179s
+[08:45:12] [L0_R1_s0_replica] step 1999 VAL loss=1.66812 | best_round_by_ce=1 ce=[2.56974] acc=[0.434979]
+[08:45:12] [L0_R1_s0_replica] step 2000/3000 loss=1.6755 lr=1.06e-03 tok/s=159715 wall=205s
+[08:45:37] [L0_R1_s0_replica] step 2250/3000 loss=1.6437 lr=7.50e-04 tok/s=160213 wall=230s
+[08:46:03] [L0_R1_s0_replica] step 2499 VAL loss=1.58399 | best_round_by_ce=1 ce=[2.59106] acc=[0.44017]
+[08:46:03] [L0_R1_s0_replica] step 2500/3000 loss=1.6086 lr=5.07e-04 tok/s=159877 wall=256s
+[08:46:28] [L0_R1_s0_replica] step 2750/3000 loss=1.5210 lr=3.53e-04 tok/s=160293 wall=281s
+[08:46:53] [L0_R1_s0_replica] step 2999/3000 loss=1.5250 lr=3.00e-04 tok/s=160625 wall=306s
+[08:46:54] [L0_R1_s0_replica] step 2999 VAL loss=1.56505 | best_round_by_ce=1 ce=[2.6817] acc=[0.437357]
+[08:46:55] DONE L0_R1_s0_replica final_val=1.55656 best_round_ce=1 wall=308.6s peak_alloc=6.995GB peak_res=8.204GB ckpt=legacy_L0_R1_s0.pt
+[08:46:55] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[08:46:55]   seed0 E1_fidelity=[(1, 4e-05)]
+[08:46:55]   seed0 E2_final={'best_R': 1, 'best_val_loss': 1.55656, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[08:46:55]   seed0 E3_readout: n_models=0 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[08:46:55]   seed0 E4_hidden: n_models=0 p2=0 p3=0 supported p2=False p3=False
+[08:46:55]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[08:46:55]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[08:47:49] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[1, 2, 3, 4, 6, 8, 5, 10] seeds=[0] steps=3000 smoke=False
+[08:47:49] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 1471.0, 'total_mib': 16303.0, 'util_pct': 34.0, 'raw': 'NVIDIA GeForce RTX 5080, 1471, 16303, 34'}
+[08:47:49] SKIP (metrics exists) legacy_L0_R1_s0.metrics.json
+[08:47:49] MEM GATE R=2: used=1.44GB + est_peak=7.59GB + margin=0.65GB = 9.68GB <= cap 12.40GB -> True
+[08:47:50] START L0_R2_s0_replica params=24.61M R=2 eff_depth=4 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[08:47:50] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[08:47:51] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=2, step0, micro=0)
+[08:47:51] [L0_R2_s0_replica] step 0/3000 loss=10.8634 lr=1.50e-05 tok/s=13165 wall=1s
+[08:48:18] [L0_R2_s0_replica] step 250/3000 loss=2.5459 lr=3.00e-03 tok/s=147400 wall=28s
+[08:48:46] [L0_R2_s0_replica] step 499 VAL loss=2.12091 | best_round_by_ce=2 ce=[2.91938, 2.64461] acc=[0.391217, 0.429526]
+[08:48:46] [L0_R2_s0_replica] step 500/3000 loss=2.1095 lr=2.92e-03 tok/s=145377 wall=56s
+[08:49:13] [L0_R2_s0_replica] step 750/3000 loss=1.9786 lr=2.75e-03 tok/s=148068 wall=83s
+[08:49:41] [L0_R2_s0_replica] step 999 VAL loss=1.87349 | best_round_by_ce=2 ce=[2.80809, 2.46483] acc=[0.402045, 0.450638]
+[08:49:41] [L0_R2_s0_replica] step 1000/3000 loss=1.9163 lr=2.49e-03 tok/s=146806 wall=112s
+[08:50:08] [L0_R2_s0_replica] step 1250/3000 loss=1.7782 lr=2.17e-03 tok/s=148149 wall=138s
+[08:50:35] [L0_R2_s0_replica] step 1499 VAL loss=1.72922 | best_round_by_ce=2 ce=[2.80733, 2.39738] acc=[0.40798, 0.458313]
+[08:50:35] [L0_R2_s0_replica] step 1500/3000 loss=1.6836 lr=1.80e-03 tok/s=148736 wall=165s
+[08:50:57] [L0_R2_s0_replica] step 1750/3000 loss=1.6525 lr=1.42e-03 tok/s=153159 wall=187s
+[08:51:20] [L0_R2_s0_replica] step 1999 VAL loss=1.63864 | best_round_by_ce=2 ce=[2.8484, 2.35848] acc=[0.412518, 0.469424]
+[08:51:21] [L0_R2_s0_replica] step 2000/3000 loss=1.6474 lr=1.06e-03 tok/s=155520 wall=211s
+[08:51:42] [L0_R2_s0_replica] step 2250/3000 loss=1.6114 lr=7.50e-04 tok/s=158543 wall=233s
+[08:52:06] [L0_R2_s0_replica] step 2499 VAL loss=1.55428 | best_round_by_ce=2 ce=[2.86153, 2.33446] acc=[0.415277, 0.473578]
+[08:52:06] [L0_R2_s0_replica] step 2500/3000 loss=1.5796 lr=5.07e-04 tok/s=159959 wall=256s
+[08:52:28] [L0_R2_s0_replica] step 2750/3000 loss=1.4994 lr=3.53e-04 tok/s=162030 wall=278s
+[08:52:50] [L0_R2_s0_replica] step 2999/3000 loss=1.4975 lr=3.00e-04 tok/s=163830 wall=300s
+[08:52:51] [L0_R2_s0_replica] step 2999 VAL loss=1.53580 | best_round_by_ce=2 ce=[2.98052, 2.38175] acc=[0.410846, 0.471005]
+[08:52:53] DONE L0_R2_s0_replica final_val=1.52744 best_round_ce=2 wall=303.1s peak_alloc=7.345GB peak_res=8.573GB ckpt=legacy_L0_R2_s0.pt
+[08:52:53] MEM GATE R=3: used=4.61GB + est_peak=7.94GB + margin=0.65GB = 13.20GB <= cap 12.40GB -> False
+[08:52:53] REFUSING to start R=3: projected total exceeds cap.  See pre-reg memory section. Wait until other GPU processes free memory (or obtain lead approval for a different protocol).
+[08:52:53] MEMORY GATE STOP at R=3 seed=0: mem_gate R=3 projected 13.20GB > cap 12.40GB
+[08:52:53] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[08:52:53]   seed0 E1_fidelity=[(1, 4e-05), (2, -0.0012)]
+[08:52:53]   seed0 E2_final={'best_R': 2, 'best_val_loss': 1.52744, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[08:52:53]   seed0 E3_readout: n_models=0 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[08:52:53]   seed0 E4_hidden: n_models=0 p2=0 p3=0 supported p2=False p3=False
+[08:52:53]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[08:52:53]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[08:53:58] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[3, 4, 6, 8, 5, 7, 10] seeds=[0] steps=3000 smoke=False
+[08:53:58] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 623.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 623, 16303, 0'}
+[08:53:58] MEM GATE R=3: used=0.61GB + est_peak=7.94GB + margin=0.65GB = 9.20GB <= cap 12.40GB -> True
+[08:53:59] START L0_R3_s0_replica params=24.61M R=3 eff_depth=5 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[08:53:59] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[08:54:00] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=3, step0, micro=0)
+[08:54:00] [L0_R3_s0_replica] step 0/3000 loss=10.8681 lr=1.50e-05 tok/s=14806 wall=1s
+[08:54:24] [L0_R3_s0_replica] step 250/3000 loss=2.5168 lr=3.00e-03 tok/s=168638 wall=24s
+[08:54:49] [L0_R3_s0_replica] step 499 VAL loss=2.09853 | best_round_by_ce=3 ce=[3.07339, 2.6606, 2.54633] acc=[0.373752, 0.428143, 0.446432]
+[08:54:49] [L0_R3_s0_replica] step 500/3000 loss=2.0867 lr=2.92e-03 tok/s=164880 wall=50s
+[08:55:12] [L0_R3_s0_replica] step 750/3000 loss=1.9629 lr=2.75e-03 tok/s=168396 wall=73s
+[08:55:38] [L0_R3_s0_replica] step 999 VAL loss=1.85387 | best_round_by_ce=3 ce=[3.00815, 2.49178, 2.36379] acc=[0.382758, 0.450238, 0.470956]
+[08:55:38] [L0_R3_s0_replica] step 1000/3000 loss=1.8916 lr=2.49e-03 tok/s=166372 wall=99s
+[08:56:01] [L0_R3_s0_replica] step 1250/3000 loss=1.7522 lr=2.17e-03 tok/s=168082 wall=122s
+[08:56:27] [L0_R3_s0_replica] step 1499 VAL loss=1.71507 | best_round_by_ce=3 ce=[3.03121, 2.43469, 2.28106] acc=[0.380649, 0.454965, 0.478265]
+[08:56:27] [L0_R3_s0_replica] step 1500/3000 loss=1.6657 lr=1.80e-03 tok/s=166672 wall=148s
+[08:56:50] [L0_R3_s0_replica] step 1750/3000 loss=1.6432 lr=1.42e-03 tok/s=167954 wall=171s
+[08:57:15] [L0_R3_s0_replica] step 1999 VAL loss=1.62424 | best_round_by_ce=3 ce=[3.17922, 2.43429, 2.25492] acc=[0.378958, 0.459042, 0.484308]
+[08:57:15] [L0_R3_s0_replica] step 2000/3000 loss=1.6241 lr=1.06e-03 tok/s=167096 wall=196s
+[08:57:39] [L0_R3_s0_replica] step 2250/3000 loss=1.5946 lr=7.50e-04 tok/s=167987 wall=220s
+[08:58:04] [L0_R3_s0_replica] step 2499 VAL loss=1.54151 | best_round_by_ce=3 ce=[3.37189, 2.47751, 2.26168] acc=[0.385187, 0.4625, 0.486121]
+[08:58:04] [L0_R3_s0_replica] step 2500/3000 loss=1.5674 lr=5.07e-04 tok/s=167305 wall=245s
+[08:58:27] [L0_R3_s0_replica] step 2750/3000 loss=1.4839 lr=3.53e-04 tok/s=167971 wall=268s
+[08:58:51] [L0_R3_s0_replica] step 2999/3000 loss=1.4866 lr=3.00e-04 tok/s=168552 wall=292s
+[08:58:53] [L0_R3_s0_replica] step 2999 VAL loss=1.52592 | best_round_by_ce=3 ce=[3.61835, 2.58414, 2.32623] acc=[0.378577, 0.458664, 0.483279]
+[08:58:55] DONE L0_R3_s0_replica final_val=1.51629 best_round_ce=3 wall=295.8s peak_alloc=7.697GB peak_res=8.944GB ckpt=legacy_L0_R3_s0.pt
+[08:58:55] MEM GATE R=4: used=4.78GB + est_peak=8.29GB + margin=0.65GB = 13.72GB <= cap 12.40GB -> False
+[08:58:55] REFUSING to start R=4: projected total exceeds cap.  See pre-reg memory section. Wait until other GPU processes free memory (or obtain lead approval for a different protocol).
+[08:58:55] MEMORY GATE STOP at R=4 seed=0: mem_gate R=4 projected 13.72GB > cap 12.40GB
+[08:58:55] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[08:58:55]   seed0 E1_fidelity=[(3, -0.00385)]
+[08:58:55]   seed0 E2_final={'best_R': 3, 'best_val_loss': 1.51629, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[08:58:55]   seed0 E3_readout: n_models=0 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[08:58:55]   seed0 E4_hidden: n_models=0 p2=0 p3=0 supported p2=False p3=False
+[08:58:55]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[08:58:55]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:00:01] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[4, 6, 8, 5, 7, 10] seeds=[0] steps=3000 smoke=False
+[09:00:01] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 630.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 630, 16303, 0'}
+[09:00:01] MEM GATE R=4: used=0.61GB + est_peak=8.29GB + margin=0.65GB = 9.55GB <= cap 12.40GB -> True
+[09:00:02] START L0_R4_s0_replica params=24.61M R=4 eff_depth=6 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[09:00:02] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[09:00:02] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=4, step0, micro=0)
+[09:00:03] [L0_R4_s0_replica] step 0/3000 loss=10.8720 lr=1.50e-05 tok/s=15112 wall=1s
+[09:00:28] [L0_R4_s0_replica] step 250/3000 loss=2.5081 lr=3.00e-03 tok/s=158803 wall=26s
+[09:00:55] [L0_R4_s0_replica] step 499 VAL loss=2.09559 | best_round_by_ce=4 ce=[3.27466, 2.75183, 2.5658, 2.5043] acc=[0.351682, 0.41756, 0.447513, 0.458325]
+[09:00:55] [L0_R4_s0_replica] step 500/3000 loss=2.0806 lr=2.92e-03 tok/s=154285 wall=53s
+[09:01:20] [L0_R4_s0_replica] step 750/3000 loss=1.9640 lr=2.75e-03 tok/s=157910 wall=78s
+[09:01:47] [L0_R4_s0_replica] step 999 VAL loss=1.84419 | best_round_by_ce=4 ce=[3.25436, 2.59941, 2.37465, 2.29801] acc=[0.354495, 0.43533, 0.472614, 0.485489]
+[09:01:47] [L0_R4_s0_replica] step 1000/3000 loss=1.8911 lr=2.49e-03 tok/s=155200 wall=106s
+[09:02:12] [L0_R4_s0_replica] step 1250/3000 loss=1.7495 lr=2.17e-03 tok/s=157148 wall=130s
+[09:02:39] [L0_R4_s0_replica] step 1499 VAL loss=1.70863 | best_round_by_ce=4 ce=[3.28388, 2.53766, 2.2939, 2.21348] acc=[0.350177, 0.439139, 0.477332, 0.491373]
+[09:02:39] [L0_R4_s0_replica] step 1500/3000 loss=1.6620 lr=1.80e-03 tok/s=155904 wall=158s
+[09:03:04] [L0_R4_s0_replica] step 1750/3000 loss=1.6421 lr=1.42e-03 tok/s=157245 wall=182s
+[09:03:31] [L0_R4_s0_replica] step 1999 VAL loss=1.62016 | best_round_by_ce=4 ce=[3.44284, 2.55736, 2.26294, 2.16702] acc=[0.354913, 0.442926, 0.483685, 0.498917]
+[09:03:32] [L0_R4_s0_replica] step 2000/3000 loss=1.6220 lr=1.06e-03 tok/s=156249 wall=210s
+[09:03:56] [L0_R4_s0_replica] step 2250/3000 loss=1.5913 lr=7.50e-04 tok/s=157219 wall=235s
+[09:04:23] [L0_R4_s0_replica] step 2499 VAL loss=1.53702 | best_round_by_ce=4 ce=[3.78987, 2.68894, 2.30201, 2.17114] acc=[0.354272, 0.443939, 0.484842, 0.500595]
+[09:04:24] [L0_R4_s0_replica] step 2500/3000 loss=1.5651 lr=5.07e-04 tok/s=156493 wall=262s
+[09:04:48] [L0_R4_s0_replica] step 2750/3000 loss=1.4814 lr=3.53e-04 tok/s=157265 wall=287s
+[09:05:13] [L0_R4_s0_replica] step 2999/3000 loss=1.4798 lr=3.00e-04 tok/s=157920 wall=311s
+[09:05:16] [L0_R4_s0_replica] step 2999 VAL loss=1.52128 | best_round_by_ce=4 ce=[4.09306, 2.84394, 2.38159, 2.22316] acc=[0.348608, 0.439874, 0.483389, 0.499283]
+[09:05:18] DONE L0_R4_s0_replica final_val=1.51276 best_round_ce=4 wall=316.6s peak_alloc=8.046GB peak_res=9.313GB ckpt=legacy_L0_R4_s0.pt
+[09:05:23] MEM GATE R=6: used=4.96GB + est_peak=8.98GB + margin=0.65GB = 14.59GB <= cap 12.40GB -> False
+[09:05:23] REFUSING to start R=6: projected total exceeds cap.  See pre-reg memory section. Wait until other GPU processes free memory (or obtain lead approval for a different protocol).
+[09:05:23] MEMORY GATE STOP at R=6 seed=0: mem_gate R=6 projected 14.59GB > cap 12.40GB
+[09:05:23] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:05:23]   seed0 E1_fidelity=[(4, 0.00069)]
+[09:05:23]   seed0 E2_final={'best_R': 4, 'best_val_loss': 1.51276, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:05:23]   seed0 E3_readout: n_models=1 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:05:23]       R=4 best_round_ce=4 (False) acc=4 | ce=[4.08168, 2.82916, 2.36714, 2.20893]
+[09:05:23]   seed0 E4_hidden: n_models=0 p2=0 p3=0 supported p2=False p3=False
+[09:05:23]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:05:23]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:06:13] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[6] seeds=[0] steps=3000 smoke=False
+[09:06:13] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 623.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 623, 16303, 0'}
+[09:06:13] MEM GATE R=6: used=0.61GB + est_peak=8.98GB + margin=0.65GB = 10.24GB <= cap 12.40GB -> True
+[09:06:14] START L0_R6_s0_replica params=24.61M R=6 eff_depth=8 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[09:06:14] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[09:06:14] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=6, step0, micro=0)
+[09:06:15] [L0_R6_s0_replica] step 0/3000 loss=10.8756 lr=1.50e-05 tok/s=14854 wall=1s
+[09:06:42] [L0_R6_s0_replica] step 250/3000 loss=2.5075 lr=3.00e-03 tok/s=144046 wall=28s
+[09:07:13] [L0_R6_s0_replica] step 499 VAL loss=2.07966 | best_round_by_ce=6 ce=[3.44648, 2.89939, 2.63164, 2.50296, 2.44183, 2.41358] acc=[0.333636, 0.400833, 0.438644, 0.458725, 0.469006, 0.474097]
+[09:07:14] [L0_R6_s0_replica] step 500/3000 loss=2.0744 lr=2.92e-03 tok/s=137220 wall=60s
+[09:07:41] [L0_R6_s0_replica] step 750/3000 loss=1.9584 lr=2.75e-03 tok/s=140903 wall=87s
+[09:08:12] [L0_R6_s0_replica] step 999 VAL loss=1.84121 | best_round_by_ce=6 ce=[3.50911, 2.82505, 2.49163, 2.33372, 2.25822, 2.22213] acc=[0.324591, 0.406931, 0.452847, 0.477182, 0.490338, 0.496573]
+[09:08:12] [L0_R6_s0_replica] step 1000/3000 loss=1.8854 lr=2.49e-03 tok/s=138286 wall=119s
+[09:08:40] [L0_R6_s0_replica] step 1250/3000 loss=1.7490 lr=2.17e-03 tok/s=140441 wall=146s
+[09:09:11] [L0_R6_s0_replica] step 1499 VAL loss=1.70588 | best_round_by_ce=6 ce=[3.6957, 2.85966, 2.455, 2.27076, 2.18476, 2.14363] acc=[0.322415, 0.41004, 0.459265, 0.487115, 0.500977, 0.507315]
+[09:09:11] [L0_R6_s0_replica] step 1500/3000 loss=1.6645 lr=1.80e-03 tok/s=138637 wall=177s
+[09:09:38] [L0_R6_s0_replica] step 1750/3000 loss=1.6459 lr=1.42e-03 tok/s=140096 wall=205s
+[09:10:10] [L0_R6_s0_replica] step 1999 VAL loss=1.62160 | best_round_by_ce=6 ce=[4.21884, 3.11573, 2.55451, 2.29957, 2.17829, 2.11807] acc=[0.321573, 0.411942, 0.463678, 0.491574, 0.506494, 0.51376]
+[09:10:10] [L0_R6_s0_replica] step 2000/3000 loss=1.6282 lr=1.06e-03 tok/s=138934 wall=236s
+[09:10:37] [L0_R6_s0_replica] step 2250/3000 loss=1.5917 lr=7.50e-04 tok/s=140005 wall=263s
+[09:11:08] [L0_R6_s0_replica] step 2499 VAL loss=1.53935 | best_round_by_ce=6 ce=[4.69376, 3.37838, 2.6805, 2.35435, 2.19637, 2.11662] acc=[0.326077, 0.414407, 0.467331, 0.497559, 0.512903, 0.521054]
+[09:11:08] [L0_R6_s0_replica] step 2500/3000 loss=1.5617 lr=5.07e-04 tok/s=139014 wall=295s
+[09:11:36] [L0_R6_s0_replica] step 2750/3000 loss=1.4800 lr=3.53e-04 tok/s=139868 wall=322s
+[09:12:03] [L0_R6_s0_replica] step 2999/3000 loss=1.4796 lr=3.00e-04 tok/s=140605 wall=350s
+[09:12:07] [L0_R6_s0_replica] step 2999 VAL loss=1.51907 | best_round_by_ce=6 ce=[5.13797, 3.64014, 2.82781, 2.44333, 2.25547, 2.16042] acc=[0.321405, 0.409549, 0.461456, 0.493246, 0.509247, 0.51731]
+[09:12:11] DONE L0_R6_s0_replica final_val=1.51455 best_round_ce=6 wall=357.3s peak_alloc=8.744GB peak_res=10.054GB ckpt=legacy_L0_R6_s0.pt
+[09:12:12] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:12:12]   seed0 E1_fidelity=[(6, -0.06551)]
+[09:12:12]   seed0 E2_final={'best_R': 6, 'best_val_loss': 1.51455, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:12:12]   seed0 E3_readout: n_models=1 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:12:12]       R=6 best_round_ce=6 (False) acc=6 | ce=[5.14229, 3.63651, 2.82309, 2.43837, 2.25059, 2.15561]
+[09:12:12]   seed0 E4_hidden: n_models=1 p2=0 p3=0 supported p2=False p3=False
+[09:12:12]       R=6 lags_centered={'1': 0.981725, '2': 0.943611, '3': 0.889737, '4': 0.81927, '5': 0.729614} delta_lags={'1': 0.92931, '2': 0.874838, '3': 0.779611, '4': 0.672565} period_signals={'period2': (-0.038114, -0.054472, False), 'period3': (-0.053874, -0.095227, False)}
+[09:12:12]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:12:12]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:12:14] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[8] seeds=[0] steps=3000 smoke=False
+[09:12:14] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 630.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 630, 16303, 0'}
+[09:12:14] MEM GATE R=8: used=0.61GB + est_peak=9.68GB + margin=0.65GB = 10.95GB <= cap 12.40GB -> True
+[09:12:15] START L0_R8_s0_replica params=24.61M R=8 eff_depth=10 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[09:12:15] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[09:12:15] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=8, step0, micro=0)
+[09:12:16] [L0_R8_s0_replica] step 0/3000 loss=10.8767 lr=1.50e-05 tok/s=14892 wall=1s
+[09:12:46] [L0_R8_s0_replica] step 250/3000 loss=2.5195 lr=3.00e-03 tok/s=131797 wall=31s
+[09:13:21] [L0_R8_s0_replica] step 499 VAL loss=2.09052 | best_round_by_ce=8 ce=[3.66777, 3.16033, 2.84837, 2.66546, 2.55937, 2.4981, 2.46278, 2.44347] acc=[0.304364, 0.358972, 0.398785, 0.425116, 0.442416, 0.452811, 0.459534, 0.462637]
+[09:13:21] [L0_R8_s0_replica] step 500/3000 loss=2.0769 lr=2.92e-03 tok/s=122828 wall=67s
+[09:13:52] [L0_R8_s0_replica] step 750/3000 loss=1.9626 lr=2.75e-03 tok/s=126410 wall=97s
+[09:14:27] [L0_R8_s0_replica] step 999 VAL loss=1.84729 | best_round_by_ce=8 ce=[3.72688, 3.09218, 2.71189, 2.49282, 2.36636, 2.29267, 2.24912, 2.22381] acc=[0.294077, 0.36803, 0.419016, 0.452219, 0.472644, 0.485263, 0.49325, 0.497534]
+[09:14:27] [L0_R8_s0_replica] step 1000/3000 loss=1.8883 lr=2.49e-03 tok/s=123765 wall=132s
+[09:14:58] [L0_R8_s0_replica] step 1250/3000 loss=1.7549 lr=2.17e-03 tok/s=125524 wall=163s
+[09:15:33] [L0_R8_s0_replica] step 1499 VAL loss=1.70745 | best_round_by_ce=8 ce=[4.15271, 3.30901, 2.78492, 2.48255, 2.31405, 2.21858, 2.16318, 2.13104] acc=[0.288571, 0.366931, 0.421631, 0.457681, 0.480579, 0.495255, 0.5035, 0.509174]
+[09:15:33] [L0_R8_s0_replica] step 1500/3000 loss=1.6639 lr=1.80e-03 tok/s=123844 wall=199s
+[09:16:03] [L0_R8_s0_replica] step 1750/3000 loss=1.6430 lr=1.42e-03 tok/s=125342 wall=229s
+[09:16:39] [L0_R8_s0_replica] step 1999 VAL loss=1.62015 | best_round_by_ce=8 ce=[5.03989, 3.84823, 3.07273, 2.62693, 2.38331, 2.24683, 2.16738, 2.12005] acc=[0.286624, 0.367487, 0.420261, 0.459012, 0.482703, 0.497379, 0.506296, 0.512094]
+[09:16:39] [L0_R8_s0_replica] step 2000/3000 loss=1.6251 lr=1.06e-03 tok/s=123868 wall=265s
+[09:17:09] [L0_R8_s0_replica] step 2250/3000 loss=1.5917 lr=7.50e-04 tok/s=125138 wall=295s
+[09:17:45] [L0_R8_s0_replica] step 2499 VAL loss=1.53762 | best_round_by_ce=8 ce=[5.7811, 4.37461, 3.4241, 2.85221, 2.52647, 2.33852, 2.22661, 2.15849] acc=[0.281241, 0.371286, 0.427548, 0.464075, 0.487717, 0.503329, 0.51283, 0.518668]
+[09:17:45] [L0_R8_s0_replica] step 2500/3000 loss=1.5642 lr=5.07e-04 tok/s=124012 wall=330s
+[09:18:15] [L0_R8_s0_replica] step 2750/3000 loss=1.4858 lr=3.53e-04 tok/s=124896 wall=361s
+[09:18:45] [L0_R8_s0_replica] step 2999/3000 loss=1.4937 lr=3.00e-04 tok/s=125772 wall=391s
+[09:18:50] [L0_R8_s0_replica] step 2999 VAL loss=1.51894 | best_round_by_ce=8 ce=[6.29811, 4.77696, 3.7166, 3.05419, 2.66705, 2.44052, 2.30503, 2.222] acc=[0.269656, 0.364206, 0.423761, 0.461816, 0.485754, 0.500787, 0.510074, 0.516098]
+[09:18:56] DONE L0_R8_s0_replica final_val=1.51169 best_round_ce=8 wall=400.9s peak_alloc=9.441GB peak_res=11.205GB ckpt=legacy_L0_R8_s0.pt
+[09:18:57] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:18:57]   seed0 E1_fidelity=[(8, -0.004)]
+[09:18:57]   seed0 E2_final={'best_R': 8, 'best_val_loss': 1.51169, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:18:57]   seed0 E3_readout: n_models=1 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:18:57]       R=8 best_round_ce=8 (False) acc=8 | ce=[6.28393, 4.76004, 3.70175, 3.04084, 2.65497, 2.42934, 2.29436, 2.21156]
+[09:18:57]   seed0 E4_hidden: n_models=1 p2=0 p3=0 supported p2=False p3=False
+[09:18:57]       R=8 lags_centered={'1': 0.987498, '2': 0.961689, '3': 0.925938, '4': 0.881535, '5': 0.827155} delta_lags={'1': 0.947749, '2': 0.906891, '3': 0.839438, '4': 0.766748, '5': 0.677187} period_signals={'period2': (-0.025809, -0.040858, False), 'period3': (-0.035751, -0.067453, False)}
+[09:18:57]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:18:57]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:18:58] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[5] seeds=[0] steps=3000 smoke=False
+[09:18:58] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 630.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 630, 16303, 0'}
+[09:18:58] MEM GATE R=5: used=0.61GB + est_peak=8.63GB + margin=0.65GB = 9.89GB <= cap 12.40GB -> True
+[09:18:59] START L0_R5_s0_replica params=24.61M R=5 eff_depth=7 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[09:18:59] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[09:19:00] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=5, step0, micro=0)
+[09:19:00] [L0_R5_s0_replica] step 0/3000 loss=10.8741 lr=1.50e-05 tok/s=14448 wall=1s
+[09:19:26] [L0_R5_s0_replica] step 250/3000 loss=2.5029 lr=3.00e-03 tok/s=151388 wall=27s
+[09:19:55] [L0_R5_s0_replica] step 499 VAL loss=2.08995 | best_round_by_ce=5 ce=[3.37618, 2.84457, 2.61006, 2.50743, 2.46392] acc=[0.339407, 0.406656, 0.44101, 0.45694, 0.464117]
+[09:19:55] [L0_R5_s0_replica] step 500/3000 loss=2.0858 lr=2.92e-03 tok/s=145550 wall=56s
+[09:20:22] [L0_R5_s0_replica] step 750/3000 loss=1.9628 lr=2.75e-03 tok/s=149153 wall=82s
+[09:20:51] [L0_R5_s0_replica] step 999 VAL loss=1.84821 | best_round_by_ce=5 ce=[3.40338, 2.7419, 2.45722, 2.33616, 2.28326] acc=[0.340598, 0.419391, 0.460684, 0.481094, 0.489941]
+[09:20:51] [L0_R5_s0_replica] step 1000/3000 loss=1.8938 lr=2.49e-03 tok/s=146819 wall=112s
+[09:21:17] [L0_R5_s0_replica] step 1250/3000 loss=1.7444 lr=2.17e-03 tok/s=148888 wall=138s
+[09:21:46] [L0_R5_s0_replica] step 1499 VAL loss=1.70573 | best_round_by_ce=5 ce=[3.53363, 2.70906, 2.37469, 2.23671, 2.17768] acc=[0.333218, 0.424789, 0.470267, 0.491537, 0.501102]
+[09:21:46] [L0_R5_s0_replica] step 1500/3000 loss=1.6591 lr=1.80e-03 tok/s=147329 wall=167s
+[09:22:12] [L0_R5_s0_replica] step 1750/3000 loss=1.6412 lr=1.42e-03 tok/s=148604 wall=193s
+[09:22:41] [L0_R5_s0_replica] step 1999 VAL loss=1.61898 | best_round_by_ce=5 ce=[3.77478, 2.78605, 2.37604, 2.2096, 2.13862] acc=[0.337445, 0.430939, 0.474442, 0.496918, 0.506882]
+[09:22:41] [L0_R5_s0_replica] step 2000/3000 loss=1.6137 lr=1.06e-03 tok/s=147399 wall=222s
+[09:23:08] [L0_R5_s0_replica] step 2250/3000 loss=1.5929 lr=7.50e-04 tok/s=148424 wall=248s
+[09:23:37] [L0_R5_s0_replica] step 2499 VAL loss=1.53612 | best_round_by_ce=5 ce=[4.17505, 2.98195, 2.45584, 2.23622, 2.14297] acc=[0.338712, 0.432709, 0.477252, 0.501093, 0.511526]
+[09:23:37] [L0_R5_s0_replica] step 2500/3000 loss=1.5584 lr=5.07e-04 tok/s=147534 wall=278s
+[09:24:03] [L0_R5_s0_replica] step 2750/3000 loss=1.4811 lr=3.53e-04 tok/s=148364 wall=304s
+[09:24:29] [L0_R5_s0_replica] step 2999/3000 loss=1.4916 lr=3.00e-04 tok/s=149042 wall=330s
+[09:24:32] [L0_R5_s0_replica] step 2999 VAL loss=1.51855 | best_round_by_ce=5 ce=[4.4843, 3.15698, 2.54828, 2.29687, 2.18973] acc=[0.334158, 0.428143, 0.475388, 0.498114, 0.508929]
+[09:24:35] DONE L0_R5_s0_replica final_val=1.51129 best_round_ce=5 wall=336.2s peak_alloc=8.395GB peak_res=9.685GB ckpt=legacy_L0_R5_s0.pt
+[09:24:36] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:24:36]   seed0 E1_fidelity=[]
+[09:24:36]   seed0 E2_final={'best_R': 5, 'best_val_loss': 1.51129, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:24:36]   seed0 E3_readout: n_models=1 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:24:36]       R=5 best_round_ce=5 (False) acc=5 | ce=[4.48974, 3.15327, 2.54176, 2.28689, 2.17812]
+[09:24:36]   seed0 E4_hidden: n_models=1 p2=0 p3=0 supported p2=False p3=False
+[09:24:36]       R=5 lags_centered={'1': 0.977284, '2': 0.930719, '3': 0.862623, '4': 0.770809} delta_lags={'1': 0.906513, '2': 0.844344, '3': 0.726213} period_signals={'period2': (-0.046565, -0.062169, False)}
+[09:24:36]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:24:36]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:24:38] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[7] seeds=[0] steps=3000 smoke=False
+[09:24:38] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 636.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 636, 16303, 0'}
+[09:24:38] MEM GATE R=7: used=0.62GB + est_peak=9.33GB + margin=0.65GB = 10.60GB <= cap 12.40GB -> True
+[09:24:39] START L0_R7_s0_replica params=24.61M R=7 eff_depth=9 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[09:24:39] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[09:24:40] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=7, step0, micro=0)
+[09:24:40] [L0_R7_s0_replica] step 0/3000 loss=10.8761 lr=1.50e-05 tok/s=14501 wall=1s
+[09:25:09] [L0_R7_s0_replica] step 250/3000 loss=2.5096 lr=3.00e-03 tok/s=136815 wall=30s
+[09:25:42] [L0_R7_s0_replica] step 499 VAL loss=2.08815 | best_round_by_ce=7 ce=[3.63611, 3.0653, 2.75753, 2.59517, 2.50736, 2.45842, 2.43092] acc=[0.308316, 0.373969, 0.415607, 0.441971, 0.456879, 0.465033, 0.469772]
+[09:25:42] [L0_R7_s0_replica] step 500/3000 loss=2.0770 lr=2.92e-03 tok/s=129054 wall=64s
+[09:26:11] [L0_R7_s0_replica] step 750/3000 loss=1.9984 lr=2.75e-03 tok/s=132746 wall=93s
+[09:26:45] [L0_R7_s0_replica] step 999 VAL loss=1.85036 | best_round_by_ce=7 ce=[3.65842, 2.97671, 2.61447, 2.42777, 2.3302, 2.27778, 2.24985] acc=[0.308356, 0.384448, 0.433273, 0.463208, 0.479297, 0.487961, 0.493106]
+[09:26:45] [L0_R7_s0_replica] step 1000/3000 loss=1.8921 lr=2.49e-03 tok/s=130057 wall=126s
+[09:27:14] [L0_R7_s0_replica] step 1250/3000 loss=1.7562 lr=2.17e-03 tok/s=132160 wall=155s
+[09:27:47] [L0_R7_s0_replica] step 1499 VAL loss=1.70920 | best_round_by_ce=7 ce=[3.94834, 3.09109, 2.62114, 2.38307, 2.26021, 2.19453, 2.15898] acc=[0.301593, 0.381345, 0.436795, 0.469897, 0.487375, 0.497418, 0.503638]
+[09:27:47] [L0_R7_s0_replica] step 1500/3000 loss=1.6552 lr=1.80e-03 tok/s=130393 wall=189s
+[09:28:16] [L0_R7_s0_replica] step 1750/3000 loss=1.6417 lr=1.42e-03 tok/s=131886 wall=218s
+[09:28:50] [L0_R7_s0_replica] step 1999 VAL loss=1.62021 | best_round_by_ce=7 ce=[4.44713, 3.32671, 2.70713, 2.40224, 2.24936, 2.16827, 2.12378] acc=[0.305426, 0.386902, 0.443558, 0.476923, 0.49584, 0.506738, 0.512509]
+[09:28:50] [L0_R7_s0_replica] step 2000/3000 loss=1.6240 lr=1.06e-03 tok/s=130623 wall=251s
+[09:29:19] [L0_R7_s0_replica] step 2250/3000 loss=1.5971 lr=7.50e-04 tok/s=131619 wall=280s
+[09:29:52] [L0_R7_s0_replica] step 2499 VAL loss=1.53916 | best_round_by_ce=7 ce=[5.08484, 3.6503, 2.84958, 2.4564, 2.26234, 2.16058, 2.10535] acc=[0.305099, 0.391464, 0.446246, 0.48092, 0.501074, 0.512122, 0.517645]
+[09:29:52] [L0_R7_s0_replica] step 2500/3000 loss=1.5682 lr=5.07e-04 tok/s=130671 wall=314s
+[09:30:22] [L0_R7_s0_replica] step 2750/3000 loss=1.4867 lr=3.53e-04 tok/s=131515 wall=343s
+[09:30:51] [L0_R7_s0_replica] step 2999/3000 loss=1.4923 lr=3.00e-04 tok/s=132218 wall=372s
+[09:30:55] [L0_R7_s0_replica] step 2999 VAL loss=1.52176 | best_round_by_ce=7 ce=[5.54439, 3.94286, 3.02201, 2.56515, 2.33701, 2.21718, 2.1515] acc=[0.304788, 0.388904, 0.443027, 0.477734, 0.497824, 0.508844, 0.515466]
+[09:31:00] DONE L0_R7_s0_replica final_val=1.51367 best_round_ce=7 wall=380.7s peak_alloc=9.093GB peak_res=10.423GB ckpt=legacy_L0_R7_s0.pt
+[09:31:01] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:31:01]   seed0 E1_fidelity=[]
+[09:31:01]   seed0 E2_final={'best_R': 7, 'best_val_loss': 1.51367, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:31:01]   seed0 E3_readout: n_models=1 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:31:01]       R=7 best_round_ce=7 (False) acc=7 | ce=[5.54588, 3.93637, 3.01277, 2.55548, 2.32724, 2.20731, 2.14129]
+[09:31:01]   seed0 E4_hidden: n_models=1 p2=0 p3=0 supported p2=False p3=False
+[09:31:01]       R=7 lags_centered={'1': 0.985511, '2': 0.955248, '3': 0.912995, '4': 0.859371, '5': 0.792132} delta_lags={'1': 0.939912, '2': 0.895183, '3': 0.818105, '4': 0.733544, '5': 0.628584} period_signals={'period2': (-0.030263, -0.044729, False), 'period3': (-0.042253, -0.077078, False)}
+[09:31:01]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:31:01]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:31:02] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[10] seeds=[0] steps=3000 smoke=False
+[09:31:02] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 630.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 630, 16303, 0'}
+[09:31:02] MEM GATE R=10: used=0.61GB + est_peak=10.38GB + margin=0.65GB = 11.64GB <= cap 12.40GB -> True
+[09:31:03] START L0_R10_s0_replica params=24.61M R=10 eff_depth=12 d=384 heads=6 seq=512 bs=16 steps=3000 dev=cuda
+[09:31:03] VARIANT lowmem-ga2: micro_bs=16 grad_accum=2 eff_bs=32 (eval uses eff_bs=32) | equivalent to bs=32 when grad_accum>1 and no dropout (dropout=0.00)
+[09:31:04] TRACE EQUIV check: |loss_orig - loss_trace| = 0.000e+00 (R=10, step0, micro=0)
+[09:31:04] [L0_R10_s0_replica] step 0/3000 loss=10.8769 lr=1.50e-05 tok/s=14208 wall=1s
+[09:31:37] [L0_R10_s0_replica] step 250/3000 loss=2.5153 lr=3.00e-03 tok/s=120756 wall=34s
+[09:32:17] [L0_R10_s0_replica] step 499 VAL loss=2.08845 | best_round_by_ce=10 ce=[3.90513, 3.36997, 3.01022, 2.78389, 2.64449, 2.55748, 2.50203, 2.46615, 2.44295, 2.42827] acc=[0.286267, 0.337671, 0.382004, 0.414188, 0.434808, 0.44931, 0.458838, 0.464709, 0.468747, 0.471487]
+[09:32:17] [L0_R10_s0_replica] step 500/3000 loss=2.0809 lr=2.92e-03 tok/s=110821 wall=74s
+[09:32:50] [L0_R10_s0_replica] step 750/3000 loss=1.9565 lr=2.75e-03 tok/s=114992 wall=107s
+[09:33:30] [L0_R10_s0_replica] step 999 VAL loss=1.84093 | best_round_by_ce=10 ce=[4.00989, 3.35919, 2.92145, 2.64958, 2.48217, 2.3776, 2.31041, 2.26633, 2.23722, 2.21796] acc=[0.277072, 0.339325, 0.393146, 0.430182, 0.456241, 0.473218, 0.484158, 0.491528, 0.497101, 0.500589]
+[09:33:30] [L0_R10_s0_replica] step 1000/3000 loss=1.8869 lr=2.49e-03 tok/s=111742 wall=147s
+[09:34:03] [L0_R10_s0_replica] step 1250/3000 loss=1.7450 lr=2.17e-03 tok/s=113953 wall=180s
+[09:34:42] [L0_R10_s0_replica] step 1499 VAL loss=1.70559 | best_round_by_ce=10 ce=[4.78386, 3.82755, 3.17713, 2.76829, 2.52203, 2.37152, 2.27668, 2.21519, 2.1746, 2.14774] acc=[0.273624, 0.342554, 0.3965, 0.43494, 0.46145, 0.480304, 0.492813, 0.501746, 0.50751, 0.511459]
+[09:34:42] [L0_R10_s0_replica] step 1500/3000 loss=1.6623 lr=1.80e-03 tok/s=112116 wall=219s
+[09:35:16] [L0_R10_s0_replica] step 1750/3000 loss=1.6356 lr=1.42e-03 tok/s=113490 wall=253s
+[09:35:55] [L0_R10_s0_replica] step 1999 VAL loss=1.61820 | best_round_by_ce=10 ce=[5.74189, 4.43971, 3.57235, 3.01505, 2.67004, 2.45512, 2.31906, 2.23084, 2.17246, 2.13335] acc=[0.273831, 0.342584, 0.402423, 0.442374, 0.469864, 0.48949, 0.502472, 0.510748, 0.516394, 0.52049]
+[09:35:55] [L0_R10_s0_replica] step 2000/3000 loss=1.6211 lr=1.06e-03 tok/s=112261 wall=292s
+[09:36:29] [L0_R10_s0_replica] step 2250/3000 loss=1.5844 lr=7.50e-04 tok/s=113246 wall=326s
+[09:37:08] [L0_R10_s0_replica] step 2499 VAL loss=1.53654 | best_round_by_ce=10 ce=[6.40959, 4.9767, 3.96933, 3.31125, 2.88885, 2.61497, 2.43477, 2.31395, 2.23183, 2.17539] acc=[0.271573, 0.343793, 0.404944, 0.446954, 0.47515, 0.494376, 0.507687, 0.516397, 0.522189, 0.526126]
+[09:37:08] [L0_R10_s0_replica] step 2500/3000 loss=1.5641 lr=5.07e-04 tok/s=112340 wall=365s
+[09:37:42] [L0_R10_s0_replica] step 2750/3000 loss=1.4836 lr=3.53e-04 tok/s=113104 wall=398s
+[09:38:14] [L0_R10_s0_replica] step 2999/3000 loss=1.4861 lr=3.00e-04 tok/s=113990 wall=431s
+[09:38:21] [L0_R10_s0_replica] step 2999 VAL loss=1.52068 | best_round_by_ce=10 ce=[6.87441, 5.36537, 4.27838, 3.55837, 3.0896, 2.78072, 2.57405, 2.43333, 2.33623, 2.26856] acc=[0.265988, 0.332663, 0.397006, 0.442227, 0.471704, 0.491794, 0.505359, 0.514493, 0.520084, 0.523502]
+[09:38:27] DONE L0_R10_s0_replica final_val=1.51092 best_round_ce=10 wall=443.7s peak_alloc=10.138GB peak_res=11.53GB ckpt=legacy_L0_R10_s0.pt
+[09:38:28] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:38:28]   seed0 E1_fidelity=[]
+[09:38:28]   seed0 E2_final={'best_R': 10, 'best_val_loss': 1.51092, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:38:28]   seed0 E3_readout: n_models=1 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:38:28]       R=10 best_round_ce=10 (False) acc=10 | ce=[6.87294, 5.35708, 4.26508, 3.54267, 3.0732, 2.76391, 2.55702, 2.41615, 2.31895, 2.25107]
+[09:38:28]   seed0 E4_hidden: n_models=1 p2=0 p3=0 supported p2=False p3=False
+[09:38:28]       R=10 lags_centered={'1': 0.991188, '2': 0.97225, '3': 0.946638, '4': 0.915573, '5': 0.878806} delta_lags={'1': 0.965807, '2': 0.93451, '3': 0.890466, '4': 0.842929, '5': 0.787013} period_signals={'period2': (-0.018938, -0.031297, False), 'period3': (-0.025612, -0.044044, False)}
+[09:38:28]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:38:28]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:38:50] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[1, 2, 3, 4, 5, 6, 7, 8, 10] seeds=[0] steps=3000 smoke=False
+[09:38:50] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 623.0, 'total_mib': 16303.0, 'util_pct': 0.0, 'raw': 'NVIDIA GeForce RTX 5080, 623, 16303, 0'}
+[09:38:50] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:38:50]   seed0 E1_fidelity=[(1, 4e-05), (2, -0.0012), (3, -0.00385), (4, 0.00069), (6, -0.06551), (8, -0.004)]
+[09:38:50]   seed0 E2_final={'best_R': 10, 'best_val_loss': 1.51092, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:38:50]   seed0 E3_readout: n_models=6 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:38:50]       R=4 best_round_ce=4 (False) acc=4 | ce=[4.08168, 2.82916, 2.36714, 2.20893]
+[09:38:50]       R=5 best_round_ce=5 (False) acc=5 | ce=[4.48974, 3.15327, 2.54176, 2.28689, 2.17812]
+[09:38:50]       R=6 best_round_ce=6 (False) acc=6 | ce=[5.14229, 3.63651, 2.82309, 2.43837, 2.25059, 2.15561]
+[09:38:50]       R=7 best_round_ce=7 (False) acc=7 | ce=[5.54588, 3.93637, 3.01277, 2.55548, 2.32724, 2.20731, 2.14129]
+[09:38:50]       R=8 best_round_ce=8 (False) acc=8 | ce=[6.28393, 4.76004, 3.70175, 3.04084, 2.65497, 2.42934, 2.29436, 2.21156]
+[09:38:50]       R=10 best_round_ce=10 (False) acc=10 | ce=[6.87294, 5.35708, 4.26508, 3.54267, 3.0732, 2.76391, 2.55702, 2.41615, 2.31895, 2.25107]
+[09:38:50]   seed0 E4_hidden: n_models=5 p2=0 p3=0 supported p2=False p3=False
+[09:38:50]       R=5 lags_centered={'1': 0.977284, '2': 0.930719, '3': 0.862623, '4': 0.770809} delta_lags={'1': 0.906513, '2': 0.844344, '3': 0.726213} period_signals={'period2': (-0.046565, -0.062169, False)}
+[09:38:50]       R=6 lags_centered={'1': 0.981725, '2': 0.943611, '3': 0.889737, '4': 0.81927, '5': 0.729614} delta_lags={'1': 0.92931, '2': 0.874838, '3': 0.779611, '4': 0.672565} period_signals={'period2': (-0.038114, -0.054472, False), 'period3': (-0.053874, -0.095227, False)}
+[09:38:50]       R=7 lags_centered={'1': 0.985511, '2': 0.955248, '3': 0.912995, '4': 0.859371, '5': 0.792132} delta_lags={'1': 0.939912, '2': 0.895183, '3': 0.818105, '4': 0.733544, '5': 0.628584} period_signals={'period2': (-0.030263, -0.044729, False), 'period3': (-0.042253, -0.077078, False)}
+[09:38:50]       R=8 lags_centered={'1': 0.987498, '2': 0.961689, '3': 0.925938, '4': 0.881535, '5': 0.827155} delta_lags={'1': 0.947749, '2': 0.906891, '3': 0.839438, '4': 0.766748, '5': 0.677187} period_signals={'period2': (-0.025809, -0.040858, False), 'period3': (-0.035751, -0.067453, False)}
+[09:38:50]       R=10 lags_centered={'1': 0.991188, '2': 0.97225, '3': 0.946638, '4': 0.915573, '5': 0.878806} delta_lags={'1': 0.965807, '2': 0.93451, '3': 0.890466, '4': 0.842929, '5': 0.787013} period_signals={'period2': (-0.018938, -0.031297, False), 'period3': (-0.025612, -0.044044, False)}
+[09:38:50]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:38:50]   seed0 escalation_triggered_seed0=False overall_H_supported=False
+[09:43:02] legacy_loop_replica.py | out=E:\file\ai\survive\arch_test\legacy_loop_replica_ga2 | dev=cuda | R=[1, 2, 3, 4, 5, 6, 7, 8, 10] seeds=[0] steps=3000 smoke=False
+[09:43:02] nvidia-smi before: {'name': 'NVIDIA GeForce RTX 5080', 'used_mib': 8349.0, 'total_mib': 16303.0, 'util_pct': 82.0, 'raw': 'NVIDIA GeForce RTX 5080, 8349, 16303, 82'}
+[09:43:02] SUMMARY -> E:\file\ai\survive\arch_test\legacy_loop_replica_ga2\legacy_summary_L0.json
+[09:43:02]   seed0 E1_fidelity=[(1, 4e-05), (2, -0.0012), (3, -0.00385), (4, 0.00069), (6, -0.06551), (8, -0.004)]
+[09:43:02]   seed0 E2_final={'best_R': 10, 'best_val_loss': 1.51092, 'H_peak_final_supported': False, 'H_degrade_Rgt3_final_supported': False}
+[09:43:02]   seed0 E3_readout: n_models=6 n_ce_peak23=0 n_acc_peak23=0 supported=False
+[09:43:02]       R=4 best_round_ce=4 (False) acc=4 | ce=[4.08168, 2.82916, 2.36714, 2.20893]
+[09:43:02]       R=5 best_round_ce=5 (False) acc=5 | ce=[4.48974, 3.15327, 2.54176, 2.28689, 2.17812]
+[09:43:02]       R=6 best_round_ce=6 (False) acc=6 | ce=[5.14229, 3.63651, 2.82309, 2.43837, 2.25059, 2.15561]
+[09:43:02]       R=7 best_round_ce=7 (False) acc=7 | ce=[5.54588, 3.93637, 3.01277, 2.55548, 2.32724, 2.20731, 2.14129]
+[09:43:02]       R=8 best_round_ce=8 (False) acc=8 | ce=[6.28393, 4.76004, 3.70175, 3.04084, 2.65497, 2.42934, 2.29436, 2.21156]
+[09:43:02]       R=10 best_round_ce=10 (False) acc=10 | ce=[6.87294, 5.35708, 4.26508, 3.54267, 3.0732, 2.76391, 2.55702, 2.41615, 2.31895, 2.25107]
+[09:43:02]   seed0 E4_hidden: n_models=5 p2=0 p3=0 supported p2=False p3=False
+[09:43:02]       R=5 lags_centered={'1': 0.977284, '2': 0.930719, '3': 0.862623, '4': 0.770809} delta_lags={'1': 0.906513, '2': 0.844344, '3': 0.726213} period_signals={'period2': (-0.046565, -0.062169, False)}
+[09:43:02]       R=6 lags_centered={'1': 0.981725, '2': 0.943611, '3': 0.889737, '4': 0.81927, '5': 0.729614} delta_lags={'1': 0.92931, '2': 0.874838, '3': 0.779611, '4': 0.672565} period_signals={'period2': (-0.038114, -0.054472, False), 'period3': (-0.053874, -0.095227, False)}
+[09:43:02]       R=7 lags_centered={'1': 0.985511, '2': 0.955248, '3': 0.912995, '4': 0.859371, '5': 0.792132} delta_lags={'1': 0.939912, '2': 0.895183, '3': 0.818105, '4': 0.733544, '5': 0.628584} period_signals={'period2': (-0.030263, -0.044729, False), 'period3': (-0.042253, -0.077078, False)}
+[09:43:02]       R=8 lags_centered={'1': 0.987498, '2': 0.961689, '3': 0.925938, '4': 0.881535, '5': 0.827155} delta_lags={'1': 0.947749, '2': 0.906891, '3': 0.839438, '4': 0.766748, '5': 0.677187} period_signals={'period2': (-0.025809, -0.040858, False), 'period3': (-0.035751, -0.067453, False)}
+[09:43:02]       R=10 lags_centered={'1': 0.991188, '2': 0.97225, '3': 0.946638, '4': 0.915573, '5': 0.878806} delta_lags={'1': 0.965807, '2': 0.93451, '3': 0.890466, '4': 0.842929, '5': 0.787013} period_signals={'period2': (-0.018938, -0.031297, False), 'period3': (-0.025612, -0.044044, False)}
+[09:43:02]   seed0 E5_routing={'applicable': False, 'reason': 'L0 dense FFN; no MoE/router; routing metric N/A'}
+[09:43:02]   seed0 escalation_triggered_seed0=False overall_H_supported=False

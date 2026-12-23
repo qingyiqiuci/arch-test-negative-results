@@ -1,0 +1,37 @@
+
+===== harder2 candidate hard2_60: 2 steps, n_params=7,937,892, 74.5%-free mid-hard =====
+[harder2 hard2_60] step 1/2 loss 3.6183 lr 1.50e-05 elapsed 0.1s max_alloc 0MiB
+[harder2 hard2_60] DONE train 0.3s loss 3.6297 | full 0.16818 easy 0.2784 hard 0.0947 | layer0 hard 0.0833 (all 0.0659) | depth_gap 1.136pp | converged=False gradient=True SUCCESS=False
+   layer_hard: 0.083 0.091 0.110 0.076 0.133 0.114 0.083 0.087 0.095 0.095
+
+===== harder2 candidate hard3_50: 2 steps, n_params=7,937,892, 74.5%-free mid-hard =====
+[harder2 hard3_50] step 1/2 loss 3.6888 lr 1.50e-05 elapsed 0.1s max_alloc 0MiB
+[harder2 hard3_50] DONE train 0.2s loss 3.6369 | full 0.15909 easy 0.2321 hard 0.0833 | layer0 hard 0.0972 (all 0.0682) | depth_gap -1.389pp | converged=False gradient=False SUCCESS=False
+   layer_hard: 0.097 0.111 0.093 0.116 0.097 0.088 0.088 0.083 0.069 0.083
+
+===== harder2 candidate hard3_60: 2 steps, n_params=7,937,892, 74.5%-free mid-hard =====
+[harder2 hard3_60] step 1/2 loss 3.6727 lr 1.50e-05 elapsed 0.1s max_alloc 0MiB
+[harder2 hard3_60] DONE train 0.2s loss 3.6757 | full 0.12727 easy 0.2159 hard 0.0682 | layer0 hard 0.0909 (all 0.0705) | depth_gap -2.273pp | converged=False gradient=False SUCCESS=False
+   layer_hard: 0.091 0.087 0.102 0.102 0.102 0.102 0.114 0.098 0.121 0.068
+[harder2] selected=None verdict=no_candidate_succeeded: none converged; stop per prereg, no tuning
+[harder2] no successful candidate; skipping main eval per prereg
+
+===== harder2 MAIN EVAL task=hard2_60: E:\file\ai\survive\arch_test\exit_seqlvl_harder2_s0_hard2_60.pt =====
+[harder2-eval hard2_60] OOD 999: full 0.17273 hard 0.0833 | seq 0.14318 loss +2.955pp avgL 8.875 exit [0, 0, 0, 0, 1, 0] | ECE 0.06899/0.01304
+[harder2-eval hard2_60] full 0.16818 (easy 0.2784 hard 0.0947) l0 hard 0.0833 (gap 1.136pp) converged=False gradient=True
+[harder2-eval hard2_60] seq tau 0.22850 acc 0.10000 loss +6.818pp avgL 8.625 exit [0, 0, 0, 0, 1, 0, 0, 3, 0, 4] | token acc 0.16818 hard 0.0947 avgL 9.993 loss -0.00pp | FLOPs seq/full 0.953 tok/full 1.043 | ECE 0.11403->0.03072 | online match 1.0000 diff 4.77e-07 | VERDICT: not_converged (full<.95 or hard<.90; prereg stop/no tuning)
+   layer 0: all 0.0659 easy 0.0398 hard 0.0833
+   layer 1: all 0.0909 easy 0.0909 hard 0.0909
+   layer 2: all 0.1159 easy 0.1250 hard 0.1098
+   layer 3: all 0.0955 easy 0.1250 hard 0.0758
+   layer 4: all 0.1045 easy 0.0625 hard 0.1326
+   layer 5: all 0.1182 easy 0.1250 hard 0.1136
+   layer 6: all 0.0682 easy 0.0455 hard 0.0833
+   layer 7: all 0.0705 easy 0.0455 hard 0.0871
+   layer 8: all 0.1136 easy 0.1420 hard 0.0947
+   layer 9: all 0.1682 easy 0.2784 hard 0.0947
+   strata all: n=8 k0=30.2 l0hard=0.083 full=0.16818 seq=0.10000 loss=+6.818pp avgL=8.625 exit=[0, 0, 0, 0, 1] tokenAvgL=9.993
+   strata high_hard_top25: n=2 k0=32.0 l0hard=0.030 full=0.10000 seq=0.10000 loss=+0.000pp avgL=10.000 exit=[0, 0, 0, 0, 0] tokenAvgL=10.000
+   strata rest_75: n=6 k0=29.7 l0hard=0.101 full=0.19091 seq=0.10000 loss=+9.091pp avgL=8.167 exit=[0, 0, 0, 0, 1] tokenAvgL=9.991
+   strata high_hard_top50: n=4 k0=31.8 l0hard=0.038 full=0.14545 seq=0.11818 loss=+2.727pp avgL=9.500 exit=[0, 0, 0, 0, 0] tokenAvgL=9.986
+   strata rest_50: n=4 k0=28.8 l0hard=0.129 full=0.19091 seq=0.08182 loss=+10.909pp avgL=7.750 exit=[0, 0, 0, 0, 1] tokenAvgL=10.000

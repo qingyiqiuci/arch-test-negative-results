@@ -1,5 +1,7 @@
 # 构想验证 #1：Loop 周期性与 CoT 隐向量直接反馈
 
+> **2026-12-23（Round 25）更新**：本文件是 #1 的早期主报告（历史）；**最新结论以 [`FINAL_VERDICT.md`](FINAL_VERDICT.md) §8、[`NEGATIVE_RESULT_RECORD.md`](NEGATIVE_RESULT_RECORD.md) §0.2、[`ROUND25_REPORT.md`](ROUND25_REPORT.md) 为准**。原模型回查：原 L 系列权重缺失；原日志最终最佳 R4（非 2–3），R6 短训凹陷是 seed0 离群、9000 步 R6≈R4；**低显存等效 replica（R1–R8,R10，seed0）R4–R10 平台 1.5109–1.5146，无 2–3 峰/无 R>3 退化/无隐状态周期**（`legacy_loop_audit.md`、`legacy_loop_replica.md`）。
+
 **日期**：2026-12-21（Asia/Shanghai）  
 **环境**：RTX 5080 16GB，PyTorch 2.9.1+cu128；Qwen2.5-0.5B-Instruct + MAWPS full LoRA（`ckpt_QM8_MAWPS_full_s0`）；另有一个小型 looped MoE Transformer（d=192，1 个共享块，4 experts top-1）。  
 **性质**：这是对用户提案的**受控 proxy 测试**，不是用户完整架构的训练结果，也不是 AGI 证据。所有脚本、JSON、日志在 `E:\file\ai\survive\arch_test\`。**最终验收与结论汇总见 [`FINAL_VERDICT.md`](FINAL_VERDICT.md)**（7 项验收表、外评修正、#8 等 FLOPs loop-vs-depth、明确阻塞与下一步）。  

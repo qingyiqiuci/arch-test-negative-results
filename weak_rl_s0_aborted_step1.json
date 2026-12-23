@@ -1,0 +1,305 @@
+{
+ "config": {
+  "model_dir": "models/Qwen2.5-0.5B-Instruct",
+  "adapter_path": "ckpt_WEAK100_s0/adapter.pt",
+  "data": "data/real/calc_mawps.json",
+  "report": "reports/QM8_MAWPS_full_s0.json",
+  "seed": 0,
+  "mine_seed": 0,
+  "steps": 20,
+  "bs_prompts": 4,
+  "group": 6,
+  "temp": 1.0,
+  "top_p": 0.95,
+  "max_new": 56,
+  "lr": 1e-05,
+  "wd": 0.0,
+  "grad_clip": 1.0,
+  "kl_beta": 0.05,
+  "clip_eps": 0.2,
+  "ppo_epochs": 2,
+  "ppo_minibatch": 24,
+  "length_norm": true,
+  "adv_mode": "group",
+  "mine_n": 520,
+  "mine_group": 4,
+  "min_mixed": 12,
+  "mine_only": false,
+  "mine_from_json": "arch_test/weak_rl_mine_s0.json",
+  "mine_json": "arch_test/qwen_rl_c_mine.json",
+  "out_json": "arch_test/weak_rl_s0.json",
+  "out_pt": "arch_test/weak_rl_s0.pt",
+  "save_steps": "20",
+  "device": "cuda",
+  "smoke": false
+ },
+ "device": "cuda",
+ "train_rows": 1074,
+ "train_raw": 1089,
+ "test_raw": 520,
+ "leakage": {
+  "train_q_intersect_test": 0,
+  "raw_train_intersect_test": 0,
+  "mixed_in_train": true,
+  "mixed_intersect_test": 0
+ },
+ "mine": {
+  "mine_json": "E:\\file\\ai\\survive\\arch_test\\qwen_rl_c_mine.json",
+  "mine_n": 520,
+  "mine_group": 4,
+  "mine_seed": 0,
+  "mined_rows": 60,
+  "extended_rows": 0,
+  "counts": {
+   "mixed": 20,
+   "all_wrong": 14,
+   "all_right": 26,
+   "mined": 60,
+   "candidates_initial": 60,
+   "extended": 0
+  },
+  "mixed_pool_size": 20,
+  "mixed_pool": [
+   {
+    "train_index": 51,
+    "gold": "196/13",
+    "question": "Jennifer had some pear. He cut each pear into 13 slices. If total 196 pear slices Jennifer make, then how many pear Jennifer had?",
+    "raw_index": 54,
+    "n_correct": 2,
+    "p_len": 37,
+    "t_len": 38
+   },
+   {
+    "train_index": 280,
+    "gold": "8.75",
+    "question": "If apples cost 3.75 dollars for 3 pounds , what is the cost , at the same rate , of 7 pounds of apples?",
+    "raw_index": 286,
+    "n_correct": 1,
+    "p_len": 35,
+    "t_len": 36
+   },
+   {
+    "train_index": 557,
+    "gold": "24.81",
+    "question": "Keith spent $ 6.51 on a rabbit toy , $ 5.79 on pet food , and a cage cost him $ 12.51 . He found a dollar bill on the ground . What was the total cost of Keith 's purchases ?",
+    "raw_index": 565,
+    "n_correct": 2,
+    "p_len": 60,
+    "t_len": 34
+   },
+   {
+    "train_index": 266,
+    "gold": "3.61509",
+    "question": "1.3333 of a number is 4.82 , what is the number?",
+    "raw_index": 272,
+    "n_correct": 3,
+    "p_len": 26,
+    "t_len": 33
+   },
+   {
+    "train_index": 1040,
+    "gold": "67_082",
+    "question": "Some insects called aphids attack a large farm . In response , the farmer releases ladybugs onto the fields . There are 12170 ladybugs with spots and 54912 ladybugs without spots . How many ladybugs are there in all ?",
+    "raw_index": 1055,
+    "n_correct": 1,
+    "p_len": 59,
+    "t_len": 33
+   },
+   {
+    "train_index": 81,
+    "gold": "0.33335",
+    "question": "A recipe calls for 0.6667 cup of diced green pepper. Give the number of cups of diced green pepper that should be used to make 0.5 of this recipe.",
+    "raw_index": 84,
+    "n_correct": 1,
+    "p_len": 44,
+    "t_len": 32
+   },
+   {
+    "train_index": 940,
+    "gold": "97/6",
+    "question": "Stacy obtain 6 bags of peach . how many peach in each bag? If total 97 peach Stacy  obtain.",
+    "raw_index": 952,
+    "n_correct": 2,
+    "p_len": 29,
+    "t_len": 32
+   },
+   {
+    "train_index": 171,
+    "gold": "14_696",
+    "question": "A ship is filled with 5973 tons of cargo . It stops in the Bahamas , where sailors load 8723 tons of cargo onboard . How many tons of cargo does the ship hold now ?",
+    "raw_index": 174,
+    "n_correct": 1,
+    "p_len": 48,
+    "t_len": 31
+   },
+   {
+    "train_index": 368,
+    "gold": "0.249167",
+    "question": "Soft drinks are on sale at the grocery store for 2.99 dollars for a 12 pack. How much would each can of soft drink cost if purchased individually , in dollars?",
+    "raw_index": 374,
+    "n_correct": 1,
+    "p_len": 43,
+    "t_len": 31
+   },
+   {
+    "train_index": 527,
+    "gold": "64_013",
+    "question": "A dust storm sweeps across the prairie . It covers 64535 acres of the prairie in dust , but leaves 522 acres untouched . How many acres does the prairie cover ?",
+    "raw_index": 533,
+    "n_correct": 1,
+    "p_len": 47,
+    "t_len": 30
+   },
+   {
+    "train_index": 46,
+    "gold": "2_713",
+    "question": "While playing a video game , Paul scored 3103 points . He and his cousin together have a total of 5816 points . How many points does Paul 's cousin have ?",
+    "raw_index": 48,
+    "n_correct": 2,
+    "p_len": 45,
+    "t_len": 29
+   },
+   {
+    "train_index": 99,
+    "gold": "6_279",
+    "question": "So far , an orchard has sold a combined total of 9792 pounds of fresh and frozen fruit this season . If they have sold 3513 pounds of frozen fruit , how many pounds of fresh fruit have been sold so far ?",
+    "raw_index": 102,
+    "n_correct": 1,
+    "p_len": 56,
+    "t_len": 29
+   },
+   {
+    "train_index": 412,
+    "gold": "3_220",
+    "question": "Last year , egg producers in Douglas County produced 1416 eggs . This year , those same farms produced 4636 eggs . How many more eggs did the farms produce this year ?",
+    "raw_index": 418,
+    "n_correct": 3,
+    "p_len": 45,
+    "t_len": 29
+   },
+   {
+    "train_index": 921,
+    "gold": "6_279",
+    "question": "So far, an orchard has sold a combined total of 9,792 pounds of fresh and frozen fruit this season. If they have sold 3,513 pounds of frozen fruit, how many pounds of fresh fruit have been sold so far?",
+    "raw_index": 933,
+    "n_correct": 3,
+    "p_len": 58,
+    "t_len": 29
+   },
+   {
+    "train_index": 47,
+    "gold": "7",
+    "question": "You make candles and sell them for 15 dollars each. The material to make up to 20 candles costs 20 dollars. How many candles must you sell to have a profit of 85 dollars?",
+    "raw_index": 49,
+    "n_correct": 1,
+    "p_len": 49,
+    "t_len": 28
+   },
+   {
+    "train_index": 360,
+    "gold": "21.93",
+    "question": "Alyssa loves eating fruits . Alyssa paid $ 12.08 for grapes , and $ 9.85 for cherries . In total , how much money did Alyssa spend ?",
+    "raw_index": 366,
+    "n_correct": 2,
+    "p_len": 45,
+    "t_len": 28
+   },
+   {
+    "train_index": 780,
+    "gold": "0.125",
+    "question": "Darnel sprinted 0.875 lap and then took a break by jogging 0.75 lap . How much farther did Darnel sprint than jog ?",
+    "raw_index": 789,
+    "n_correct": 3,
+    "p_len": 41,
+    "t_len": 28
+   },
+   {
+    "train_index": 832,
+    "gold": "22/5",
+    "question": "Bobby had some Car. He cube each Car into 30 slices. If total 132 Car slices Bobby make, then how many Car Bobby had?",
+    "raw_index": 843,
+    "n_correct": 3,
+    "p_len": 37,
+    "t_len": 28
+   },
+   {
+    "train_index": 549,
+    "gold": "40",
+    "question": "For the school bake sale Carol made 19 cupcakes. If she sold 6 of them and then made 27 more, how many cupcakes would she have?",
+    "raw_index": 556,
+    "n_correct": 1,
+    "p_len": 38,
+    "t_len": 27
+   },
+   {
+    "train_index": 591,
+    "gold": "47/5",
+    "question": "Sara procure 10 bags of peach . how many peach in each bag? If total 94 peach Sara  procure.",
+    "raw_index": 599,
+    "n_correct": 2,
+    "p_len": 30,
+    "t_len": 27
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "mean_train_reward": 0.5833333333333334,
+   "frac_mixed_groups": 1.0,
+   "frac_zero_adv_groups": 0.0,
+   "mean_adv_abs": 0.8090149943799724,
+   "mean_comp_tokens": 36.041666666666664,
+   "n_seq": 24,
+   "updates": 2,
+   "loss": -0.004424248201151615,
+   "policy_loss": -0.004110391096522337,
+   "kl_k1": -0.006277145352214575,
+   "kl_k3": 0.016809869557619095,
+   "ppo_kl": 0.0029418817721307278,
+   "clip_frac": 0.008670520231213872,
+   "clip_active_frac": 0.008670520231213872,
+   "mean_ratio": 0.9967749060922965,
+   "grad_norm": 0.992682009935379,
+   "epochs": [
+    {
+     "epoch": 0,
+     "mb": 0,
+     "n_seq": 24,
+     "loss": 4.967053879312289e-09,
+     "policy_loss": 4.967053879312289e-09,
+     "kl_k1": 0.0,
+     "kl_k3": 0.0,
+     "ppo_kl": 0.0,
+     "clip_frac": 0.0,
+     "clip_active_frac": 0.0,
+     "mean_ratio": 1.0,
+     "grad_norm": 1.515329122543335
+    },
+    {
+     "epoch": 1,
+     "mb": 0,
+     "n_seq": 24,
+     "loss": -0.008848501369357109,
+     "policy_loss": -0.008220787160098553,
+     "kl_k1": -0.01255429070442915,
+     "kl_k3": 0.03361973911523819,
+     "ppo_kl": 0.0058837635442614555,
+     "clip_frac": 0.017341040462427744,
+     "clip_active_frac": 0.017341040462427744,
+     "mean_ratio": 0.9935498121845929,
+     "grad_norm": 0.4700348973274231
+    }
+   ],
+   "sample_texts": [
+    " 14_160 - 4_636 = 9_524\n#### 9_524",
+    " 4_636 - 1_416 = 3_220\n#### 3_220",
+    " 4_636 - 1_416 = 3_220\n#### 3_220",
+    " 1_4636 - 1_416 = 1_4420\n#### 1_4420"
+   ],
+   "step_seconds": 124.05023121833801,
+   "elapsed": 124.05023121833801
+  }
+ ],
+ "saved_adapters": []
+}

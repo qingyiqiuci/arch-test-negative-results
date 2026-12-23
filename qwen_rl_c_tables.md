@@ -1,8 +1,8 @@
-# T3 tables — #7c big-pool + KL-to-SFT + PPO clip (compressed scope)
+# T3 tables — #7c big-pool + KL-to-SFT + PPO clip (A1/A3 update)
 
-Scope: mine_n=300, 20 steps bs4xG6, KL β=.05, PPO clip ε=.2, 3 seeds; eval = 30/120 greedy (batched) + 120 pass@8; no 520, no transfer.
+Scope: mine_n=300, 20 steps bs4xG6, KL β=.05, PPO clip ε=.2, 3 seeds; eval = 30/120 greedy (batched) + 120 pass@8 + **520 greedy (A1 exact sequential primary; A3 batched cross-check)**; no transfer.
 
-T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed scope). base = SFT (T2 batched base, same protocol).
+T3 primary endpoint = **520 exact sequential greedy** (original prereg primary; restored by A1/A3). base = SFT (same adapter; 520 seq base from A1). 30/120 remain batched from the compressed run.
 
 ## Mining
 
@@ -25,32 +25,40 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s2 | [0.667, 0.75, 1.0, 1.0, 1.0, 0.917, 0.958, 1.0, 1.0, 1.0, 1.0, 1.0, 0.958, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | [0.0065, 0.0009, 0.0005, 0.0014, 0.0013, 0.0062, 0.0012, 0.002, 0.0018, 0.0012, 0.0019, 0.0005, 0.0018, 0.0029, 0.003, 0.0035, 0.002, 0.0007, 0.0011, 0.0026] | [0.006, 0.0099, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0008, 0.0, 0.0, 0.0, 0.0, 0.0015, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] |
 
 
-## Main counts (30/120 greedy batched; 120 pass@8)
+## Main counts (30/120 greedy batched; 520 greedy sequential primary + batched; 120 pass@8)
 
-| adapter | 30 greedy | 120 greedy (primary) | 120 pass@1/2/4/8 |
-|---|---|---|---|
-| base | 25/30 (83.33%) | 85/120 (70.83%) | 0.677 / 0.729 / 0.767 / 0.792 |
-| s0 | 26/30 (86.67%) | 93/120 (77.50%) | 0.752 / 0.811 / 0.854 / 0.883 |
-| s1 | 26/30 (86.67%) | 91/120 (75.83%) | 0.726 / 0.783 / 0.828 / 0.875 |
-| s2 | 25/30 (83.33%) | 89/120 (74.17%) | 0.733 / 0.784 / 0.823 / 0.850 |
+| adapter | 30 greedy | 120 greedy | 520 greedy SEQ (primary) | 520 greedy batched | 120 pass@1/2/4/8 |
+|---|---|---|---|---|---|
+| base | 25/30 (83.33%) | 85/120 (70.83%) | 421/520 (80.96%) | 421/520 (80.96%) | 0.677 / 0.729 / 0.767 / 0.792 |
+| s0 | 26/30 (86.67%) | 93/120 (77.50%) | 445/520 (85.58%) | 442/520 (85.00%) | 0.752 / 0.811 / 0.854 / 0.883 |
+| s1 | 26/30 (86.67%) | 91/120 (75.83%) | 435/520 (83.65%) | 432/520 (83.08%) | 0.726 / 0.783 / 0.828 / 0.875 |
+| s2 | 25/30 (83.33%) | 89/120 (74.17%) | 427/520 (82.12%) | 427/520 (82.12%) | 0.733 / 0.784 / 0.823 / 0.850 |
 
-## Paired stats (base vs each seed; Holm 3 seeds / Holm 6 tests 3 seeds x {30,120})
+## Paired stats (base vs each seed; Holm 3 seeds / Holm 6 tests / Holm 9 tests)
 
-| endpoint | seed | n | base->RL | delta | bootstrap 95% CI | base-only/RL-only | McNemar p | Holm p (3) | Holm p (6) |
-|---|---|---|---|---|---|---|---|---|---|
-| 120 | s0 | 120 | 85->93 | +6.67pp | [+2.50,+11.67] | 0/8 | 0.007812 | 0.02344 | 0.04688 |
-| 120 | s1 | 120 | 85->91 | +5.00pp | [+0.83,+10.00] | 1/7 | 0.07031 | 0.1406 | 0.3516 |
-| 120 | s2 | 120 | 85->89 | +3.33pp | [+0.83,+6.67] | 0/4 | 0.125 | 0.1406 | 0.5 |
-| 30 | s0 | 30 | 25->26 | +3.33pp | [+0.00,+10.00] | 0/1 | 1 | 1 | 1 |
-| 30 | s1 | 30 | 25->26 | +3.33pp | [+0.00,+10.00] | 0/1 | 1 | 1 | 1 |
-| 30 | s2 | 30 | 25->25 | +0.00pp | [-10.00,+10.00] | 1/1 | 1 | 1 | 1 |
+| endpoint | seed | n | base->RL | delta | bootstrap 95% CI | base-only/RL-only | McNemar p | Holm p (3) | Holm p (6: 120+520seq) | Holm p (9: 30+120+520seq) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 520_seq | s0 | 520 | 421->445 | +4.62pp | [+2.88,+6.54] | 1/25 | 8.047e-07 | 2.414e-06 | 4.828e-06 | 7.242e-06 |
+| 520_seq | s1 | 520 | 421->435 | +2.69pp | [+0.96,+4.42] | 4/18 | 0.004344 | 0.008687 | 0.02172 | 0.03475 |
+| 520_seq | s2 | 520 | 421->427 | +1.15pp | [-0.38,+2.69] | 5/11 | 0.2101 | 0.2101 | 0.25 | 0.8405 |
+| 520_batched | s0 | 520 | 421->442 | +4.04pp | [+2.31,+5.96] | 2/23 | 1.943e-05 | 5.829e-05 | n/a | n/a |
+| 520_batched | s1 | 520 | 421->432 | +2.12pp | [+0.58,+3.65] | 3/14 | 0.01273 | 0.02545 | n/a | n/a |
+| 520_batched | s2 | 520 | 421->427 | +1.15pp | [-0.19,+2.69] | 4/10 | 0.1796 | 0.1796 | n/a | n/a |
+| 120 | s0 | 120 | 85->93 | +6.67pp | [+2.50,+11.67] | 0/8 | 0.007812 | 0.02344 | 0.03125 | 0.05469 |
+| 120 | s1 | 120 | 85->91 | +5.00pp | [+0.83,+10.00] | 1/7 | 0.07031 | 0.1406 | 0.2109 | 0.4219 |
+| 120 | s2 | 120 | 85->89 | +3.33pp | [+0.83,+6.67] | 0/4 | 0.125 | 0.1406 | 0.25 | 0.625 |
+| 30 | s0 | 30 | 25->26 | +3.33pp | [+0.00,+10.00] | 0/1 | 1 | 1 | 1 | 1 |
+| 30 | s1 | 30 | 25->26 | +3.33pp | [+0.00,+10.00] | 0/1 | 1 | 1 | 1 | 1 |
+| 30 | s2 | 30 | 25->25 | +0.00pp | [-10.00,+10.00] | 1/1 | 1 | 1 | 1 | 1 |
 
 ### 3-seed means
 
 | endpoint | mean RL correct | base -> mean RL acc | mean delta / values |
 |---|---|---|---|
-| 30 | 25.67/30 | 83.33% -> 85.56% | +2.22pp |
+| 520_seq | 435.67/520 | 80.96% -> 83.78% | +2.82pp |
+| 520_batched | 433.67/520 | 80.96% -> 83.40% | +2.44pp |
 | 120 | 91.00/120 | 70.83% -> 75.83% | +5.00pp |
+| 30 | 25.67/30 | 83.33% -> 85.56% | +2.22pp |
 | pass@1/2/4/8 |  |  | 0.737 / 0.793 / 0.835 / 0.869 |
 
 
@@ -91,6 +99,15 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s1 | 120 | 100.00% | 100.00% | 100.00% | 60.00% | 77.50% | 60.00% | 77.50% | 99.17% | 75.83% | 58.33% | 1.02 | 0.40 |
 | s2 | 120 | 100.00% | 100.00% | 100.00% | 57.50% | 75.83% | 57.50% | 75.83% | 99.17% | 74.17% | 55.83% | 1.01 | 0.42 |
 
+### Greedy 520 (exact sequential primary; n=520)
+
+| adapter | n | #### | strict fmt | parseable | all-eq ok | first-eq ok | strict support | first-eq support | grounded | answer ok | ok & strict support | mean #eq | mean #wrong eq |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 520 | 100.00% | 100.00% | 100.00% | 73.08% | 81.92% | 73.08% | 81.92% | 99.81% | 80.96% | 72.12% | 1.02 | 0.27 |
+| s0 | 520 | 100.00% | 100.00% | 100.00% | 74.04% | 86.54% | 74.04% | 86.54% | 99.81% | 85.58% | 73.08% | 1.02 | 0.26 |
+| s1 | 520 | 100.00% | 100.00% | 100.00% | 72.88% | 84.62% | 72.88% | 84.62% | 99.81% | 83.65% | 71.92% | 1.02 | 0.27 |
+| s2 | 520 | 100.00% | 100.00% | 100.00% | 72.31% | 83.08% | 72.31% | 83.08% | 99.81% | 82.12% | 71.35% | 1.02 | 0.28 |
+
 ### Answer correctness x CoT strict support (greedy 120)
 
 | adapter | both | correct only | support only | neither |
@@ -99,6 +116,15 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s0 | 70 | 23 | 2 | 25 |
 | s1 | 70 | 21 | 2 | 27 |
 | s2 | 67 | 22 | 2 | 29 |
+
+### Answer correctness x CoT strict support (greedy 520 seq)
+
+| adapter | both | correct only | support only | neither |
+|---|---|---|---|---|
+| base | 375 | 46 | 5 | 94 |
+| s0 | 380 | 65 | 5 | 70 |
+| s1 | 374 | 61 | 5 | 80 |
+| s2 | 371 | 56 | 5 | 88 |
 
 ### Paired CoT proxy: RL vs base (raw McNemar p; Holm 3 seeds)
 
@@ -119,6 +145,26 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s2 | grounded | 99.17%->99.17% | +0.00pp | 0/0 | 1 | 1 |
 | s2 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
 | s2 | answer_ok | 70.83%->74.17% | +3.33pp | 0/4 | 0.125 | 0.1406 |
+
+### Paired CoT proxy (greedy 520 seq): RL vs base (raw McNemar p; Holm 3 seeds)
+
+| seed | metric | base->RL | delta | base-only/RL-only | McNemar p | Holm p |
+|---|---|---|---|---|---|---|
+| s0 | strict_support | 73.08%->74.04% | +0.96pp | 4/9 | 0.2668 | 0.8005 |
+| s0 | first_eq_support | 81.92%->86.54% | +4.62pp | 1/25 | 8.047e-07 | 2.414e-06 |
+| s0 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
+| s0 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
+| s0 | answer_ok | 80.96%->85.58% | +4.62pp | 1/25 | 8.047e-07 | 2.414e-06 |
+| s1 | strict_support | 73.08%->72.88% | -0.19pp | 4/3 | 1 | 1 |
+| s1 | first_eq_support | 81.92%->84.62% | +2.69pp | 4/18 | 0.004344 | 0.008687 |
+| s1 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
+| s1 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
+| s1 | answer_ok | 80.96%->83.65% | +2.69pp | 4/18 | 0.004344 | 0.008687 |
+| s2 | strict_support | 73.08%->72.31% | -0.77pp | 8/4 | 0.3877 | 0.8005 |
+| s2 | first_eq_support | 81.92%->83.08% | +1.15pp | 5/11 | 0.2101 | 0.2101 |
+| s2 | grounded | 99.81%->99.81% | +0.00pp | 0/0 | 1 | 1 |
+| s2 | hash4 | 100.00%->100.00% | +0.00pp | 0/0 | 1 | 1 |
+| s2 | answer_ok | 80.96%->82.12% | +1.15pp | 5/11 | 0.2101 | 0.2101 |
 
 ### pass@8 120: CoT proxy (sample level, 960 samples/adapter)
 
@@ -160,6 +206,15 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s1 | 100.00% | 100.00% | 0.00% | 0.00% | 21.98 | 37 | 1 | 0 | 1.0000 | 0 | 2 |
 | s2 | 100.00% | 100.00% | 0.00% | 0.00% | 21.80 | 37 | 1 | 0 | 1.0000 | 0 | 2 |
 
+### Greedy 520 (exact sequential primary)
+
+| adapter | #### | strict fmt | empty | truncated | tok mean | tok max | max line repeat | rows line-rep>=3 | 5gram mean | rows 5gram<0.5 | max token run |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 100.00% | 100.00% | 0.00% | 0.00% | 20.18 | 37 | 1 | 0 | 1.0000 | 0 | 2 |
+| s0 | 100.00% | 100.00% | 0.00% | 0.00% | 21.03 | 37 | 1 | 0 | 1.0000 | 0 | 2 |
+| s1 | 100.00% | 100.00% | 0.00% | 0.00% | 20.79 | 37 | 1 | 0 | 1.0000 | 0 | 2 |
+| s2 | 100.00% | 100.00% | 0.00% | 0.00% | 20.69 | 37 | 1 | 0 | 1.0000 | 0 | 2 |
+
 ### pass@8 120: sample diversity / format
 
 | adapter | n rows | mean unique ratio | rows all identical | rows <8 unique | sample #### | sample truncated |
@@ -178,6 +233,15 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s1 | 91 | 29 | 22.51 | 20.31 |
 | s2 | 89 | 31 | 22.29 | 20.39 |
 
+### Length vs correctness (greedy 520 seq)
+
+| adapter | n correct | n wrong | mean tokens correct | mean tokens wrong |
+|---|---|---|---|---|
+| base | 421 | 99 | 20.30 | 19.65 |
+| s0 | 445 | 75 | 21.06 | 20.87 |
+| s1 | 435 | 85 | 20.89 | 20.31 |
+| s2 | 427 | 93 | 20.63 | 20.95 |
+
 ### Format on RL-only-correct rows
 
 | seed | RL-only correct n | RL-only #### | RL-only strict support | RL-only first-eq support | base-only correct n | base-only #### |
@@ -185,6 +249,14 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 | s0 | 8 | 100.0% | 25.0% | 100.0% | 0 | n/a |
 | s1 | 7 | 100.0% | 28.6% | 100.0% | 1 | 100.0% |
 | s2 | 4 | 100.0% | 0.0% | 100.0% | 0 | n/a |
+
+### Format on RL-only-correct rows (greedy 520 seq)
+
+| seed | RL-only correct n | RL-only #### | RL-only strict support | RL-only first-eq support | base-only correct n | base-only #### |
+|---|---|---|---|---|---|---|
+| s0 | 25 | 100.0% | 28.0% | 100.0% | 1 | 100.0% |
+| s1 | 18 | 100.0% | 16.7% | 100.0% | 4 | 100.0% |
+| s2 | 11 | 100.0% | 27.3% | 100.0% | 5 | 100.0% |
 
 
 ## Leakage
@@ -208,5 +280,5 @@ T3 primary endpoint = 120 greedy (original prereg 520 not run; lead compressed s
 
 ## Verdict (compressed scope)
 
-- compressed T3 primary = 120 greedy; 明确超 SFT iff mean Δ120 >= +1.0pp, >=2/3 seeds Δ>0, >=2/3 raw p<.05, >=1 Holm p<.05
-- mean Δ120 = +5.00pp; seeds positive 3/3; raw p<.05 1/3; Holm p<.05 1/3 → **弱/混合**
+- T3 primary = 520_seq; 明确超 SFT iff mean Δ >= +1.0pp, >=2/3 seeds Δ>0, >=2/3 raw p<.05, >=1 Holm p<.05
+- primary=520_seq; mean Δ = +2.82pp; seeds positive 3/3; raw p<.05 2/3; Holm p<.05 2/3 → **明确超 SFT**

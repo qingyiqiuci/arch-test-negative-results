@@ -1,0 +1,43 @@
+
+=== harder2 bench gate 12:08:14: used=380MiB python_count=0 ===
+[harder2-bench] device=NVIDIA GeForce RTX 5080 alloc_before=0MiB time=2026-12-23T12:08:15+08:00
+
+===== harder2 bench seed s1 (task hard3_50) =====
+[harder2-bench s1] compile compiled_full: ok=True 4.517s valid=True err=None
+[harder2-bench s1] compile compiled_active_v2: ok=True 1.14s valid=True err=None
+[harder2-bench s1] compile compiled_seqlvl: ok=True 1.432s valid=True err=None
+[harder2-bench s1] B1 eager_full=2.8947 eager_active_v2=10.4588 eager_seqlvl=1.4458 compiled_full=1.7101 compiled_active_v2=12.1126 compiled_seqlvl=1.4661 | best_full_name=compiled_full best_full_ms=1.710 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=1.446 seqlvl_speedup_vs_best_full=1.183 best_token_name=eager_active_v2 best_token_ms=10.459 token_speedup_vs_best_full=0.164 eager_speedup_full_over_seqlvl=2.002 eager_seqlvl_speedup_vs_eager_full=2.002 eager_seqlvl_speedup_vs_compiled_full=1.183
+[harder2-bench s1] B32 eager_full=0.0798 eager_active_v2=0.3636 eager_seqlvl=0.0524 compiled_full=0.0603 compiled_active_v2=0.4030 compiled_seqlvl=0.0557 | best_full_name=compiled_full best_full_ms=0.060 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=0.052 seqlvl_speedup_vs_best_full=1.150 best_token_name=eager_active_v2 best_token_ms=0.364 token_speedup_vs_best_full=0.166 eager_speedup_full_over_seqlvl=1.522 eager_seqlvl_speedup_vs_eager_full=1.522 eager_seqlvl_speedup_vs_compiled_full=1.150
+[harder2-bench s1] B128 eager_full=0.0483 eager_active_v2=0.1659 eager_seqlvl=0.0221 compiled_full=0.0412 compiled_active_v2=0.1721 compiled_seqlvl=0.0238 | best_full_name=compiled_full best_full_ms=0.041 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=0.022 seqlvl_speedup_vs_best_full=1.863 best_token_name=eager_active_v2 best_token_ms=0.166 token_speedup_vs_best_full=0.248 eager_speedup_full_over_seqlvl=2.185 eager_seqlvl_speedup_vs_eager_full=2.185 eager_seqlvl_speedup_vs_compiled_full=1.863
+
+===== harder2 bench seed s0 (task hard3_50) =====
+[harder2-bench s0] compile compiled_full: ok=True 0.012s valid=True err=None
+[harder2-bench s0] compile compiled_active_v2: ok=True 0.043s valid=True err=None
+[harder2-bench s0] compile compiled_seqlvl: ok=True 0.019s valid=True err=None
+[harder2-bench s0] B1 eager_full=3.4533 eager_active_v2=10.3334 eager_seqlvl=3.4353 compiled_full=1.7272 compiled_active_v2=11.8313 compiled_seqlvl=3.3393 | best_full_name=compiled_full best_full_ms=1.727 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=3.339 seqlvl_speedup_vs_best_full=0.517 best_token_name=eager_active_v2 best_token_ms=10.333 token_speedup_vs_best_full=0.167 eager_speedup_full_over_seqlvl=1.005 eager_seqlvl_speedup_vs_eager_full=1.005 eager_seqlvl_speedup_vs_compiled_full=0.503
+[harder2-bench s0] B32 eager_full=0.0798 eager_active_v2=0.3747 eager_seqlvl=0.2054 compiled_full=0.0603 compiled_active_v2=0.4784 compiled_seqlvl=0.2252 | best_full_name=compiled_full best_full_ms=0.060 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=0.205 seqlvl_speedup_vs_best_full=0.294 best_token_name=eager_active_v2 best_token_ms=0.375 token_speedup_vs_best_full=0.161 eager_speedup_full_over_seqlvl=0.388 eager_seqlvl_speedup_vs_eager_full=0.388 eager_seqlvl_speedup_vs_compiled_full=0.294
+[harder2-bench s0] B128 eager_full=0.0485 eager_active_v2=0.1676 eager_seqlvl=0.0711 compiled_full=0.0412 compiled_active_v2=0.1687 compiled_seqlvl=0.0616 | best_full_name=compiled_full best_full_ms=0.041 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=0.062 seqlvl_speedup_vs_best_full=0.669 best_token_name=eager_active_v2 best_token_ms=0.168 token_speedup_vs_best_full=0.246 eager_speedup_full_over_seqlvl=0.682 eager_seqlvl_speedup_vs_eager_full=0.682 eager_seqlvl_speedup_vs_compiled_full=0.580
+
+===== harder2 bench seed s2 (task hard3_50) =====
+[harder2-bench s2] compile compiled_full: ok=True 0.012s valid=True err=None
+[harder2-bench s2] compile compiled_active_v2: ok=True 0.044s valid=True err=None
+[harder2-bench s2] compile compiled_seqlvl: ok=True 0.009s valid=True err=None
+[harder2-bench s2] B1 eager_full=4.7032 eager_active_v2=11.0124 eager_seqlvl=1.6686 compiled_full=1.7422 compiled_active_v2=11.5434 compiled_seqlvl=1.7070 | best_full_name=compiled_full best_full_ms=1.742 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=1.669 seqlvl_speedup_vs_best_full=1.044 best_token_name=eager_active_v2 best_token_ms=11.012 token_speedup_vs_best_full=0.158 eager_speedup_full_over_seqlvl=2.819 eager_seqlvl_speedup_vs_eager_full=2.819 eager_seqlvl_speedup_vs_compiled_full=1.044
+[harder2-bench s2] B32 eager_full=0.0801 eager_active_v2=0.3658 eager_seqlvl=0.0918 compiled_full=0.0604 compiled_active_v2=0.4085 compiled_seqlvl=0.0962 | best_full_name=compiled_full best_full_ms=0.060 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=0.092 seqlvl_speedup_vs_best_full=0.658 best_token_name=eager_active_v2 best_token_ms=0.366 token_speedup_vs_best_full=0.165 eager_speedup_full_over_seqlvl=0.873 eager_seqlvl_speedup_vs_eager_full=0.873 eager_seqlvl_speedup_vs_compiled_full=0.658
+[harder2-bench s2] B128 eager_full=0.0484 eager_active_v2=0.1630 eager_seqlvl=0.0321 compiled_full=0.0412 compiled_active_v2=0.1645 compiled_seqlvl=0.0310 | best_full_name=compiled_full best_full_ms=0.041 best_seqlvl_name=compiled_seqlvl best_seqlvl_ms=0.031 seqlvl_speedup_vs_best_full=1.329 best_token_name=eager_active_v2 best_token_ms=0.163 token_speedup_vs_best_full=0.253 eager_speedup_full_over_seqlvl=1.507 eager_seqlvl_speedup_vs_eager_full=1.507 eager_seqlvl_speedup_vs_compiled_full=1.283
+
+[harder2-bench] SUMMARY:
+  B1: n=3 seqlvl speedup mean=0.9147024580267792 min=0.5172303751867249 max=1.1827729230707804 all>1=False | token mean=0.16295065353379612 | means={'compiled_active_v2': 11.8291, 'compiled_full': 1.7265, 'compiled_seqlvl': 2.1708, 'eager_active_v2': 10.6016, 'eager_full': 3.6838, 'eager_seqlvl': 2.1832}
+    s1: full=compiled_full 1.7101 | seq=eager_seqlvl 1.4458 | speedup=1.183x | token speedup=0.164x
+    s0: full=compiled_full 1.7272 | seq=compiled_seqlvl 3.3393 | speedup=0.517x | token speedup=0.167x
+    s2: full=compiled_full 1.7422 | seq=eager_seqlvl 1.6686 | speedup=1.044x | token speedup=0.158x
+  B32: n=3 seqlvl speedup mean=0.7005954947379696 min=0.2936153543655062 max=1.1503067712032704 all>1=False | token mean=0.16398377115697285 | means={'compiled_active_v2': 0.43, 'compiled_full': 0.0603, 'compiled_seqlvl': 0.1257, 'eager_active_v2': 0.368, 'eager_full': 0.0799, 'eager_seqlvl': 0.1165}
+    s1: full=compiled_full 0.0603 | seq=eager_seqlvl 0.0524 | speedup=1.150x | token speedup=0.166x
+    s0: full=compiled_full 0.0603 | seq=eager_seqlvl 0.2054 | speedup=0.294x | token speedup=0.161x
+    s2: full=compiled_full 0.0604 | seq=eager_seqlvl 0.0918 | speedup=0.658x | token speedup=0.165x
+  B128: n=3 seqlvl speedup mean=1.2868800581404922 min=0.6685518156981458 max=1.8628101141817546 all>1=False | token mean=0.24899563981186149 | means={'compiled_active_v2': 0.1685, 'compiled_full': 0.0412, 'compiled_seqlvl': 0.0388, 'eager_active_v2': 0.1655, 'eager_full': 0.0484, 'eager_seqlvl': 0.0418}
+    s1: full=compiled_full 0.0412 | seq=eager_seqlvl 0.0221 | speedup=1.863x | token speedup=0.248x
+    s0: full=compiled_full 0.0412 | seq=compiled_seqlvl 0.0616 | speedup=0.669x | token speedup=0.246x
+    s2: full=compiled_full 0.0412 | seq=compiled_seqlvl 0.0310 | speedup=1.329x | token speedup=0.253x
+[harder2-bench] saved E:\file\ai\survive\arch_test\early_exit_seqlvl_harder2_bench.json
+=== harder2 bench post 12:09:34: exit=0 used=380MiB python_count=0 ===

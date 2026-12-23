@@ -1,0 +1,5060 @@
+{
+ "generated_at": "2026-12-23 08:43:46",
+ "note": "A7 error-type breakdown on exact sequential 520; op/steps from MAWPS calculator chain; T9 symbolic proxy.",
+ "present": [
+  "base",
+  "g0",
+  "g1",
+  "g2",
+  "s0",
+  "s1",
+  "s2"
+ ],
+ "category_counts": {
+  "op": {
+   "division": 181,
+   "multiplication": 76,
+   "subtraction": 156,
+   "addition": 103,
+   "add+sub": 4,
+   "other": 0
+  },
+  "step_bin": {
+   "0": 0,
+   "1": 510,
+   "2": 10,
+   "3+": 0
+  },
+  "gold_fraction": {
+   "True": 165,
+   "False": 355
+  },
+  "prompt_bin": {
+   "<=32": 223,
+   "33-40": 236,
+   "41-48": 56,
+   ">48": 5
+  },
+  "target_bin": {
+   "<=16": 71,
+   "17-24": 278,
+   "25-32": 80,
+   ">32": 91
+  }
+ },
+ "acc_by": {
+  "base": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 112,
+     "acc": 0.6187845303867403
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 59,
+     "acc": 0.7763157894736842
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 152,
+     "acc": 0.9743589743589743
+    },
+    "addition": {
+     "n": 103,
+     "correct": 95,
+     "acc": 0.9223300970873787
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 414,
+     "acc": 0.8117647058823529
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 97,
+     "acc": 0.5878787878787879
+    },
+    "False": {
+     "n": 355,
+     "correct": 324,
+     "acc": 0.9126760563380282
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 180,
+     "acc": 0.8071748878923767
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 203,
+     "acc": 0.8601694915254238
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 34,
+     "acc": 0.6071428571428571
+    },
+    ">48": {
+     "n": 5,
+     "correct": 4,
+     "acc": 0.8
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 251,
+     "acc": 0.9028776978417267
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 58,
+     "acc": 0.725
+    },
+    ">32": {
+     "n": 91,
+     "correct": 43,
+     "acc": 0.4725274725274725
+    }
+   }
+  },
+  "g0": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 124,
+     "acc": 0.6850828729281768
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 59,
+     "acc": 0.7763157894736842
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 153,
+     "acc": 0.9807692307692307
+    },
+    "addition": {
+     "n": 103,
+     "correct": 96,
+     "acc": 0.9320388349514563
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 428,
+     "acc": 0.8392156862745098
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 109,
+     "acc": 0.6606060606060606
+    },
+    "False": {
+     "n": 355,
+     "correct": 326,
+     "acc": 0.9183098591549296
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 186,
+     "acc": 0.8340807174887892
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 205,
+     "acc": 0.8686440677966102
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 39,
+     "acc": 0.6964285714285714
+    },
+    ">48": {
+     "n": 5,
+     "correct": 5,
+     "acc": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 253,
+     "acc": 0.9100719424460432
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 59,
+     "acc": 0.7375
+    },
+    ">32": {
+     "n": 91,
+     "correct": 54,
+     "acc": 0.5934065934065934
+    }
+   }
+  },
+  "g1": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 129,
+     "acc": 0.712707182320442
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 58,
+     "acc": 0.7631578947368421
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 153,
+     "acc": 0.9807692307692307
+    },
+    "addition": {
+     "n": 103,
+     "correct": 95,
+     "acc": 0.9223300970873787
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 431,
+     "acc": 0.8450980392156863
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 114,
+     "acc": 0.6909090909090909
+    },
+    "False": {
+     "n": 355,
+     "correct": 324,
+     "acc": 0.9126760563380282
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 184,
+     "acc": 0.8251121076233184
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 207,
+     "acc": 0.8771186440677966
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 42,
+     "acc": 0.75
+    },
+    ">48": {
+     "n": 5,
+     "correct": 5,
+     "acc": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 251,
+     "acc": 0.9028776978417267
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 63,
+     "acc": 0.7875
+    },
+    ">32": {
+     "n": 91,
+     "correct": 55,
+     "acc": 0.6043956043956044
+    }
+   }
+  },
+  "g2": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 139,
+     "acc": 0.7679558011049724
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 59,
+     "acc": 0.7763157894736842
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 153,
+     "acc": 0.9807692307692307
+    },
+    "addition": {
+     "n": 103,
+     "correct": 93,
+     "acc": 0.9029126213592233
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 440,
+     "acc": 0.8627450980392157
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 124,
+     "acc": 0.7515151515151515
+    },
+    "False": {
+     "n": 355,
+     "correct": 323,
+     "acc": 0.9098591549295775
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 187,
+     "acc": 0.8385650224215246
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 213,
+     "acc": 0.902542372881356
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 42,
+     "acc": 0.75
+    },
+    ">48": {
+     "n": 5,
+     "correct": 5,
+     "acc": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 250,
+     "acc": 0.8992805755395683
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 65,
+     "acc": 0.8125
+    },
+    ">32": {
+     "n": 91,
+     "correct": 63,
+     "acc": 0.6923076923076923
+    }
+   }
+  },
+  "s0": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 137,
+     "acc": 0.7569060773480663
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 58,
+     "acc": 0.7631578947368421
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 152,
+     "acc": 0.9743589743589743
+    },
+    "addition": {
+     "n": 103,
+     "correct": 95,
+     "acc": 0.9223300970873787
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 438,
+     "acc": 0.8588235294117647
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 122,
+     "acc": 0.7393939393939394
+    },
+    "False": {
+     "n": 355,
+     "correct": 323,
+     "acc": 0.9098591549295775
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 187,
+     "acc": 0.8385650224215246
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 210,
+     "acc": 0.8898305084745762
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 43,
+     "acc": 0.7678571428571429
+    },
+    ">48": {
+     "n": 5,
+     "correct": 5,
+     "acc": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 250,
+     "acc": 0.8992805755395683
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 67,
+     "acc": 0.8375
+    },
+    ">32": {
+     "n": 91,
+     "correct": 59,
+     "acc": 0.6483516483516484
+    }
+   }
+  },
+  "s1": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 127,
+     "acc": 0.7016574585635359
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 58,
+     "acc": 0.7631578947368421
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 152,
+     "acc": 0.9743589743589743
+    },
+    "addition": {
+     "n": 103,
+     "correct": 95,
+     "acc": 0.9223300970873787
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 428,
+     "acc": 0.8392156862745098
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 112,
+     "acc": 0.6787878787878788
+    },
+    "False": {
+     "n": 355,
+     "correct": 323,
+     "acc": 0.9098591549295775
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 185,
+     "acc": 0.8295964125560538
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 205,
+     "acc": 0.8686440677966102
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 40,
+     "acc": 0.7142857142857143
+    },
+    ">48": {
+     "n": 5,
+     "correct": 5,
+     "acc": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 250,
+     "acc": 0.8992805755395683
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 62,
+     "acc": 0.775
+    },
+    ">32": {
+     "n": 91,
+     "correct": 54,
+     "acc": 0.5934065934065934
+    }
+   }
+  },
+  "s2": {
+   "op": {
+    "division": {
+     "n": 181,
+     "correct": 120,
+     "acc": 0.6629834254143646
+    },
+    "multiplication": {
+     "n": 76,
+     "correct": 58,
+     "acc": 0.7631578947368421
+    },
+    "subtraction": {
+     "n": 156,
+     "correct": 152,
+     "acc": 0.9743589743589743
+    },
+    "addition": {
+     "n": 103,
+     "correct": 94,
+     "acc": 0.912621359223301
+    },
+    "add+sub": {
+     "n": 4,
+     "correct": 3,
+     "acc": 0.75
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "correct": 420,
+     "acc": 0.8235294117647058
+    },
+    "2": {
+     "n": 10,
+     "correct": 7,
+     "acc": 0.7
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "correct": 105,
+     "acc": 0.6363636363636364
+    },
+    "False": {
+     "n": 355,
+     "correct": 322,
+     "acc": 0.9070422535211268
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "correct": 181,
+     "acc": 0.8116591928251121
+    },
+    "33-40": {
+     "n": 236,
+     "correct": 204,
+     "acc": 0.864406779661017
+    },
+    "41-48": {
+     "n": 56,
+     "correct": 38,
+     "acc": 0.6785714285714286
+    },
+    ">48": {
+     "n": 5,
+     "correct": 4,
+     "acc": 0.8
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "correct": 69,
+     "acc": 0.971830985915493
+    },
+    "17-24": {
+     "n": 278,
+     "correct": 249,
+     "acc": 0.89568345323741
+    },
+    "25-32": {
+     "n": 80,
+     "correct": 61,
+     "acc": 0.7625
+    },
+    ">32": {
+     "n": 91,
+     "correct": 48,
+     "acc": 0.5274725274725275
+    }
+   }
+  }
+ },
+ "pairs_by": {
+  "g0": {
+   "op": {
+    "division": {
+     "n": 181,
+     "base_correct": 112,
+     "rl_correct": 124,
+     "delta_pp": 6.629834254143646,
+     "base_only": 2,
+     "rl_only": 14,
+     "mcnemar_p": 0.004180908203125
+    },
+    "multiplication": {
+     "n": 76,
+     "base_correct": 59,
+     "rl_correct": 59,
+     "delta_pp": 0.0,
+     "base_only": 1,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "subtraction": {
+     "n": 156,
+     "base_correct": 152,
+     "rl_correct": 153,
+     "delta_pp": 0.6410256410256411,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "addition": {
+     "n": 103,
+     "base_correct": 95,
+     "rl_correct": 96,
+     "delta_pp": 0.970873786407767,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "add+sub": {
+     "n": 4,
+     "base_correct": 3,
+     "rl_correct": 3,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "base_correct": 414,
+     "rl_correct": 428,
+     "delta_pp": 2.7450980392156863,
+     "base_only": 3,
+     "rl_only": 17,
+     "mcnemar_p": 0.0025768280029296875
+    },
+    "2": {
+     "n": 10,
+     "base_correct": 7,
+     "rl_correct": 7,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "base_correct": 97,
+     "rl_correct": 109,
+     "delta_pp": 7.2727272727272725,
+     "base_only": 2,
+     "rl_only": 14,
+     "mcnemar_p": 0.004180908203125
+    },
+    "False": {
+     "n": 355,
+     "base_correct": 324,
+     "rl_correct": 326,
+     "delta_pp": 0.5633802816901409,
+     "base_only": 1,
+     "rl_only": 3,
+     "mcnemar_p": 0.625
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "base_correct": 180,
+     "rl_correct": 186,
+     "delta_pp": 2.690582959641256,
+     "base_only": 0,
+     "rl_only": 6,
+     "mcnemar_p": 0.03125
+    },
+    "33-40": {
+     "n": 236,
+     "base_correct": 203,
+     "rl_correct": 205,
+     "delta_pp": 0.847457627118644,
+     "base_only": 3,
+     "rl_only": 5,
+     "mcnemar_p": 0.7265625
+    },
+    "41-48": {
+     "n": 56,
+     "base_correct": 34,
+     "rl_correct": 39,
+     "delta_pp": 8.928571428571429,
+     "base_only": 0,
+     "rl_only": 5,
+     "mcnemar_p": 0.0625
+    },
+    ">48": {
+     "n": 5,
+     "base_correct": 4,
+     "rl_correct": 5,
+     "delta_pp": 20.0,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "base_correct": 69,
+     "rl_correct": 69,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "17-24": {
+     "n": 278,
+     "base_correct": 251,
+     "rl_correct": 253,
+     "delta_pp": 0.7194244604316546,
+     "base_only": 1,
+     "rl_only": 3,
+     "mcnemar_p": 0.625
+    },
+    "25-32": {
+     "n": 80,
+     "base_correct": 58,
+     "rl_correct": 59,
+     "delta_pp": 1.25,
+     "base_only": 2,
+     "rl_only": 3,
+     "mcnemar_p": 1.0
+    },
+    ">32": {
+     "n": 91,
+     "base_correct": 43,
+     "rl_correct": 54,
+     "delta_pp": 12.087912087912088,
+     "base_only": 0,
+     "rl_only": 11,
+     "mcnemar_p": 0.0009765625
+    }
+   }
+  },
+  "g1": {
+   "op": {
+    "division": {
+     "n": 181,
+     "base_correct": 112,
+     "rl_correct": 129,
+     "delta_pp": 9.392265193370166,
+     "base_only": 2,
+     "rl_only": 19,
+     "mcnemar_p": 0.00022125244140625
+    },
+    "multiplication": {
+     "n": 76,
+     "base_correct": 59,
+     "rl_correct": 58,
+     "delta_pp": -1.3157894736842106,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "subtraction": {
+     "n": 156,
+     "base_correct": 152,
+     "rl_correct": 153,
+     "delta_pp": 0.6410256410256411,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "addition": {
+     "n": 103,
+     "base_correct": 95,
+     "rl_correct": 95,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "add+sub": {
+     "n": 4,
+     "base_correct": 3,
+     "rl_correct": 3,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "base_correct": 414,
+     "rl_correct": 431,
+     "delta_pp": 3.3333333333333335,
+     "base_only": 3,
+     "rl_only": 20,
+     "mcnemar_p": 0.00048828125
+    },
+    "2": {
+     "n": 10,
+     "base_correct": 7,
+     "rl_correct": 7,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "base_correct": 97,
+     "rl_correct": 114,
+     "delta_pp": 10.303030303030303,
+     "base_only": 2,
+     "rl_only": 19,
+     "mcnemar_p": 0.00022125244140625
+    },
+    "False": {
+     "n": 355,
+     "base_correct": 324,
+     "rl_correct": 324,
+     "delta_pp": 0.0,
+     "base_only": 1,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "base_correct": 180,
+     "rl_correct": 184,
+     "delta_pp": 1.7937219730941705,
+     "base_only": 1,
+     "rl_only": 5,
+     "mcnemar_p": 0.21875
+    },
+    "33-40": {
+     "n": 236,
+     "base_correct": 203,
+     "rl_correct": 207,
+     "delta_pp": 1.694915254237288,
+     "base_only": 2,
+     "rl_only": 6,
+     "mcnemar_p": 0.2890625
+    },
+    "41-48": {
+     "n": 56,
+     "base_correct": 34,
+     "rl_correct": 42,
+     "delta_pp": 14.285714285714286,
+     "base_only": 0,
+     "rl_only": 8,
+     "mcnemar_p": 0.0078125
+    },
+    ">48": {
+     "n": 5,
+     "base_correct": 4,
+     "rl_correct": 5,
+     "delta_pp": 20.0,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "base_correct": 69,
+     "rl_correct": 69,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "17-24": {
+     "n": 278,
+     "base_correct": 251,
+     "rl_correct": 251,
+     "delta_pp": 0.0,
+     "base_only": 1,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "25-32": {
+     "n": 80,
+     "base_correct": 58,
+     "rl_correct": 63,
+     "delta_pp": 6.25,
+     "base_only": 1,
+     "rl_only": 6,
+     "mcnemar_p": 0.125
+    },
+    ">32": {
+     "n": 91,
+     "base_correct": 43,
+     "rl_correct": 55,
+     "delta_pp": 13.186813186813186,
+     "base_only": 1,
+     "rl_only": 13,
+     "mcnemar_p": 0.0018310546875
+    }
+   }
+  },
+  "g2": {
+   "op": {
+    "division": {
+     "n": 181,
+     "base_correct": 112,
+     "rl_correct": 139,
+     "delta_pp": 14.917127071823204,
+     "base_only": 1,
+     "rl_only": 28,
+     "mcnemar_p": 1.1175870895385742e-07
+    },
+    "multiplication": {
+     "n": 76,
+     "base_correct": 59,
+     "rl_correct": 59,
+     "delta_pp": 0.0,
+     "base_only": 1,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "subtraction": {
+     "n": 156,
+     "base_correct": 152,
+     "rl_correct": 153,
+     "delta_pp": 0.6410256410256411,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    },
+    "addition": {
+     "n": 103,
+     "base_correct": 95,
+     "rl_correct": 93,
+     "delta_pp": -1.941747572815534,
+     "base_only": 2,
+     "rl_only": 0,
+     "mcnemar_p": 0.5
+    },
+    "add+sub": {
+     "n": 4,
+     "base_correct": 3,
+     "rl_correct": 3,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "base_correct": 414,
+     "rl_correct": 440,
+     "delta_pp": 5.098039215686274,
+     "base_only": 4,
+     "rl_only": 30,
+     "mcnemar_p": 6.16488978266716e-06
+    },
+    "2": {
+     "n": 10,
+     "base_correct": 7,
+     "rl_correct": 7,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "base_correct": 97,
+     "rl_correct": 124,
+     "delta_pp": 16.363636363636363,
+     "base_only": 1,
+     "rl_only": 28,
+     "mcnemar_p": 1.1175870895385742e-07
+    },
+    "False": {
+     "n": 355,
+     "base_correct": 324,
+     "rl_correct": 323,
+     "delta_pp": -0.28169014084507044,
+     "base_only": 3,
+     "rl_only": 2,
+     "mcnemar_p": 1.0
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "base_correct": 180,
+     "rl_correct": 187,
+     "delta_pp": 3.1390134529147984,
+     "base_only": 2,
+     "rl_only": 9,
+     "mcnemar_p": 0.0654296875
+    },
+    "33-40": {
+     "n": 236,
+     "base_correct": 203,
+     "rl_correct": 213,
+     "delta_pp": 4.237288135593221,
+     "base_only": 2,
+     "rl_only": 12,
+     "mcnemar_p": 0.012939453125
+    },
+    "41-48": {
+     "n": 56,
+     "base_correct": 34,
+     "rl_correct": 42,
+     "delta_pp": 14.285714285714286,
+     "base_only": 0,
+     "rl_only": 8,
+     "mcnemar_p": 0.0078125
+    },
+    ">48": {
+     "n": 5,
+     "base_correct": 4,
+     "rl_correct": 5,
+     "delta_pp": 20.0,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "base_correct": 69,
+     "rl_correct": 69,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "17-24": {
+     "n": 278,
+     "base_correct": 251,
+     "rl_correct": 250,
+     "delta_pp": -0.3597122302158273,
+     "base_only": 3,
+     "rl_only": 2,
+     "mcnemar_p": 1.0
+    },
+    "25-32": {
+     "n": 80,
+     "base_correct": 58,
+     "rl_correct": 65,
+     "delta_pp": 8.75,
+     "base_only": 1,
+     "rl_only": 8,
+     "mcnemar_p": 0.0390625
+    },
+    ">32": {
+     "n": 91,
+     "base_correct": 43,
+     "rl_correct": 63,
+     "delta_pp": 21.978021978021978,
+     "base_only": 0,
+     "rl_only": 20,
+     "mcnemar_p": 1.9073486328125e-06
+    }
+   }
+  },
+  "s0": {
+   "op": {
+    "division": {
+     "n": 181,
+     "base_correct": 112,
+     "rl_correct": 137,
+     "delta_pp": 13.812154696132596,
+     "base_only": 0,
+     "rl_only": 25,
+     "mcnemar_p": 5.960464477539063e-08
+    },
+    "multiplication": {
+     "n": 76,
+     "base_correct": 59,
+     "rl_correct": 58,
+     "delta_pp": -1.3157894736842106,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "subtraction": {
+     "n": 156,
+     "base_correct": 152,
+     "rl_correct": 152,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "addition": {
+     "n": 103,
+     "base_correct": 95,
+     "rl_correct": 95,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "add+sub": {
+     "n": 4,
+     "base_correct": 3,
+     "rl_correct": 3,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "base_correct": 414,
+     "rl_correct": 438,
+     "delta_pp": 4.705882352941177,
+     "base_only": 1,
+     "rl_only": 25,
+     "mcnemar_p": 8.046627044677734e-07
+    },
+    "2": {
+     "n": 10,
+     "base_correct": 7,
+     "rl_correct": 7,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "base_correct": 97,
+     "rl_correct": 122,
+     "delta_pp": 15.151515151515152,
+     "base_only": 0,
+     "rl_only": 25,
+     "mcnemar_p": 5.960464477539063e-08
+    },
+    "False": {
+     "n": 355,
+     "base_correct": 324,
+     "rl_correct": 323,
+     "delta_pp": -0.28169014084507044,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "base_correct": 180,
+     "rl_correct": 187,
+     "delta_pp": 3.1390134529147984,
+     "base_only": 0,
+     "rl_only": 7,
+     "mcnemar_p": 0.015625
+    },
+    "33-40": {
+     "n": 236,
+     "base_correct": 203,
+     "rl_correct": 210,
+     "delta_pp": 2.9661016949152543,
+     "base_only": 1,
+     "rl_only": 8,
+     "mcnemar_p": 0.0390625
+    },
+    "41-48": {
+     "n": 56,
+     "base_correct": 34,
+     "rl_correct": 43,
+     "delta_pp": 16.071428571428573,
+     "base_only": 0,
+     "rl_only": 9,
+     "mcnemar_p": 0.00390625
+    },
+    ">48": {
+     "n": 5,
+     "base_correct": 4,
+     "rl_correct": 5,
+     "delta_pp": 20.0,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "base_correct": 69,
+     "rl_correct": 69,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "17-24": {
+     "n": 278,
+     "base_correct": 251,
+     "rl_correct": 250,
+     "delta_pp": -0.3597122302158273,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "25-32": {
+     "n": 80,
+     "base_correct": 58,
+     "rl_correct": 67,
+     "delta_pp": 11.25,
+     "base_only": 0,
+     "rl_only": 9,
+     "mcnemar_p": 0.00390625
+    },
+    ">32": {
+     "n": 91,
+     "base_correct": 43,
+     "rl_correct": 59,
+     "delta_pp": 17.582417582417584,
+     "base_only": 0,
+     "rl_only": 16,
+     "mcnemar_p": 3.0517578125e-05
+    }
+   }
+  },
+  "s1": {
+   "op": {
+    "division": {
+     "n": 181,
+     "base_correct": 112,
+     "rl_correct": 127,
+     "delta_pp": 8.287292817679559,
+     "base_only": 3,
+     "rl_only": 18,
+     "mcnemar_p": 0.0014896392822265625
+    },
+    "multiplication": {
+     "n": 76,
+     "base_correct": 59,
+     "rl_correct": 58,
+     "delta_pp": -1.3157894736842106,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "subtraction": {
+     "n": 156,
+     "base_correct": 152,
+     "rl_correct": 152,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "addition": {
+     "n": 103,
+     "base_correct": 95,
+     "rl_correct": 95,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "add+sub": {
+     "n": 4,
+     "base_correct": 3,
+     "rl_correct": 3,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "base_correct": 414,
+     "rl_correct": 428,
+     "delta_pp": 2.7450980392156863,
+     "base_only": 4,
+     "rl_only": 18,
+     "mcnemar_p": 0.004343509674072266
+    },
+    "2": {
+     "n": 10,
+     "base_correct": 7,
+     "rl_correct": 7,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "base_correct": 97,
+     "rl_correct": 112,
+     "delta_pp": 9.090909090909092,
+     "base_only": 3,
+     "rl_only": 18,
+     "mcnemar_p": 0.0014896392822265625
+    },
+    "False": {
+     "n": 355,
+     "base_correct": 324,
+     "rl_correct": 323,
+     "delta_pp": -0.28169014084507044,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "base_correct": 180,
+     "rl_correct": 185,
+     "delta_pp": 2.242152466367713,
+     "base_only": 1,
+     "rl_only": 6,
+     "mcnemar_p": 0.125
+    },
+    "33-40": {
+     "n": 236,
+     "base_correct": 203,
+     "rl_correct": 205,
+     "delta_pp": 0.847457627118644,
+     "base_only": 3,
+     "rl_only": 5,
+     "mcnemar_p": 0.7265625
+    },
+    "41-48": {
+     "n": 56,
+     "base_correct": 34,
+     "rl_correct": 40,
+     "delta_pp": 10.714285714285714,
+     "base_only": 0,
+     "rl_only": 6,
+     "mcnemar_p": 0.03125
+    },
+    ">48": {
+     "n": 5,
+     "base_correct": 4,
+     "rl_correct": 5,
+     "delta_pp": 20.0,
+     "base_only": 0,
+     "rl_only": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "base_correct": 69,
+     "rl_correct": 69,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "17-24": {
+     "n": 278,
+     "base_correct": 251,
+     "rl_correct": 250,
+     "delta_pp": -0.3597122302158273,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "25-32": {
+     "n": 80,
+     "base_correct": 58,
+     "rl_correct": 62,
+     "delta_pp": 5.0,
+     "base_only": 1,
+     "rl_only": 5,
+     "mcnemar_p": 0.21875
+    },
+    ">32": {
+     "n": 91,
+     "base_correct": 43,
+     "rl_correct": 54,
+     "delta_pp": 12.087912087912088,
+     "base_only": 2,
+     "rl_only": 13,
+     "mcnemar_p": 0.00738525390625
+    }
+   }
+  },
+  "s2": {
+   "op": {
+    "division": {
+     "n": 181,
+     "base_correct": 112,
+     "rl_correct": 120,
+     "delta_pp": 4.419889502762431,
+     "base_only": 3,
+     "rl_only": 11,
+     "mcnemar_p": 0.057373046875
+    },
+    "multiplication": {
+     "n": 76,
+     "base_correct": 59,
+     "rl_correct": 58,
+     "delta_pp": -1.3157894736842106,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "subtraction": {
+     "n": 156,
+     "base_correct": 152,
+     "rl_correct": 152,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "addition": {
+     "n": 103,
+     "base_correct": 95,
+     "rl_correct": 94,
+     "delta_pp": -0.970873786407767,
+     "base_only": 1,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "add+sub": {
+     "n": 4,
+     "base_correct": 3,
+     "rl_correct": 3,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "base_correct": 414,
+     "rl_correct": 420,
+     "delta_pp": 1.1764705882352942,
+     "base_only": 5,
+     "rl_only": 11,
+     "mcnemar_p": 0.210113525390625
+    },
+    "2": {
+     "n": 10,
+     "base_correct": 7,
+     "rl_correct": 7,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "gold_fraction": {
+    "True": {
+     "n": 165,
+     "base_correct": 97,
+     "rl_correct": 105,
+     "delta_pp": 4.848484848484849,
+     "base_only": 3,
+     "rl_only": 11,
+     "mcnemar_p": 0.057373046875
+    },
+    "False": {
+     "n": 355,
+     "base_correct": 324,
+     "rl_correct": 322,
+     "delta_pp": -0.5633802816901409,
+     "base_only": 2,
+     "rl_only": 0,
+     "mcnemar_p": 0.5
+    }
+   },
+   "prompt_bin": {
+    "<=32": {
+     "n": 223,
+     "base_correct": 180,
+     "rl_correct": 181,
+     "delta_pp": 0.4484304932735426,
+     "base_only": 2,
+     "rl_only": 3,
+     "mcnemar_p": 1.0
+    },
+    "33-40": {
+     "n": 236,
+     "base_correct": 203,
+     "rl_correct": 204,
+     "delta_pp": 0.423728813559322,
+     "base_only": 3,
+     "rl_only": 4,
+     "mcnemar_p": 1.0
+    },
+    "41-48": {
+     "n": 56,
+     "base_correct": 34,
+     "rl_correct": 38,
+     "delta_pp": 7.142857142857143,
+     "base_only": 0,
+     "rl_only": 4,
+     "mcnemar_p": 0.125
+    },
+    ">48": {
+     "n": 5,
+     "base_correct": 4,
+     "rl_correct": 4,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "target_bin": {
+    "<=16": {
+     "n": 71,
+     "base_correct": 69,
+     "rl_correct": 69,
+     "delta_pp": 0.0,
+     "base_only": 0,
+     "rl_only": 0,
+     "mcnemar_p": 1.0
+    },
+    "17-24": {
+     "n": 278,
+     "base_correct": 251,
+     "rl_correct": 249,
+     "delta_pp": -0.7194244604316546,
+     "base_only": 2,
+     "rl_only": 0,
+     "mcnemar_p": 0.5
+    },
+    "25-32": {
+     "n": 80,
+     "base_correct": 58,
+     "rl_correct": 61,
+     "delta_pp": 3.75,
+     "base_only": 2,
+     "rl_only": 5,
+     "mcnemar_p": 0.453125
+    },
+    ">32": {
+     "n": 91,
+     "base_correct": 43,
+     "rl_correct": 48,
+     "delta_pp": 5.4945054945054945,
+     "base_only": 1,
+     "rl_only": 6,
+     "mcnemar_p": 0.125
+    }
+   }
+  }
+ },
+ "cot_by": {
+  "base": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.6187845303867403,
+     "strict_support": 0.3701657458563536,
+     "first_eq_support": 0.6243093922651933,
+     "both": 0.36464088397790057,
+     "correct_only": 0.2541436464088398,
+     "hash4": 1.0,
+     "mean_tokens": 24.994475138121548
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7763157894736842,
+     "strict_support": 0.8026315789473685,
+     "first_eq_support": 0.8026315789473685,
+     "both": 0.7763157894736842,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.513157894736842
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9743589743589743,
+     "strict_support": 0.9807692307692307,
+     "first_eq_support": 0.9807692307692307,
+     "both": 0.9743589743589743,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.23076923076923
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.9223300970873787,
+     "strict_support": 0.9223300970873787,
+     "first_eq_support": 0.9223300970873787,
+     "both": 0.9223300970873787,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8117647058823529,
+     "strict_support": 0.7254901960784313,
+     "first_eq_support": 0.8156862745098039,
+     "both": 0.7215686274509804,
+     "correct_only": 0.09019607843137255,
+     "hash4": 1.0,
+     "mean_tokens": 20.13137254901961
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 22.5
+    }
+   }
+  },
+  "g0": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.6850828729281768,
+     "strict_support": 0.35359116022099446,
+     "first_eq_support": 0.6906077348066298,
+     "both": 0.34806629834254144,
+     "correct_only": 0.3370165745856354,
+     "hash4": 1.0,
+     "mean_tokens": 26.574585635359117
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7763157894736842,
+     "strict_support": 0.8026315789473685,
+     "first_eq_support": 0.8026315789473685,
+     "both": 0.7763157894736842,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.539473684210527
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9807692307692307,
+     "strict_support": 0.9871794871794872,
+     "first_eq_support": 0.9871794871794872,
+     "both": 0.9807692307692307,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.21794871794872
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.9320388349514563,
+     "strict_support": 0.9320388349514563,
+     "first_eq_support": 0.9320388349514563,
+     "both": 0.9320388349514563,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8392156862745098,
+     "strict_support": 0.7235294117647059,
+     "first_eq_support": 0.8431372549019608,
+     "both": 0.7196078431372549,
+     "correct_only": 0.11960784313725491,
+     "hash4": 1.0,
+     "mean_tokens": 20.692156862745097
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 22.5
+    }
+   }
+  },
+  "g1": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.712707182320442,
+     "strict_support": 0.3701657458563536,
+     "first_eq_support": 0.7182320441988951,
+     "both": 0.36464088397790057,
+     "correct_only": 0.34806629834254144,
+     "hash4": 1.0,
+     "mean_tokens": 26.569060773480665
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7631578947368421,
+     "strict_support": 0.7894736842105263,
+     "first_eq_support": 0.7894736842105263,
+     "both": 0.7631578947368421,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.539473684210527
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9807692307692307,
+     "strict_support": 0.9871794871794872,
+     "first_eq_support": 0.9871794871794872,
+     "both": 0.9807692307692307,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.21794871794872
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.9223300970873787,
+     "strict_support": 0.9223300970873787,
+     "first_eq_support": 0.9223300970873787,
+     "both": 0.9223300970873787,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8450980392156863,
+     "strict_support": 0.7254901960784313,
+     "first_eq_support": 0.8490196078431372,
+     "both": 0.7215686274509804,
+     "correct_only": 0.12352941176470589,
+     "hash4": 1.0,
+     "mean_tokens": 20.690196078431374
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 22.5
+    }
+   }
+  },
+  "g2": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.7679558011049724,
+     "strict_support": 0.3756906077348066,
+     "first_eq_support": 0.7734806629834254,
+     "both": 0.3701657458563536,
+     "correct_only": 0.39779005524861877,
+     "hash4": 1.0,
+     "mean_tokens": 27.74585635359116
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7763157894736842,
+     "strict_support": 0.8026315789473685,
+     "first_eq_support": 0.8026315789473685,
+     "both": 0.7763157894736842,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.539473684210527
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9807692307692307,
+     "strict_support": 0.9871794871794872,
+     "first_eq_support": 0.9871794871794872,
+     "both": 0.9807692307692307,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.21794871794872
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.9029126213592233,
+     "strict_support": 0.9029126213592233,
+     "first_eq_support": 0.9029126213592233,
+     "both": 0.9029126213592233,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8627450980392157,
+     "strict_support": 0.7254901960784313,
+     "first_eq_support": 0.8666666666666667,
+     "both": 0.7215686274509804,
+     "correct_only": 0.1411764705882353,
+     "hash4": 1.0,
+     "mean_tokens": 21.107843137254903
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 22.5
+    }
+   }
+  },
+  "s0": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.7569060773480663,
+     "strict_support": 0.40331491712707185,
+     "first_eq_support": 0.7624309392265194,
+     "both": 0.39779005524861877,
+     "correct_only": 0.35911602209944754,
+     "hash4": 1.0,
+     "mean_tokens": 27.430939226519335
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7631578947368421,
+     "strict_support": 0.7894736842105263,
+     "first_eq_support": 0.7894736842105263,
+     "both": 0.7631578947368421,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.539473684210527
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9743589743589743,
+     "strict_support": 0.9807692307692307,
+     "first_eq_support": 0.9807692307692307,
+     "both": 0.9743589743589743,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.23076923076923
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.9223300970873787,
+     "strict_support": 0.9223300970873787,
+     "first_eq_support": 0.9223300970873787,
+     "both": 0.9223300970873787,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8588235294117647,
+     "strict_support": 0.7352941176470589,
+     "first_eq_support": 0.8627450980392157,
+     "both": 0.7313725490196078,
+     "correct_only": 0.12745098039215685,
+     "hash4": 1.0,
+     "mean_tokens": 21.0
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 22.5
+    }
+   }
+  },
+  "s1": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.7016574585635359,
+     "strict_support": 0.3701657458563536,
+     "first_eq_support": 0.7071823204419889,
+     "both": 0.36464088397790057,
+     "correct_only": 0.3370165745856354,
+     "hash4": 1.0,
+     "mean_tokens": 26.74585635359116
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7631578947368421,
+     "strict_support": 0.7894736842105263,
+     "first_eq_support": 0.7894736842105263,
+     "both": 0.7631578947368421,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.539473684210527
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9743589743589743,
+     "strict_support": 0.9807692307692307,
+     "first_eq_support": 0.9807692307692307,
+     "both": 0.9743589743589743,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.23076923076923
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.9223300970873787,
+     "strict_support": 0.9223300970873787,
+     "first_eq_support": 0.9223300970873787,
+     "both": 0.9223300970873787,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8392156862745098,
+     "strict_support": 0.7235294117647059,
+     "first_eq_support": 0.8431372549019608,
+     "both": 0.7196078431372549,
+     "correct_only": 0.11960784313725491,
+     "hash4": 1.0,
+     "mean_tokens": 20.75686274509804
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 22.5
+    }
+   }
+  },
+  "s2": {
+   "op": {
+    "division": {
+     "n": 181,
+     "answer_ok": 0.6629834254143646,
+     "strict_support": 0.35911602209944754,
+     "first_eq_support": 0.6685082872928176,
+     "both": 0.35359116022099446,
+     "correct_only": 0.30939226519337015,
+     "hash4": 1.0,
+     "mean_tokens": 26.486187845303867
+    },
+    "multiplication": {
+     "n": 76,
+     "answer_ok": 0.7631578947368421,
+     "strict_support": 0.7894736842105263,
+     "first_eq_support": 0.7894736842105263,
+     "both": 0.7631578947368421,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.44736842105263
+    },
+    "subtraction": {
+     "n": 156,
+     "answer_ok": 0.9743589743589743,
+     "strict_support": 0.9807692307692307,
+     "first_eq_support": 0.9807692307692307,
+     "both": 0.9743589743589743,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 17.23076923076923
+    },
+    "addition": {
+     "n": 103,
+     "answer_ok": 0.912621359223301,
+     "strict_support": 0.912621359223301,
+     "first_eq_support": 0.912621359223301,
+     "both": 0.912621359223301,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 18.019417475728154
+    },
+    "add+sub": {
+     "n": 4,
+     "answer_ok": 0.75,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.75,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 23.25
+    }
+   },
+   "step_bin": {
+    "1": {
+     "n": 510,
+     "answer_ok": 0.8235294117647058,
+     "strict_support": 0.7176470588235294,
+     "first_eq_support": 0.8274509803921568,
+     "both": 0.7137254901960784,
+     "correct_only": 0.10980392156862745,
+     "hash4": 1.0,
+     "mean_tokens": 20.66470588235294
+    },
+    "2": {
+     "n": 10,
+     "answer_ok": 0.7,
+     "strict_support": 1.0,
+     "first_eq_support": 1.0,
+     "both": 0.7,
+     "correct_only": 0.0,
+     "hash4": 1.0,
+     "mean_tokens": 21.8
+    }
+   }
+  }
+ },
+ "fixed_broken": {
+  "g0": {
+   "fixed_n": 17,
+   "broken_n": 3,
+   "fixed_by_op": {
+    "division": 14,
+    "addition": 1,
+    "subtraction": 1,
+    "multiplication": 1
+   },
+   "broken_by_op": {
+    "division": 2,
+    "multiplication": 1
+   },
+   "fixed_by_step": {
+    "1": 17
+   },
+   "broken_by_step": {
+    "1": 3
+   },
+   "fixed_indices": [
+    32,
+    54,
+    76,
+    139,
+    147,
+    186,
+    226,
+    266,
+    282,
+    283,
+    302,
+    351,
+    374,
+    398,
+    417,
+    421,
+    479
+   ],
+   "broken_indices": [
+    274,
+    287,
+    348
+   ]
+  },
+  "g1": {
+   "fixed_n": 20,
+   "broken_n": 3,
+   "fixed_by_op": {
+    "division": 19,
+    "subtraction": 1
+   },
+   "broken_by_op": {
+    "division": 2,
+    "multiplication": 1
+   },
+   "fixed_by_step": {
+    "1": 20
+   },
+   "broken_by_step": {
+    "1": 3
+   },
+   "fixed_indices": [
+    24,
+    32,
+    76,
+    139,
+    147,
+    186,
+    226,
+    234,
+    244,
+    266,
+    282,
+    302,
+    342,
+    351,
+    374,
+    398,
+    417,
+    421,
+    479,
+    499
+   ],
+   "broken_indices": [
+    99,
+    287,
+    348
+   ]
+  },
+  "g2": {
+   "fixed_n": 30,
+   "broken_n": 4,
+   "fixed_by_op": {
+    "division": 28,
+    "subtraction": 1,
+    "multiplication": 1
+   },
+   "broken_by_op": {
+    "addition": 2,
+    "multiplication": 1,
+    "division": 1
+   },
+   "fixed_by_step": {
+    "1": 30
+   },
+   "broken_by_step": {
+    "1": 4
+   },
+   "fixed_indices": [
+    24,
+    32,
+    76,
+    114,
+    135,
+    139,
+    145,
+    147,
+    172,
+    186,
+    226,
+    234,
+    244,
+    266,
+    269,
+    278,
+    282,
+    283,
+    302,
+    342,
+    351,
+    373,
+    374,
+    385,
+    398,
+    417,
+    421,
+    466,
+    479,
+    499
+   ],
+   "broken_indices": [
+    52,
+    287,
+    327,
+    364
+   ]
+  },
+  "s0": {
+   "fixed_n": 25,
+   "broken_n": 1,
+   "fixed_by_op": {
+    "division": 25
+   },
+   "broken_by_op": {
+    "multiplication": 1
+   },
+   "fixed_by_step": {
+    "1": 25
+   },
+   "broken_by_step": {
+    "1": 1
+   },
+   "fixed_indices": [
+    24,
+    32,
+    76,
+    114,
+    135,
+    139,
+    147,
+    186,
+    210,
+    234,
+    244,
+    263,
+    266,
+    282,
+    302,
+    331,
+    342,
+    351,
+    373,
+    374,
+    398,
+    417,
+    421,
+    479,
+    499
+   ],
+   "broken_indices": [
+    287
+   ]
+  },
+  "s1": {
+   "fixed_n": 18,
+   "broken_n": 4,
+   "fixed_by_op": {
+    "division": 18
+   },
+   "broken_by_op": {
+    "division": 3,
+    "multiplication": 1
+   },
+   "fixed_by_step": {
+    "1": 18
+   },
+   "broken_by_step": {
+    "1": 4
+   },
+   "fixed_indices": [
+    32,
+    76,
+    135,
+    139,
+    147,
+    186,
+    244,
+    266,
+    282,
+    302,
+    342,
+    351,
+    374,
+    398,
+    417,
+    421,
+    479,
+    499
+   ],
+   "broken_indices": [
+    99,
+    287,
+    348,
+    512
+   ]
+  },
+  "s2": {
+   "fixed_n": 11,
+   "broken_n": 5,
+   "fixed_by_op": {
+    "division": 11
+   },
+   "broken_by_op": {
+    "division": 3,
+    "addition": 1,
+    "multiplication": 1
+   },
+   "fixed_by_step": {
+    "1": 11
+   },
+   "broken_by_step": {
+    "1": 5
+   },
+   "fixed_indices": [
+    32,
+    76,
+    234,
+    263,
+    266,
+    282,
+    351,
+    398,
+    421,
+    479,
+    499
+   ],
+   "broken_indices": [
+    99,
+    106,
+    287,
+    348,
+    483
+   ]
+  }
+ },
+ "errors": {
+  "base": {
+   "n_wrong": 99,
+   "by_op": {
+    "multiplication": 17,
+    "division": 69,
+    "addition": 8,
+    "subtraction": 4,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 96,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 31,
+    "fraction": 68
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 17\n#### 17"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 24,
+     "gold": "29/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 58 quinces. He dispenses all quinces evenly among some friends. How many friends were there, If each of his friend get 34 quinc",
+     "text": " 58 / 34 = 27/17 = around 1.607412\n#### 27/17"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 32,
+     "gold": "115/26",
+     "op": "division",
+     "steps": 1,
+     "question": "Lindsey had some Chocolate. He chop each Chocolate into 26 slices. If total 115 Chocolate slices Lindsey make, then how many Chocolate Linds",
+     "text": " 115 / 26 = 15/26 = around 5.352173\n#### 15/26"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 9\n#### 9"
+    },
+    {
+     "index": 54,
+     "gold": "260",
+     "op": "addition",
+     "steps": 1,
+     "question": "Amber has 138 Marbles. William gave him 122 more. How many Marbles does Amber have together?",
+     "text": " 138 + 122 = 310\n#### 310"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 76,
+     "gold": "65/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Teresa had 195 Breads. He sunders all Breads evenly among some friends. How many friends were there, If each of his friend get 21 Breads?",
+     "text": " 195 / 21 = 15\n#### 15"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47\n#### 47"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 19\n#### 19"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_480\n#### 1_480"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 26\n#### 26"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9\n#### 9"
+    },
+    {
+     "index": 114,
+     "gold": "95/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Priscilla buy 7 bags of Book . how many Book in each bag? If total 95 Book Priscilla  buy.",
+     "text": " 95 / 7 = 15\n#### 15"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357923\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 135,
+     "gold": "221/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Gary wants to dispense 442 apples among 6 friends. How many would each friend receive?",
+     "text": " 442 / 6 = 73\n#### 73"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 16.5375\n#### 16.5375"
+    },
+    {
+     "index": 139,
+     "gold": "193/25",
+     "op": "division",
+     "steps": 1,
+     "question": "Edward had 193 Watchs. He imparts all Watchs evenly among some friends. How many friends were there, If each of his friend get 25 Watchs?",
+     "text": " 193 / 25 = 7\n#### 7"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 145,
+     "gold": "38/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Christopher had some apple. He divide each apple into 25 slices. If total 190 apple slices Christopher make, then how many apple Christopher",
+     "text": " 190 / 25 = 19/25 = around 7.6\n#### 19/25"
+    },
+    {
+     "index": 147,
+     "gold": "66/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Lawrence snap up 7 bags of avocado . how many avocado in each bag? If total 66 avocado Lawrence  snap up.",
+     "text": " 66 / 7 = 9\n#### 9"
+    },
+    {
+     "index": 172,
+     "gold": "89/39",
+     "op": "division",
+     "steps": 1,
+     "question": "Hilton had 89 Cars. He shares all Cars evenly among some friends. How many friends were there, If each of his friend get 39 Cars?",
+     "text": " 89 / 39 = 3\n#### 3"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 186,
+     "gold": "78/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Carmen had 234 Boxs. He dispenses all Boxs evenly among some friends. How many friends were there, If each of his friend get 21 Boxs?",
+     "text": " 234 / 21 = 12\n#### 12"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 210,
+     "gold": "51/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Jimmie had 255 oranges. He imparts all oranges evenly among some friends. How many friends were there, If each of his friend get 25 oranges?",
+     "text": " 255 / 25 = 11\n#### 11"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 226,
+     "gold": "98",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Sonia had 114 Doll. Susan get hold of some Doll. Now Sonia has 16  Doll. How many did Susan get hold ofs?",
+     "text": " 114 - 16 = 108\n#### 108"
+    },
+    {
+     "index": 234,
+     "gold": "148/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta had 296 Watchs. He sunders all Watchs evenly among some friends. How many friends were there, If each of his friend get 10 Watchs?",
+     "text": " 296 / 10 = 29\n#### 29"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    }
+   ]
+  },
+  "g0": {
+   "n_wrong": 85,
+   "by_op": {
+    "multiplication": 17,
+    "division": 57,
+    "addition": 7,
+    "subtraction": 3,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 82,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 29,
+    "fraction": 56
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 17\n#### 17"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 24,
+     "gold": "29/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 58 quinces. He dispenses all quinces evenly among some friends. How many friends were there, If each of his friend get 34 quinc",
+     "text": " 58 / 34 = 27/17 = around 1.607412\n#### 27/17"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 9\n#### 9"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47\n#### 47"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 20\n#### 20"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_420\n#### 1_420"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 22\n#### 22"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9\n#### 9"
+    },
+    {
+     "index": 114,
+     "gold": "95/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Priscilla buy 7 bags of Book . how many Book in each bag? If total 95 Book Priscilla  buy.",
+     "text": " 95 / 7 = 15\n#### 15"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357923\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 135,
+     "gold": "221/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Gary wants to dispense 442 apples among 6 friends. How many would each friend receive?",
+     "text": " 442 / 6 = 73\n#### 73"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 167/8 = around 23.375\n#### 167/8"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 145,
+     "gold": "38/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Christopher had some apple. He divide each apple into 25 slices. If total 190 apple slices Christopher make, then how many apple Christopher",
+     "text": " 190 / 25 = 19/25 = around 7.6\n#### 19/25"
+    },
+    {
+     "index": 172,
+     "gold": "89/39",
+     "op": "division",
+     "steps": 1,
+     "question": "Hilton had 89 Cars. He shares all Cars evenly among some friends. How many friends were there, If each of his friend get 39 Cars?",
+     "text": " 89 / 39 = 37/17 = around 2.173923\n#### 37/17"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 210,
+     "gold": "51/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Jimmie had 255 oranges. He imparts all oranges evenly among some friends. How many friends were there, If each of his friend get 25 oranges?",
+     "text": " 255 / 25 = 11\n#### 11"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 234,
+     "gold": "148/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta had 296 Watchs. He sunders all Watchs evenly among some friends. How many friends were there, If each of his friend get 10 Watchs?",
+     "text": " 296 / 10 = 29\n#### 29"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    },
+    {
+     "index": 244,
+     "gold": "59/6",
+     "op": "division",
+     "steps": 1,
+     "question": "Edward had 295 figs. He distributes all figs evenly among some friends. How many friends were there, If each of his friend get 30 figs?",
+     "text": " 295 / 30 = 95/12 = around 7.916667\n#### 95/12"
+    },
+    {
+     "index": 246,
+     "gold": "41/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 82 Presss. He shares all Presss evenly among some friends. How many friends were there, If each of his friend get 14 Presss?",
+     "text": " 82 / 14 = 5\n#### 5"
+    },
+    {
+     "index": 251,
+     "gold": "341/15",
+     "op": "division",
+     "steps": 1,
+     "question": "Mary wants to halve 341 Watchs among 15 friends. How many would each friend earn?",
+     "text": " 341 / 15 = 22\n#### 22"
+    },
+    {
+     "index": 253,
+     "gold": "15",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "The sum of 5 and a number is 20. Find the number.",
+     "text": " 20 - 5 = 15\n15 / 5 = 3\n#### 3"
+    },
+    {
+     "index": 256,
+     "gold": "552/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Daryl wants to split 552 Chocolates among 7 friends. How many would each friend achieve?",
+     "text": " 552 / 7 = 78\n#### 78"
+    },
+    {
+     "index": 263,
+     "gold": "41/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert had 246 cherrys. He distributes all cherrys evenly among some friends. How many friends were there, If each of his friend get 30 cher",
+     "text": " 246 / 30 = 8\n#### 8"
+    },
+    {
+     "index": 269,
+     "gold": "59/26",
+     "op": "division",
+     "steps": 1,
+     "question": "Rebecca had 59 Pens. He imparts all Pens evenly among some friends. How many friends were there, If each of his friend get 26 Pens?",
+     "text": " 59 / 26 = 29/13 = around 2.230769\n#### 29/13"
+    }
+   ]
+  },
+  "g1": {
+   "n_wrong": 82,
+   "by_op": {
+    "multiplication": 18,
+    "division": 52,
+    "addition": 8,
+    "subtraction": 3,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 79,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 31,
+    "fraction": 51
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 17\n#### 17"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 9\n#### 9"
+    },
+    {
+     "index": 54,
+     "gold": "260",
+     "op": "addition",
+     "steps": 1,
+     "question": "Amber has 138 Marbles. William gave him 122 more. How many Marbles does Amber have together?",
+     "text": " 138 + 122 = 310\n#### 310"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47\n#### 47"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 20\n#### 20"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_420\n#### 1_420"
+    },
+    {
+     "index": 99,
+     "gold": "529/40",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert wants to impart 529 Breads among 40 friends. How many would each friend receive?",
+     "text": " 529 / 40 = 13\n#### 13"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 22\n#### 22"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9\n#### 9"
+    },
+    {
+     "index": 114,
+     "gold": "95/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Priscilla buy 7 bags of Book . how many Book in each bag? If total 95 Book Priscilla  buy.",
+     "text": " 95 / 7 = 15\n#### 15"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357857\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 135,
+     "gold": "221/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Gary wants to dispense 442 apples among 6 friends. How many would each friend receive?",
+     "text": " 442 / 6 = 73\n#### 73"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 167/8 = around 23.375\n#### 167/8"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 145,
+     "gold": "38/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Christopher had some apple. He divide each apple into 25 slices. If total 190 apple slices Christopher make, then how many apple Christopher",
+     "text": " 190 / 25 = 19/25 = around 7.6\n#### 19/25"
+    },
+    {
+     "index": 172,
+     "gold": "89/39",
+     "op": "division",
+     "steps": 1,
+     "question": "Hilton had 89 Cars. He shares all Cars evenly among some friends. How many friends were there, If each of his friend get 39 Cars?",
+     "text": " 89 / 39 = 31/17 = around 1.823529\n#### 31/17"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 210,
+     "gold": "51/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Jimmie had 255 oranges. He imparts all oranges evenly among some friends. How many friends were there, If each of his friend get 25 oranges?",
+     "text": " 255 / 25 = 11\n#### 11"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    },
+    {
+     "index": 246,
+     "gold": "41/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 82 Presss. He shares all Presss evenly among some friends. How many friends were there, If each of his friend get 14 Presss?",
+     "text": " 82 / 14 = 5\n#### 5"
+    },
+    {
+     "index": 251,
+     "gold": "341/15",
+     "op": "division",
+     "steps": 1,
+     "question": "Mary wants to halve 341 Watchs among 15 friends. How many would each friend earn?",
+     "text": " 341 / 15 = 22\n#### 22"
+    },
+    {
+     "index": 253,
+     "gold": "15",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "The sum of 5 and a number is 20. Find the number.",
+     "text": " 20 - 5 = 15\n15 / 5 = 3\n#### 3"
+    },
+    {
+     "index": 256,
+     "gold": "552/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Daryl wants to split 552 Chocolates among 7 friends. How many would each friend achieve?",
+     "text": " 552 / 7 = 78\n#### 78"
+    },
+    {
+     "index": 263,
+     "gold": "41/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert had 246 cherrys. He distributes all cherrys evenly among some friends. How many friends were there, If each of his friend get 30 cher",
+     "text": " 246 / 30 = 8\n#### 8"
+    },
+    {
+     "index": 269,
+     "gold": "59/26",
+     "op": "division",
+     "steps": 1,
+     "question": "Rebecca had 59 Pens. He imparts all Pens evenly among some friends. How many friends were there, If each of his friend get 26 Pens?",
+     "text": " 59 / 26 = 29/13 = around 2.230769\n#### 29/13"
+    },
+    {
+     "index": 276,
+     "gold": "173/2",
+     "op": "division",
+     "steps": 1,
+     "question": "Wilbur wants to divide 692 watermelons among 8 friends. How many would each friend obtain?",
+     "text": " 692 / 8 = 89\n#### 89"
+    }
+   ]
+  },
+  "g2": {
+   "n_wrong": 73,
+   "by_op": {
+    "multiplication": 17,
+    "division": 42,
+    "addition": 10,
+    "subtraction": 3,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 70,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 32,
+    "fraction": 41
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 17\n#### 17"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 45/4 = around 11.25\n#### 45/4"
+    },
+    {
+     "index": 52,
+     "gold": "332",
+     "op": "addition",
+     "steps": 1,
+     "question": "Brian has 170 Marbles. Rose gave him 162 more. How many Marbles does Brian have all?",
+     "text": " 170 + 162 = 232\n#### 232"
+    },
+    {
+     "index": 54,
+     "gold": "260",
+     "op": "addition",
+     "steps": 1,
+     "question": "Amber has 138 Marbles. William gave him 122 more. How many Marbles does Amber have together?",
+     "text": " 138 + 122 = 300\n#### 300"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47/13 = around 3.352173\n#### 47/13"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 19\n#### 19"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_480\n#### 1_480"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 22\n#### 22"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9/7 = around 1.285714\n#### 9/7"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357923\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 167/8 = around 23.375\n#### 167/8"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 210,
+     "gold": "51/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Jimmie had 255 oranges. He imparts all oranges evenly among some friends. How many friends were there, If each of his friend get 25 oranges?",
+     "text": " 255 / 25 = 11\n#### 11"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    },
+    {
+     "index": 246,
+     "gold": "41/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 82 Presss. He shares all Presss evenly among some friends. How many friends were there, If each of his friend get 14 Presss?",
+     "text": " 82 / 14 = 51/7 = around 7.285793\n#### 51/7"
+    },
+    {
+     "index": 251,
+     "gold": "341/15",
+     "op": "division",
+     "steps": 1,
+     "question": "Mary wants to halve 341 Watchs among 15 friends. How many would each friend earn?",
+     "text": " 341 / 15 = 22\n#### 22"
+    },
+    {
+     "index": 253,
+     "gold": "15",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "The sum of 5 and a number is 20. Find the number.",
+     "text": " 20 - 5 = 15\n15 / 5 = 3\n#### 3"
+    },
+    {
+     "index": 256,
+     "gold": "552/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Daryl wants to split 552 Chocolates among 7 friends. How many would each friend achieve?",
+     "text": " 552 / 7 = 78\n#### 78"
+    },
+    {
+     "index": 263,
+     "gold": "41/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert had 246 cherrys. He distributes all cherrys evenly among some friends. How many friends were there, If each of his friend get 30 cher",
+     "text": " 246 / 30 = 8\n#### 8"
+    },
+    {
+     "index": 276,
+     "gold": "173/2",
+     "op": "division",
+     "steps": 1,
+     "question": "Wilbur wants to divide 692 watermelons among 8 friends. How many would each friend obtain?",
+     "text": " 692 / 8 = 89\n#### 89"
+    },
+    {
+     "index": 287,
+     "gold": "150",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Sally earns $12.50 an hour cleaning houses. If she works for 12 hours, how much money will she make ?",
+     "text": " 12.50 * 12 = 1_260\n#### 1_260"
+    },
+    {
+     "index": 300,
+     "gold": "109/20",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 109 cherrys. He halves all cherrys evenly among some friends. How many friends were there, If each of his friend get 20 cherrys?",
+     "text": " 109 / 2 = 54.5\n#### 54.5"
+    },
+    {
+     "index": 303,
+     "gold": "225",
+     "op": "addition",
+     "steps": 1,
+     "question": "Teresia has 130 Marbles. Dennis gave him 95 more. How many Marbles does Teresia have altogether?",
+     "text": " 130 + 95 = 125\n#### 125"
+    },
+    {
+     "index": 320,
+     "gold": "738/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Anthony wants to diverge 738 toys among 29 friends. How many would each friend acquire?",
+     "text": " 738 / 29 = 26\n#### 26"
+    },
+    {
+     "index": 324,
+     "gold": "108/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Daniel had 324 figs. He shares all figs evenly among some friends. How many friends were there, If each of his friend get 21 figs?",
+     "text": " 324 / 21 = 22\n#### 22"
+    }
+   ]
+  },
+  "s0": {
+   "n_wrong": 75,
+   "by_op": {
+    "multiplication": 18,
+    "division": 44,
+    "addition": 8,
+    "subtraction": 4,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 72,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 32,
+    "fraction": 43
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 16\n#### 16"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 45/4 = around 11.25\n#### 45/4"
+    },
+    {
+     "index": 54,
+     "gold": "260",
+     "op": "addition",
+     "steps": 1,
+     "question": "Amber has 138 Marbles. William gave him 122 more. How many Marbles does Amber have together?",
+     "text": " 138 + 122 = 310\n#### 310"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47\n#### 47"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 19\n#### 19"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_480\n#### 1_480"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 22\n#### 22"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9/7 = around 1.214286\n#### 9/7"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357857\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 16.09375\n#### 16.09375"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 145,
+     "gold": "38/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Christopher had some apple. He divide each apple into 25 slices. If total 190 apple slices Christopher make, then how many apple Christopher",
+     "text": " 190 / 25 = 19/25 = around 7.6\n#### 19/25"
+    },
+    {
+     "index": 172,
+     "gold": "89/39",
+     "op": "division",
+     "steps": 1,
+     "question": "Hilton had 89 Cars. He shares all Cars evenly among some friends. How many friends were there, If each of his friend get 39 Cars?",
+     "text": " 89 / 39 = 39/17 = around 2.235294\n#### 39/17"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 226,
+     "gold": "98",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Sonia had 114 Doll. Susan get hold of some Doll. Now Sonia has 16  Doll. How many did Susan get hold ofs?",
+     "text": " 114 - 16 = 108\n#### 108"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    },
+    {
+     "index": 246,
+     "gold": "41/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 82 Presss. He shares all Presss evenly among some friends. How many friends were there, If each of his friend get 14 Presss?",
+     "text": " 82 / 14 = 51/7 = around 7.285793\n#### 51/7"
+    },
+    {
+     "index": 251,
+     "gold": "341/15",
+     "op": "division",
+     "steps": 1,
+     "question": "Mary wants to halve 341 Watchs among 15 friends. How many would each friend earn?",
+     "text": " 341 / 15 = 22\n#### 22"
+    },
+    {
+     "index": 253,
+     "gold": "15",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "The sum of 5 and a number is 20. Find the number.",
+     "text": " 20 - 5 = 15\n15 / 5 = 3\n#### 3"
+    },
+    {
+     "index": 256,
+     "gold": "552/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Daryl wants to split 552 Chocolates among 7 friends. How many would each friend achieve?",
+     "text": " 552 / 7 = 78\n#### 78"
+    },
+    {
+     "index": 269,
+     "gold": "59/26",
+     "op": "division",
+     "steps": 1,
+     "question": "Rebecca had 59 Pens. He imparts all Pens evenly among some friends. How many friends were there, If each of his friend get 26 Pens?",
+     "text": " 59 / 26 = 29/13 = around 2.230769\n#### 29/13"
+    },
+    {
+     "index": 276,
+     "gold": "173/2",
+     "op": "division",
+     "steps": 1,
+     "question": "Wilbur wants to divide 692 watermelons among 8 friends. How many would each friend obtain?",
+     "text": " 692 / 8 = 89\n#### 89"
+    },
+    {
+     "index": 278,
+     "gold": "206/15",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 206 bananas. He splits all bananas evenly among some friends. How many friends were there, If each of his friend get 15 bananas?",
+     "text": " 206 / 15 = 152/15 = around 9.333333\n#### 152/15"
+    },
+    {
+     "index": 283,
+     "gold": "975",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Ruth wants to share some plum among 25 friends.If each friend get 39 plum, then how many plum john would have?",
+     "text": " 25 * 39 = 985\n#### 985"
+    },
+    {
+     "index": 287,
+     "gold": "150",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Sally earns $12.50 an hour cleaning houses. If she works for 12 hours, how much money will she make ?",
+     "text": " 12.50 * 12 = 1_260\n#### 1_260"
+    },
+    {
+     "index": 300,
+     "gold": "109/20",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 109 cherrys. He halves all cherrys evenly among some friends. How many friends were there, If each of his friend get 20 cherrys?",
+     "text": " 109 / 2 = 54.5\n#### 54.5"
+    }
+   ]
+  },
+  "s1": {
+   "n_wrong": 85,
+   "by_op": {
+    "multiplication": 18,
+    "division": 54,
+    "addition": 8,
+    "subtraction": 4,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 82,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 32,
+    "fraction": 53
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 17\n#### 17"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 24,
+     "gold": "29/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 58 quinces. He dispenses all quinces evenly among some friends. How many friends were there, If each of his friend get 34 quinc",
+     "text": " 58 / 34 = 27/17 = around 1.607412\n#### 27/17"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 9\n#### 9"
+    },
+    {
+     "index": 54,
+     "gold": "260",
+     "op": "addition",
+     "steps": 1,
+     "question": "Amber has 138 Marbles. William gave him 122 more. How many Marbles does Amber have together?",
+     "text": " 138 + 122 = 300\n#### 300"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47\n#### 47"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 20\n#### 20"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_480\n#### 1_480"
+    },
+    {
+     "index": 99,
+     "gold": "529/40",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert wants to impart 529 Breads among 40 friends. How many would each friend receive?",
+     "text": " 529 / 40 = 13\n#### 13"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 22\n#### 22"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9/7 = around 1.285714\n#### 9/7"
+    },
+    {
+     "index": 114,
+     "gold": "95/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Priscilla buy 7 bags of Book . how many Book in each bag? If total 95 Book Priscilla  buy.",
+     "text": " 95 / 7 = 15\n#### 15"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357857\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 167/8 = around 23.375\n#### 167/8"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 145,
+     "gold": "38/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Christopher had some apple. He divide each apple into 25 slices. If total 190 apple slices Christopher make, then how many apple Christopher",
+     "text": " 190 / 25 = 19/25 = around 7.6\n#### 19/25"
+    },
+    {
+     "index": 172,
+     "gold": "89/39",
+     "op": "division",
+     "steps": 1,
+     "question": "Hilton had 89 Cars. He shares all Cars evenly among some friends. How many friends were there, If each of his friend get 39 Cars?",
+     "text": " 89 / 39 = 31/17 = around 1.823529\n#### 31/17"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 210,
+     "gold": "51/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Jimmie had 255 oranges. He imparts all oranges evenly among some friends. How many friends were there, If each of his friend get 25 oranges?",
+     "text": " 255 / 25 = 11\n#### 11"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 226,
+     "gold": "98",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Sonia had 114 Doll. Susan get hold of some Doll. Now Sonia has 16  Doll. How many did Susan get hold ofs?",
+     "text": " 114 - 16 = 108\n#### 108"
+    },
+    {
+     "index": 234,
+     "gold": "148/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta had 296 Watchs. He sunders all Watchs evenly among some friends. How many friends were there, If each of his friend get 10 Watchs?",
+     "text": " 296 / 10 = 29\n#### 29"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    },
+    {
+     "index": 246,
+     "gold": "41/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 82 Presss. He shares all Presss evenly among some friends. How many friends were there, If each of his friend get 14 Presss?",
+     "text": " 82 / 14 = 5\n#### 5"
+    },
+    {
+     "index": 251,
+     "gold": "341/15",
+     "op": "division",
+     "steps": 1,
+     "question": "Mary wants to halve 341 Watchs among 15 friends. How many would each friend earn?",
+     "text": " 341 / 15 = 22\n#### 22"
+    },
+    {
+     "index": 253,
+     "gold": "15",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "The sum of 5 and a number is 20. Find the number.",
+     "text": " 20 - 5 = 15\n15 / 5 = 3\n#### 3"
+    },
+    {
+     "index": 256,
+     "gold": "552/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Daryl wants to split 552 Chocolates among 7 friends. How many would each friend achieve?",
+     "text": " 552 / 7 = 78\n#### 78"
+    },
+    {
+     "index": 263,
+     "gold": "41/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert had 246 cherrys. He distributes all cherrys evenly among some friends. How many friends were there, If each of his friend get 30 cher",
+     "text": " 246 / 30 = 8\n#### 8"
+    }
+   ]
+  },
+  "s2": {
+   "n_wrong": 93,
+   "by_op": {
+    "multiplication": 18,
+    "division": 61,
+    "addition": 9,
+    "subtraction": 4,
+    "add+sub": 1
+   },
+   "by_step": {
+    "1": 90,
+    "2": 3
+   },
+   "by_gold_fraction": {
+    "integer": 33,
+    "fraction": 60
+   },
+   "examples": [
+    {
+     "index": 4,
+     "gold": "444",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Teresa wants to share some cherry among 12 friends.If each friend get 37 cherry, then how many cherry john would have?",
+     "text": " 12 * 37 = 420\n#### 420"
+    },
+    {
+     "index": 5,
+     "gold": "320/19",
+     "op": "division",
+     "steps": 1,
+     "question": "Alberta wants to distribute 320 Watchs among 19 friends. How many would each friend obtain?",
+     "text": " 320 / 19 = 17\n#### 17"
+    },
+    {
+     "index": 23,
+     "gold": "1_092",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "John wants to share some Pen among 39 friends.If each friend get 28 Pen, then how many Pen john would have?",
+     "text": " 39 * 28 = 1122\n#### 1122"
+    },
+    {
+     "index": 24,
+     "gold": "29/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Patricia had 58 quinces. He dispenses all quinces evenly among some friends. How many friends were there, If each of his friend get 34 quinc",
+     "text": " 58 / 34 = 27/17 = around 1.607412\n#### 27/17"
+    },
+    {
+     "index": 29,
+     "gold": "207",
+     "op": "addition",
+     "steps": 1,
+     "question": "Julie has 178 Marbles. Jeffrey gave him 29 more. How many Marbles does Julie have in all?",
+     "text": " 178 + 29 = 107\n#### 107"
+    },
+    {
+     "index": 50,
+     "gold": "75/8",
+     "op": "division",
+     "steps": 1,
+     "question": "Andrew had 375 pears. He divides all pears evenly among some friends. How many friends were there, If each of his friend get 40 pears?",
+     "text": " 375 / 40 = 9\n#### 9"
+    },
+    {
+     "index": 54,
+     "gold": "260",
+     "op": "addition",
+     "steps": 1,
+     "question": "Amber has 138 Marbles. William gave him 122 more. How many Marbles does Amber have together?",
+     "text": " 138 + 122 = 310\n#### 310"
+    },
+    {
+     "index": 63,
+     "gold": "295/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Jack had 295 Breads. He divides all Breads evenly among some friends. How many friends were there, If each of his friend get 3 Breads?",
+     "text": " 295 / 3 = 91\n#### 91"
+    },
+    {
+     "index": 72,
+     "gold": "143",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Carl had 11 orange . He cut up each orange into 13 slices . How many orange slices did Carl make?",
+     "text": " 13 * 11 = 1_33\n#### 1_33"
+    },
+    {
+     "index": 78,
+     "gold": "601/13",
+     "op": "division",
+     "steps": 1,
+     "question": "Amanda wants to diverge 601 figs among 13 friends. How many would each friend acquire?",
+     "text": " 601 / 13 = 47\n#### 47"
+    },
+    {
+     "index": 81,
+     "gold": "214/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Irene wants to diverge 642 Pens among 33 friends. How many would each friend come by?",
+     "text": " 642 / 33 = 19\n#### 19"
+    },
+    {
+     "index": 83,
+     "gold": "14_280",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Bryan had 8 precious stones in his collection which he sold to his friend from the jewelry store. If the stones were sold at 1785 dollar eac",
+     "text": " 8 * 1785 = 1_480\n#### 1_480"
+    },
+    {
+     "index": 99,
+     "gold": "529/40",
+     "op": "division",
+     "steps": 1,
+     "question": "Robert wants to impart 529 Breads among 40 friends. How many would each friend receive?",
+     "text": " 529 / 40 = 1327/40 = around 33.175\n#### 1327/40"
+    },
+    {
+     "index": 101,
+     "gold": "713/29",
+     "op": "division",
+     "steps": 1,
+     "question": "Marguerite wants to sunder 713 Boxs among 29 friends. How many would each friend acquire?",
+     "text": " 713 / 29 = 24\n#### 24"
+    },
+    {
+     "index": 104,
+     "gold": "308",
+     "op": "multiplication",
+     "steps": 1,
+     "question": "Keith wants to share some Biscuit among 11 friends.If each friend get 28 Biscuit, then how many Biscuit john would have?",
+     "text": " 11 * 28 = 328\n#### 328"
+    },
+    {
+     "index": 106,
+     "gold": "298",
+     "op": "addition",
+     "steps": 1,
+     "question": "William has 164 Marbles. Alma gave him 134 more. How many Marbles does William have how much?",
+     "text": " 164 + 134 = 208\n#### 208"
+    },
+    {
+     "index": 111,
+     "gold": "3",
+     "op": "division",
+     "steps": 1,
+     "question": "Melvin pick up 14 bags of toy . how many toy in each bag? If total 42 toy Melvin  pick up.",
+     "text": " 42 / 14 = 9\n#### 9"
+    },
+    {
+     "index": 114,
+     "gold": "95/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Priscilla buy 7 bags of Book . how many Book in each bag? If total 95 Book Priscilla  buy.",
+     "text": " 95 / 7 = 15\n#### 15"
+    },
+    {
+     "index": 123,
+     "gold": "369/14",
+     "op": "division",
+     "steps": 1,
+     "question": "Angie wants to diverge 738 cherrys among 28 friends. How many would each friend achieve?",
+     "text": " 738 / 28 = 27\n#### 27"
+    },
+    {
+     "index": 124,
+     "gold": "230/17",
+     "op": "division",
+     "steps": 1,
+     "question": "Geraldine had 230 blackcurrants. He splits all blackcurrants evenly among some friends. How many friends were there, If each of his friend g",
+     "text": " 230 / 17 = 15\n#### 15"
+    },
+    {
+     "index": 128,
+     "gold": "47/4",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 329 watermelons. He imparts all watermelons evenly among some friends. How many friends were there, If each of his friend get 28",
+     "text": " 329 / 28 = 101/14 = around 7.357923\n#### 101/14"
+    },
+    {
+     "index": 129,
+     "gold": "287/11",
+     "op": "division",
+     "steps": 1,
+     "question": "John had 287 toys. He shares all toys evenly among some friends. How many friends were there, If each of his friend get 11 toys?",
+     "text": " 287 / 11 = 27\n#### 27"
+    },
+    {
+     "index": 135,
+     "gold": "221/3",
+     "op": "division",
+     "steps": 1,
+     "question": "Gary wants to dispense 442 apples among 6 friends. How many would each friend receive?",
+     "text": " 442 / 6 = 76\n#### 76"
+    },
+    {
+     "index": 136,
+     "gold": "497/32",
+     "op": "division",
+     "steps": 1,
+     "question": "Ernestine wants to share 497 toys among 32 friends. How many would each friend receive?",
+     "text": " 497 / 32 = 16.09375\n#### 16.09375"
+    },
+    {
+     "index": 139,
+     "gold": "193/25",
+     "op": "division",
+     "steps": 1,
+     "question": "Edward had 193 Watchs. He imparts all Watchs evenly among some friends. How many friends were there, If each of his friend get 25 Watchs?",
+     "text": " 193 / 25 = 7\n#### 7"
+    },
+    {
+     "index": 140,
+     "gold": "313/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Michael had 313 Books. He distributes all Books evenly among some friends. How many friends were there, If each of his friend get 27 Books?",
+     "text": " 313 / 27 = 10\n#### 10"
+    },
+    {
+     "index": 145,
+     "gold": "38/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Christopher had some apple. He divide each apple into 25 slices. If total 190 apple slices Christopher make, then how many apple Christopher",
+     "text": " 190 / 25 = 19/25 = around 7.6\n#### 19/25"
+    },
+    {
+     "index": 147,
+     "gold": "66/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Lawrence snap up 7 bags of avocado . how many avocado in each bag? If total 66 avocado Lawrence  snap up.",
+     "text": " 66 / 7 = 9\n#### 9"
+    },
+    {
+     "index": 172,
+     "gold": "89/39",
+     "op": "division",
+     "steps": 1,
+     "question": "Hilton had 89 Cars. He shares all Cars evenly among some friends. How many friends were there, If each of his friend get 39 Cars?",
+     "text": " 89 / 39 = 31/17 = around 1.823529\n#### 31/17"
+    },
+    {
+     "index": 178,
+     "gold": "221/33",
+     "op": "division",
+     "steps": 1,
+     "question": "Matthew had 221 Bananas. He divides all Bananas evenly among some friends. How many friends were there, If each of his friend get 33 Bananas",
+     "text": " 221 / 33 = 7\n#### 7"
+    },
+    {
+     "index": 179,
+     "gold": "509/27",
+     "op": "division",
+     "steps": 1,
+     "question": "Linda wants to divide 509 lemons among 27 friends. How many would each friend receive?",
+     "text": " 509 / 27 = 19\n#### 19"
+    },
+    {
+     "index": 181,
+     "gold": "246/11",
+     "op": "division",
+     "steps": 1,
+     "question": "Joyce wants to dispense 738 lemons among 33 friends. How many would each friend gain?",
+     "text": " 738 / 33 = 22\n#### 22"
+    },
+    {
+     "index": 186,
+     "gold": "78/7",
+     "op": "division",
+     "steps": 1,
+     "question": "Carmen had 234 Boxs. He dispenses all Boxs evenly among some friends. How many friends were there, If each of his friend get 21 Boxs?",
+     "text": " 234 / 21 = 11\n#### 11"
+    },
+    {
+     "index": 188,
+     "gold": "233/22",
+     "op": "division",
+     "steps": 1,
+     "question": "Nicole had 233 kiwis. He sunders all kiwis evenly among some friends. How many friends were there, If each of his friend get 22 kiwis?",
+     "text": " 233 / 22 = 11\n#### 11"
+    },
+    {
+     "index": 190,
+     "gold": "244",
+     "op": "addition",
+     "steps": 1,
+     "question": "Christina has 155 Marbles. Aaron gave him 89 more. How many Marbles does Christina have how much?",
+     "text": " 155 + 89 = 144\n#### 144"
+    },
+    {
+     "index": 210,
+     "gold": "51/5",
+     "op": "division",
+     "steps": 1,
+     "question": "Jimmie had 255 oranges. He imparts all oranges evenly among some friends. How many friends were there, If each of his friend get 25 oranges?",
+     "text": " 255 / 25 = 101\n#### 101"
+    },
+    {
+     "index": 213,
+     "gold": "159",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Tina had 7 mango. Jasmine contributeed him some more. Now Tina has 166 mango. How many did Jasmine contribute him?",
+     "text": " 166 - 7 = 169\n#### 169"
+    },
+    {
+     "index": 226,
+     "gold": "98",
+     "op": "subtraction",
+     "steps": 1,
+     "question": "Sonia had 114 Doll. Susan get hold of some Doll. Now Sonia has 16  Doll. How many did Susan get hold ofs?",
+     "text": " 114 - 16 = 108\n#### 108"
+    },
+    {
+     "index": 241,
+     "gold": "308",
+     "op": "addition",
+     "steps": 1,
+     "question": "Robert has 194 Marbles. Delores gave him 114 more. How many Marbles does Robert have join?",
+     "text": " 194 + 114 = 208\n#### 208"
+    },
+    {
+     "index": 244,
+     "gold": "59/6",
+     "op": "division",
+     "steps": 1,
+     "question": "Edward had 295 figs. He distributes all figs evenly among some friends. How many friends were there, If each of his friend get 30 figs?",
+     "text": " 295 / 30 = 95/12 = around 7.916667\n#### 95/12"
+    }
+   ]
+  }
+ },
+ "idx4_idx11": {
+  "4": {
+   "index": 4,
+   "base": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   },
+   "g0": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   },
+   "g1": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   },
+   "g2": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   },
+   "s0": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   },
+   "s1": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   },
+   "s2": {
+    "ok": false,
+    "gold": "444",
+    "op": "multiplication",
+    "steps": 1,
+    "text": " 12 * 37 = 420\n#### 420"
+   }
+  },
+  "11": {
+   "index": 11,
+   "base": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   },
+   "g0": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   },
+   "g1": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   },
+   "g2": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   },
+   "s0": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   },
+   "s1": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   },
+   "s2": {
+    "ok": true,
+    "gold": "239",
+    "op": "addition",
+    "steps": 1,
+    "text": " 162 + 77 = 239\n#### 239"
+   }
+  }
+ },
+ "old30_pos4_pos11": {
+  "g0": [
+   {
+    "pos": 4,
+    "gold": "713/29",
+    "ok": false,
+    "text": " 713 / 29 = 22\n#### 22"
+   },
+   {
+    "pos": 11,
+    "gold": "552/7",
+    "ok": false,
+    "text": " 552 / 7 = 78\n#### 78"
+   }
+  ],
+  "g1": [
+   {
+    "pos": 4,
+    "gold": "713/29",
+    "ok": false,
+    "text": " 713 / 29 = 22\n#### 22"
+   },
+   {
+    "pos": 11,
+    "gold": "552/7",
+    "ok": false,
+    "text": " 552 / 7 = 78\n#### 78"
+   }
+  ],
+  "g2": [
+   {
+    "pos": 4,
+    "gold": "713/29",
+    "ok": false,
+    "text": " 713 / 29 = 22\n#### 22"
+   },
+   {
+    "pos": 11,
+    "gold": "552/7",
+    "ok": false,
+    "text": " 552 / 7 = 78\n#### 78"
+   }
+  ]
+ }
+}

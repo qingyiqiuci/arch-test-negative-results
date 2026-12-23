@@ -1,5 +1,7 @@
 # GAP_CLOSURE_PLAN.md — 按用户“把没做的都做完”的收口执行台账（Round 24 最终版）
 
+> **Round 25 更新（2026-12-23）**：本文件保留 Round 24 状态；R25 对 GAP_AUDIT 63 条的逐项最终审计/状态/剩余边界见 **[`ROUND25_GAP_CLOSURE.md`](ROUND25_GAP_CLOSURE.md)**，R25 结果总报告见 **[`ROUND25_REPORT.md`](ROUND25_REPORT.md)**，验收增补见 `FINAL_VERDICT.md §8` / `NEGATIVE_RESULT_RECORD.md §0.2`。R25 主要关闭：5-06 序列级+harder2（质量 2/3；墙钟仅 s1）、F1 公平 full/LoRA 反转、F2/F3/F4、RL on WEAK100 3 seeds + WEAK25 1 seed + 曲线、纯 latent SS-ft 临界/B3 负/B5 成本、JEPA c9/3-hop/4800/6-02、legacy replica、tiny 3-12/13/14。仍有 A6/WEAK50 RL/3-11/5-04/6-04/新方法/真实规模等边界（详见 ROUND25_GAP_CLOSURE）。
+
 **建立**：2026-12-22 22:20；**最后更新**：2026-12-22 23:41（Asia/Shanghai）。**依据**：`GAP_AUDIT.md`（63 条编号缺口 + Top 10）。
 **原则**：文档中凡“可验证实验/补测/补 seed/明确可选项”的缺口，逐项给出可核验结果（正或负）；纯范围声明（AGI、真实多模态、真实 LLM、Qwen 全参预训练等）不硬做，只保留边界。实验先写判据，失败保留；所有新数字落 JSON/log + 报告。
 

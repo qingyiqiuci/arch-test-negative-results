@@ -1,0 +1,366 @@
+task tracking-long m=7 n_ops=7: prompt_len=25 chain_len=8 train=120000 test=3000 train_in=3000
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 17020928.0,
+  "latent_old": 17565440.0,
+  "latent_direct": 17020928.0,
+  "old_over_token": 1.0319907351702562,
+  "direct_over_token": 1.0,
+  "old_saving_pct": -3.199073517025619,
+  "direct_saving_pct": 0.0,
+  "direct_over_old": 0.9690009473147271,
+  "direct_saving_vs_old_pct": 3.099905268527292,
+  "head_share_token": 0.0009475394056070269,
+  "prompt_tokens": 25,
+  "chain_tokens": 8,
+  "per_layer_MFLOPs": 0.262144,
+  "head_MFLOPs": 0.001792,
+  "proj_MFLOPs": 0.032768
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_GFLOPs": 2.87522816,
+   "latent_old_GFLOPs": 1.000767488,
+   "latent_direct_GFLOPs": 2.87522816,
+   "old_over_token": 0.34806541683286796,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 65.1934583167132,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.8730231492092595
+  },
+  "Lp=25": {
+   "token_GFLOPs": 3.14359808,
+   "latent_old_GFLOPs": 1.269137408,
+   "latent_direct_GFLOPs": 3.14359808,
+   "old_over_token": 0.4037212696096315,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 59.62787303903685,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.4769564431592266
+  },
+  "Lp=50": {
+   "token_GFLOPs": 3.88907008,
+   "latent_old_GFLOPs": 2.014609408,
+   "latent_direct_GFLOPs": 3.88907008,
+   "old_over_token": 0.5180182836921262,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 48.19817163078738,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 1.930433792553797
+  }
+ }
+}
+=== seed 0: token params 290439
+[token s0] step 1/2500 loss 2.0749 elapsed 1.1s
+[token s0] step 500/2500 loss 0.9477 elapsed 4.3s
+[token s0] step 1000/2500 loss 0.0003 elapsed 7.7s
+[token s0] step 1500/2500 loss 0.0002 elapsed 11.3s
+[token s0] step 2000/2500 loss 0.0001 elapsed 15.9s
+[token s0] step 2500/2500 loss 0.0001 elapsed 21.0s
+[s0] TOKEN test ans 1.0000 full 1.0000 train-in ans 1.0000 t=21.0s
+[latent_final s0] step 1/2500 loss 2.0577 elapsed 0.1s
+[latent_final s0] step 500/2500 loss 1.9525 elapsed 28.5s
+[latent_final s0] step 1000/2500 loss 1.9482 elapsed 75.3s
+[latent_final s0] step 1500/2500 loss 1.9471 elapsed 139.0s
+[latent_final s0] step 2000/2500 loss 1.9463 elapsed 173.8s
+[latent_final s0] step 2500/2500 loss 1.9454 elapsed 209.0s
+[s0] LATENT_FINAL test ans 0.1457 state 0.1444 train-in ans 0.1420 t=209.0s
+[latent_distill s0] step 1/2500 loss 4.1236 elapsed 0.1s
+[latent_distill s0] step 500/2500 loss 3.9005 elapsed 33.6s
+[latent_distill s0] step 1000/2500 loss 3.2115 elapsed 60.9s
+[latent_distill s0] step 1500/2500 loss 0.2344 elapsed 86.2s
+[latent_distill s0] step 2000/2500 loss 0.0045 elapsed 111.8s
+[latent_distill s0] step 2500/2500 loss 0.0010 elapsed 140.1s
+[s0] LATENT_DISTILL test ans 1.0000 state 1.0000 train-in ans 1.0000 t=140.1s
+--- saved tiny_more_312.json after seed 0 (372.0s)
+=== seed 1: token params 290439
+[token s1] step 1/2500 loss 2.1161 elapsed 0.0s
+[token s1] step 500/2500 loss 1.0080 elapsed 3.7s
+[token s1] step 1000/2500 loss 0.4088 elapsed 9.5s
+[token s1] step 1500/2500 loss 0.0005 elapsed 16.3s
+[token s1] step 2000/2500 loss 0.0002 elapsed 23.0s
+[token s1] step 2500/2500 loss 0.0002 elapsed 29.7s
+[s1] TOKEN test ans 0.9997 full 0.9997 train-in ans 1.0000 t=29.7s
+[latent_final s1] step 1/2500 loss 2.0814 elapsed 0.2s
+[latent_final s1] step 500/2500 loss 1.9515 elapsed 45.0s
+[latent_final s1] step 1000/2500 loss 1.9488 elapsed 88.7s
+[latent_final s1] step 1500/2500 loss 1.9478 elapsed 132.5s
+[latent_final s1] step 2000/2500 loss 1.9462 elapsed 172.0s
+[latent_final s1] step 2500/2500 loss 1.9449 elapsed 214.0s
+[s1] LATENT_FINAL test ans 0.1460 state 0.1424 train-in ans 0.1473 t=214.0s
+[latent_distill s1] step 1/2500 loss 4.1489 elapsed 0.1s
+[latent_distill s1] step 500/2500 loss 3.8994 elapsed 47.1s
+append mode: existing seeds ['0'], adding [1, 2]
+task tracking-long m=7 n_ops=7: prompt_len=25 chain_len=8 train=120000 test=3000 train_in=3000
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 17020928.0,
+  "latent_old": 17565440.0,
+  "latent_direct": 17020928.0,
+  "old_over_token": 1.0319907351702562,
+  "direct_over_token": 1.0,
+  "old_saving_pct": -3.199073517025619,
+  "direct_saving_pct": 0.0,
+  "direct_over_old": 0.9690009473147271,
+  "direct_saving_vs_old_pct": 3.099905268527292,
+  "head_share_token": 0.0009475394056070269,
+  "prompt_tokens": 25,
+  "chain_tokens": 8,
+  "per_layer_MFLOPs": 0.262144,
+  "head_MFLOPs": 0.001792,
+  "proj_MFLOPs": 0.032768
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_GFLOPs": 2.87522816,
+   "latent_old_GFLOPs": 1.000767488,
+   "latent_direct_GFLOPs": 2.87522816,
+   "old_over_token": 0.34806541683286796,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 65.1934583167132,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.8730231492092595
+  },
+  "Lp=25": {
+   "token_GFLOPs": 3.14359808,
+   "latent_old_GFLOPs": 1.269137408,
+   "latent_direct_GFLOPs": 3.14359808,
+   "old_over_token": 0.4037212696096315,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 59.62787303903685,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.4769564431592266
+  },
+  "Lp=50": {
+   "token_GFLOPs": 3.88907008,
+   "latent_old_GFLOPs": 2.014609408,
+   "latent_direct_GFLOPs": 3.88907008,
+   "old_over_token": 0.5180182836921262,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 48.19817163078738,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 1.930433792553797
+  }
+ }
+}
+=== seed 1: token params 290439
+[token s1] step 1/2500 loss 2.1161 elapsed 1.2s
+[token s1] step 500/2500 loss 1.0080 elapsed 8.4s
+[token s1] step 1000/2500 loss 0.4088 elapsed 15.7s
+[token s1] step 1500/2500 loss 0.0005 elapsed 22.9s
+[token s1] step 2000/2500 loss 0.0002 elapsed 30.0s
+[token s1] step 2500/2500 loss 0.0002 elapsed 37.1s
+[s1] TOKEN test ans 0.9997 full 0.9997 train-in ans 1.0000 t=37.1s
+[latent_final s1] step 1/2500 loss 2.0814 elapsed 0.1s
+[latent_final s1] step 500/2500 loss 1.9515 elapsed 63.3s
+[latent_final s1] step 1000/2500 loss 1.9488 elapsed 119.8s
+[latent_final s1] step 1500/2500 loss 1.9478 elapsed 173.9s
+[latent_final s1] step 2000/2500 loss 1.9462 elapsed 227.3s
+[latent_final s1] step 2500/2500 loss 1.9449 elapsed 280.9s
+[s1] LATENT_FINAL test ans 0.1460 state 0.1424 train-in ans 0.1473 t=280.9s
+[latent_distill s1] step 1/2500 loss 4.1489 elapsed 0.1s
+[latent_distill s1] step 500/2500 loss 3.8994 elapsed 54.1s
+append mode: existing seeds ['0'], adding [1, 2]
+task tracking-long m=7 n_ops=7: prompt_len=25 chain_len=8 train=120000 test=3000 train_in=3000
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 17020928.0,
+  "latent_old": 17565440.0,
+  "latent_direct": 17020928.0,
+  "old_over_token": 1.0319907351702562,
+  "direct_over_token": 1.0,
+  "old_saving_pct": -3.199073517025619,
+  "direct_saving_pct": 0.0,
+  "direct_over_old": 0.9690009473147271,
+  "direct_saving_vs_old_pct": 3.099905268527292,
+  "head_share_token": 0.0009475394056070269,
+  "prompt_tokens": 25,
+  "chain_tokens": 8,
+  "per_layer_MFLOPs": 0.262144,
+  "head_MFLOPs": 0.001792,
+  "proj_MFLOPs": 0.032768
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_GFLOPs": 2.87522816,
+   "latent_old_GFLOPs": 1.000767488,
+   "latent_direct_GFLOPs": 2.87522816,
+   "old_over_token": 0.34806541683286796,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 65.1934583167132,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.8730231492092595
+  },
+  "Lp=25": {
+   "token_GFLOPs": 3.14359808,
+   "latent_old_GFLOPs": 1.269137408,
+   "latent_direct_GFLOPs": 3.14359808,
+   "old_over_token": 0.4037212696096315,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 59.62787303903685,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.4769564431592266
+  },
+  "Lp=50": {
+   "token_GFLOPs": 3.88907008,
+   "latent_old_GFLOPs": 2.014609408,
+   "latent_direct_GFLOPs": 3.88907008,
+   "old_over_token": 0.5180182836921262,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 48.19817163078738,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 1.930433792553797
+  }
+ }
+}
+=== seed 1: token params 290439
+[token s1] step 1/2500 loss 2.1161 elapsed 1.1s
+[token s1] step 500/2500 loss 1.0080 elapsed 8.6s
+[token s1] step 1000/2500 loss 0.4088 elapsed 16.1s
+[token s1] step 1500/2500 loss 0.0005 elapsed 23.5s
+[token s1] step 2000/2500 loss 0.0002 elapsed 30.9s
+[token s1] step 2500/2500 loss 0.0002 elapsed 38.3s
+[s1] TOKEN test ans 0.9997 full 0.9997 train-in ans 1.0000 t=38.3s
+[latent_final s1] step 1/2500 loss 2.0814 elapsed 0.2s
+[latent_final s1] step 500/2500 loss 1.9515 elapsed 66.4s
+[latent_final s1] step 1000/2500 loss 1.9488 elapsed 132.2s
+[latent_final s1] step 1500/2500 loss 1.9478 elapsed 190.9s
+[latent_final s1] step 2000/2500 loss 1.9462 elapsed 253.8s
+[latent_final s1] step 2500/2500 loss 1.9449 elapsed 321.9s
+[s1] LATENT_FINAL test ans 0.1460 state 0.1424 train-in ans 0.1473 t=321.9s
+[latent_distill s1] step 1/2500 loss 4.1489 elapsed 0.1s
+[latent_distill s1] step 500/2500 loss 3.8994 elapsed 72.3s
+[latent_distill s1] step 1000/2500 loss 3.4288 elapsed 148.9s
+[latent_distill s1] step 1500/2500 loss 2.7775 elapsed 225.4s
+[latent_distill s1] step 2000/2500 loss 0.5004 elapsed 302.4s
+[latent_distill s1] step 2500/2500 loss 0.0172 elapsed 379.1s
+[s1] LATENT_DISTILL test ans 0.9970 state 0.9991 train-in ans 0.9970 t=379.1s
+--- saved tiny_more_312.json after seed 1 (741.9s)
+=== seed 2: token params 290439
+[token s2] step 1/2500 loss 2.1173 elapsed 0.0s
+[token s2] step 500/2500 loss 1.0237 elapsed 8.5s
+[token s2] step 1000/2500 loss 0.6394 elapsed 17.0s
+[token s2] step 1500/2500 loss 0.1837 elapsed 25.5s
+[token s2] step 2000/2500 loss 0.1351 elapsed 34.0s
+[token s2] step 2500/2500 loss 0.0714 elapsed 42.5s
+[s2] TOKEN test ans 0.7643 full 0.7630 train-in ans 0.7707 t=42.5s
+[latent_final s2] step 1/2500 loss 1.9985 elapsed 0.2s
+[latent_final s2] step 500/2500 loss 1.9506 elapsed 77.1s
+[latent_final s2] step 1000/2500 loss 1.9474 elapsed 153.6s
+[latent_final s2] step 1500/2500 loss 1.9479 elapsed 230.0s
+[latent_final s2] step 2000/2500 loss 1.9452 elapsed 306.3s
+[latent_final s2] step 2500/2500 loss 1.9454 elapsed 382.7s
+[s2] LATENT_FINAL test ans 0.1297 state 0.1436 train-in ans 0.1537 t=382.7s
+[latent_distill s2] step 1/2500 loss 4.1041 elapsed 0.2s
+append mode: existing seeds ['0', '1'], adding [2]
+task tracking-long m=7 n_ops=7: prompt_len=25 chain_len=8 train=120000 test=3000 train_in=3000
+FLOPs {
+ "tiny_actual": {
+  "token_cot": 17020928.0,
+  "latent_old": 17565440.0,
+  "latent_direct": 17020928.0,
+  "old_over_token": 1.0319907351702562,
+  "direct_over_token": 1.0,
+  "old_saving_pct": -3.199073517025619,
+  "direct_saving_pct": 0.0,
+  "direct_over_old": 0.9690009473147271,
+  "direct_saving_vs_old_pct": 3.099905268527292,
+  "head_share_token": 0.0009475394056070269,
+  "prompt_tokens": 25,
+  "chain_tokens": 8,
+  "per_layer_MFLOPs": 0.262144,
+  "head_MFLOPs": 0.001792,
+  "proj_MFLOPs": 0.032768
+ },
+ "qwen_ref": {
+  "Lp=16": {
+   "token_GFLOPs": 2.87522816,
+   "latent_old_GFLOPs": 1.000767488,
+   "latent_direct_GFLOPs": 2.87522816,
+   "old_over_token": 0.34806541683286796,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 65.1934583167132,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.8730231492092595
+  },
+  "Lp=25": {
+   "token_GFLOPs": 3.14359808,
+   "latent_old_GFLOPs": 1.269137408,
+   "latent_direct_GFLOPs": 3.14359808,
+   "old_over_token": 0.4037212696096315,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 59.62787303903685,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 2.4769564431592266
+  },
+  "Lp=50": {
+   "token_GFLOPs": 3.88907008,
+   "latent_old_GFLOPs": 2.014609408,
+   "latent_direct_GFLOPs": 3.88907008,
+   "old_over_token": 0.5180182836921262,
+   "direct_over_token": 1.0,
+   "old_saving_pct": 48.19817163078738,
+   "direct_saving_pct": 0.0,
+   "direct_over_old": 1.930433792553797
+  }
+ }
+}
+=== seed 2: token params 290439
+[token s2] step 1/2500 loss 2.1173 elapsed 1.1s
+[token s2] step 500/2500 loss 1.0237 elapsed 7.3s
+[token s2] step 1000/2500 loss 0.6394 elapsed 13.2s
+[token s2] step 1500/2500 loss 0.1837 elapsed 19.4s
+[token s2] step 2000/2500 loss 0.1351 elapsed 25.4s
+[token s2] step 2500/2500 loss 0.0714 elapsed 31.5s
+[s2] TOKEN test ans 0.7643 full 0.7630 train-in ans 0.7707 t=31.5s
+[latent_final s2] step 1/2500 loss 1.9985 elapsed 0.1s
+[latent_final s2] step 500/2500 loss 1.9506 elapsed 53.2s
+[latent_final s2] step 1000/2500 loss 1.9474 elapsed 106.2s
+[latent_final s2] step 1500/2500 loss 1.9479 elapsed 158.8s
+[latent_final s2] step 2000/2500 loss 1.9452 elapsed 213.3s
+[latent_final s2] step 2500/2500 loss 1.9454 elapsed 264.3s
+[s2] LATENT_FINAL test ans 0.1297 state 0.1436 train-in ans 0.1537 t=264.3s
+[latent_distill s2] step 1/2500 loss 4.1041 elapsed 0.1s
+[latent_distill s2] step 500/2500 loss 3.8224 elapsed 47.4s
+[latent_distill s2] step 1000/2500 loss 3.1935 elapsed 89.2s
+[latent_distill s2] step 1500/2500 loss 2.5650 elapsed 131.1s
+[latent_distill s2] step 2000/2500 loss 1.1056 elapsed 176.7s
+[latent_distill s2] step 2500/2500 loss 0.0162 elapsed 223.1s
+[s2] LATENT_DISTILL test ans 0.9990 state 0.9997 train-in ans 1.0000 t=223.1s
+--- saved tiny_more_312.json after seed 2 (521.0s)
+
+=== AGGREGATE (mean��sd over seeds) ===
+token answer_acc=0.9213��0.1360 state_step_acc_mean=n/a answer_nll=n/a train_seconds=30.2783��8.7104 train_in_answer_acc=0.9236��0.1324 train_minus_test_answer_acc=0.0022��0.0036
+latent_final answer_acc=0.1404��0.0093 state_step_acc_mean=0.1435��0.0010 answer_nll=1.9472��0.0010 train_seconds=265.0747��56.4072 train_in_answer_acc=0.1477��0.0058 train_minus_test_answer_acc=0.0072��0.0147
+latent_distill answer_acc=0.9987��0.0015 state_step_acc_mean=0.9996��0.0004 answer_nll=0.0083��0.0103 train_seconds=247.4336��121.3390 train_in_answer_acc=0.9990��0.0017 train_minus_test_answer_acc=0.0003��0.0006
+VERDICTS {
+ "H12a": {
+  "verdict": "latent_parity_holds_T8",
+  "token_answer_acc": 0.9213333328564962,
+  "latent_distill_answer_acc": 0.9986666639645895,
+  "gap_pp": -7.733333110809326,
+  "rule": "parity if dist>=.95 and gap<=2pp; fail if dist<.90 or gap>5pp"
+ },
+ "H12b": {
+  "verdict": "final_only_still_fails",
+  "latent_final_answer_acc": 0.1404444475968679,
+  "latent_distill_answer_acc": 0.9986666639645895,
+  "latent_final_state_acc": 0.14346031347910562,
+  "rule": "fail if <.50, partial .5-.8, learns >=.80"
+ },
+ "H12c": {
+  "train_minus_test_answer_acc": {
+   "token": 0.0022222201029459634,
+   "latent_final": 0.007222220301628113,
+   "latent_distill": 0.0003333290417989095
+  },
+  "verdict": "no_memorization_explanation",
+  "rule": "|train-in minus test| <=2pp for all conditions -> accuracy not attributable to memorized programs",
+  "train_in_answer_acc": {
+   "token": 0.9235555529594421,
+   "latent_final": 0.147666667898496,
+   "latent_distill": 0.9989999930063883
+  }
+ }
+}
+saved tiny_more_312.json; elapsed 521.0s

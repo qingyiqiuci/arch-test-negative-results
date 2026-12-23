@@ -185,3 +185,9 @@
   - `qwen_latent_v2_prev_30_aborted_2252.log`（22:52 中止记录，无结果）；
   - 未生成（按预注册/lead 止损）：`*_120`、`ema_ens_30`、`prev_residp_*`；
   - 前置：`qwen_latent_proj*.py/.json/.md`、`qwen_latent_dagger.md`、`qwen_latent_bptt.md`、`qwen_latent_hybrid.md`、`FINAL_VERDICT.md` §#3、`GAP_AUDIT.md` 3-01/3-02。
+
+## 8. Round 25 续篇（B1–B5）→ [`qwen_latent_v3.md`](qwen_latent_v3.md)
+
+2026-12-23（Round 25 §B，新 Goal）：在 `qwen_latent_v3.md` 预注册并执行五件后续：
+- **B4 T120 纯复核**（不看 T30 门槛）：**ensemble T120 = 69/120（57.5%）**，比旧 P 各 seed 67 多 2 题（vs P_s0: both 66 / only ens 3 / only P 1；McNemar 双侧 p=0.625，不显著），正确集仍 ⊆ 旧 P 3-seed 正确并集（73 行）、无新题，vs token 85/120 差 16 题；T30=16/30<17 → 按预注册**不算确认超越**。结果 `qwen_latent_v2_ensemble_120.json/.log`（`do_ensemble` 原先对 120 行误套 T30 阈值，已修脚本并更正 JSON verdict）。**P_rev T120** 只跑到 seed0 中途即按 lead 指示中止（无新落盘/结果；T30 10.33 远低，可最后补或跳过）。
+- **B1** full-chain BPTT + P + LoRA（固定 1 组超参，3 seeds；T30>17 才 T120）；**B2** scheduled-sampling P（SS-ft / SS-scratch，3 seeds，纯 latent 推理）；**B3** DAgger 3 seeds + 短段 BPTT 3 seeds；**B5** 同缓存循环 token vs pure P 的 wall-clock/FLOPs（含 lm_head 观测/EOS）。脚本 `qwen_latent_v3_*.py`、预注册/结果/偏差见 `qwen_latent_v3.md`。

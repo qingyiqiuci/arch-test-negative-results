@@ -42,11 +42,29 @@ except Exception as e:  # keep checks/JSON possible even if Triton is missing
     TRITON_AVAILABLE, TRITON_IMPORT_ERROR = False, repr(e)
 
 D_MODEL, D_FF = 256, 1024
-BLOCK_M, BLOCK_FF = 32, 32
-NUM_WARPS, NUM_STAGES = 8, 2
+# Round 25 (C1): previous (32,32,warps=8,stages=2) needed 102,400 B shared memory > 101,376 B
+# available on RTX 5080 (sm_120). Defaults are a safe smaller config; CLI --block_m/--block_ff/
+# --num_warps/--num_stages override, and --stage tune sweeps candidates.
+BLOCK_M, BLOCK_FF = 16, 32
+NUM_WARPS, NUM_STAGES = 4, 2
+KERNEL_CONFIGS = [
+    (16, 32, 4, 2), (16, 32, 8, 2), (32, 16, 8, 2), (32, 16, 4, 2),
+    (32, 32, 8, 1), (16, 64, 4, 1), (8, 32, 4, 2), (16, 16, 4, 2),
+]
 TOLS = {"kernel_max_abs_diff": 1e-3, "forward_logits_max_abs_diff": 1e-3, "argmax_match_min": 0.999,
         "exit_layer_match_min": 0.99, "eval_acc_abs_delta_max": 0.001}
 MICRO_REPS = 30
+
+
+def set_kernel_config(block_m, block_ff, num_warps, num_stages):
+    global BLOCK_M, BLOCK_FF, NUM_WARPS, NUM_STAGES
+    BLOCK_M, BLOCK_FF = int(block_m), int(block_ff)
+    NUM_WARPS, NUM_STAGES = int(num_warps), int(num_stages)
+
+
+def kernel_config():
+    return {"block_m": BLOCK_M, "block_ff": BLOCK_FF,
+            "num_warps": NUM_WARPS, "num_stages": NUM_STAGES}
 
 if TRITON_AVAILABLE:
     @triton.jit(do_not_specialize=["n_rows", "eps"])
@@ -220,6 +238,105 @@ def microbench_mlp(model, counts, device, reps=MICRO_REPS):
                      "speedup_torch_over_triton": (t_pt / t_tri) if t_tri > 0 else None, "max_abs_diff": maxd})
     return {"reps": int(reps), "input": "randn fp32 [na,256]", "weights": "model.blocks[0] MLP", "by_rows": rows}
 
+TUNE_SIZES = (64, 256, 1024, 2048, 4032, 8064)
+TUNE_EDGE = (0, 1, 7, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 257, 513)
+
+
+@torch.no_grad()
+def tune_kernels(model, device, configs, sizes=TUNE_SIZES, edge_sizes=TUNE_EDGE, reps=MICRO_REPS):
+    """C1 sweep: for each (BM,BFF,warps,stages) run full kernel check incl edge sizes + events timing."""
+    blk = model.blocks[0]; w = _mlp_weights(blk); eps = blk.ln2.eps
+    rows = []
+    for cfg in configs:
+        set_kernel_config(*cfg)
+        rec = {"config": kernel_config(), "passed": False}
+        try:
+            gen = torch.Generator(device=device); gen.manual_seed(2468)
+            all_sizes = list(edge_sizes) + [s for s in sizes if s not in edge_sizes]
+            worst, finite, shape_ok, by = 0.0, True, True, []
+            for n in all_sizes:
+                x = torch.randn(n, D_MODEL, device=device, dtype=torch.float32, generator=gen)
+                out = fused_mlp_triton(x, *w, eps=eps)
+                ref = pytorch_mlp(x, *w, eps=eps)
+                d = (out - ref).abs()
+                maxd = float(d.max()) if d.numel() else 0.0
+                fin = bool(torch.isfinite(out).all()) if out.numel() else True
+                sok = tuple(out.shape) == (n, D_MODEL) and out.dtype == torch.float32
+                worst = max(worst, maxd); finite = finite and fin; shape_ok = shape_ok and sok
+                by.append({"n": int(n), "max_abs_diff": maxd, "finite": fin, "shape_ok": sok})
+            rec.update({"max_abs_diff": worst, "finite": finite, "shape_ok": shape_ok, "by_size": by})
+
+            def _time(fn):
+                for _ in range(5):
+                    fn()
+                sync(); s = torch.cuda.Event(enable_timing=True); e = torch.cuda.Event(enable_timing=True)
+                s.record()
+                for _ in range(reps):
+                    fn()
+                e.record(); sync()
+                return float(s.elapsed_time(e)) / float(reps)
+
+            timing = []
+            for n in sizes:
+                x = torch.randn(n, D_MODEL, device=device, dtype=torch.float32, generator=gen)
+                t_tri = _time(lambda: fused_mlp_triton(x, *w, eps=eps))
+                t_pt = _time(lambda: pytorch_mlp(x, *w, eps=eps))
+                timing.append({"n_rows": int(n), "triton_ms": t_tri, "torch_ms": t_pt,
+                               "torch_over_triton": (t_pt / t_tri) if t_tri > 0 else None,
+                               "max_abs_diff": float((fused_mlp_triton(x, *w, eps=eps) - pytorch_mlp(x, *w, eps=eps)).abs().max())})
+            rec["timing"] = timing
+            main = [t["triton_ms"] for t in timing if t["n_rows"] >= 1024]
+            rec["main_triton_ms_geomean"] = (float(math.exp(sum(math.log(max(v, 1e-12)) for v in main) / len(main)))
+                                             if main else None)
+            rec["passed"] = bool(finite and shape_ok and worst <= TOLS["kernel_max_abs_diff"]
+                                 and rec["main_triton_ms_geomean"] is not None)
+        except Exception as e:
+            rec["error"] = repr(e)[:1600]
+            rec["traceback"] = traceback.format_exc()[-2500:]
+            rec["passed"] = False
+        rows.append(rec)
+    return rows
+
+
+@torch.no_grad()
+def _run_tune(args, out, device):
+    if not TRITON_AVAILABLE:
+        out.update(status="failed", error=f"triton import failed: {TRITON_IMPORT_ERROR}"); return
+    ck = torch.load(os.path.join(HERE, "exit_scaled_s0.pt"), map_location=device, weights_only=False)
+    cfg = ck["config"]
+    model = EarlyExitLM(vocab=10, d=cfg["d"], n_layers=cfg["L"], n_heads=cfg["n_heads"],
+                        d_ff=cfg["d_ff"], max_len=cfg["T"] + 2).to(device)
+    model.load_state_dict(ck["state_dict"]); model.eval()
+    out["candidates"] = [list(c) for c in KERNEL_CONFIGS]
+    out["results"] = []
+    for cfg_t in KERNEL_CONFIGS:
+        rec = tune_kernels(model, device, [cfg_t])[0]
+        out["results"].append(rec)
+        _save(out, args.out)
+        if rec.get("passed"):
+            tr = " ".join(f"na{t['n_rows']}:tri={t['triton_ms']:.4f}/pt={t['torch_ms']:.4f}" for t in rec["timing"])
+            print(f"[triton tune] cfg BM={cfg_t[0]} BFF={cfg_t[1]} warps={cfg_t[2]} stages={cfg_t[3]} PASS "
+                  f"max|d|={rec['max_abs_diff']:.2e} geomean_na>=1024={rec['main_triton_ms_geomean']:.4f}ms | {tr}", flush=True)
+        else:
+            print(f"[triton tune] cfg BM={cfg_t[0]} BFF={cfg_t[1]} warps={cfg_t[2]} stages={cfg_t[3]} FAIL: "
+                  f"{rec.get('error', '')[:160]}", flush=True)
+    passed = [r for r in out["results"] if r.get("passed")]
+    if passed:
+        passed.sort(key=lambda r: r["main_triton_ms_geomean"])
+        best = passed[0]
+        c = best["config"]
+        out["selected"] = {"config": c, "tuple": [c["block_m"], c["block_ff"], c["num_warps"], c["num_stages"]],
+                           "main_triton_ms_geomean": best["main_triton_ms_geomean"],
+                           "max_abs_diff": best["max_abs_diff"],
+                           "n_passed": len(passed), "n_candidates": len(out["results"])}
+        out["status"] = "completed"
+        print(f"[triton tune] SELECTED tuple={out['selected']['tuple']} geomean={best['main_triton_ms_geomean']:.4f}ms "
+              f"({len(passed)}/{len(out['results'])} passed)", flush=True)
+    else:
+        out["selected"] = None
+        out["status"] = "failed"
+        print("[triton tune] NO VALID CONFIG", flush=True)
+
 def _ratio(a, b):
     return float(a / b) if (a is not None and b is not None and b > 0) else None
 
@@ -309,12 +426,16 @@ def _run(args, out, seeds, bs_list, device):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=["check", "bench", "all"], default="all", help="check=correctness; bench=correctness-gated timing; all=both")
+    ap.add_argument("--stage", choices=["tune", "check", "bench", "all"], default="all",
+                    help="tune=kernel config sweep; check=correctness; bench=correctness-gated timing; all=both")
     ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--bs", default="64,128", help="bench batch sizes")
     ap.add_argument("--n_test", type=int, default=1000); ap.add_argument("--n_time", type=int, default=1024, help="sequences per timed rep (rounded down to a multiple of B)")
     ap.add_argument("--threshold", type=float, default=0.5); ap.add_argument("--reps", type=int, default=5)
+    ap.add_argument("--block_m", type=int, default=BLOCK_M); ap.add_argument("--block_ff", type=int, default=BLOCK_FF)
+    ap.add_argument("--num_warps", type=int, default=NUM_WARPS); ap.add_argument("--num_stages", type=int, default=NUM_STAGES)
     ap.add_argument("--out", default=os.path.join(HERE, "early_exit_more_triton.json"))
     args = ap.parse_args()
+    set_kernel_config(args.block_m, args.block_ff, args.num_warps, args.num_stages)
     seeds = [int(x) for x in args.seeds.split(",") if x.strip() != ""]
     bs_list = [int(x) for x in args.bs.split(",") if x.strip() != ""]
     if not seeds or not bs_list or args.n_test <= 0 or args.n_time <= 0 or args.reps <= 0:
@@ -324,8 +445,8 @@ def main():
                     "triton_import_error": TRITON_IMPORT_ERROR, "cuda_available": bool(torch.cuda.is_available()),
                     "cuda_device": None, "cuda_capability": None, "allow_tf32_matmul": bool(torch.backends.cuda.matmul.allow_tf32)},
            "config": {**vars(args), "seeds": seeds, "bs": bs_list, "T": 64},
-           "kernel": {"name": "_fused_mlp_kernel", "d": D_MODEL, "d_ff": D_FF, "block_m": BLOCK_M, "block_ff": BLOCK_FF,
-                      "num_warps": NUM_WARPS, "num_stages": NUM_STAGES, "dot_precision": "ieee", "tolerances": TOLS},
+           "kernel": {"name": "_fused_mlp_kernel", "d": D_MODEL, "d_ff": D_FF, **kernel_config(),
+                      "dot_precision": "ieee", "tolerances": TOLS},
            "status": "running", "error": None, "models": {}}
     _save(out, args.out); print(f"[triton] saving {args.out}", flush=True)
     try:
@@ -334,7 +455,10 @@ def main():
             print("[triton] FAILED: CUDA not available", flush=True)
         else:
             out["meta"]["cuda_device"] = torch.cuda.get_device_name(0); out["meta"]["cuda_capability"] = list(torch.cuda.get_device_capability(0))
-            _run(args, out, seeds, bs_list, torch.device("cuda"))
+            if args.stage == "tune":
+                _run_tune(args, out, torch.device("cuda"))
+            else:
+                _run(args, out, seeds, bs_list, torch.device("cuda"))
     except Exception as e:
         out.update(status="failed", error=repr(e)[:2000], traceback=traceback.format_exc()[-3000:])
         print(f"[triton] FAILED (top-level): {e!r}", flush=True)

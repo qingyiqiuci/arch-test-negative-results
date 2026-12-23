@@ -1,0 +1,9 @@
+[hard deep s0] step 1/3000 loss 2.7218 elapsed 1.6s
+[hard deep s0] step 600/3000 loss 2.3863 elapsed 190.1s
+[hard deep s0] step 1200/3000 loss 2.2143 elapsed 324.1s
+[hard deep s0] step 1800/3000 loss 1.9037 elapsed 359.5s
+[hard deep s0] step 2400/3000 loss 1.5312 elapsed 399.2s
+[hard deep s0] step 3000/3000 loss 1.3011 elapsed 438.5s
+[deep s0] acc 0.2380 curve [(300, 0.097), (600, 0.107), (900, 0.113), (1200, 0.12), (1800, 0.164), (2400, 0.208), (3000, 0.238)] params 2650668 FLOPs 139.30M peak 462.4MB train 438.5s
+saved loop_vs_depth_p12_pilot_summary.json
+deep: final 0.2380±0.0000 means 0.097 0.107 0.113 0.120 0.164 0.208 0.238 params 2650668 FLOPs 139.30M peak 462.4MB train 438.5s

@@ -1,0 +1,46 @@
+[hard deep s0] step 1/12000 loss 2.7218 elapsed 1.0s
+[hard deep s0] step 600/12000 loss 2.3978 elapsed 18.2s
+[hard deep s0] step 1200/12000 loss 2.2858 elapsed 36.8s
+[hard deep s0] step 1800/12000 loss 2.1840 elapsed 55.2s
+[hard deep s0] step 2400/12000 loss 1.7848 elapsed 73.3s
+[hard deep s0] step 3000/12000 loss 1.1866 elapsed 91.6s
+[hard deep s0] step 3600/12000 loss 0.8393 elapsed 109.8s
+[hard deep s0] step 4200/12000 loss 0.5675 elapsed 127.8s
+[hard deep s0] step 4800/12000 loss 0.3932 elapsed 145.9s
+[hard deep s0] step 5400/12000 loss 0.2688 elapsed 164.0s
+[hard deep s0] step 6000/12000 loss 0.1658 elapsed 181.8s
+[hard deep s0] step 6600/12000 loss 0.1091 elapsed 200.1s
+[hard deep s0] step 7200/12000 loss 0.0800 elapsed 218.3s
+[hard deep s0] step 7800/12000 loss 0.0578 elapsed 236.3s
+[hard deep s0] step 8400/12000 loss 0.0381 elapsed 254.4s
+[hard deep s0] step 9000/12000 loss 0.0305 elapsed 272.9s
+[hard deep s0] step 9600/12000 loss 0.0252 elapsed 291.1s
+[hard deep s0] step 10200/12000 loss 0.0221 elapsed 308.9s
+[hard deep s0] step 10800/12000 loss 0.0210 elapsed 327.4s
+[hard deep s0] step 11400/12000 loss 0.0203 elapsed 345.5s
+[hard deep s0] step 12000/12000 loss 0.0202 elapsed 363.8s
+[deep s0] acc 0.9920 curve [(300, 0.094), (600, 0.104), (900, 0.121), (1200, 0.122), (1800, 0.153), (2400, 0.266), (3000, 0.417), (3600, 0.557), (4200, 0.682), (4800, 0.774), (5400, 0.844), (6000, 0.908), (7200, 0.954), (8400, 0.974), (9600, 0.99), (10800, 0.993), (12000, 0.992)] params 2650668 FLOPs 139.30M peak 462.4MB train 363.8s
+[hard deep s1] step 1/12000 loss 2.5125 elapsed 0.0s
+[hard deep s1] step 600/12000 loss 2.4199 elapsed 16.5s
+[hard deep s1] step 1200/12000 loss 2.2622 elapsed 31.9s
+[hard deep s1] step 1800/12000 loss 2.0965 elapsed 48.2s
+[hard deep s1] step 2400/12000 loss 1.4940 elapsed 63.8s
+[hard deep s1] step 3000/12000 loss 0.9260 elapsed 80.8s
+[hard deep s1] step 3600/12000 loss 0.6117 elapsed 95.6s
+[hard deep s1] step 4200/12000 loss 0.4149 elapsed 112.1s
+[hard deep s1] step 4800/12000 loss 0.2905 elapsed 128.6s
+[hard deep s1] step 5400/12000 loss 0.1976 elapsed 143.7s
+[hard deep s1] step 6000/12000 loss 0.1335 elapsed 159.7s
+[hard deep s1] step 6600/12000 loss 0.0929 elapsed 176.3s
+[hard deep s1] step 7200/12000 loss 0.0675 elapsed 192.0s
+[hard deep s1] step 7800/12000 loss 0.0500 elapsed 208.7s
+[hard deep s1] step 8400/12000 loss 0.0393 elapsed 223.5s
+[hard deep s1] step 9000/12000 loss 0.0326 elapsed 240.0s
+[hard deep s1] step 9600/12000 loss 0.0239 elapsed 255.7s
+[hard deep s1] step 10200/12000 loss 0.0216 elapsed 271.7s
+[hard deep s1] step 10800/12000 loss 0.0213 elapsed 288.2s
+[hard deep s1] step 11400/12000 loss 0.0238 elapsed 304.0s
+[hard deep s1] step 12000/12000 loss 0.0201 elapsed 319.6s
+[deep s1] acc 0.9985 curve [(300, 0.091), (600, 0.101), (900, 0.114), (1200, 0.12), (1800, 0.15), (2400, 0.32), (3000, 0.572), (3600, 0.702), (4200, 0.782), (4800, 0.858), (5400, 0.904), (6000, 0.942), (7200, 0.969), (8400, 0.981), (9600, 0.993), (10800, 0.998), (12000, 0.999)] params 2650668 FLOPs 139.30M peak 462.4MB train 319.6s
+saved loop_vs_depth_p12_12000_summary.json
+deep: final 0.9953��0.0046 means 0.093 0.102 0.117 0.121 0.151 0.293 0.494 0.630 0.732 0.816 0.874 0.925 0.961 0.977 0.992 0.995 0.995 params 2650668 FLOPs 139.30M peak 462.4MB train 341.7s

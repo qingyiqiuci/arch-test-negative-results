@@ -1,0 +1,67 @@
+[F1 full R6 s1] params 2915732 compile {'full_compiled': 8.751144170761108, 'full_batched_compiled': 1.36452054977417} errs {}
+   diff {'full_batched': 6.68e-06, 'full_compiled': 4.77e-06, 'full_batched_compiled': 6.68e-06, 'full_serial': 0.0}
+   B128: full_serial=0.0394 full_batched=0.0278 full_compiled=0.0192 full_batched_compiled=0.0134
+[F1 full R6 s2] params 2915732 compile {'full_compiled': 0.004999637603759766, 'full_batched_compiled': 0.003000020980834961} errs {}
+   diff {'full_batched': 5.72e-06, 'full_compiled': 3.81e-06, 'full_batched_compiled': 7.63e-06, 'full_serial': 0.0}
+   B128: full_serial=0.0396 full_batched=0.0274 full_compiled=0.0195 full_batched_compiled=0.0134
+[F1 full R8 s1] params 3709076 compile {'full_compiled': 1.5135688781738281, 'full_batched_compiled': 1.2435085773468018} errs {}
+   diff {'full_batched': 5.72e-06, 'full_compiled': 5.72e-06, 'full_batched_compiled': 5.72e-06, 'full_serial': 0.0}
+   B128: full_serial=0.0502 full_batched=0.0341 full_compiled=0.0238 full_batched_compiled=0.0168
+[F1 full R8 s2] params 3709076 compile {'full_compiled': 0.00800180435180664, 'full_batched_compiled': 0.003999471664428711} errs {}
+   diff {'full_batched': 9.54e-06, 'full_compiled': 5.72e-06, 'full_batched_compiled': 6.68e-06, 'full_serial': 0.0}
+   B128: full_serial=0.0503 full_batched=0.0338 full_compiled=0.0238 full_batched_compiled=0.0168
+[F1 lora R6 s1] params 1771412 compile {'lora_compiled': 1.6720554828643799, 'lora_batched_compiled': 1.3545756340026855} errs {}
+   diff {'lora_batched': 6.68e-06, 'lora_compiled': 6.2e-06, 'lora_batched_compiled': 8.58e-06, 'lora_serial': 0.0}
+   B128: lora_serial=0.0677 lora_batched=0.0352 lora_compiled=0.0335 lora_batched_compiled=0.0169
+[F1 lora R6 s2] params 1771412 compile {'lora_compiled': 0.007500410079956055, 'lora_batched_compiled': 0.004000186920166016} errs {}
+   diff {'lora_batched': 1.144e-05, 'lora_compiled': 1.144e-05, 'lora_batched_compiled': 7.63e-06, 'lora_serial': 0.0}
+   B128: lora_serial=0.0685 lora_batched=0.0349 lora_compiled=0.0337 lora_batched_compiled=0.0167
+[F1 lora R8 s1] params 2183316 compile {'lora_compiled': 1.8290338516235352, 'lora_batched_compiled': 1.5370326042175293} errs {}
+   diff {'lora_batched': 9.54e-06, 'lora_compiled': 5.72e-06, 'lora_batched_compiled': 9.54e-06, 'lora_serial': 0.0}
+   B128: lora_serial=0.0878 lora_batched=0.0440 lora_compiled=0.0486 lora_batched_compiled=0.0214
+[F1 lora R8 s2] params 2183316 compile {'lora_compiled': 0.009002923965454102, 'lora_batched_compiled': 0.004497051239013672} errs {}
+   diff {'lora_batched': 8.58e-06, 'lora_compiled': 5.72e-06, 'lora_batched_compiled': 9.54e-06, 'lora_serial': 0.0}
+   B128: lora_serial=0.0877 lora_batched=0.0440 lora_compiled=0.0484 lora_batched_compiled=0.0214
+saved fork_more_f1_recheck.json
+{
+ "R6": {
+  "per_B": {
+   "B128": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 0.013378784180062553,
+    "lora_batched_ms": 0.03505134277403954,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.016830053711558435,
+    "full_serial_ms": 0.039460668944002464,
+    "ratio_lora_batched_over_best_full": 2.6199198897515705,
+    "ratio_best_full_over_lora_batched": 0.3816910600632233,
+    "speedup_best_full_vs_full_serial": 2.9494958893804326,
+    "speedup_lora_batched_vs_full_serial": 1.125796212669737,
+    "label": "reversal_full_faster"
+   }
+  },
+  "overall_B1_32_128": "LoRA_advantage_gone_or_parity",
+  "n_LoRA_advantage": 0,
+  "n_reversal": 1
+ },
+ "R8": {
+  "per_B": {
+   "B128": {
+    "best_full": "full_batched_compiled",
+    "best_full_ms": 0.01676972656028397,
+    "lora_batched_ms": 0.044018554689273515,
+    "lora_best": "lora_batched_compiled",
+    "lora_best_ms": 0.02138461914036327,
+    "full_serial_ms": 0.05025207519615549,
+    "ratio_lora_batched_over_best_full": 2.6248820772977544,
+    "ratio_best_full_over_lora_batched": 0.38096949521994267,
+    "speedup_best_full_vs_full_serial": 2.996594787369302,
+    "speedup_lora_batched_vs_full_serial": 1.1416112035227945,
+    "label": "reversal_full_faster"
+   }
+  },
+  "overall_B1_32_128": "LoRA_advantage_gone_or_parity",
+  "n_LoRA_advantage": 0,
+  "n_reversal": 1
+ }
+}

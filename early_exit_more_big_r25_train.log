@@ -1,0 +1,23 @@
+
+===== big model train seed 0: d=512 L=10 d_ff=2048 heads=16 steps=4800 =====
+[big s0] step 1/4800 loss 3.6171 elapsed 1.1s
+[big s0] smoke gate @step 10: elapsed 1.86s avg 85.5 ms/step -> projected 411.5s for 4800 steps (gate 1500s)
+[big s0] step 400/4800 loss 1.4840 elapsed 35.4s
+[big s0] step 800/4800 loss 1.4707 elapsed 71.3s
+[big s0] step 1200/4800 loss 1.4676 elapsed 106.5s
+[big s0] step 1600/4800 loss 1.4739 elapsed 141.4s
+[big s0] step 2000/4800 loss 1.4586 elapsed 177.3s
+[big s0] step 2400/4800 loss 1.4497 elapsed 213.9s
+[big s0] step 2800/4800 loss 1.4449 elapsed 251.0s
+[big s0] step 3200/4800 loss 1.4314 elapsed 288.1s
+[big s0] step 3600/4800 loss 1.4120 elapsed 325.5s
+[big s0] step 4000/4800 loss 1.4075 elapsed 361.9s
+[big s0] step 4400/4800 loss 1.4042 elapsed 397.8s
+[big s0] step 4800/4800 loss 1.3937 elapsed 434.0s
+[big s0] trained 4800 steps in 434.0s; saved E:\file\ai\survive\arch_test\exit_big_r25_s0.pt
+[big s0] full_acc 0.6792 easy 0.9997 hard 0.3469 quality_status not_converged
+  [big s0] proj@0.5: acc 0.6219 easy 0.9996 hard 0.2302 avgL eval 5.40/all 5.98 exit<last 0.462
+  [big s0] proj@0.7: acc 0.6218 easy 0.9996 hard 0.2299 avgL eval 5.42/all 6.00 exit<last 0.446
+  [big s0] proj@0.9: acc 0.6218 easy 0.9996 hard 0.2299 avgL eval 5.42/all 6.00 exit<last 0.444
+[big] skipping remaining seeds [1] (seed0 quality_status=not_converged (needs converged, full_acc>=0.95))
+[train] saved early_exit_more_big_r25_train.json; summary {"n_trained": 1, "seeds_trained": [0], "statuses": {"0": "completed"}, "full_acc_mean": 0.6792454719543457, "proj@0.5": {"acc_mean": 0.6219000220298767, "avg_layers_eval_mean": 5.3951544761657715}, "proj@0.7": {"acc_mean": 0.6217818260192871, "avg_layers_eval_mean": 5.418636322021484}, "proj@0.9": {"acc_mean": 0.6217727065086365, "avg_layers_eval_mean": 5.4234089851379395}}

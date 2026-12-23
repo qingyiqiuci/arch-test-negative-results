@@ -1,0 +1,99 @@
+=== qwen_latent_v3_dagger | n=30 | seeds=0,1,2 | device=cuda | 2026-12-23 10:06:29 ===
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 3352.60it/s]
+[load] Qwen+adapter+tokenizer in 1.6s on cuda
+extract 200/1074 rows, pairs=3616
+extract 400/1074 rows, pairs=7159
+extract 600/1074 rows, pairs=10807
+extract 800/1074 rows, pairs=14482
+extract 1000/1074 rows, pairs=18014
+[teacher] H (19430, 896) T (19430, 896) in 272.1s
+
+=== DAgger seed 0 ===
+[seed 0] rollout rows 400 (target len quantiles [16.0, 18.0, 20.0]); teacher train/val pairs 17438/1992
+[seed 0] ROUND0 eval 17/30 = 0.567 val_mse 6.583e-06 cos 0.98882 (130.9s)
+=== seed 0 DAgger round 1/2 ===
+  dagger collect 100/400 rows, pairs=1750
+  dagger collect 200/400 rows, pairs=3454
+  dagger collect 300/400 rows, pairs=5206
+  dagger collect 400/400 rows, pairs=6945
+  on-policy pairs (6945, 896) in 829.4s
+  [P mix seed 1] step 1/800 mse 0.0000049 elapsed 0.2s
+  [P mix seed 1] step 200/800 mse 0.0000028 elapsed 0.5s
+  [P mix seed 1] step 400/800 mse 0.0000019 elapsed 0.8s
+  [P mix seed 1] step 600/800 mse 0.0000016 elapsed 1.1s
+  [P mix seed 1] step 800/800 mse 0.0000015 elapsed 1.4s
+[seed 0] ROUND1 eval 17/30 = 0.567 val_mse 2.397e-06 cos 0.99595 (42.9s)
+[seed 0] new best 17 at round 1 -> saved
+=== seed 0 DAgger round 2/2 ===
+  dagger collect 100/400 rows, pairs=1750
+  dagger collect 200/400 rows, pairs=3454
+  dagger collect 300/400 rows, pairs=5206
+  dagger collect 400/400 rows, pairs=6945
+  on-policy pairs (6945, 896) in 630.9s
+  [P mix seed 2] step 1/800 mse 0.0000012 elapsed 0.0s
+  [P mix seed 2] step 200/800 mse 0.0000011 elapsed 0.4s
+  [P mix seed 2] step 400/800 mse 0.0000009 elapsed 0.9s
+  [P mix seed 2] step 600/800 mse 0.0000008 elapsed 1.3s
+  [P mix seed 2] step 800/800 mse 0.0000007 elapsed 1.8s
+[seed 0] ROUND2 eval 16/30 = 0.533 val_mse 1.690e-06 cos 0.99715 (83.3s)
+
+=== DAgger seed 1 ===
+[seed 1] rollout rows 400 (target len quantiles [16.0, 19.0, 20.0]); teacher train/val pairs 17519/1911
+[seed 1] ROUND0 eval 16/30 = 0.533 val_mse 4.484e-06 cos 0.99249 (93.1s)
+=== seed 1 DAgger round 1/2 ===
+  dagger collect 100/400 rows, pairs=1739
+  dagger collect 200/400 rows, pairs=3488
+  dagger collect 300/400 rows, pairs=5222
+  dagger collect 400/400 rows, pairs=6967
+  on-policy pairs (6967, 896) in 920.8s
+  [P mix seed 2] step 1/800 mse 0.0000041 elapsed 0.0s
+  [P mix seed 2] step 200/800 mse 0.0000023 elapsed 0.5s
+  [P mix seed 2] step 400/800 mse 0.0000016 elapsed 1.0s
+  [P mix seed 2] step 600/800 mse 0.0000013 elapsed 1.6s
+  [P mix seed 2] step 800/800 mse 0.0000012 elapsed 2.1s
+[seed 1] ROUND1 eval 16/30 = 0.533 val_mse 1.670e-06 cos 0.99721 (135.5s)
+[seed 1] new best 16 at round 1 -> saved
+=== seed 1 DAgger round 2/2 ===
+  dagger collect 100/400 rows, pairs=1739
+  dagger collect 200/400 rows, pairs=3488
+  dagger collect 300/400 rows, pairs=5222
+  dagger collect 400/400 rows, pairs=6967
+  on-policy pairs (6967, 896) in 1112.7s
+  [P mix seed 3] step 1/800 mse 0.0000010 elapsed 0.0s
+  [P mix seed 3] step 200/800 mse 0.0000009 elapsed 0.6s
+  [P mix seed 3] step 400/800 mse 0.0000007 elapsed 1.1s
+  [P mix seed 3] step 600/800 mse 0.0000006 elapsed 1.7s
+  [P mix seed 3] step 800/800 mse 0.0000006 elapsed 2.2s
+[seed 1] ROUND2 eval 15/30 = 0.500 val_mse 1.391e-06 cos 0.99778 (140.1s)
+
+=== DAgger seed 2 ===
+[seed 2] rollout rows 400 (target len quantiles [16.0, 18.0, 20.0]); teacher train/val pairs 17523/1907
+[seed 2] ROUND0 eval 13/30 = 0.433 val_mse 5.608e-06 cos 0.99105 (164.2s)
+=== seed 2 DAgger round 1/2 ===
+  dagger collect 100/400 rows, pairs=1762
+  dagger collect 200/400 rows, pairs=3469
+  dagger collect 300/400 rows, pairs=5196
+  dagger collect 400/400 rows, pairs=6974
+  on-policy pairs (6974, 896) in 1426.3s
+  [P mix seed 3] step 1/800 mse 0.0000044 elapsed 0.0s
+  [P mix seed 3] step 200/800 mse 0.0000027 elapsed 0.6s
+  [P mix seed 3] step 400/800 mse 0.0000019 elapsed 1.1s
+  [P mix seed 3] step 600/800 mse 0.0000017 elapsed 1.7s
+  [P mix seed 3] step 800/800 mse 0.0000016 elapsed 2.2s
+[seed 2] ROUND1 eval 14/30 = 0.467 val_mse 2.142e-06 cos 0.99648 (122.0s)
+[seed 2] new best 14 at round 1 -> saved
+=== seed 2 DAgger round 2/2 ===
+  dagger collect 100/400 rows, pairs=1762
+  dagger collect 200/400 rows, pairs=3469
+  dagger collect 300/400 rows, pairs=5196
+  dagger collect 400/400 rows, pairs=6974
+  on-policy pairs (6974, 896) in 848.5s
+  [P mix seed 4] step 1/800 mse 0.0000010 elapsed 0.0s
+  [P mix seed 4] step 200/800 mse 0.0000012 elapsed 0.4s
+  [P mix seed 4] step 400/800 mse 0.0000009 elapsed 0.8s
+  [P mix seed 4] step 600/800 mse 0.0000008 elapsed 1.1s
+  [P mix seed 4] step 800/800 mse 0.0000008 elapsed 1.5s
+[seed 2] ROUND2 eval 15/30 = 0.500 val_mse 1.429e-06 cos 0.99764 (61.5s)
+[seed 2] new best 15 at round 2 -> saved
+[done] DAgger n=30 final=[16, 15, 15] mean=15.333 best=[17, 16, 15] mean=16.000 total=7028.3s -> E:\file\ai\survive\arch_test\qwen_latent_v3_dagger_30.json

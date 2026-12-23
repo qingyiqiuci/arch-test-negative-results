@@ -1,0 +1,16 @@
+[select] n=30 length=[10,40] eval_seed=0 -> 30 rows; indices=[41, 63, 75, 97, 101, 103, 142, 143, 150, 209, 223, 256, 265, 266, 288, 310, 317, 323, 338, 362, 366, 394, 414, 430, 444, 453, 483, 488, 497, 516]
+[select] n=120 length=[0,999] eval_seed=0 -> 120 rows; indices=[0, 7, 16, 31, 32, 37, 41, 46, 47, 48, 50, 51, 55, 63, 71, 72, 75, 94, 95, 96, 97, 104, 111, 113, 122, 123, 124, 128, 133, 144, 147, 148, 149, 154, 158, 161, 162, 163, 166, 169, 170, 181, 197, 204, 222, 226, 227, 229, 241, 244, 250, 252, 258, 260, 265, 266, 272, 276, 278, 280, 282, 286, 290, 294, 298, 300, 305, 308, 310, 312, 313, 316, 320, 327, 342, 350, 360, 361, 363, 366, 368, 373, 386, 394, 401, 408, 409, 411, 412, 414, 417, 422, 423, 430, 433, 435, 438, 443, 444, 448, 456, 457, 460, 461, 464, 465, 467, 472, 473, 488, 493, 495, 497, 499, 505, 508, 512, 514, 517, 518]
+[smoke] S8.selection_T30_matches_saved                           PASS  n=30
+[smoke] S8.selection_T120_matches_saved                          PASS  n=120
+[load] Qwen+adapter+tokenizer in 1.1s on cpu
+[smoke] S1.eval_on_row0_cpu_matches_old                          PASS  ok=True old_ok=True len=19
+[smoke] S2.ss_alpha0_aligns_teacher_pairs                        PASS  H maxdiff=1.5 mean_abs=0.0775 cos_min=0.99982 rel_err_max=0.0192 T_exact=True pairs=33 (bf16 prefill-vs-incremental)
+[smoke] S3.ss_alpha1_equals_dagger_onpolicy                      PASS  H maxdiff=0 T maxdiff=0 pairs=33
+[smoke] S4.ss_mixed_shapes_finite_counts                         PASS  pairs=33 trans=31 counts={'0.0': 12, '0.25': 4, '0.5': 2, '0.75': 5, '1.0': 8}
+[smoke] S5.train_mixed_tiny_finite                               PASS  shape=(4, 896)
+[smoke] S5.train_scratch_tiny_finite                             PASS  val_mse=0.0191 val_cos=0.0016 n_val=36
+[smoke] S6.cost_P_nolm_hidden_equals_P_obs                       PASS  steps=20 hidden_maxdiff=0
+[smoke] S6.cost_P_obs_row0_matches_old                           PASS  P_obs gen len=20 old content len=19
+[smoke] S6.cost_token_row0_cpu_matches_old(optional)             PASS  token content len=19 old=19 (CPU bf16 may differ; info only)
+[smoke] S7.flops_P_obs_minus_P_nolm_decode_equals_lm_head        PASS  decode_obs=19474.055M decode_nolm=14300.938M per_decode_step_diff=272.269M lm_head=272.269M (steps 20/20; diff/steps=5173.12M)
+[smoke] all_passed=True checks=12 failed=[] -> E:\file\ai\survive\arch_test\qwen_latent_v3_smoke_cpu.json

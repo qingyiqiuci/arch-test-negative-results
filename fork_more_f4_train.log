@@ -1,0 +1,18 @@
+[train lora R8 s0] step 1/1000 loss 1.9859 elapsed 1.1s
+[train lora R8 s0] step 300/1000 loss 0.3221 elapsed 39.7s
+[train lora R8 s0] step 600/1000 loss 0.0616 elapsed 78.0s
+[train lora R8 s0] step 900/1000 loss 0.0078 elapsed 116.1s
+[train lora R8 s0] acc {'speak': 1.0, 'think': 0.9926666617393494, 'act': 0.9909999966621399, 'macro': 0.9945555528004965} params 1937556 saved fork_more_f4_ckpt_het_R8_s0.pt
+[train lora R8 s1] step 1/1000 loss 2.0538 elapsed 0.2s
+[F4 train] skip existing fork_more_f4_ckpt_het_R8_s0.pt
+[train lora R8 s1] step 1/1000 loss 2.0538 elapsed 1.1s
+[train lora R8 s1] step 300/1000 loss 0.3136 elapsed 34.5s
+[train lora R8 s1] step 600/1000 loss 0.0328 elapsed 69.7s
+[train lora R8 s1] step 900/1000 loss 0.0020 elapsed 113.2s
+[train lora R8 s1] acc {'speak': 1.0, 'think': 0.9940000176429749, 'act': 0.9943333268165588, 'macro': 0.9961111148198446} params 1937556 saved fork_more_f4_ckpt_het_R8_s1.pt
+[train lora R8 s2] step 1/1000 loss 2.1133 elapsed 0.2s
+[train lora R8 s2] step 300/1000 loss 0.3186 elapsed 44.4s
+[train lora R8 s2] step 600/1000 loss 0.0721 elapsed 88.7s
+[train lora R8 s2] step 900/1000 loss 0.0126 elapsed 133.4s
+[train lora R8 s2] acc {'speak': 1.0, 'think': 0.9940000176429749, 'act': 0.9779999852180481, 'macro': 0.990666667620341} params 1937556 saved fork_more_f4_ckpt_het_R8_s2.pt
+saved E:\file\ai\survive\arch_test\fork_more_f4_train.json

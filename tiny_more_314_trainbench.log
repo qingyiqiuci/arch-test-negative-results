@@ -1,0 +1,20 @@
+[start] GPU: 640 MiB, 0 %
+round 1/6: token=6.19ms/step, latent_old=25.75ms/step, latent_direct=18.74ms/step
+round 2/6: token=5.83ms/step, latent_old=23.92ms/step, latent_direct=20.70ms/step
+round 3/6: token=5.38ms/step, latent_old=20.53ms/step, latent_direct=18.34ms/step
+round 4/6: token=4.80ms/step, latent_old=21.97ms/step, latent_direct=19.40ms/step
+round 5/6: token=5.73ms/step, latent_old=19.37ms/step, latent_direct=16.03ms/step
+round 6/6: token=4.20ms/step, latent_old=18.05ms/step, latent_direct=15.35ms/step
+RESULT {
+ "ms_per_step": {
+  "token": 5.555,
+  "latent_old": 21.253,
+  "latent_direct": 18.542
+ },
+ "ratios": {
+  "direct_over_old": 0.8724482478795941,
+  "direct_over_token": 3.337823385842947,
+  "old_over_token": 3.8258124696281097
+ }
+}
+GPU end: 1223 MiB, 45 %

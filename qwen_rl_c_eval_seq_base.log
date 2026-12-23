@@ -1,0 +1,7 @@
+selected 520 {'raw_test_total': 520, 'kept_after_filter': 520, 'eligible_length_range': [0, 999], 'n_eligible': 520, 'n_selected': 520, 'selection': 'random.Random(seed).sample(sorted eligible row indices), then sorted by test index'}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 57998.67it/s]
+adapter ckpt_QM8_MAWPS_full_s0/adapter.pt: greedy 421/520 = 0.8096 in 1541.1s
+saved arch_test/qwen_rl_c_eval_seq_base.json

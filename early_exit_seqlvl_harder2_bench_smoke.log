@@ -1,0 +1,8 @@
+
+===== harder2 bench seed s0 (task hard3_50) =====
+[harder2-bench s0] B1 eager_full=11.4739 eager_active_v2=20.1848 eager_seqlvl=12.9194 | best_full_name=eager_full best_full_ms=11.474 best_seqlvl_name=eager_seqlvl best_seqlvl_ms=12.919 seqlvl_speedup_vs_best_full=0.888 best_token_name=eager_active_v2 best_token_ms=20.185 token_speedup_vs_best_full=0.568 eager_speedup_full_over_seqlvl=0.888 eager_seqlvl_speedup_vs_eager_full=0.888
+
+[harder2-bench] SUMMARY:
+  B1: n=1 seqlvl speedup mean=0.8881174361472238 min=0.8881174361472238 max=0.8881174361472238 all>1=False | token mean=0.5684418864230624 | means={'eager_active_v2': 20.1848, 'eager_full': 11.4739, 'eager_seqlvl': 12.9194}
+    s0: full=eager_full 11.4739 | seq=eager_seqlvl 12.9194 | speedup=0.888x | token speedup=0.568x
+[harder2-bench] saved early_exit_seqlvl_harder2_bench_smoke.json

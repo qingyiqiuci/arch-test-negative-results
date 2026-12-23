@@ -1,0 +1,42 @@
+{
+ "device": "cuda",
+ "task": "tracking m=7 n_ops=4 T=5",
+ "pilot": {
+  "100": {
+   "train_seconds_cpu": 1.8565268516540527,
+   "in_sample_train_chain_exact_acc_5k": 0.004399999976158142,
+   "in_sample_train_answer_acc_5k": 0.15299999713897705,
+   "final_train_loss": 1.798014543056488
+  },
+  "300": {
+   "train_seconds_cpu": 2.594526529312134,
+   "in_sample_train_chain_exact_acc_5k": 0.06159999966621399,
+   "in_sample_train_answer_acc_5k": 0.1785999983549118,
+   "final_train_loss": 1.1551405930519103
+  },
+  "600": {
+   "train_seconds_cpu": 5.08907413482666,
+   "in_sample_train_chain_exact_acc_5k": 0.16179999709129333,
+   "in_sample_train_answer_acc_5k": 0.23959998786449432,
+   "final_train_loss": 0.7442649328708648
+  },
+  "800": {
+   "train_seconds_cpu": 8.226677417755127,
+   "in_sample_train_chain_exact_acc_5k": 0.5676000118255615,
+   "in_sample_train_answer_acc_5k": 0.5676000118255615,
+   "final_train_loss": 0.20968530774116517
+  },
+  "1000": {
+   "train_seconds_cpu": 10.405280590057373,
+   "in_sample_train_chain_exact_acc_5k": 1.0,
+   "in_sample_train_answer_acc_5k": 1.0,
+   "final_train_loss": 0.0013443528674542903
+  },
+  "1200": {
+   "train_seconds_cpu": 12.492265224456787,
+   "in_sample_train_chain_exact_acc_5k": 0.9871999621391296,
+   "in_sample_train_answer_acc_5k": 0.9871999621391296,
+   "final_train_loss": 0.009266595444642008
+  }
+ }
+}

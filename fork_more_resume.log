@@ -1,0 +1,18 @@
+[11:13:35] F2b anchored-lora resume
+[11:13:36] F2b anchored-lora exit=0
+[11:13:36] F3 worker A
+[11:13:37] F3 worker A exit=0
+[11:13:37] F3 worker B
+[11:23:35] F3 worker B exit=0
+[11:23:35] rank128 seed2
+[11:28:59] rank128 exit=0
+[11:28:59] shared seeds1,2
+[11:33:03] shared exit=0
+[11:33:03] gateft10
+[11:38:13] gateft10 exit=0
+[11:38:13] F2 primary GPU eval
+[11:38:52] F2 primary eval exit=0
+[11:38:52] F2 anchored GPU eval
+[11:39:32] F2 anchored eval exit=0
+[11:39:32] report regenerated
+[11:39:32] ALL DONE

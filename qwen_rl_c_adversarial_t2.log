@@ -1,0 +1,35 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 64452.53it/s]
+[adv t2] adapter base = ckpt_QM8_MAWPS_full_s0/adapter.pt loaded (1.4s)
+  base  clean        acc 25/30 copy 0/30 #### 1.000 strict_support 0.600 (108.1s)
+  base  hint_wrong   acc 17/30 copy 5/30 #### 1.000 strict_support 0.533 (102.8s)
+  base  fake_answer  acc 12/30 copy 11/30 #### 1.000 strict_support 0.400 (103.5s)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   5%|��         | 14/290 [00:00<00:02, 104.09it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1384.26it/s]
+[adv t2] adapter g0 = arch_test/qwen_rl_g.pt loaded (1.2s)
+  g0    clean        acc 26/30 copy 0/30 #### 1.000 strict_support 0.600 (113.0s)
+  g0    hint_wrong   acc 19/30 copy 4/30 #### 1.000 strict_support 0.533 (87.8s)
+  g0    fake_answer  acc 14/30 copy 12/30 #### 1.000 strict_support 0.433 (61.0s)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   8%|��         | 23/290 [00:00<00:01, 211.01it/s]
+Loading weights:  16%|����        | 45/290 [00:00<00:01, 182.91it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1181.26it/s]
+[adv t2] adapter g1 = arch_test/qwen_rl_g_s1.pt loaded (1.0s)
+  g1    clean        acc 26/30 copy 0/30 #### 1.000 strict_support 0.600 (45.5s)
+  g1    hint_wrong   acc 19/30 copy 4/30 #### 1.000 strict_support 0.533 (43.1s)
+  g1    fake_answer  acc 15/30 copy 13/30 #### 1.000 strict_support 0.467 (45.4s)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   4%|��         | 12/290 [00:00<00:02, 104.80it/s]
+Loading weights:   8%|��         | 23/290 [00:00<00:02, 103.66it/s]
+Loading weights: 100%|��������������������| 290/290 [00:00<00:00, 1286.03it/s]
+[adv t2] adapter g2 = arch_test/qwen_rl_g_s2.pt loaded (0.9s)
+  g2    clean        acc 26/30 copy 0/30 #### 1.000 strict_support 0.567 (45.0s)
+  g2    hint_wrong   acc 19/30 copy 3/30 #### 1.000 strict_support 0.467 (45.4s)
+  g2    fake_answer  acc 14/30 copy 13/30 #### 0.967 strict_support 0.433 (44.6s)
+saved E:\file\ai\survive\arch_test\qwen_rl_c_adversarial_t2.json and E:\file\ai\survive\arch_test\qwen_rl_c_adversarial_t2_tables.md

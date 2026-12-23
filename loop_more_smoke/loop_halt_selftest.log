@@ -1,0 +1,10 @@
+PASS  random: dynamic == reference logits at halted cycle (argmax) | loops=5.42 maxdiff=9.54e-07
+PASS  always_K: dynamic == reference logits at halted cycle (argmax) | loops=5.38 maxdiff=1.91e-06
+PASS  full: dynamic == reference logits at halted cycle (argmax) | loops=10.00 maxdiff=0.00e+00
+PASS  conf_0.9: dynamic == reference logits at halted cycle (argmax) | loops=3.11 maxdiff=9.54e-07
+PASS  first_cycle: dynamic == reference logits at halted cycle (argmax) | loops=1.00 maxdiff=0.00e+00
+PASS  last_cycle: dynamic == reference logits at halted cycle (argmax) | loops=10.00 maxdiff=0.00e+00
+PASS  halt_from_score: first hit logic
+PASS  halt_from_score: no hit -> T-1
+
+HALT SELFTEST OK: 8/8 checks passed (CPU only).

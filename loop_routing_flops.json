@@ -1,0 +1,103 @@
+{
+ "note": "CPU-only FlopCounterMode on saved routing checkpoints; batch32 for FLOPs; TopKMoE computes all E experts so top1/top2 have identical FLOPs; wall is CPU relative only.",
+ "configs": {
+  "base_e4_top2": {
+   "experts": 4,
+   "topk": 2,
+   "aux_w": 0.02,
+   "n_params": 549967,
+   "flops_per_seq": 54186240.0,
+   "flops_per_seq_M": 54.18624,
+   "expert_ffn_flops_per_seq_analytic": 39411200.0,
+   "expert_ffn_share": 0.7273285616422177,
+   "cpu_wall_ms_batch128_median": 26.49820000078762,
+   "cpu_wall_ms_batch128_min": 21.459600000525825,
+   "flops_ratio_vs_base_e4_top2": 1.0,
+   "params_ratio_vs_base_e4_top2": 1.0
+  },
+  "top1_e4": {
+   "experts": 4,
+   "topk": 1,
+   "aux_w": 0.02,
+   "n_params": 549967,
+   "flops_per_seq": 54186240.0,
+   "flops_per_seq_M": 54.18624,
+   "expert_ffn_flops_per_seq_analytic": 39411200.0,
+   "expert_ffn_share": 0.7273285616422177,
+   "cpu_wall_ms_batch128_median": 21.39090000127908,
+   "cpu_wall_ms_batch128_min": 20.2318000010564,
+   "flops_ratio_vs_base_e4_top2": 1.0,
+   "params_ratio_vs_base_e4_top2": 1.0
+  },
+  "e2_top1": {
+   "experts": 2,
+   "topk": 1,
+   "aux_w": 0.02,
+   "n_params": 352077,
+   "flops_per_seq": 34487040.0,
+   "flops_per_seq_M": 34.48704,
+   "expert_ffn_flops_per_seq_analytic": 19705600.0,
+   "expert_ffn_share": 0.5713914560368185,
+   "cpu_wall_ms_batch128_median": 15.592200004903134,
+   "cpu_wall_ms_batch128_min": 14.959899999666959,
+   "flops_ratio_vs_base_e4_top2": 0.6364538303451208,
+   "params_ratio_vs_base_e4_top2": 0.6401784107046423
+  },
+  "e2_top2": {
+   "experts": 2,
+   "topk": 2,
+   "aux_w": 0.02,
+   "n_params": 352077,
+   "flops_per_seq": 34487040.0,
+   "flops_per_seq_M": 34.48704,
+   "expert_ffn_flops_per_seq_analytic": 19705600.0,
+   "expert_ffn_share": 0.5713914560368185,
+   "cpu_wall_ms_batch128_median": 16.954700004134793,
+   "cpu_wall_ms_batch128_min": 15.279800005373545,
+   "flops_ratio_vs_base_e4_top2": 0.6364538303451208,
+   "params_ratio_vs_base_e4_top2": 0.6401784107046423
+  },
+  "e8_top2": {
+   "experts": 8,
+   "topk": 2,
+   "aux_w": 0.02,
+   "n_params": 945747,
+   "flops_per_seq": 93584640.0,
+   "flops_per_seq_M": 93.58464,
+   "expert_ffn_flops_per_seq_analytic": 78822400.0,
+   "expert_ffn_share": 0.8422578747965478,
+   "cpu_wall_ms_batch128_median": 53.45110000052955,
+   "cpu_wall_ms_batch128_min": 33.27609999541892,
+   "flops_ratio_vs_base_e4_top2": 1.7270923393097584,
+   "params_ratio_vs_base_e4_top2": 1.7196431785907154
+  },
+  "aux0_e4": {
+   "experts": 4,
+   "topk": 2,
+   "aux_w": 0.0,
+   "n_params": 549967,
+   "flops_per_seq": 54186240.0,
+   "flops_per_seq_M": 54.18624,
+   "expert_ffn_flops_per_seq_analytic": 39411200.0,
+   "expert_ffn_share": 0.7273285616422177,
+   "cpu_wall_ms_batch128_median": 34.0656000043964,
+   "cpu_wall_ms_batch128_min": 22.525500004121568,
+   "flops_ratio_vs_base_e4_top2": 1.0,
+   "params_ratio_vs_base_e4_top2": 1.0
+  },
+  "aux10_e4": {
+   "experts": 4,
+   "topk": 2,
+   "aux_w": 0.1,
+   "n_params": 549967,
+   "flops_per_seq": 54186240.0,
+   "flops_per_seq_M": 54.18624,
+   "expert_ffn_flops_per_seq_analytic": 39411200.0,
+   "expert_ffn_share": 0.7273285616422177,
+   "cpu_wall_ms_batch128_median": 32.693000001017936,
+   "cpu_wall_ms_batch128_min": 26.445600000442937,
+   "flops_ratio_vs_base_e4_top2": 1.0,
+   "params_ratio_vs_base_e4_top2": 1.0
+  }
+ }
+}

@@ -1,0 +1,125 @@
+[train adapter_lora R6 s0] step 1/1000 loss 2.1682 elapsed 1.3s
+[train adapter_lora R6 s0] step 300/1000 loss 0.3430 elapsed 69.0s
+[train adapter_lora R6 s0] step 600/1000 loss 0.0458 elapsed 134.4s
+[train adapter_lora R6 s0] step 900/1000 loss 0.0018 elapsed 200.1s
+[train adapter_lora R6 s0] acc {'speak': 1.0, 'think': 0.9976666569709778, 'act': 0.9986666440963745, 'macro': 0.9987777670224508} params 1852340 saved fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[train adapter_lora R6 s1] step 1/1000 loss 2.1628 elapsed 0.3s
+[train adapter_lora R6 s1] step 300/1000 loss 0.3451 elapsed 65.7s
+[train adapter_lora R6 s1] step 600/1000 loss 0.0493 elapsed 131.5s
+[train adapter_lora R6 s1] step 900/1000 loss 0.0021 elapsed 197.6s
+[train adapter_lora R6 s1] acc {'speak': 1.0, 'think': 0.9963333606719971, 'act': 0.9990000128746033, 'macro': 0.9984444578488668} params 1852340 saved fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[train adapter_lora R6 s2] step 1/1000 loss 2.5555 elapsed 0.3s
+[train adapter_lora R6 s2] step 300/1000 loss 0.3302 elapsed 65.6s
+[train adapter_lora R6 s2] step 600/1000 loss 0.0123 elapsed 131.3s
+[train adapter_lora R6 s2] step 900/1000 loss 0.0010 elapsed 192.0s
+[train adapter_lora R6 s2] acc {'speak': 1.0, 'think': 0.9983333349227905, 'act': 0.999666690826416, 'macro': 0.9993333419164022} params 1852340 saved fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[train adapter_lora R8 s0] step 1/1000 loss 2.0949 elapsed 0.3s
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[train adapter_lora R8 s0] step 1/1000 loss 2.0949 elapsed 1.3s
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+
+[train adapter_lora R8 s0] step 1/1000 loss 2.0949 elapsed 1.0s
+
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[train adapter_lora R8 s0] step 1/1000 loss 2.0949 elapsed 1.5s
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[train adapter_lora R8 s0] step 1/1000 loss 2.0949 elapsed 1.2s
+[train adapter_lora R8 s0] step 300/1000 loss 0.3448 elapsed 38.6s
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[train adapter_lora R8 s0] step 1/1000 loss 2.0949 elapsed 1.2s
+[train adapter_lora R8 s0] step 300/1000 loss 0.3448 elapsed 45.5s
+[train adapter_lora R8 s0] step 600/1000 loss 0.1045 elapsed 84.7s
+[train adapter_lora R8 s0] step 900/1000 loss 0.0090 elapsed 127.4s
+[train adapter_lora R8 s0] acc {'speak': 1.0, 'think': 0.9853333234786987, 'act': 0.9916666746139526, 'macro': 0.9923333326975504} params 2291220 saved fork_more_f3_ckpt_adapter_lora_R8_s0.pt
+[train adapter_lora R8 s1] step 1/1000 loss 2.2086 elapsed 0.2s
+[train adapter_lora R8 s1] step 300/1000 loss 0.3392 elapsed 43.5s
+[train adapter_lora R8 s1] step 600/1000 loss 0.0538 elapsed 87.0s
+[train adapter_lora R8 s1] step 900/1000 loss 0.0018 elapsed 130.8s
+[train adapter_lora R8 s1] acc {'speak': 1.0, 'think': 0.996666669845581, 'act': 0.9983333349227905, 'macro': 0.9983333349227905} params 2291220 saved fork_more_f3_ckpt_adapter_lora_R8_s1.pt
+[train adapter_lora R8 s2] step 1/1000 loss 2.2194 elapsed 0.2s
+[train adapter_lora R8 s2] step 300/1000 loss 0.3271 elapsed 43.6s
+[train adapter_lora R8 s2] step 600/1000 loss 0.0142 elapsed 87.3s
+[train adapter_lora R8 s2] step 900/1000 loss 0.0002 elapsed 130.9s
+[train adapter_lora R8 s2] acc {'speak': 1.0, 'think': 1.0, 'act': 1.0, 'macro': 1.0} params 2291220 saved fork_more_f3_ckpt_adapter_lora_R8_s2.pt
+[train lora R4 s0] step 1/1000 loss 2.3690 elapsed 0.1s
+[train lora R4 s0] step 300/1000 loss 0.3530 elapsed 20.1s
+[train lora R4 s0] step 600/1000 loss 0.1202 elapsed 39.2s
+[train lora R4 s0] step 900/1000 loss 0.0276 elapsed 58.5s
+[train lora R4 s0] acc {'speak': 1.0, 'think': 0.9613333344459534, 'act': 0.9789999723434448, 'macro': 0.9801111022631327} params 1359508 saved fork_more_f3_ckpt_lora_R4_R4_s0.pt
+[train lora R4 s1] step 1/1000 loss 2.0969 elapsed 0.1s
+[train lora R4 s1] step 300/1000 loss 0.3261 elapsed 22.8s
+[train lora R4 s1] step 600/1000 loss 0.0672 elapsed 45.8s
+[train lora R4 s1] step 900/1000 loss 0.0083 elapsed 73.3s
+[train lora R4 s1] acc {'speak': 1.0, 'think': 0.987333357334137, 'act': 0.9909999966621399, 'macro': 0.9927777846654257} params 1359508 saved fork_more_f3_ckpt_lora_R4_R4_s1.pt
+[train lora R4 s2] step 1/1000 loss 2.5755 elapsed 0.2s
+[train lora R4 s2] step 300/1000 loss 0.3484 elapsed 32.9s
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R8_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R8_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R8_s2.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R4_R4_s0.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R4_R4_s1.pt
+[train lora R4 s2] step 1/1000 loss 2.5755 elapsed 1.1s
+[train lora R4 s2] step 300/1000 loss 0.3484 elapsed 29.2s
+[train lora R4 s2] step 600/1000 loss 0.0722 elapsed 57.8s
+[train lora R4 s2] step 900/1000 loss 0.0060 elapsed 86.5s
+[train lora R4 s2] acc {'speak': 1.0, 'think': 0.9913333058357239, 'act': 0.9946666955947876, 'macro': 0.9953333338101705} params 1359508 saved fork_more_f3_ckpt_lora_R4_R4_s2.pt
+[train lora R5 s0] step 1/1000 loss 2.4152 elapsed 0.1s
+[train lora R5 s0] step 300/1000 loss 0.3404 elapsed 34.4s
+[train lora R5 s0] step 600/1000 loss 0.0624 elapsed 68.7s
+[train lora R5 s0] step 900/1000 loss 0.0034 elapsed 103.1s
+[train lora R5 s0] acc {'speak': 1.0, 'think': 0.996999979019165, 'act': 0.9990000128746033, 'macro': 0.9986666639645895} params 1565460 saved fork_more_f3_ckpt_lora_R5_R5_s0.pt
+[train lora R5 s1] step 1/1000 loss 2.0022 elapsed 0.1s
+[train lora R5 s1] step 300/1000 loss 0.3288 elapsed 34.3s
+[train lora R5 s1] step 600/1000 loss 0.0821 elapsed 68.8s
+[train lora R5 s1] step 900/1000 loss 0.0071 elapsed 100.5s
+[train lora R5 s1] acc {'speak': 1.0, 'think': 0.9906666874885559, 'act': 0.9950000047683716, 'macro': 0.9952222307523092} params 1565460 saved fork_more_f3_ckpt_lora_R5_R5_s1.pt
+[train lora R5 s2] step 1/1000 loss 2.0602 elapsed 0.1s
+[train lora R5 s2] step 300/1000 loss 0.3390 elapsed 34.3s
+[train lora R5 s2] step 600/1000 loss 0.0414 elapsed 68.1s
+[train lora R5 s2] step 900/1000 loss 0.0007 elapsed 106.4s
+[train lora R5 s2] acc {'speak': 1.0, 'think': 0.9990000128746033, 'act': 0.9993333220481873, 'macro': 0.9994444449742635} params 1565460 saved fork_more_f3_ckpt_lora_R5_R5_s2.pt
+[train lora R7 s0] step 1/1000 loss 2.2599 elapsed 0.2s
+[train lora R7 s0] step 300/1000 loss 0.3249 elapsed 55.0s
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R6_s2.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R8_s0.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R8_s1.pt
+[F3] skip existing fork_more_f3_ckpt_adapter_lora_R8_s2.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R4_R4_s0.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R4_R4_s1.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R4_R4_s2.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R5_R5_s0.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R5_R5_s1.pt
+[F3] skip existing fork_more_f3_ckpt_lora_R5_R5_s2.pt
+[train lora R7 s0] step 1/1000 loss 2.2599 elapsed 1.2s
+[train lora R7 s0] step 300/1000 loss 0.3249 elapsed 59.4s
+[train lora R7 s0] step 600/1000 loss 0.0202 elapsed 117.0s
+[train lora R7 s0] step 900/1000 loss 0.0004 elapsed 173.8s
+[train lora R7 s0] acc {'speak': 1.0, 'think': 0.9976666569709778, 'act': 0.9993333220481873, 'macro': 0.9989999930063883} params 1977364 saved fork_more_f3_ckpt_lora_R7_R7_s0.pt
+[train lora R7 s1] step 1/1000 loss 2.3450 elapsed 0.2s
+[train lora R7 s1] step 300/1000 loss 0.3337 elapsed 51.1s
+[train lora R7 s1] step 600/1000 loss 0.0169 elapsed 106.9s
+[train lora R7 s1] step 900/1000 loss 0.0008 elapsed 165.9s
+[train lora R7 s1] acc {'speak': 1.0, 'think': 0.9990000128746033, 'act': 0.999666690826416, 'macro': 0.9995555679003397} params 1977364 saved fork_more_f3_ckpt_lora_R7_R7_s1.pt
+[train lora R7 s2] step 1/1000 loss 2.0637 elapsed 0.2s
+[train lora R7 s2] step 300/1000 loss 0.3524 elapsed 63.7s
+[train lora R7 s2] step 600/1000 loss 0.0507 elapsed 129.7s
+[train lora R7 s2] step 900/1000 loss 0.0012 elapsed 195.6s
+[train lora R7 s2] acc {'speak': 1.0, 'think': 0.9990000128746033, 'act': 0.999666690826416, 'macro': 0.9995555679003397} params 1977364 saved fork_more_f3_ckpt_lora_R7_R7_s2.pt
+saved fork_more_f3_partB.json

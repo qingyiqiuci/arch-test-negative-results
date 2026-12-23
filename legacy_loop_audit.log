@@ -1,0 +1,85 @@
+==============================================================================
+legacy_loop_audit.py  |  generated 2026-12-23 07:10:24
+GPU before run: {'raw': 'NVIDIA GeForce RTX 5080, 7447, 16303, 84', 'name': 'NVIDIA GeForce RTX 5080', 'used_MiB': 7447.0, 'total_MiB': 16303.0, 'util_pct': 84.0, 'used_GB': 7.272, 'safe_for_12GB_cap': True}
+torch 2.9.1+cu128 | CPU only (torch used just to inspect w_osc keys)
+==============================================================================
+
+[1] CANDIDATE INVENTORY
+L-series: lpl_*.json = 57 | ltp_*.json = 78 | lpl with args.save==1 = 54 | expected ckpt_<tag>.pt present = 0
+weight search: L-series-pattern ckpt under survive = 0 | all .pt under survive (excl arch_test/scratchpad/publish) = 11 | .pt under weights = 65 | .pt in negative-results repo = 0 | .pt under survive with mtime 12-10..12-12 = 0
+L-series original weights available: False
+L-series r>3 hypothesis: Loop Transformer R>3 degradation = per-round loss of current/previous-token input anchor (user hypothesis, 2026-12-10)
+
+[2] L-SERIES L0 (R=1,2,3,4,6,8; inject=none; 3000 steps) -- ORIGINAL LOGS/JSONS
+L0 final by R (original lpl_*.json):
+  R=1 n=1 val=[1.55652] mean=1.55652 sd=None
+  R=2 n=1 val=[1.52864] mean=1.52864 sd=None
+  R=3 n=1 val=[1.52014] mean=1.52014 sd=None
+  R=4 n=3 val=[1.51207, 1.50779, 1.52116] mean=1.51368 sd=0.00683
+  R=6 n=3 val=[1.58006, 1.50398, 1.51812] mean=1.53405 sd=0.04047
+  R=8 n=3 val=[1.51569, 1.50914, 1.52132] mean=1.51539 sd=0.0061
+L0 final best R (mean of seeds): 4 | best R (seed0): 4
+L0 final deltas vs R=4 mean: {'1': 0.04285, '2': 0.01497, '3': 0.00647, '4': 0.0, '6': 0.02038, '8': 0.00171}
+L0 periodic evals: best R each step (mean all seeds): [(499, 6), (999, 3), (1499, 4), (1999, 4), (2499, 3), (2999, 4)]
+L0 periodic evals: best R each step (seed0 only): [(499, 8), (999, 4), (1499, 4), (1999, 4), (2499, 4), (2999, 4)]
+L0 steps where R2/R3 is overall best (mean all): [999, 2499] | (seed0): []
+L0 best23 detail: [{'eval_step': 999, 'best_R_mean': 3, 'best_mean': 1.85764, 'second_best_R': 8, 'margin_best_to_second': -0.00142, 'R3_seed0': 1.85764, 'R4_seed0': 1.84837, 'seed0_argmin_R': 4, 'R4_seed0_beats_R3_seed0': True}, {'eval_step': 2499, 'best_R_mean': 3, 'best_mean': 1.54522, 'second_best_R': 4, 'margin_best_to_second': -0.00352, 'R3_seed0': 1.54522, 'R4_seed0': 1.53756, 'seed0_argmin_R': 4, 'R4_seed0_beats_R3_seed0': True}]
+L0 R6 seed0 outlier: R6_s0=1.58006 vs R6_s1/s2=[1.50398, 1.51812] (excess +0.06901); R6_without_s0 mean=1.51105 vs R4 mean=1.51368
+
+[3] L-SERIES LONG (R=1,4,6; 9000 steps; stretched cosine) -- ORIGINAL LOGS/JSONS
+LONG final: {'LONG_R1': {'R': 1, 'val_loss': 1.46381, 'best_val_loss': 1.44605, 'wall_s': 705.6, 'steps': 9000, 'ckpt_exists': False}, 'LONG_R4': {'R': 4, 'val_loss': 1.42343, 'best_val_loss': 1.40415, 'wall_s': 853.8, 'steps': 9000, 'ckpt_exists': False}, 'LONG_R6': {'R': 6, 'val_loss': 1.42225, 'best_val_loss': 1.40229, 'wall_s': 953.0, 'steps': 9000, 'ckpt_exists': False}}
+LONG final deltas: R6-R4=-0.00118, R6-R1=-0.04156, R4-R1=-0.04038
+LONG R4 vs R6 at step 2999: 1.63050 vs 1.62978 (R6-R4=-0.00072); R6 better than R4 at 15/18 eval steps; max|diff|=0.00524
+LONG step-by-step best R: [(499, '6', -0.00189), (999, '6', -0.00086), (1499, '6', -0.00524), (1999, '6', -0.00519), (2499, '4', 0.00118), (2999, '6', -0.00072), (3499, '6', -0.00079), (3999, '6', -0.00089), (4499, '6', -0.00124), (4999, '6', -0.00058), (5499, '6', -0.00087), (5999, '6', -0.00267), (6499, '6', -0.00096), (6999, '4', 0.00203), (7499, '4', 0.00107), (7999, '6', -0.00102), (8499, '6', -0.00186), (8999, '6', -0.00351)]
+plain 3000-step depth band: {'L3': {'val_loss': 1.55679, 'n_params': 24609792, 'steps': 3000}, 'L4': {'val_loss': 1.51661, 'n_params': 26380032, 'steps': 3000}, 'L5': {'val_loss': 1.49892, 'n_params': 28150272, 'steps': 3000}, 'L6': {'val_loss': 1.48998, 'n_params': 29920512, 'steps': 3000}, 'L8': {'val_loss': 1.48387, 'n_params': 33460992, 'steps': 3000}, 'L10': {'val_loss': 1.472, 'n_params': 37001472, 'steps': 3000}}
+plain 9000-step band: {'P3': {'val_loss': 1.45765, 'n_params': 24609792, 'steps': 9000}, 'P6': {'val_loss': 1.4004, 'n_params': 29920512, 'steps': 9000}, 'P8': {'val_loss': 1.37889, 'n_params': 33460992, 'steps': 9000}}
+equal-eff-depth compare: {'loop_R4_eff6_final': 1.42343, 'plain_P6_9000_final': 1.4004, 'loop_R4_minus_plain_P6': 0.02303, 'loop_R6_eff8_final': 1.42225, 'plain_P8_9000_final': 1.37889, 'loop_R6_minus_plain_P8': 0.04336, 'loop_R4_same_params_plain_P3': -0.03422}
+
+[4] L-SERIES INJECT CONTROLS (final val_loss; mean over seeds)
+  inject=x0       bestR=8  {'1': 1.5504, '2': 1.52908, '3': 1.52303, '4': 1.51183, '6': 1.51135, '8': 1.50893}
+  inject=prev     bestR=6  {'1': 1.55461, '3': 1.51535, '4': 1.51816, '6': 1.51315, '8': 1.99071}
+  inject=kv0      bestR=8  {'1': 1.55568, '2': 1.53765, '3': 1.52631, '4': 1.52886, '6': 1.52369, '8': 1.5222}
+  inject=x0+idx   bestR=6  {'3': 1.5201, '6': 1.5111}
+  inject=x0+prev  bestR=6  {'3': 1.52237, '6': 1.51992}
+
+[5] L-SERIES SYNTHETIC TASKS (ltp_*.json; inject=none, loop_R*, non-plain)
+  copy       {'1': 1.0, '3': 1.0, '6': 1.0}
+  copy_long  {'1': 1.0, '4': 1.0, '6': 1.0}
+  induction  {'1': 1.0, '2': 1.0, '3': 1.0, '4': 1.0, '6': 1.0, '8': 1.0}
+  markov1    {'1': 1.0, '2': 1.0, '3': 1.0, '4': 1.0, '6': 1.0, '8': 1.0}
+  markov2    {'1': 0.99605, '3': 0.99606, '6': 0.99605}
+  mqar16     {'1': 0.11719, '4': 0.12012, '8': 0.10352}
+  mqar8      {'1': 0.16211, '2': 0.16113, '3': 0.17236, '4': 0.15771, '6': 0.16064, '8': 0.16943}
+  pointer    {'1': 0.20312, '2': 0.0918, '4': 0.06445, '6': 0.07227, '8': 0.06055}
+  pointer16  {'1': 0.83984, '2': 0.77734, '4': 0.42383, '6': 0.90625, '8': 0.18164}
+  pointer_cot {'1': 1.0}
+
+[5b] EXISTING FINAL-HIDDEN PROBE (probe_loop_holdout.json vs old in-sample probe_loop.json)
+  L0_R4     R=4 inj=none val=1.5121 | held-out xt=0.8696 xprev=0.6442 | old in-sample xt=1.0000 | drift=215.1 cos=0.0539 | rescue Δk1=0.00025
+  L0_R6     R=6 inj=none val=1.5801 | held-out xt=0.8534 xprev=0.6342 | old in-sample xt=1.0000 | drift=409.4 cos=0.0377 | rescue Δk1=0.00005
+  L0_R8     R=8 inj=none val=1.5157 | held-out xt=0.8503 xprev=0.6209 | old in-sample xt=1.0000 | drift=339.9 cos=0.0454 | rescue Δk1=0.00001
+  L0_R6_s1  R=6 inj=none val=1.5040 | held-out xt=0.8446 xprev=0.6287 | old in-sample xt=1.0000 | drift=279.2 cos=0.0459 | rescue Δk1=0.00001
+  L0_R6_s2  R=6 inj=none val=1.5181 | held-out xt=0.8555 xprev=0.6346 | old in-sample xt=1.0000 | drift=273.5 cos=0.0491 | rescue Δk1=0.00008
+  L1_R6     R=6 inj=x0   val=1.5127 | held-out xt=0.8398 xprev=0.6056 | old in-sample xt=1.0000 | drift=278.0 cos=0.0708 | rescue Δk1=0.00022
+  L1_R6_s1  R=6 inj=x0   val=1.5029 | held-out xt=0.8579 xprev=0.6247 | old in-sample xt=1.0000 | drift=267.9 cos=0.0726 | rescue Δk1=-0.00025
+  L1_R6_s2  R=6 inj=x0   val=1.5185 | held-out xt=0.8431 xprev=0.6139 | old in-sample xt=1.0000 | drift=256.0 cos=0.0721 | rescue Δk1=0.00013
+  group means: {'L0_R4': {'xt_top1': 0.86963, 'xprev_top1': 0.64421, 'rel_drift': 215.0946, 'cos': 0.0539}, 'L0_R6_3seed': {'xt_top1': 0.85115, 'xprev_top1': 0.63249, 'rel_drift': 320.69793, 'cos': 0.04423}, 'L0_R8': {'xt_top1': 0.85034, 'xprev_top1': 0.62085, 'rel_drift': 339.91, 'cos': 0.0454}, 'L1_R6_3seed': {'xt_top1': 0.84695, 'xprev_top1': 0.61472}}
+
+[6] EXCLUSIONS / OTHER CANDIDATES
+w_osc: count=65 total=69.12MB dates=2026-10-30..2026-10-31
+  representative w_osc_t10_L64_G16_s0.pt keys= ['raw_theta', 'raw_tau', 'inp.weight', 'inp.bias', 'lat.weight', 'lat.bias', 'cemb.0.weight', 'cemb.0.bias', 'cemb.2.weight', 'cemb.2.bias', 'head.weight', 'head.bias']
+  raw_theta/raw_tau present: True | loop/step-emb-like keys: False | n_params=142320
+async_v01: .pt count=0, w_osc refs=0
+agi: rounds=46 runs=132 src=53 kw_hits=0
+_v2_iterate: FF best_k=1 acc(k1)=0.93967; APPLY all=1.0; FF+CoT best_k=1
+Qwen loopreal r scan: {'QW_LOOP_MAWPS_ncl2r12.json': 0.00962, 'QW_LOOP_MAWPS_ncl2r2.json': 0.05192, 'QW_LOOP_MAWPS_ncl2r3.json': 0.01538, 'QW_LOOP_MAWPS_ncl2r4.json': 0.01346, 'QW_LOOP_MAWPS_ncl2r6.json': 0.01346}
+ckpt_QW_LOOP_* dirs=5 .pt=0; QM reports=41
+
+==============================================================================
+VERDICT: original L-series Loop Transformer weights are NOT on disk (0/57 expected);
+         w_osc_* is oscillator memory (not loop iteration), async_v01 has no .pt;
+         original-log audit: best final mean R=4 (1.5137); R2 never nominal best;
+         R3 nominal mean-best at only 2/6 intermediate periodic evals by <=0.0035 nats (R4 seed0 better there);
+         R6 3000-step dip = seed0 outlier; 9000-step R6=1.4223 ~ R4=1.4234.
+         hidden-state lag / period similarity / routing: NOT TESTABLE (missing weights).
+WROTE E:\file\ai\survive\arch_test\legacy_loop_audit.json

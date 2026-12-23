@@ -1,0 +1,23 @@
+
+===== hard-long train seed 0: fresh cosine 4 steps; checkpoints [2, 4] =====
+[hard-long s0] step 1/4 loss 3.6883 lr 1.50e-05 elapsed 0.1s max_alloc 0MiB
+[hard-long s0] step 2/4 loss 3.6572 lr 3.00e-05 elapsed 0.2s max_alloc 0MiB
+[hard-long s0] CHECK step 2: full 0.13182 easy 0.2232 hard 0.1006 -> converged=False | saved E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke_ckpts\exit_seqlvl_hard_long_s0_step2.pt
+[hard-long s0] step 3/4 loss 3.6629 lr 4.50e-05 elapsed 0.4s max_alloc 0MiB
+[hard-long s0] step 4/4 loss 3.6276 lr 6.00e-05 elapsed 0.5s max_alloc 0MiB
+[hard-long s0] CHECK step 4: full 0.20455 easy 0.4911 hard 0.1067 -> converged=False | saved E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke_ckpts\exit_seqlvl_hard_long_s0_step4.pt
+[hard-long-train s0] DONE selected_step=4 converged=False train_seconds=0.5s selected_ckpt=E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke_ckpts\exit_seqlvl_hard_long_s0_step4.pt
+
+===== hard-long eval seed 0: E:\file\ai\survive\arch_test\early_exit_seqlvl_hard_long_smoke_ckpts\exit_seqlvl_hard_long_s0_step4.pt =====
+[hard-long-eval s0] OOD 999: full 0.17045 hard 0.0915 seq 0.14773 loss +2.273pp avgL 8.750 exit [0, 0, 1, 0, 0, 0] ECE 0.06477/0.01699
+[hard-long-eval s0] full 0.20455 (easy 0.4911 hard 0.1067) converged=False | layer0 hard 0.0640 | seq tau 0.22839 acc 0.16364 loss +4.091pp avgL 8.750 exit [0, 0, 1, 0, 0, 0, 0, 1, 1, 5] | token acc 0.20455 hard 0.1067 avgL 9.993 loss +0.00pp | FLOPs seq/full 0.953 tok/full 1.044 | ECE 0.04896->0.03282 | online match 1.0000 diff 4.77e-07 | VERDICT: not_converged (full<.95 or hard<.90 at selected/final checkpoint; per prereg stop, no tuning; seq numbers exploratory only)
+   layer 0: all 0.0659 easy 0.0714 hard 0.0640
+   layer 1: all 0.1000 easy 0.0982 hard 0.1006
+   layer 2: all 0.1023 easy 0.0982 hard 0.1037
+   layer 3: all 0.0886 easy 0.0982 hard 0.0854
+   layer 4: all 0.0568 easy 0.0357 hard 0.0640
+   layer 5: all 0.1045 easy 0.0893 hard 0.1098
+   layer 6: all 0.0864 easy 0.0714 hard 0.0915
+   layer 7: all 0.1273 easy 0.1696 hard 0.1128
+   layer 8: all 0.1114 easy 0.1429 hard 0.1006
+   layer 9: all 0.2045 easy 0.4911 hard 0.1067

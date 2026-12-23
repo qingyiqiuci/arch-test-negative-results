@@ -1,0 +1,31 @@
+[F2 train full R6 s0 r5.0 anchored] step 1/1000 loss 2.7005 act_loss 0.6503 elapsed 1.2s
+[F2 train full R6 s0 r5.0 anchored] step 300/1000 loss 0.4599 act_loss 0.1159 elapsed 36.4s
+[F2 train full R6 s0 r5.0 anchored] step 600/1000 loss 0.1343 act_loss 0.0507 elapsed 73.3s
+[F2 train full R6 s0 r5.0 anchored] step 900/1000 loss 0.0171 act_loss 0.0080 elapsed 108.5s
+[F2 train full R6 s0 r5.0 anchored] test cost 0.0707 cov 0.998 sel_err 0.0137 act4 0.9850 saved fork_more_f2b_ckpt_full_R6_r5.0_s0.pt
+[F2 train full R6 s1 r5.0 anchored] step 1/1000 loss 2.8784 act_loss 0.7058 elapsed 0.2s
+[F2 train full R6 s1 r5.0 anchored] step 300/1000 loss 0.4196 act_loss 0.1072 elapsed 35.8s
+[F2 train full R6 s1 r5.0 anchored] step 600/1000 loss 0.0630 act_loss 0.0258 elapsed 71.4s
+[F2 train full R6 s1 r5.0 anchored] step 900/1000 loss 0.0066 act_loss 0.0035 elapsed 106.8s
+[F2 train full R6 s1 r5.0 anchored] test cost 0.0697 cov 0.997 sel_err 0.0134 act4 0.9847 saved fork_more_f2b_ckpt_full_R6_r5.0_s1.pt
+[F2 train full R6 s2 r5.0 anchored] step 1/1000 loss 2.9402 act_loss 0.6715 elapsed 0.2s
+[F2 train full R6 s2 r5.0 anchored] step 300/1000 loss 0.4503 act_loss 0.1133 elapsed 35.5s
+[F2 train full R6 s2 r5.0 anchored] step 600/1000 loss 0.1516 act_loss 0.0631 elapsed 71.0s
+[F2 train full R6 s2 r5.0 anchored] step 900/1000 loss 0.0205 act_loss 0.0108 elapsed 106.6s
+[F2 train full R6 s2 r5.0 anchored] test cost 0.1203 cov 0.996 sel_err 0.0234 act4 0.9753 saved fork_more_f2b_ckpt_full_R6_r5.0_s2.pt
+[F2 train full R6 s0 r10.0 anchored] step 1/1000 loss 2.6803 act_loss 0.6301 elapsed 0.2s
+[F2 train full R6 s0 r10.0 anchored] step 300/1000 loss 0.3951 act_loss 0.0601 elapsed 35.6s
+[F2 train full R6 s0 r10.0 anchored] step 600/1000 loss 0.1157 act_loss 0.0314 elapsed 71.2s
+[F2 train full R6 s0 r10.0 anchored] step 900/1000 loss 0.0110 act_loss 0.0043 elapsed 106.9s
+[F2 train full R6 s0 r10.0 anchored] test cost 0.0673 cov 0.986 sel_err 0.0054 act4 0.9913 saved fork_more_f2b_ckpt_full_R6_r10.0_s0.pt
+[F2 train full R6 s1 r10.0 anchored] step 1/1000 loss 2.8734 act_loss 0.7007 elapsed 0.2s
+[F2 train full R6 s1 r10.0 anchored] step 300/1000 loss 0.3890 act_loss 0.0616 elapsed 35.5s
+[F2 train full R6 s1 r10.0 anchored] step 600/1000 loss 0.0577 act_loss 0.0206 elapsed 71.2s
+[F2 train full R6 s1 r10.0 anchored] step 900/1000 loss 0.0053 act_loss 0.0026 elapsed 106.8s
+[F2 train full R6 s1 r10.0 anchored] test cost 0.0817 cov 0.992 sel_err 0.0074 act4 0.9900 saved fork_more_f2b_ckpt_full_R6_r10.0_s1.pt
+[F2 train full R6 s2 r10.0 anchored] step 1/1000 loss 2.9262 act_loss 0.6574 elapsed 0.1s
+[F2 train full R6 s2 r10.0 anchored] step 300/1000 loss 0.3938 act_loss 0.0593 elapsed 32.8s
+[F2 train full R6 s2 r10.0 anchored] step 600/1000 loss 0.1184 act_loss 0.0356 elapsed 64.8s
+[F2 train full R6 s2 r10.0 anchored] step 900/1000 loss 0.0125 act_loss 0.0054 elapsed 95.0s
+[F2 train full R6 s2 r10.0 anchored] test cost 0.1643 cov 0.989 sel_err 0.0155 act4 0.9820 saved fork_more_f2b_ckpt_full_R6_r10.0_s2.pt
+saved fork_more_f2b_train_full.json
